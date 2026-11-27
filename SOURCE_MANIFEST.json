@@ -2117,8 +2117,8 @@
     },
     {
       "path": "tests/test_backend_badge.py",
-      "bytes": 2323,
-      "sha256": "008bcc90c57728c0d69da2ac8be54c880ab67e2e847969255242e6c7facbcaa0"
+      "bytes": 2341,
+      "sha256": "ae4bc37974cd5eb5563f7b530620d032c6505b5166c4f7d81774e7dc30b59266"
     },
     {
       "path": "tests/test_check_setup.py",
