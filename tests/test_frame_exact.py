@@ -7,6 +7,7 @@ per frame, every frame flagged as a sync sample, where the frozen look.crop_fram
 later frame than the detector's (docs/ERRATA.md).
 """
 import collections
+import os
 from pathlib import Path
 
 import pytest
@@ -45,9 +46,11 @@ def fresh_streams(monkeypatch):
 
 
 @needs_ffmpeg
-def test_the_frozen_seek_shows_a_later_frame_on_the_sdg_layout(tmp_path):
+def test_the_frozen_seek_shows_a_later_frame_on_the_sdg_layout(tmp_path, monkeypatch):
     """Why the app no longer uses look.crop_frame: frame 151 is a P-frame, every frame claims to be a keyframe."""
     pytest.importorskip("PIL")
+    # The frozen crop_frame runs "ffmpeg" from PATH; on Windows the kit names it with TRACEBRIEF_FFMPEG instead.
+    monkeypatch.setenv("PATH", os.path.dirname(os.path.abspath(media.ffmpeg())) + os.pathsep + os.environ.get("PATH", ""))
     video = make_numbered_video(tmp_path / "clip.mp4", layout="fragmented", codec=codec())
     crop = look.crop_frame(video, round(151 / 30, 3), [0, 0, WIDTH, HEIGHT], tmp_path / "crop.jpg")
     shown = frame_number(crop)
@@ -110,6 +113,22 @@ def test_frame_at_refuses_a_frame_past_the_end(tmp_path):
     with pytest.raises(FileNotFoundError, match="no frame 40"):
         media.frame_at(video, 40 / 30, tmp_path / "frame.jpg", 30.0)
     assert not (tmp_path / "frame.jpg").exists()
+
+def test_frame_at_reads_ffmpeg_7s_empty_output_error_as_no_frame(tmp_path, monkeypatch):
+    """ffmpeg 6 exits 0 when the select matches nothing; ffmpeg 7+ (the Windows kit's 9.0.2) exits non-zero."""
+    import subprocess
+    monkeypatch.setattr(media, "stream", lambda video: {"fps": 30.0})
+    empty = ("[out#0/image2 @ 0000] Nothing was written into output file, because at least one of its streams "
+             "received no packets.\n")
+    monkeypatch.setattr(media, "_decode", lambda command, timeout: (_ for _ in ()).throw(
+        subprocess.CalledProcessError(4294967274, command, "", empty)))
+    with pytest.raises(FileNotFoundError, match="no frame 40"):
+        media.frame_at(tmp_path / "clip.mp4", 40 / 30, tmp_path / "frame.jpg")
+    # Any other ffmpeg failure is still reported as itself.
+    monkeypatch.setattr(media, "_decode", lambda command, timeout: (_ for _ in ()).throw(
+        subprocess.CalledProcessError(1, command, "", "clip.mp4: Invalid data found when processing input\n")))
+    with pytest.raises(subprocess.CalledProcessError):
+        media.frame_at(tmp_path / "clip.mp4", 40 / 30, tmp_path / "frame.jpg")
 
 
 @pytest.mark.parametrize("fps", [25.0, 29.97, 30.0, 59.94, 60.0])

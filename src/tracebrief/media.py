@@ -57,6 +57,8 @@ class Recent(OrderedDict):
 
 # ffprobe results by (kind, path, size, mtime); one video's frame rate, packet timestamps and first frame each count once.
 STREAMS: dict = Recent(3 * STREAMS_KEPT)
+# What ffmpeg 7+ prints when the frame select matched nothing (ffmpeg 6 printed nothing and exited 0).
+NO_FRAME_WRITTEN = re.compile(r"Nothing was written into output file|Output file is empty, nothing was encoded")
 
 
 def executable(name: str) -> str:
@@ -223,9 +225,15 @@ def frame_at(video: Path, seconds: float, output: Path, fps: float | None = None
                 return output
         except (OSError, ValueError, subprocess.SubprocessError):  # an unreadable index or seek: count instead
             output.unlink(missing_ok=True)
-    _decode([ffmpeg(), "-hide_banner", "-loglevel", "error", "-i", str(video), "-map", "0:v:0",
-             "-vf", ",".join([f"select='eq(n,{index})'", *chain]), "-frames:v", "1", *tail, "-y", str(output)],
-            120 + 2 * index / fps)
+    try:
+        _decode([ffmpeg(), "-hide_banner", "-loglevel", "error", "-i", str(video), "-map", "0:v:0",
+                 "-vf", ",".join([f"select='eq(n,{index})'", *chain]), "-frames:v", "1", *tail, "-y", str(output)],
+                120 + 2 * index / fps)
+    except subprocess.CalledProcessError as exc:
+        # ffmpeg 6 exits 0 and writes nothing when the select matches no frame; ffmpeg 7 and later exit non-zero
+        # ("Nothing was written into output file", after the JPEG encoder fails to open at EOF). Both mean no frame n.
+        if output.is_file() or not NO_FRAME_WRITTEN.search(exc.stderr or ""):
+            raise
     if not output.is_file():
         raise FileNotFoundError(f"{video.name} has no frame {index} ({float(seconds):g} s at {fps:g} frames/s)")
     return output
