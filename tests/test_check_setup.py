@@ -33,8 +33,27 @@ def manifest(tmp_path, vlm_sha=None):
 def test_cpu_backend_checks_the_cpu_models(tmp_path):
     code, report, rows = run(tmp_path)
     assert report["backend"] == "cpu"
-    assert {"vision imports", "generation model", "vision model"} <= set(rows)
+    assert {"Fast search imports", "generation model", "Broader and Stricter search model (optional)"} <= set(rows)
     assert "HEFs" not in rows
+
+
+def test_fast_search_is_ready_without_torch_or_grounding_dino(tmp_path):
+    """The Windows kit without -Broader has no torch and no Grounding DINO; Fast search still works, so setup is ready."""
+    blocker = tmp_path / "blocked"
+    for name in ("torch", "torchvision", "transformers"):
+        (blocker / name).mkdir(parents=True)
+        (blocker / name / "__init__.py").write_text("raise ImportError('not installed in this test')\n", encoding="utf-8")
+    model = tmp_path / "model.gguf"
+    model.write_bytes(b"gguf")
+    code, report, rows = run(tmp_path, PYTHONPATH=str(blocker), TRACEBRIEF_MODEL_DIR=str(tmp_path / "no-model"),
+                             TRACEBRIEF_LLM_MODEL=str(model))
+    broader = rows["Broader and Stricter search imports (optional)"]
+    assert not broader["ready"] and not broader["required"]
+    assert not rows["Broader and Stricter search model (optional)"]["required"]
+    assert report["search_profiles"]["broader"] is False and report["search_profiles"]["stricter"] is False
+    required_ok = all(row["ready"] for row in report["checks"] if row["required"])
+    assert report["ready"] == required_ok == report["search_profiles"]["fast"]
+    assert code == (0 if required_ok else 1)
 
 
 def test_hailo_backend_checks_hailort_and_every_hef_hash(tmp_path):

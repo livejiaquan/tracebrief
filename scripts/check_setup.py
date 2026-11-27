@@ -59,10 +59,15 @@ if backend == 'hailo':
 else:
     vision_python = os.environ.get('TRACEBRIEF_VISION_PYTHON', sys.executable)
     llm_python = os.environ.get('TRACEBRIEF_LLM_PYTHON', sys.executable)
-    imports('vision imports', vision_python, ['torch', 'torchvision', 'transformers', 'cv2', 'PIL', 'numpy', 'scipy', 'onnxruntime'])
+    # Fast search (the ONNX detector) needs only these; Broader and Stricter search add torch and Grounding DINO, which
+    # an install may leave out (the Windows kit without -Broader), so they are reported but do not decide readiness.
+    imports('Fast search imports', vision_python, ['cv2', 'PIL', 'numpy', 'onnxruntime'])
+    imports('Broader and Stricter search imports (optional)', vision_python, ['torch', 'torchvision', 'transformers', 'scipy'])
+    checks[-1]['required'] = False
     imports('generation and visual-check imports', llm_python, ['llama_cpp', 'llama_cpp.mtmd_cpp'])
     model_dir = Path(os.environ.get('TRACEBRIEF_MODEL_DIR', root/'models/grounding-dino-tiny'))
-    check('vision model', (model_dir/'config.json').is_file() and any(model_dir.glob('*.safetensors')), str(model_dir))
+    check('Broader and Stricter search model (optional)', (model_dir/'config.json').is_file() and any(model_dir.glob('*.safetensors')),
+          str(model_dir), required=False)
     llm_model = Path(os.environ.get('TRACEBRIEF_LLM_MODEL', root/'models/qwen/qwen2.5-1.5b-instruct-q4_k_m.gguf'))
     check('generation model', llm_model.is_file(), str(llm_model))
     vlm_model = os.environ.get('TRACEBRIEF_VLM_MODEL'); vlm_projector = os.environ.get('TRACEBRIEF_VLM_PROJECTOR')
@@ -71,5 +76,10 @@ else:
 ready = all(row['ready'] for row in checks if row['required'])
 scope = ('UGen300 path: HailoRT, host imports and HEF hashes; the device is not opened.' if backend == 'hailo'
          else 'Files, tools and imports only; this does not execute inference or validate model accuracy.')
-print(json.dumps({'ready': ready, 'backend': backend, 'scope': scope, 'checks': checks}, indent=2))
+report = {'ready': ready, 'backend': backend, 'scope': scope, 'checks': checks}
+if backend != 'hailo':
+    rows = {row['check']: row['ready'] for row in checks}
+    broader = rows['Broader and Stricter search imports (optional)'] and rows['Broader and Stricter search model (optional)']
+    report['search_profiles'] = {'fast': ready, 'broader': ready and broader, 'stricter': ready and broader}
+print(json.dumps(report, indent=2))
 sys.exit(0 if ready else 1)
