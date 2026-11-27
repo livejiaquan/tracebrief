@@ -34,7 +34,7 @@ def badge_function() -> str:
 ])
 def test_the_badge_follows_the_health_answer(health, text, kind):
     program = f"{badge_function()}\nprocess.stdout.write(JSON.stringify(backendBadge({json.dumps(health)})));"
-    badge = json.loads(subprocess.run(["node", "-e", program], capture_output=True, text=True, check=True).stdout)
+    badge = json.loads(subprocess.run(["node", "-e", program], capture_output=True, text=True, encoding="utf-8", check=True).stdout)
     assert (badge["text"], badge["kind"]) == (text, kind)
     if kind == "device":
         assert badge["title"] == health["hardware"]
