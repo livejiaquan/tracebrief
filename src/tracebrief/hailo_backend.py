@@ -19,6 +19,10 @@ models must live in this one process; the VLM's token read holds the GIL, so det
 do not overlap in practice. The two models therefore take turns (Turns): a job runs in phases, all
 detection, then every visual check, then every draft (server.Phases), and a second process that finds
 the device held fails at once with DeviceError instead of waiting.
+
+Device loss. Releasing HailoRT objects at the end of a process can drop the UGen300 off USB until it is replugged
+(device_guard); opening the VDevice arms the guard, and from then on the close() methods here keep their objects
+instead of releasing them, and the process ends with os._exit.
 """
 from __future__ import annotations
 
@@ -30,7 +34,7 @@ import sys
 import threading
 import time
 
-from . import drafting, look_prompt
+from . import device_guard, drafting, look_prompt
 
 GROUP_ID = "SHARED"
 CLASSES = ("person", "forklift")
@@ -55,6 +59,11 @@ LLM_FREQUENCY_PENALTY = 1.0  # none, as the CPU worker (HailoLLM); the Qwen2.5 H
 # returns the same status, so the message says "probably".
 LIBUSB_FAILURE = 98
 HELD = "probably held by another process"
+SCAN_TRIES, SCAN_GAP_S = 3, 1.0  # Device.scan() at start-up: a device mid-enumeration shows up within a second or two
+NOT_FOUND = ("UGen300 not found: replug the USB-C cable. Device.scan() found no Hailo device in {tries} tries over {seconds:g} s. "
+             "After a crash the device can stay off the USB bus until its cable is unplugged and plugged back in; restarting "
+             "Windows does not cut the USB-C power, so it does not bring the device back. Use a USB-C 10 Gbps port directly "
+             "on the computer, then check `hailortcli scan` and start again.")
 
 
 class DeviceError(RuntimeError):
@@ -130,26 +139,29 @@ def verify_manifest(path: Path, root: Path, hailort_version: str | None = None) 
     if hailort_version and expected and not release_matches(hailort_version, expected):
         raise DeviceError(f"The HEFs in {path.name} are for HailoRT {expected}, but HailoRT {hailort_version} is installed. "
                           "Install the matching HailoRT, or download and compile HEFs for this release and update the manifest.")
-    models = {}
-    for name in ("detector", "vlm"):
-        entry = (manifest.get("models") or {}).get(name)
-        if not entry or not entry.get("file"):
-            raise DeviceError(f"{path.name} has no '{name}' HEF entry.")
-        file = Path(entry["file"])
-        file = file if file.is_absolute() else Path(root) / file
-        if not file.is_file():
-            raise DeviceError(f"The {name} HEF is missing: {file} (source: {entry.get('source', 'not recorded')}).")
-        tick = time.perf_counter()
-        digest = sha256(file)
-        hash_s = round(time.perf_counter() - tick, 3)
-        if not entry.get("sha256"):
-            raise DeviceError(f"{path.name} records no SHA-256 for the {name} HEF. {file.name} hashes to {digest}; "
-                              "record that value in the manifest only if this is the intended build.")
-        if digest != str(entry["sha256"]).lower():
-            raise DeviceError(f"{name} HEF SHA-256 mismatch: {file} hashes to {digest}, but {path.name} records "
-                              f"{entry['sha256']}. Refusing to load it.")
-        models[name] = {"path": file, "file": file.name, "sha256": digest, "source": entry.get("source"), "hash_s": hash_s}
-    return models
+    return {name: verify_entry(path, manifest, name, root) for name in ("detector", "vlm")}
+
+
+def verify_entry(path: Path, manifest: dict, name: str, root: Path) -> dict:
+    """Hash one HEF of the manifest; a missing entry or file, or an unrecorded or mismatched SHA-256, is a DeviceError."""
+    path = Path(path)
+    entry = (manifest.get("models") or {}).get(name)
+    if not entry or not entry.get("file"):
+        raise DeviceError(f"{path.name} has no '{name}' HEF entry.")
+    file = Path(entry["file"])
+    file = file if file.is_absolute() else Path(root) / file
+    if not file.is_file():
+        raise DeviceError(f"The {name} HEF is missing: {file} (source: {entry.get('source', 'not recorded')}).")
+    tick = time.perf_counter()
+    digest = sha256(file)
+    hash_s = round(time.perf_counter() - tick, 3)
+    if not entry.get("sha256"):
+        raise DeviceError(f"{path.name} records no SHA-256 for the {name} HEF. {file.name} hashes to {digest}; "
+                          "record that value in the manifest only if this is the intended build.")
+    if digest != str(entry["sha256"]).lower():
+        raise DeviceError(f"{name} HEF SHA-256 mismatch: {file} hashes to {digest}, but {path.name} records "
+                          f"{entry['sha256']}. Refusing to load it.")
+    return {"path": file, "file": file.name, "sha256": digest, "source": entry.get("source"), "hash_s": hash_s}
 
 
 def letterbox_ratio(width: int, height: int, size: int = INPUT_SIZE) -> float:
@@ -294,16 +306,27 @@ def _text(value) -> str | None:
     return value or None
 
 
-def identify(hailo) -> dict:
+def scan_devices(hailo, tries: int | None = None, gap_s: float | None = None, sleep=time.sleep) -> list:
+    """Device.scan(), asked again up to tries times gap_s apart while it finds nothing; none at all is a DeviceError (NOT_FOUND)."""
+    tries = SCAN_TRIES if tries is None else tries
+    gap_s = SCAN_GAP_S if gap_s is None else gap_s
+    for attempt in range(tries):
+        ids = list(hailo.Device.scan())
+        if ids:
+            return ids
+        if attempt + 1 < tries:
+            sleep(gap_s)
+    raise DeviceError(NOT_FOUND.format(tries=tries, seconds=gap_s * (tries - 1)))
+
+
+def identify(hailo, sleep=time.sleep) -> dict:
     """The Python-API equivalent of `hailortcli scan` and `hailortcli fw-control identify`.
 
-    No device is a DeviceError. Identity fields are reported when the firmware returns them; a failed
-    identify is recorded, not fatal, because the device is present and HailoRT will report real faults.
+    No device after a short retry is a DeviceError saying to replug the cable (scan_devices). Identity fields are
+    reported when the firmware returns them; a failed identify is recorded, not fatal, because the device is present
+    and HailoRT will report real faults.
     """
-    ids = list(hailo.Device.scan())
-    if not ids:
-        raise DeviceError("No Hailo device was found (Device.scan() returned none). "
-                          "Connect the UGen300 directly to a USB-C 10 Gbps port and check `hailortcli scan`.")
+    ids = scan_devices(hailo, sleep=sleep)
     devices = []
     for device_id in ids:
         record = {"id": str(device_id)}
@@ -323,17 +346,29 @@ def identify(hailo) -> dict:
 
 
 def shared_vdevice(hailo=None):
-    """The process's one VDevice: ROUND_ROBIN scheduler, group "SHARED". A device held by another process is a DeviceError."""
+    """The process's one VDevice: ROUND_ROBIN scheduler, group "SHARED". A device held by another process is a DeviceError.
+
+    Opening it arms device_guard: the VDevice is kept for the life of the process and never released. Under the guard
+    a process opens it once; asking again (after a failed load) is a DeviceError saying to restart.
+    """
     hailo = hailo or hailort()
+    if device_guard.armed() and device_guard.STATE["vdevice"]:
+        raise DeviceError("This process already opened the UGen300, and its HailoRT objects are kept until the process ends "
+                          "(device_guard). Stop TraceBrief and start it again; if `hailortcli scan` lists no device, replug "
+                          "the USB-C cable first.")
     params = hailo.VDevice.create_params()
     params.scheduling_algorithm = hailo.HailoSchedulingAlgorithm.ROUND_ROBIN
     params.group_id = GROUP_ID
     try:
-        return hailo.VDevice(params)
+        vdevice = hailo.VDevice(params)
     except Exception as exc:
         if held_elsewhere(exc):
             raise held_error() from exc
         raise
+    if device_guard.arm():
+        device_guard.keep(vdevice)
+        device_guard.STATE["vdevice"] = True
+    return vdevice
 
 
 class HailoDetector:
@@ -366,6 +401,7 @@ class HailoDetector:
         self.settle_s, self.last_job = float(SETTLE_S if settle_s is None else settle_s), None
         self.configured = None
         self.model = vdevice.create_infer_model(str(hef))
+        device_guard.keep(self.model)
         self.model.set_batch_size(self.batch_size)
         source = self.model.input()
         if list(source.shape) != [INPUT_SIZE, INPUT_SIZE, 3]:
@@ -385,6 +421,7 @@ class HailoDetector:
         output.set_nms_max_proposals_per_class(self.max_boxes)
         self.output_name = self.model.output_names[0]
         self.configured = self.model.configure()
+        device_guard.keep(self.configured)
         # wait_for_async_ready times out if asked for more frames than the async queue holds.
         self.group = max(1, min(self.batch_size, int(self.configured.get_async_queue_size())))
         shape = tuple(self.model.output().shape)  # flat by-class host size once the order is set
@@ -411,7 +448,8 @@ class HailoDetector:
         """
         with self.turns.hold("detector"):
             if self.configured is None:
-                raise DeviceError(f"The detector ({self.hef.name}) was shut down after a failed batch or closed; reload the UGen300 models.")
+                raise DeviceError(f"The detector ({self.hef.name}) was shut down after a failed batch or closed; restart TraceBrief to "
+                                  "reload the UGen300 models (replug the USB-C cable first if `hailortcli scan` lists no device).")
             pending = []
             try:
                 return self._detect_batch(frames, pending)
@@ -472,19 +510,23 @@ class HailoDetector:
         return result.copy(), bindings.output().get_buffer()
 
     def close(self):
+        """Shut the configured model down; under device_guard it is kept instead and the detector refuses further batches."""
         if self.configured is not None:
             with self.turns.hold("detector"):
-                if self.last_job is not None:  # let the device settle after the last job (see the class docstring)
+                if self.last_job is not None and not device_guard.armed():  # let the device settle (see the class docstring)
                     while (left := self.settle_s - (time.perf_counter() - self.last_job)) > 0:
                         time.sleep(left)  # sleep() can wake early on Windows
                 self._shutdown()
         self.slots = []
 
     def _shutdown(self):
-        """Shut the configured model down (the caller holds the device turn); it is not used again either way."""
+        """Shut the configured model down (the caller holds the device turn); it is not used again either way.
+
+        Under device_guard the model and its bound buffers are kept instead of shut down.
+        """
         configured, self.configured = self.configured, None
         try:
-            configured.shutdown()  # blocks until in-flight jobs finish
+            device_guard.release(configured, configured.shutdown, self.slots)  # shutdown() blocks until in-flight jobs finish
         finally:
             self.slots = []
 
@@ -570,6 +612,7 @@ class HailoVLM:
         self.device_format = device_format
         self.turns = turns or Turns()
         self.vlm = VLM(vdevice, str(hef))
+        device_guard.keep(self.vlm)
         self.frame_shape = tuple(int(v) for v in self.vlm.input_frame_shape())  # (336, 336, 3) for Qwen2-VL-2B
 
     def generate(self, prompt: list, frames: list, max_tokens: int) -> dict:
@@ -607,8 +650,9 @@ class HailoVLM:
                 "prompt_version": self.device_format}
 
     def close(self):
+        """Release the VLM; under device_guard it is kept instead (see the module docstring)."""
         with self.turns.hold("vlm"):  # not while a generation is running in another thread
-            self.vlm.release()
+            device_guard.release(self.vlm, self.vlm.release)
 
 
 class HailoLLM:
@@ -634,6 +678,7 @@ class HailoLLM:
         self.device_format = device_format
         self.turns = turns or Turns()
         self.llm = LLM(vdevice, str(hef))
+        device_guard.keep(self.llm)
 
     def generate(self, prompt: list, max_tokens: int) -> dict:
         with self.turns.hold("llm"):
@@ -649,8 +694,9 @@ class HailoLLM:
                 "prompt_version": self.device_format}
 
     def close(self):
+        """Release the LLM; under device_guard it is kept instead."""
         with self.turns.hold("llm"):  # not while a generation is running in another thread
-            self.llm.release()
+            device_guard.release(self.llm, self.llm.release)
 
 
 class HailoRuntime:
@@ -708,7 +754,10 @@ class HailoRuntime:
         return " · ".join([name, f"device {device['id']}", *firmware, f"HailoRT {self.version}"])
 
     def close(self):
-        """Release the VLM, the detector and then the VDevice; safe to call more than once."""
+        """Release the VLM, the detector and then the VDevice; safe to call more than once.
+
+        Under device_guard nothing is released: each part keeps its HailoRT objects until the process ends.
+        """
         for name in ("vlm", "detector"):
             part = getattr(self, name, None)
             if part is not None:
@@ -719,7 +768,7 @@ class HailoRuntime:
                 setattr(self, name, None)
         if getattr(self, "vdevice", None) is not None:
             try:
-                self.vdevice.release()
+                device_guard.release(self.vdevice, self.vdevice.release)
             except Exception as exc:
                 print(f"TraceBrief: releasing the VDevice failed: {exc}", file=sys.stderr)
             self.vdevice = None

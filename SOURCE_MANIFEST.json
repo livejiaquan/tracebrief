@@ -23,7 +23,7 @@
     {
       "path": "README.md",
       "bytes": 32444,
-      "sha256": "ae24a516bca8498c0f2c9960915b561d0f0be2a623513a3c08715b3b070f5a80"
+      "sha256": "2fa4df143442751e36fba68e5479ed17377b080d249318bbec087b1dea7083fe"
     },
     {
       "path": "config/hailo-manifest.json",
@@ -1763,7 +1763,7 @@
     {
       "path": "docs/FACTS.md",
       "bytes": 43305,
-      "sha256": "0823c8bab7de7b004cd62443fc4e50ead5767ea4b1529533a5c0c4dc27d98a0c"
+      "sha256": "4f1c7e1e773a6d8580379c0b9e8ee315be79214f073c9e41f0cd1c8213d307ef"
     },
     {
       "path": "docs/FAQ.md",
@@ -1942,8 +1942,8 @@
     },
     {
       "path": "scripts/hailo/bench_ugen300.py",
-      "bytes": 17060,
-      "sha256": "5176bfaf8f6319325b6a1b1f7fa87c8b293ae5dddd38bcd3cd904282622a0473"
+      "bytes": 17365,
+      "sha256": "a77fb826d6e74fa2dd587946e06c4accb5ed8b8dc2b55e98c55ad218b459c1ce"
     },
     {
       "path": "scripts/hailo/compile_yolox_hef.py",
@@ -2032,8 +2032,8 @@
     },
     {
       "path": "src/tracebrief/__main__.py",
-      "bytes": 64,
-      "sha256": "f62b759b2fe633bc41a4387bf504a2ec502f643dd5922dc64053c9203670ff3b"
+      "bytes": 199,
+      "sha256": "f34606f826606a90f9a36dda8b3790d26892a21076872cb4a80ba1e837869c10"
     },
     {
       "path": "src/tracebrief/compact_vision.py",
@@ -2044,6 +2044,11 @@
       "path": "src/tracebrief/cpu_pipeline.py",
       "bytes": 6285,
       "sha256": "14d5fea8a8048c51dcaa4e1dd083db15b60a0af92a2228b6e98f2b8501e8a668"
+    },
+    {
+      "path": "src/tracebrief/device_guard.py",
+      "bytes": 6539,
+      "sha256": "8e0e1ccae192de1942dc7a9aff0b26e20a58fa37224f45f491a3751cc26db9fc"
     },
     {
       "path": "src/tracebrief/device_pipeline.py",
@@ -2062,8 +2067,8 @@
     },
     {
       "path": "src/tracebrief/hailo_backend.py",
-      "bytes": 39236,
-      "sha256": "0d3007052ff2b5fd9257d747886b65c24089a853753432ac9af7ac1f1f634824"
+      "bytes": 42434,
+      "sha256": "ea8f2466e8261652f0128b77fb6ecb7f539146664934c06536344949bf5416e4"
     },
     {
       "path": "src/tracebrief/look.py",
@@ -2082,8 +2087,8 @@
     },
     {
       "path": "src/tracebrief/server.py",
-      "bytes": 55972,
-      "sha256": "1171f7e7cdafae83016cfab81c6d05e02f19012e1bc3fd30ef4da0be94b4558b"
+      "bytes": 56543,
+      "sha256": "b17543926589cbce842b4b8abae20493e910f90d806972ea2d534103644fd37e"
     },
     {
       "path": "src/tracebrief/vision.py",
@@ -2097,8 +2102,8 @@
     },
     {
       "path": "tests/conftest.py",
-      "bytes": 27683,
-      "sha256": "cbb7d1c70b93d406d1f7884944dbc60a8f6fe2c380e8a06f05fe6273570b3339"
+      "bytes": 29675,
+      "sha256": "96a1308241cf77ff37f38db1bf9a089bfd1dd8b554eb80525e42541e998d4b98"
     },
     {
       "path": "tests/fixtures/hailo/nms_by_class.npz",
@@ -2131,6 +2136,11 @@
       "sha256": "ad8e6ee71ce5ae20b91c807efdec0d11b9d747b579feb9d10e7f63e71cc69384"
     },
     {
+      "path": "tests/test_device_guard.py",
+      "bytes": 9648,
+      "sha256": "05ec38d5ba1157461cc032077574c3d5b056d8d7fd43c84cc01139a39571926d"
+    },
+    {
       "path": "tests/test_device_reply_end.py",
       "bytes": 3603,
       "sha256": "bc8aae1ecd1b3be84c7f61df21dff2316a5dbbdedee84529fbee72975065e154"
@@ -2157,8 +2167,8 @@
     },
     {
       "path": "tests/test_hailo_backend.py",
-      "bytes": 43187,
-      "sha256": "5beb762cef6de7c54f272d9ed44ba41aab5c196672b9b8bb8e19743974d8f2a2"
+      "bytes": 44422,
+      "sha256": "64e1545d6965df51a1fe81e2036f50d8b3dfdeaed8367fc0918cd23706a1cb3d"
     },
     {
       "path": "tests/test_hailo_llm.py",

@@ -294,7 +294,7 @@ def test_hailo_mode_without_a_device_fails_the_job_and_starts_no_cpu_model(fake_
     server.process_job(job_id, tmp_path / "clip.mp4", SOURCE, compact_settings())
     job = server.read_job(job_id)
     assert job["status"] == "failed"
-    assert "No Hailo device was found" in job["error"] and "set TRACEBRIEF_BACKEND=cpu" in job["error"]
+    assert "UGen300 not found: replug the USB-C cable" in job["error"] and "set TRACEBRIEF_BACKEND=cpu" in job["error"]
     assert not fake.vdevices
 
 
@@ -407,7 +407,7 @@ def test_failed_load_is_reported_by_health(fake_hailo, manifest, tmp_path, monke
     server = hailo_server(monkeypatch, tmp_path, manifest)
     server.warm_device()
     status, body = get(server, "/api/health")
-    assert body["state"] == "failed" and "No Hailo device" in body["error"] and body["device"] is None
+    assert body["state"] == "failed" and "UGen300 not found: replug the USB-C cable" in body["error"] and body["device"] is None
 
 
 def test_hailo_mode_offers_only_searches_that_run_on_the_device(fake_hailo, manifest, tmp_path, monkeypatch):
@@ -626,14 +626,15 @@ def test_a_failed_phase_keeps_the_time_it_took(fake_hailo, manifest, tmp_path, m
     phases = server.Phases(job_id, None)
     with pytest.raises(OSError):
         with phases.run("visual_check"):
-            time.sleep(0.02)
+            time.sleep(0.05)
             raise OSError("the box lost power")
     saved = server.read_job(job_id)["phases"]["visual_check"]
-    assert saved["seconds"] >= 0.02 and "finished_at" not in saved
+    # Windows can end a sleep up to one timer tick (about 16 ms) early, so the bound is below the sleep.
+    assert saved["seconds"] >= 0.03 and "finished_at" not in saved
     resumed = server.Phases(job_id, None, server.read_job(job_id)["phases"])  # the saved entries, added to
     with resumed.run("visual_check"):
         pass
-    assert resumed.seconds("visual_check") >= 0.02 and resumed.done["visual_check"]["finished_at"]
+    assert resumed.seconds("visual_check") >= 0.03 and resumed.done["visual_check"]["finished_at"]
 
 
 def test_a_device_held_by_another_process_fails_at_once_with_the_reason(fake_hailo, manifest, tmp_path, monkeypatch):
@@ -694,7 +695,7 @@ def load_bench():
 def test_bench_fails_fast_without_a_device(fake_hailo, manifest, tmp_path):
     fake = fake_hailo(devices=())
     output = tmp_path / "bench.json"
-    with pytest.raises(SystemExit, match="bench_ugen300: No Hailo device was found"):
+    with pytest.raises(SystemExit, match="bench_ugen300: UGen300 not found: replug the USB-C cable"):
         load_bench().main(["--manifest", str(manifest), "--output", str(output), "--video", str(tmp_path / "absent.mp4")])
     assert not output.exists() and not fake.vdevices
 
@@ -836,3 +837,19 @@ def test_real_device_runs_both_models():
         assert runtime.identity["devices"][0].get("architecture") == "HAILO10H"
     finally:
         runtime.close()
+
+def test_device_tests_skip_when_the_manifest_hefs_are_not_on_this_machine(tmp_path):
+    """A Windows host with HailoRT and a UGen300 but the repository's manifest (null hashes) skips, not fails."""
+    from conftest import device_manifest_problem
+    assert "no present, hashed detector HEF" in device_manifest_problem({}, str(ROOT))
+    assert "no readable HEF manifest" in device_manifest_problem({"TRACEBRIEF_HAILO_MANIFEST": str(tmp_path / "none.json")}, str(ROOT))
+    hefs = {name: tmp_path / f"{name}.hef" for name in ("detector", "vlm")}
+    for file in hefs.values():
+        file.write_bytes(b"hef")
+    manifest = tmp_path / "manifest.json"
+    entries = {name: {"file": str(file), "sha256": "00" * 32} for name, file in hefs.items()}
+    manifest.write_text(json.dumps({"hailort": "5.3", "models": entries}), encoding="utf-8")
+    assert device_manifest_problem({"TRACEBRIEF_HAILO_MANIFEST": str(manifest)}, str(ROOT)) is None
+    hefs["vlm"].unlink()
+    assert "vlm HEF" in device_manifest_problem({"TRACEBRIEF_HAILO_MANIFEST": str(manifest)}, str(ROOT))
+

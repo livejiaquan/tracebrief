@@ -9,6 +9,9 @@ release in order, and fake.genai_overlaps every load made while another GenAI mo
 (the device takes one at a time). fake.held makes it answer as a UGen300 on USB that another process
 holds (HailoRT 5.3.2 on Windows). fake.job_error is the exception the next detector jobs report: as in HailoRT 5.3,
 only through the completion callback, while wait() returns as usual.
+
+The fake device never needs device_guard (it would end the test run with os._exit), so it stays off here;
+tests/test_device_guard.py turns it on with a fake exit.
 """
 from contextlib import contextmanager
 import importlib.util
@@ -21,12 +24,40 @@ import types
 
 import pytest
 
+os.environ["TRACEBRIEF_DEVICE_GUARD"] = "off"
+
 BOX = 5
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOOK_REPLY = '{"forklift": "yes", "person": "yes", "description": "A worker walks beside a forklift in the aisle."}'
 
 
+def device_manifest_problem(environ=None, root=None):
+    """Why the HEF manifest the ugen300 tests would load cannot run, or None.
+
+    TRACEBRIEF_HAILO_MANIFEST, else config/hailo-manifest.json (the repository records no detector hash: that HEF is compiled locally); every
+    HEF must be present and have a recorded SHA-256. Checked without hashing: the VLM HEF is 3 GB.
+    """
+    environ = os.environ if environ is None else environ
+    root = ROOT if root is None else root
+    path = environ.get("TRACEBRIEF_HAILO_MANIFEST") or os.path.join(root, "config", "hailo-manifest.json")
+    try:
+        with open(path, encoding="utf-8") as handle:
+            models = json.load(handle).get("models") or {}
+    except (OSError, ValueError) as exc:
+        return f"no readable HEF manifest at {path} ({exc.__class__.__name__}); set TRACEBRIEF_HAILO_MANIFEST"
+    for name in ("detector", "vlm"):
+        entry = models.get(name) or {}
+        file = entry.get("file") or ""
+        file = file if os.path.isabs(file) else os.path.join(root, file)
+        if not entry.get("sha256") or not entry.get("file") or not os.path.isfile(file):
+            return (f"{path} has no present, hashed {name} HEF; set TRACEBRIEF_HAILO_MANIFEST to a manifest "
+                    "whose HEFs are on this machine")
+    return None
+
+
+
 def pytest_collection_modifyitems(config, items):
-    """Tests marked ugen300 run only when HailoRT is installed and Device.scan() finds a device."""
+    """Tests marked ugen300 run only when HailoRT is installed, Device.scan() finds a device and the manifest's HEFs are here."""
     present = False
     if importlib.util.find_spec("hailo_platform") is not None:
         try:
@@ -34,7 +65,12 @@ def pytest_collection_modifyitems(config, items):
             present = bool(Device.scan())
         except Exception:
             present = False
-    skip = pytest.mark.skip(reason="needs a UGen300 (Hailo-10H) and HailoRT; none found")
+    reason = "needs a UGen300 (Hailo-10H) and HailoRT; none found"
+    if present:
+        # A Windows host with HailoRT and the device plugged in but without the HEFs used to fail these tests.
+        problem = device_manifest_problem()
+        present, reason = problem is None, problem or reason
+    skip = pytest.mark.skip(reason=reason)
     for item in items:
         if "ugen300" in item.keywords and not present:
             item.add_marker(skip)
@@ -366,6 +402,7 @@ def fake_hailo(monkeypatch):
         monkeypatch.setitem(sys.modules, "hailo_platform", fake)
         monkeypatch.setitem(sys.modules, "hailo_platform.genai", fake.genai_module)
         monkeypatch.setattr(hailo_backend, "SETTLE_S", 0.0)  # the fake device needs no settle before shutdown
+        monkeypatch.setattr(hailo_backend, "SCAN_GAP_S", 0.0)  # nor a pause between scans that find no device
         return fake
     return install
 

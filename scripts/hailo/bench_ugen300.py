@@ -15,6 +15,10 @@ process holds it, or a HEF hash does not match. A run that fails later still wri
 The second-process run is expected to fail on a Windows host with the UGen300 on USB: there only one
 process can open the device (HailoRT 5.3.2, LIBUSB_ERROR_ACCESS), so it is reported as not measurable,
 with the reason, and the rest of the report stands. That is why the server runs a job in phases.
+
+Opening the device arms tracebrief.device_guard, as in the server: the close() calls below keep their HailoRT objects
+instead of releasing them (so the second process meets a VLM that is still loaded), and the process ends with os._exit
+once the report is written.
 """
 import argparse
 from datetime import datetime, timezone
@@ -28,7 +32,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-from tracebrief import hailo_backend as hb  # noqa: E402
+from tracebrief import device_guard, hailo_backend as hb  # noqa: E402
 from tracebrief.look import crop_region  # noqa: E402
 
 EVENT = {  # a fixed candidate for the text-only draft; the visual check sentence is replaced by the measured one
@@ -312,6 +316,5 @@ def main(argv=None):
     print(table(report))
     print(f"Saved {output}")
 
-
 if __name__ == "__main__":
-    main()
+    sys.exit(device_guard.run(main))

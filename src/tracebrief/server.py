@@ -30,7 +30,7 @@ import traceback
 from urllib.parse import parse_qs, unquote, urlparse, urlsplit
 import uuid
 
-from . import cpu_pipeline, media, workers
+from . import cpu_pipeline, device_guard, media, workers
 from .cpu_pipeline import generate, visual_check
 from .hailo_backend import DeviceError
 from .look import configured as look_configured
@@ -44,6 +44,8 @@ BACKENDS = ("cpu", "hailo")
 # The UGen300 runtime of this process: one VDevice with the detector and VLM, created once.
 DEVICE = {"runtime": None, "error": None}
 DEVICE_LOCK = threading.Lock()
+# A process that holds the UGen300 ends with os._exit (device_guard), so atexit does not stop the CPU workers there.
+device_guard.on_exit(workers.close_all)
 # Served types for the files the app ships or stores; the Windows registry can map .js to text/plain,
 # which browsers refuse under nosniff.
 MIME = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
@@ -178,7 +180,14 @@ def device_runtime():
 
 
 def close_device():
-    """Release the UGen300 models and VDevice: on shutdown, and after a device fault so the next job reloads."""
+    """Release the UGen300 models and VDevice: on shutdown, and after a device fault so the next job reloads.
+
+    Under device_guard (armed once this process opened the device) nothing is released and the runtime stays: a
+    release can drop the UGen300 off USB, and a second VDevice and VLM in one process are not safe either. The next
+    job runs on the same runtime; a part that a fault left unusable says to restart TraceBrief.
+    """
+    if device_guard.armed():
+        return
     with DEVICE_LOCK:
         runtime, DEVICE["runtime"] = DEVICE["runtime"], None
     if runtime is not None:
@@ -980,4 +989,4 @@ def main():
         workers.close_all()  # the resident CPU workers; they also exit on their own when this process's pipes close
 
 
-if __name__ == "__main__": main()
+if __name__ == "__main__": sys.exit(device_guard.run(main))
