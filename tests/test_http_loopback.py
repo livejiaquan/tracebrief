@@ -188,6 +188,20 @@ def test_probe_results_are_kept_for_recent_videos_only(monkeypatch):
     assert isinstance(media.STREAMS, media.Recent) and media.STREAMS.size >= 3
 
 
+def test_evicting_a_probe_result_does_not_deadlock():
+    """Python 3.10's OrderedDict.popitem() calls a subclass's __getitem__ while __setitem__ holds the lock."""
+    cache, done = media.Recent(1), []
+
+    def fill():
+        for key in range(5):
+            cache[key] = key
+        done.append(list(cache))
+    worker = threading.Thread(target=fill, daemon=True)
+    worker.start()
+    worker.join(timeout=10)
+    assert done == [[4]], "eviction blocked on the cache's own lock"
+
+
 def test_a_worker_only_queues_protocol_lines():
     read, write = os.pipe()
     lines = workers.queue.Queue(maxsize=workers.LINES_KEPT)

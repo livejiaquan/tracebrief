@@ -54,7 +54,7 @@ async function loadProfiles() {
   try {
     const data = await api('/api/search-profiles');
     state.profiles = (data.profiles || []).filter((p) =>
-      ['broader', 'fast', 'stricter'].includes(p.id),
+      ['broader', 'fast', 'stricter', 'stage1'].includes(p.id),
     );
     if (!state.profiles.length) throw new Error('No search approaches available.');
     $('search-profile').replaceChildren(...state.profiles.map((p) => new Option(p.label, p.id)));

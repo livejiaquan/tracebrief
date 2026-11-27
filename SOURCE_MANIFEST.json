@@ -23,7 +23,7 @@
     {
       "path": "README.md",
       "bytes": 32444,
-      "sha256": "55b2a677a3eea2cca3a77fd905d6a57a672fe86fb35951f2265af58a880c11d3"
+      "sha256": "afcfba17aff78d23878051a187f0b196dc12a833127acb9d573f1336c91d22b1"
     },
     {
       "path": "config/hailo-manifest.json",
@@ -1763,7 +1763,7 @@
     {
       "path": "docs/FACTS.md",
       "bytes": 43305,
-      "sha256": "72886e19ce8961db1767e348d73d5d3f7e48325436ccd844be5d686afc63021b"
+      "sha256": "89d174368275bfcc8027a8edaca8b4e7ec3cfdc55f9fe0db5a870688fc8438e2"
     },
     {
       "path": "docs/FAQ.md",
@@ -2116,6 +2116,11 @@
       "sha256": "d9ec2596d60421b4adcd64e60f318c892d85a34d89f19eb8369002bcba9c7784"
     },
     {
+      "path": "tests/test_backend_badge.py",
+      "bytes": 2323,
+      "sha256": "008bcc90c57728c0d69da2ac8be54c880ab67e2e847969255242e6c7facbcaa0"
+    },
+    {
       "path": "tests/test_check_setup.py",
       "bytes": 4032,
       "sha256": "7b85c24eb40caaff72b24730a59d499290f9a3e2382c4c1d54bb3619c1d27e68"
@@ -2177,8 +2182,8 @@
     },
     {
       "path": "tests/test_http_loopback.py",
-      "bytes": 10264,
-      "sha256": "5e9dd72d09f158aa788a9d4107690ebfb357e4e0c0408db9152030042ec41f78"
+      "bytes": 10749,
+      "sha256": "bf9344ee5bdf63cf99dde9be291bbe617ed25732ee812e19886a1ddaca18ba75"
     },
     {
       "path": "tests/test_launcher.py",
@@ -2212,8 +2217,8 @@
     },
     {
       "path": "web/app.js",
-      "bytes": 25462,
-      "sha256": "4c0ace6f97d7885813b97a23cb8ffd20e81d7062b5a1456e2ce6f536d1e96c6b"
+      "bytes": 25472,
+      "sha256": "f2daadd98f59e5f2763ad97982caebd31b771b63c4fa12fabbe679592d3278b7"
     },
     {
       "path": "web/index.html",
