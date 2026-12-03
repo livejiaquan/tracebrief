@@ -1,0 +1,742 @@
+{
+  "id": "e20a5276b55d4610",
+  "status": "completed",
+  "progress": 100,
+  "message": "Overnight scan complete: 1 candidate. Review each observation before approval.",
+  "created_at": "2026-11-09T12:50:53.888061+00:00",
+  "source": {
+    "name": "Racking north · 2026-11-05 05:10",
+    "source_label": "Racking · NVR export · CAM03/20261105/051000.mp4",
+    "video_url": "/media/scan/e20a5276b55d4610",
+    "duration": 9.9,
+    "file": "CAM03/20261105/051000.mp4",
+    "camera": "CAM03"
+  },
+  "requested_vision_settings": {
+    "backend": "compact-onnx",
+    "model_path": "weights/yolox-s-warehouse-v4.onnx",
+    "model_sha256": "fdcc92d11740c6a33125ef7c6d1412a7e55785a096c72a5fa899288571f05be2",
+    "model_id": "YOLOX-s-warehouse-person-forklift-v4-S",
+    "model_revision": "75d7feefe1c3eabbaefee6eb5eca7cf7c2b1e7cab90f7ce394a4c4fc24ded0c0",
+    "input_size": 416,
+    "sample_fps": 1.0,
+    "confidence": 0.25,
+    "nms_iou": 0.45,
+    "gap_ratio": 0.3,
+    "min_samples": 2,
+    "merge_gap_s": 2.1,
+    "threads": 4
+  },
+  "search_profile": {
+    "id": "fast",
+    "label": "Fast search",
+    "description": "Purpose-trained compact detector (YOLOX-s, detector v4, trained on synthetic and real warehouse images). About a second per clip on CPU, but at an unseen real site it found only about a third of the forklifts; review the original footage."
+  },
+  "scan": {
+    "site": "demo-warehouse",
+    "site_name": "Demo warehouse (synthetic sample footage)",
+    "path": "tracebrief\\stage2-phases\\demo-site\\nvr-export\\CAM03\\20261105\\051000.mp4",
+    "file": "CAM03/20261105/051000.mp4",
+    "camera": "CAM03",
+    "camera_name": "Racking north",
+    "zone": "Racking",
+    "start": "2026-11-05T05:10:00+08:00",
+    "start_source": "filename",
+    "rule": "camera/date/time",
+    "night": "2026-11-04",
+    "drafts": "overnight"
+  },
+  "error": null,
+  "updated_at": "2026-11-09T12:58:29.746658+00:00",
+  "phase": "done",
+  "phases": {
+    "detection": {
+      "seconds": 1.672,
+      "started_at": "2026-11-09T12:50:53.898309+00:00",
+      "sampled_frames": 10,
+      "candidates": 1,
+      "finished_at": "2026-11-09T12:50:55.587296+00:00",
+      "model_switches": 0
+    },
+    "visual_check": {
+      "seconds": 3.597,
+      "started_at": "2026-11-09T12:51:23.565863+00:00",
+      "candidates": 1,
+      "finished_at": "2026-11-09T12:51:27.164967+00:00",
+      "model_switches": 0
+    },
+    "draft": {
+      "seconds": 60.077,
+      "started_at": "2026-11-09T12:57:29.608114+00:00",
+      "candidates": 1,
+      "finished_at": "2026-11-09T12:58:29.684879+00:00",
+      "model_switches": 0
+    }
+  },
+  "result": {
+    "id": "e20a5276b55d4610",
+    "title": "Racking north · 2026-11-05 05:10",
+    "video_url": "/media/scan/e20a5276b55d4610",
+    "duration": 9.9,
+    "source_label": "Racking · NVR export · CAM03/20261105/051000.mp4",
+    "source_url": null,
+    "source_sha256": "4914a3d55c98dcf8e177baefb9cabc5b62cbcfe78eabe8107443029dd088aadd",
+    "method_label": "YOLOX-s-warehouse-person-forklift-v4-S",
+    "events": [
+      {
+        "id": "event-001",
+        "title": "Supervisor Review of Warehouse Visual Checks",
+        "start": 4.0,
+        "end": 9.0,
+        "peak": 8.0,
+        "status": "draft",
+        "summary": "The supervisor reviewed a visual check at 8 seconds, where the person was standing next to the forklift, possibly preparing to use it. Detector record: predicted person and forklift boxes are close at 5s and overlap at 8s.",
+        "observations": [
+          {
+            "id": "event-001-obs-1",
+            "text": "At 5s: Predicted person and forklift boxes are close but do not overlap in the image.",
+            "time": 5.0,
+            "frame_url": "/media/jobs/e20a5276b55d4610/frames/event-001-1-predicted.jpg",
+            "image_kind": "Model-predicted boxes overlaid on the source frame; labels require visual verification.",
+            "original_frame_url": "/media/jobs/e20a5276b55d4610/frames/event-001-1.jpg"
+          },
+          {
+            "id": "event-001-obs-2",
+            "text": "At 8s: Predicted person and forklift boxes overlap in the image.",
+            "time": 8.0,
+            "frame_url": "/media/jobs/e20a5276b55d4610/frames/event-001-2-predicted.jpg",
+            "image_kind": "Model-predicted boxes overlaid on the source frame; labels require visual verification.",
+            "original_frame_url": "/media/jobs/e20a5276b55d4610/frames/event-001-2.jpg"
+          }
+        ],
+        "uncertainties": [
+          "Image-space proximity does not establish physical distance, collision, near miss, or unsafe conduct.",
+          "Predicted object labels and boxes require visual verification."
+        ],
+        "review_questions": [
+          "What is the significance of the overlap in the boxes of the person and forklift?",
+          "How can the supervisor verify the predicted object labels and boxes?",
+          "What is the potential for a near miss or unsafe conduct based on the overlap in the boxes?"
+        ],
+        "notes": "",
+        "reviewer_notes": "",
+        "history": [],
+        "vision_record": {
+          "id": "candidate-001",
+          "kind": "person_forklift_proximity_candidate",
+          "start_s": 4.0,
+          "end_s": 9.0,
+          "peak_s": 8.0,
+          "evidence": [
+            {
+              "frame_index": 5,
+              "time_s": 5.0,
+              "image_path": "tracebrief\\look-fast\\night-runtime2\\jobs\\e20a5276b55d4610\\vision\\frame_000005.jpg",
+              "pairs": [
+                {
+                  "person_bbox": [
+                    1068.83,
+                    470.66,
+                    1220.4,
+                    807.39
+                  ],
+                  "forklift_bbox": [
+                    464.61,
+                    32.68,
+                    997.61,
+                    601.98
+                  ],
+                  "gap_px": 71.22,
+                  "gap_person_height_ratio": 0.2115,
+                  "confidence": 0.93
+                }
+              ],
+              "fact": "Predicted person and forklift boxes are close in image space.",
+              "source_image": "tracebrief\\look-fast\\night-runtime2\\jobs\\e20a5276b55d4610\\vision\\source_000005.jpg",
+              "detections": [
+                {
+                  "class_name": "forklift",
+                  "confidence": 0.9678,
+                  "bbox_xyxy": [
+                    464.61,
+                    32.68,
+                    997.61,
+                    601.98
+                  ]
+                },
+                {
+                  "class_name": "person",
+                  "confidence": 0.93,
+                  "bbox_xyxy": [
+                    1068.83,
+                    470.66,
+                    1220.4,
+                    807.39
+                  ]
+                }
+              ]
+            },
+            {
+              "frame_index": 6,
+              "time_s": 6.0,
+              "image_path": "",
+              "pairs": [
+                {
+                  "person_bbox": [
+                    1155.11,
+                    540.74,
+                    1285.82,
+                    884.28
+                  ],
+                  "forklift_bbox": [
+                    592.18,
+                    23.71,
+                    1102.28,
+                    593.01
+                  ],
+                  "gap_px": 52.83,
+                  "gap_person_height_ratio": 0.1538,
+                  "confidence": 0.9374
+                }
+              ],
+              "fact": "Predicted person and forklift boxes are close in image space.",
+              "detections": [
+                {
+                  "class_name": "forklift",
+                  "confidence": 0.9717,
+                  "bbox_xyxy": [
+                    592.18,
+                    23.71,
+                    1102.28,
+                    593.01
+                  ]
+                },
+                {
+                  "class_name": "person",
+                  "confidence": 0.9374,
+                  "bbox_xyxy": [
+                    1155.11,
+                    540.74,
+                    1285.82,
+                    884.28
+                  ]
+                }
+              ]
+            },
+            {
+              "frame_index": 7,
+              "time_s": 7.0,
+              "image_path": "",
+              "pairs": [
+                {
+                  "person_bbox": [
+                    1167.38,
+                    552.49,
+                    1289.76,
+                    911.46
+                  ],
+                  "forklift_bbox": [
+                    646.07,
+                    41.81,
+                    1113.27,
+                    677.19
+                  ],
+                  "gap_px": 54.11,
+                  "gap_person_height_ratio": 0.1507,
+                  "confidence": 0.9372
+                }
+              ],
+              "fact": "Predicted person and forklift boxes are close in image space.",
+              "detections": [
+                {
+                  "class_name": "forklift",
+                  "confidence": 0.9678,
+                  "bbox_xyxy": [
+                    646.07,
+                    41.81,
+                    1113.27,
+                    677.19
+                  ]
+                },
+                {
+                  "class_name": "person",
+                  "confidence": 0.9372,
+                  "bbox_xyxy": [
+                    1167.38,
+                    552.49,
+                    1289.76,
+                    911.46
+                  ]
+                }
+              ]
+            },
+            {
+              "frame_index": 8,
+              "time_s": 8.0,
+              "image_path": "tracebrief\\look-fast\\night-runtime2\\jobs\\e20a5276b55d4610\\vision\\frame_000008.jpg",
+              "pairs": [
+                {
+                  "person_bbox": [
+                    1091.48,
+                    614.88,
+                    1333.23,
+                    973.84
+                  ],
+                  "forklift_bbox": [
+                    834.54,
+                    42.9,
+                    1163.31,
+                    706.81
+                  ],
+                  "gap_px": 0.0,
+                  "gap_person_height_ratio": 0.0,
+                  "confidence": 0.9376
+                }
+              ],
+              "fact": "Predicted person and forklift boxes are close in image space.",
+              "source_image": "tracebrief\\look-fast\\night-runtime2\\jobs\\e20a5276b55d4610\\vision\\source_000008.jpg",
+              "look_crop": {
+                "path": "tracebrief\\look-fast\\night-runtime2\\jobs\\e20a5276b55d4610\\vision\\look_000008.jpg",
+                "region": [
+                  535,
+                  0,
+                  1097,
+                  1080
+                ],
+                "time_s": 8.0
+              },
+              "detections": [
+                {
+                  "class_name": "forklift",
+                  "confidence": 0.964,
+                  "bbox_xyxy": [
+                    834.54,
+                    42.9,
+                    1163.31,
+                    706.81
+                  ]
+                },
+                {
+                  "class_name": "person",
+                  "confidence": 0.9376,
+                  "bbox_xyxy": [
+                    1091.48,
+                    614.88,
+                    1333.23,
+                    973.84
+                  ]
+                }
+              ]
+            }
+          ],
+          "limitations": [
+            "Image-space proximity does not establish physical distance, collision, near miss, or unsafe conduct.",
+            "Predicted object labels and boxes require visual verification."
+          ]
+        },
+        "detector_confidence": {
+          "score": 0.9038,
+          "person": 0.9376,
+          "forklift": 0.964,
+          "time": 8.0
+        },
+        "visual_check": {
+          "time": 8.0,
+          "crop_region": [
+            535,
+            0,
+            1097,
+            1080
+          ],
+          "crop_url": "/media/jobs/e20a5276b55d4610/frames/event-001-look.jpg",
+          "seconds": 3.563,
+          "model_file": "Qwen2-VL-2B-Instruct.hef",
+          "model_sha256": "7b2a8ee15269172a6b5e63690ac88d3e59ff9eeaacb3d99d6e1049bc59fbc407",
+          "prompt_version": "look-v2-fast",
+          "prompt_sha256": "e572f20325bd3eefe5a191d9380630b0bff6e6c6283ea777a0a31b86f3dc7e1c",
+          "system_prompt": "You are a helpful assistant that can see images.",
+          "raw_text": "Yes. Yes",
+          "runtime": "hailo",
+          "runtime_label": "UGen300 Qwen2-VL-2B",
+          "ttft_s": 2.55,
+          "tokens": 4,
+          "tokens_per_s": 3.989,
+          "stopped_at_object_end": true,
+          "description_pending": false,
+          "forklift": "yes",
+          "person": "yes",
+          "status": "confirmed",
+          "description": "The person is standing next to the forklift, possibly preparing to use it.",
+          "description_prompt_version": "look-v2-describe",
+          "description_prompt_sha256": "d4859887a41f8d704f2aa9e4ac430f9f3d4eeb71054e8eec700e885b659593c0",
+          "description_raw_text": "The person is standing next to the forklift, possibly preparing to use it.",
+          "description_seconds": 6.827,
+          "description_tokens": 18
+        },
+        "generation_method": "ugen300-qwen2-vl-draft",
+        "generation_warning": "UGen300 draft. Citation and number checks do not establish factual correctness; review the footage.",
+        "cited_evidence_ids": [
+          "event-001-obs-1",
+          "event-001-obs-2"
+        ],
+        "generation_provenance": {
+          "original_input_observations": [
+            {
+              "id": "event-001-obs-1",
+              "time": 5.0,
+              "text": "At 5s: Predicted person and forklift boxes are close but do not overlap in the image."
+            },
+            {
+              "id": "event-001-obs-2",
+              "time": 8.0,
+              "text": "At 8s: Predicted person and forklift boxes overlap in the image."
+            }
+          ],
+          "raw_model_output": {
+            "raw_text": "{\n  \"title\": \"Supervisor Review of Warehouse Visual Checks\",\n  \"summary\": \"The supervisor reviewed a visual check at 8 seconds, where the person was standing next to the forklift, possibly preparing to use it. The boxes of the person and forklift were close but did not overlap, indicating a potential for collision. The boxes were predicted to be forklift and person, but the overlap suggests a potential for a near miss or unsafe conduct. The supervisor recommends verifying the predicted object labels and boxes to ensure safety.\",\n  \"review_questions\": [\n    \"What is the significance of the overlap in the boxes of the person and forklift?\",\n    \"How can the supervisor verify the predicted object labels and boxes?\",\n    \"What is the potential for a near miss or unsafe conduct based on the overlap in the boxes?\"\n  ],\n  \"evidence_ids\": [\"event-001-obs-1\", \"event-001-obs-2\"]\n}",
+            "model_file": "Qwen2-VL-2B-Instruct.hef",
+            "model_sha256": "7b2a8ee15269172a6b5e63690ac88d3e59ff9eeaacb3d99d6e1049bc59fbc407",
+            "runtime": {
+              "hailort": "5.3.2"
+            },
+            "prompt_sha256": "d81e0ff3532ab67ecc8e458b34d88ef1ff88c9c29de8bf79609d11271441b03e",
+            "prompt_version": "draft-v2-device",
+            "generation_seconds": 53.206,
+            "ttft_s": 2.558,
+            "tokens": 202,
+            "tokens_per_s": 3.989,
+            "stopped_at_object_end": true,
+            "max_generated_tokens": 320,
+            "seed": 19,
+            "decoding": "greedy (do_sample=False)",
+            "draft": {
+              "title": "Supervisor Review of Warehouse Visual Checks",
+              "summary": "The supervisor reviewed a visual check at 8 seconds, where the person was standing next to the forklift, possibly preparing to use it. The boxes of the person and forklift were close but did not overlap, indicating a potential for collision. The boxes were predicted to be forklift and person, but the overlap suggests a potential for a near miss or unsafe conduct. The supervisor recommends verifying the predicted object labels and boxes to ensure safety.",
+              "review_questions": [
+                "What is the significance of the overlap in the boxes of the person and forklift?",
+                "How can the supervisor verify the predicted object labels and boxes?",
+                "What is the potential for a near miss or unsafe conduct based on the overlap in the boxes?"
+              ],
+              "evidence_ids": [
+                "event-001-obs-1",
+                "event-001-obs-2"
+              ]
+            }
+          },
+          "automatic_check_errors": [],
+          "original_accepted_draft": {
+            "title": "Supervisor Review of Warehouse Visual Checks",
+            "summary": "The supervisor reviewed a visual check at 8 seconds, where the person was standing next to the forklift, possibly preparing to use it. Detector record: predicted person and forklift boxes are close at 5s and overlap at 8s.",
+            "review_questions": [
+              "What is the significance of the overlap in the boxes of the person and forklift?",
+              "How can the supervisor verify the predicted object labels and boxes?",
+              "What is the potential for a near miss or unsafe conduct based on the overlap in the boxes?"
+            ],
+            "evidence_ids": [
+              "event-001-obs-1",
+              "event-001-obs-2"
+            ]
+          }
+        },
+        "wall_clock": {
+          "start": "2026-11-05T05:10:04+08:00",
+          "end": "2026-11-05T05:10:09+08:00",
+          "peak": "2026-11-05T05:10:08+08:00"
+        },
+        "evidence_images": {
+          "event-001-1-predicted.jpg": "92157a3cdc982361e888c6acbb7eafc36798a3f3c4ca22cc083636eaf9be415f",
+          "event-001-1.jpg": "8a7fa0880f688c5dd29f6d21571caeda534f70134dce54198001d224aac6ff30",
+          "event-001-2-predicted.jpg": "91bdab6493e5544ff5f96e23bce545bdc1d16ca84a791a361aaed0656714a7cd",
+          "event-001-2.jpg": "246f733363e1e82a03403d9690e2856d82eaa3e1dbf4a4fdbeed49eca2ca1071",
+          "event-001-look.jpg": "ea9d26c79dfb522b299b65f846310b93ace6962ca254d42fac3205dc53e7de1d"
+        }
+      }
+    ],
+    "warnings": [
+      "Synthetic-domain validation only; real warehouse generalization unverified.",
+      "No detected candidates does not establish safety.",
+      "Sampling may miss short events."
+    ],
+    "analysis_seconds": 65.36,
+    "hardware_label": "HAILO10H · device usb/001:032 · firmware 5.3.2 (release,app) · HailoRT 5.3.2",
+    "backend": "hailo",
+    "generated_at": "2026-11-09T12:58:29.721498+00:00",
+    "evidence_version": "1.0",
+    "vision_timing": {
+      "wall_s": 1.422,
+      "sampled_frames": 10,
+      "model_load_s": 0.0,
+      "wall_without_model_load_s": 1.422,
+      "inference_s": 0.063,
+      "inference_ms_per_frame": 6.3,
+      "decode_wait_s": 0.938,
+      "decode_cpu_s": null,
+      "detector_s": 0.063,
+      "evidence_s": 0.391,
+      "hash_s": 0.0,
+      "resumed": false
+    },
+    "vision_model": {
+      "id": "YOLOX-s-warehouse-person-forklift-v4-S",
+      "revision": "75d7feefe1c3eabbaefee6eb5eca7cf7c2b1e7cab90f7ce394a4c4fc24ded0c0",
+      "backend": "YOLOX HEF on Hailo-10H (HailoRT 5.3.2)",
+      "sha256": "87597f869386091b5bcdeddf0b2cb43e32ae3914be07969b3b8e96c72128053e",
+      "hef": "yolox_s_warehouse_v4_o2s.hef",
+      "onnx_sha256": "fdcc92d11740c6a33125ef7c6d1412a7e55785a096c72a5fa899288571f05be2"
+    },
+    "vision_implementation": {
+      "scan_sha256": "646523eeaf7b65cfe65a4cccdbb376726f1be0e0bfbee3f122a0b26d4dc68614",
+      "sampling_sha256": "c1771f9206d062752249f3b552f3171a698f31b26122de46ed6be66c4e9e64eb",
+      "backend_sha256": "05576c704ff9d82c44c0a84106f29a6633ae4583dceacd7b8dd071ae7eb6d7bd"
+    },
+    "requested_vision_settings": {
+      "backend": "compact-onnx",
+      "model_path": "weights/yolox-s-warehouse-v4.onnx",
+      "model_sha256": "fdcc92d11740c6a33125ef7c6d1412a7e55785a096c72a5fa899288571f05be2",
+      "model_id": "YOLOX-s-warehouse-person-forklift-v4-S",
+      "model_revision": "75d7feefe1c3eabbaefee6eb5eca7cf7c2b1e7cab90f7ce394a4c4fc24ded0c0",
+      "input_size": 416,
+      "sample_fps": 1.0,
+      "confidence": 0.25,
+      "nms_iou": 0.45,
+      "gap_ratio": 0.3,
+      "min_samples": 2,
+      "merge_gap_s": 2.1,
+      "threads": 4
+    },
+    "search_profile": {
+      "id": "fast",
+      "label": "Fast search",
+      "description": "Purpose-trained compact detector (YOLOX-s, detector v4, trained on synthetic and real warehouse images). About a second per clip on CPU, but at an unseen real site it found only about a third of the forklifts; review the original footage."
+    },
+    "vision_settings": {
+      "sample_fps": 1.0,
+      "confidence": 0.25,
+      "text_threshold": 0.25,
+      "nms_iou": 0.45,
+      "gap_ratio": 0.3,
+      "min_samples": 2,
+      "merge_gap_s": 2.1,
+      "threads": 4,
+      "model_id": "YOLOX-s-warehouse-person-forklift-v4-S",
+      "model_revision": "75d7feefe1c3eabbaefee6eb5eca7cf7c2b1e7cab90f7ce394a4c4fc24ded0c0",
+      "backend": "compact-onnx",
+      "input_size": 416,
+      "model_path": "weights/yolox-s-warehouse-v4.onnx",
+      "model_sha256": "fdcc92d11740c6a33125ef7c6d1412a7e55785a096c72a5fa899288571f05be2",
+      "hef": "yolox_s_warehouse_v4_o2s.hef"
+    },
+    "review_status": "unreviewed",
+    "source": {
+      "name": "Racking north · 2026-11-05 05:10",
+      "source_label": "Racking · NVR export · CAM03/20261105/051000.mp4",
+      "video_url": "/media/scan/e20a5276b55d4610",
+      "duration": 9.9,
+      "file": "CAM03/20261105/051000.mp4",
+      "camera": "CAM03"
+    },
+    "device": {
+      "backend": "hailo",
+      "hailort_version": "5.3.2",
+      "devices": [
+        {
+          "id": "usb/001:032",
+          "architecture": "HAILO10H",
+          "firmware": "5.3.2 (release,app)",
+          "serial_number": null,
+          "part_number": null,
+          "product_name": null
+        }
+      ],
+      "hefs": {
+        "detector": {
+          "file": "yolox_s_warehouse_v4_o2s.hef",
+          "sha256": "87597f869386091b5bcdeddf0b2cb43e32ae3914be07969b3b8e96c72128053e",
+          "source": "scripts/hailo/compile_yolox_hef.py --optimization-level 2 (defaults: calibration seed 20261105, DFC calibset 64, QFT 1,024 frames x 4 epochs) with Dataflow Compiler 5.3.0 from weights/yolox-s-warehouse-v4.onnx (calibration: see hef-o2s/calibration_frames.json)"
+        },
+        "vlm": {
+          "file": "Qwen2-VL-2B-Instruct.hef",
+          "sha256": "7b2a8ee15269172a6b5e63690ac88d3e59ff9eeaacb3d99d6e1049bc59fbc407",
+          "source": "https://dev-public.hailo.ai/v5.3.0/blob/Qwen2-VL-2B-Instruct.hef"
+        }
+      },
+      "load_seconds": {
+        "detector": 0.228,
+        "vlm": 10.312
+      },
+      "vdevice": {
+        "group_id": "SHARED",
+        "scheduling": "ROUND_ROBIN",
+        "models": "one at a time; jobs run in phases"
+      },
+      "detector": {
+        "confidence": 0.25,
+        "nms_iou": 0.45,
+        "batch_size": 8,
+        "max_boxes_per_class": 100,
+        "frames_per_submission": 8
+      },
+      "vlm": {
+        "frame_shape": [
+          336,
+          336,
+          3
+        ],
+        "system_prompt": "You are a helpful assistant that can see images.",
+        "decoding": "greedy (do_sample=False)",
+        "seed": 19
+      }
+    },
+    "schedule": {
+      "mode": "phased",
+      "order": [
+        "detection",
+        "visual_check",
+        "draft"
+      ],
+      "phases": {
+        "detection": {
+          "seconds": 1.672,
+          "started_at": "2026-11-09T12:50:53.898309+00:00",
+          "sampled_frames": 10,
+          "candidates": 1,
+          "finished_at": "2026-11-09T12:50:55.587296+00:00",
+          "model_switches": 0
+        },
+        "visual_check": {
+          "seconds": 3.597,
+          "started_at": "2026-11-09T12:51:23.565863+00:00",
+          "candidates": 1,
+          "finished_at": "2026-11-09T12:51:27.164967+00:00",
+          "model_switches": 0
+        },
+        "draft": {
+          "seconds": 60.077,
+          "started_at": "2026-11-09T12:57:29.608114+00:00",
+          "candidates": 1,
+          "finished_at": "2026-11-09T12:58:29.684879+00:00",
+          "model_switches": 0
+        }
+      },
+      "total_s": 65.346
+    },
+    "scan": {
+      "site": "demo-warehouse",
+      "site_name": "Demo warehouse (synthetic sample footage)",
+      "path": "tracebrief\\stage2-phases\\demo-site\\nvr-export\\CAM03\\20261105\\051000.mp4",
+      "file": "CAM03/20261105/051000.mp4",
+      "camera": "CAM03",
+      "camera_name": "Racking north",
+      "zone": "Racking",
+      "start": "2026-11-05T05:10:00+08:00",
+      "start_source": "filename",
+      "rule": "camera/date/time",
+      "night": "2026-11-04",
+      "drafts": "overnight",
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": "d3d11va",
+        "hwaccel_reason": "d3d11va decoded a test second of this file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "timing": {
+        "detection_s": 1.672,
+        "decode_wait_s": 0.938,
+        "decode_cpu_s": null,
+        "inference_s": 0.063,
+        "detector_s": 0.063,
+        "evidence_s": 0.391,
+        "hash_s": 0.0,
+        "model_load_s": 0.0,
+        "sampled_frames": 10,
+        "visual_check_s": 3.594,
+        "draft_s": 60.073,
+        "candidates": [
+          {
+            "id": "event-001",
+            "visual_check_s": 3.594,
+            "draft_s": 60.073
+          }
+        ],
+        "total_s": 65.362,
+        "phases": {
+          "detection": {
+            "seconds": 1.672,
+            "started_at": "2026-11-09T12:50:53.898309+00:00",
+            "sampled_frames": 10,
+            "candidates": 1,
+            "finished_at": "2026-11-09T12:50:55.587296+00:00",
+            "model_switches": 0
+          },
+          "visual_check": {
+            "seconds": 3.597,
+            "started_at": "2026-11-09T12:51:23.565863+00:00",
+            "candidates": 1,
+            "finished_at": "2026-11-09T12:51:27.164967+00:00",
+            "model_switches": 0
+          },
+          "draft": {
+            "seconds": 60.077,
+            "started_at": "2026-11-09T12:57:29.608114+00:00",
+            "candidates": 1,
+            "finished_at": "2026-11-09T12:58:29.684879+00:00",
+            "model_switches": 0
+          }
+        }
+      }
+    },
+    "drafts_pending": false,
+    "record_chain": {
+      "version": "chain-v1",
+      "algorithm": "sha256",
+      "canonical": "JSON with sorted keys, no whitespace, UTF-8, the entry's own sha256 field left out",
+      "entries": [
+        {
+          "seq": 0,
+          "at": "2026-11-09T12:58:29.721498+00:00",
+          "action": "record-created",
+          "anchor": {
+            "job": "e20a5276b55d4610",
+            "source_sha256": "4914a3d55c98dcf8e177baefb9cabc5b62cbcfe78eabe8107443029dd088aadd",
+            "header_sha256": "91254cf654295116522318ee0da120027860871f2e6a33b17386b452f7618531",
+            "detector": {
+              "id": "YOLOX-s-warehouse-person-forklift-v4-S",
+              "revision": "75d7feefe1c3eabbaefee6eb5eca7cf7c2b1e7cab90f7ce394a4c4fc24ded0c0",
+              "sha256": "87597f869386091b5bcdeddf0b2cb43e32ae3914be07969b3b8e96c72128053e",
+              "hef": "yolox_s_warehouse_v4_o2s.hef",
+              "onnx_sha256": "fdcc92d11740c6a33125ef7c6d1412a7e55785a096c72a5fa899288571f05be2",
+              "backend": "YOLOX HEF on Hailo-10H (HailoRT 5.3.2)"
+            },
+            "visual_check_models": [
+              {
+                "file": "Qwen2-VL-2B-Instruct.hef",
+                "sha256": "7b2a8ee15269172a6b5e63690ac88d3e59ff9eeaacb3d99d6e1049bc59fbc407"
+              }
+            ],
+            "draft_models": [
+              {
+                "file": "Qwen2-VL-2B-Instruct.hef",
+                "sha256": "7b2a8ee15269172a6b5e63690ac88d3e59ff9eeaacb3d99d6e1049bc59fbc407"
+              }
+            ],
+            "device_hefs": {
+              "detector": "87597f869386091b5bcdeddf0b2cb43e32ae3914be07969b3b8e96c72128053e",
+              "vlm": "7b2a8ee15269172a6b5e63690ac88d3e59ff9eeaacb3d99d6e1049bc59fbc407"
+            }
+          },
+          "events": {
+            "event-001": "c70dc83cbdb77d134a2a550a0a3f2d668a4d07340494d1f1be4c729705d363c2"
+          },
+          "prev_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "sha256": "2bc710e8edc83eb98e7f465f9f928848bbe304ff007b63076af3c4b54db4c1bb"
+        }
+      ]
+    }
+  }
+}

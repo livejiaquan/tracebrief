@@ -1,0 +1,99 @@
+{
+ "reference_device_look_v2": {
+  "labels_both_fields": 17,
+  "seconds_median": 16.393,
+  "confirmed": 29,
+  "check_suggested": 1
+ },
+ "iterations": [
+  {
+   "version": "look-v2-fast-v1",
+   "prompt": "This image is cropped from a warehouse CCTV frame. Answer two questions with yes or no.\nFirst: is a forklift or similar powered industrial truck visible?\nSecond: is a person visible?\nReply with exactly two words separated by a space, for example \"yes no\", and nothing else.",
+   "prompt_sha256": "82c2b540c226b5df7bb01d8f70701a2f8ce09c9121cc0d6d9b6c0787ac48b363",
+   "run": "dev/run1",
+   "readable": 30,
+   "verdict_agreement": 1,
+   "labels_both_fields": 1,
+   "seconds_median": 3.574,
+   "seconds_p95": 3.828,
+   "tokens_median": 3.0,
+   "note": "Example answer \"yes no\" in the prompt was copied on 30/30 crops."
+  },
+  {
+   "version": "look-v2-fast-v2",
+   "prompt": "This image is cropped from a warehouse CCTV frame. Answer two questions.\nIs a forklift or similar powered industrial truck visible?\nIs a person visible?\nAnswer each question with yes or no, in this order, separated by a space. Write nothing else.",
+   "prompt_sha256": "849e6398ba1970cbcf89faa7de674861d06470110bf3bf53a1b884cb40a081a5",
+   "run": "dev/run2",
+   "readable": 27,
+   "verdict_agreement": 25,
+   "labels_both_fields": 17,
+   "seconds_median": 3.514,
+   "seconds_p95": 3.754,
+   "tokens_median": 4.0,
+   "note": "No example; 3/30 answers turned into prose (\"Yes, a forklift ...\") and could not be read."
+  },
+  {
+   "version": "look-v2-fast-v3",
+   "prompt": "This image is cropped from a warehouse CCTV frame. Reply with exactly two words and nothing else.\nWord 1: \"yes\" if a forklift or similar powered industrial truck is visible, otherwise \"no\".\nWord 2: \"yes\" if a person is visible, otherwise \"no\".",
+   "prompt_sha256": "43f4c8d98b7c11842404b2fe8940c3cdd1ad09a9cb54b97f4590fd5748cf4975",
+   "run": "dev/run3",
+   "readable": 7,
+   "verdict_agreement": 0,
+   "labels_both_fields": 0,
+   "seconds_median": 2.819,
+   "seconds_p95": 3.578,
+   "tokens_median": 2.0,
+   "note": "look-v2-style per-word definitions; the model answered a single \"Yes\" on 23/30 crops."
+  },
+  {
+   "version": "look-v2-fast-v4",
+   "prompt": "This image is cropped from a warehouse CCTV frame. Answer two questions.\nIs a forklift or similar powered industrial truck visible?\nIs a person visible?\nAnswer with only two words, Yes or No for each question in this order, separated by a comma. Do not explain.",
+   "prompt_sha256": "fb1468a76522ee46352da355bbb2adc5f7f328d4bd308599221f5479042b1494",
+   "run": "dev/run4",
+   "readable": 30,
+   "verdict_agreement": 11,
+   "labels_both_fields": 9,
+   "seconds_median": 3.511,
+   "seconds_p95": 3.521,
+   "tokens_median": 4.0,
+   "note": "\"Yes or No ... separated by a comma\"; the second answer copied the prompt's \"No\" on 19/30 crops."
+  },
+  {
+   "version": "look-v2-fast-v5",
+   "prompt": "This image is cropped from a warehouse CCTV frame. Answer two questions, each with one word.\nIs a forklift or similar powered industrial truck visible?\nIs a person visible?\nAnswer each question with yes or no, in this order, separated by a space. Write nothing else, no explanation.",
+   "prompt_sha256": "e572f20325bd3eefe5a191d9380630b0bff6e6c6283ea777a0a31b86f3dc7e1c",
+   "run": "dev/run5",
+   "readable": 30,
+   "verdict_agreement": 28,
+   "labels_both_fields": 19,
+   "seconds_median": 3.579,
+   "seconds_p95": 3.586,
+   "tokens_median": 4.0,
+   "note": "v2 with \"each with one word\" and \"no explanation\"; 30/30 readable."
+  }
+ ],
+ "selected": "look-v2-fast-v5",
+ "selection": "PREREG dev.selection: qualifying (>= 29/30 readable, median <= 4.0 s): v1, v4, v5; highest verdict agreement with device look-v2: v5 (28/30). Its two disagreements (de0427, de0452) are crops where the v5 answer matches the ground-truth label and look-v2's does not.",
+ "describe_dev": {
+  "run1_stop_at_line_break": {
+   "items": 30,
+   "readable": 30,
+   "seconds_median": 7.725,
+   "seconds_p95": 18.394,
+   "tokens_median": 21.5,
+   "words_median": 16.0,
+   "over_20_words": 8,
+   "repeats_powered_industrial_truck": 0
+  },
+  "run2_stop_at_first_sentence (look_fast.SentenceEnd, adopted)": {
+   "items": 30,
+   "readable": 30,
+   "seconds_median": 7.415,
+   "seconds_p95": 9.85,
+   "tokens_median": 20.5,
+   "words_median": 15.0,
+   "over_20_words": 4,
+   "repeats_powered_industrial_truck": 0
+  }
+ }
+}

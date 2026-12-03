@@ -1,0 +1,47 @@
+{
+ "conditions": "UGen300 on the Thunderbolt 4 USB-C port of an ASUS Zenbook 14X (i7-1260P), AC power; no reduced-performance warning (3 A)",
+ "vs_device_look_v2_0p9A": {
+  "items": 148,
+  "readable": 148,
+  "verdict_agreement": 148,
+  "field_agreement": {
+   "forklift": 148,
+   "person": 148
+  },
+  "labels_both_fields": 141,
+  "reference_labels_both_fields": 141,
+  "seconds_median": 1.922,
+  "seconds_p95": 1.931,
+  "seconds_range": [
+   1.917,
+   1.933
+  ],
+  "wall_median": 1.94,
+  "ttft_median": 1.355,
+  "tokens_median": 4.0,
+  "reference_seconds_median": 14.393,
+  "disagreements": []
+ },
+ "vs_look_v2_fast_0p9A": {
+  "items": 148,
+  "verdict_agreement": 148,
+  "field_agreement": {
+   "forklift": 148,
+   "person": 148
+  },
+  "reference_seconds_median": 3.511
+ },
+ "identical_raw_text_to_0p9A": 148,
+ "describe": {
+  "items": 148,
+  "readable": 148,
+  "seconds_median": 4.159,
+  "seconds_p95": 4.987,
+  "tokens_median": 21.0,
+  "words_median": 16.0,
+  "over_20_words": 7,
+  "repeats_powered_industrial_truck": 0
+ },
+ "identical_descriptions_to_0p9A": 148,
+ "describe_0p9A_seconds_median": 7.415
+}

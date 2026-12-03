@@ -1,0 +1,86 @@
+{
+  "note": "SHA-256 hashes cover the released copies listed here. Local paths were normalised and unrelated process names were anonymised where present. Original hashes are retained where a published copy was edited. Entries may include original provenance or identify files written for the study.",
+  "files": {
+    "README.md": {
+      "sha256": "6bec8789575867e037e75eb75ad75d24a19be4628f4a581d1d5d83e539beed2d",
+      "source_sha256": "188da00637c8d27350593aac311b9ecc1ab17d5ea4ea2236c43efc6c8892c6af",
+      "public_copy_edited": true
+    },
+    "bench.json": {
+      "sha256": "772f6bb7538caa85ab99ff7bc4a1ea1903e2391436023727cb8a3dc50ad2ead8",
+      "source_sha256": "f80daace2842a4c6b201a0af7fcdc6ff83ec8e9826496ebca8c44bd883cf83a3",
+      "public_copy_edited": true
+    },
+    "check_setup-hailo.json": {
+      "sha256": "bbd237951d2229e7c9386ec70d8da6296d28c8346b9747dbc744eaf619ed7761",
+      "source_sha256": "2507316d6b059ad3aa2894d7b15161fd72861fc5f24427ca6dcc135ad9d1aa0f",
+      "public_copy_edited": true
+    },
+    "look_fast_answers.jsonl": {
+      "sha256": "bad2a11ef75e3982a091689a4799068f54b1fe0a61310454d630e3f5f066d182"
+    },
+    "look_fast_meta.json": {
+      "sha256": "4db57a0812aaa2c638740ce328cbbfe9576c8ac08f66ea5cd84d7045162cfd5d"
+    },
+    "look_fast_results.json": {
+      "sha256": "9840c9ee9e7e54796e2a3d41b0bf2bfea5bbfd845e24bbe986d81cf04c33a658"
+    },
+    "night/jobs/18224871d9ca41f3.json": {
+      "sha256": "506f53b744413dd627da6df75330deb0be0e0ead8a8b1d85f90e3b7f69bbc01c",
+      "source_sha256": "9bf4f2796784f2603fcb48c120c981cb052a4c0c163297402e18103c4583ffac",
+      "public_copy_edited": true
+    },
+    "night/jobs/4165d293bc7f4cc7.json": {
+      "sha256": "ac0ed5d93973625d5e6e6a3c449d684b532078955d23956f7cb03d88d3a878f6",
+      "source_sha256": "20d9fa57aa1882c55d65f4f77d3ee57b5bff5952e4d9686874012cd0028daff9",
+      "public_copy_edited": true
+    },
+    "night/jobs/7d2af1eb073d4788.json": {
+      "sha256": "f9574f7add88078ecc716d6987add61ac2103fc313478bf76c84e69b5a5f404f",
+      "source_sha256": "2b0b35f8d25b83b1e60cd32ff4f3121c88c1e2f64392a24824ed3cd763d3fc85",
+      "public_copy_edited": true
+    },
+    "night/jobs/879205274fe746e6.json": {
+      "sha256": "9c3a14af5c1edbd1c0e1fd0cd689aff92b985b937c68a351b720dc56b06e2bec",
+      "source_sha256": "73d826f9652233733b79d760b08a27b1437ac1e866b3f0f0ff3b1a4ce06f44c8",
+      "public_copy_edited": true
+    },
+    "night/jobs/a353e0a6dc604bdf.json": {
+      "sha256": "daede356a7dcc34f2625d4f720a79f6224b533eb5d1e73d9d8ad708913e83cdc",
+      "source_sha256": "bb221e52b46dd77300383c6261e46b175a548644adfa5537648159a16095825c",
+      "public_copy_edited": true
+    },
+    "night/jobs/a61a557d77e84741.json": {
+      "sha256": "16bd5215484cb40d6ecf994e68b21798d15d3c3bc7024f0174d16a0c33a2a3e3",
+      "source_sha256": "4be825e84a1c6d52b926fa34e792b59a36be918f43c8c8233ed8df71aaf15892",
+      "public_copy_edited": true
+    },
+    "night/jobs/aaf26485cfc741be.json": {
+      "sha256": "707f79e027ff2d7ad029d8a0ef56dd6dbd51bab1939c021e9ff9aa18260ddd2b",
+      "source_sha256": "a7458337261221504127504e49f7d497fc5bfcc55003908207e9718e11347bf9",
+      "public_copy_edited": true
+    },
+    "night/jobs/b5200d8b33d541e1.json": {
+      "sha256": "ea207c603a7e1a0a8e540abd1e4dc7e67d5ee3d15da2d07db5ca5284c3a5d421",
+      "source_sha256": "f31f2cbdfe316d3c464ce32f445ca167dfc3873a4a3cf240dfcf0638a381fc8f",
+      "public_copy_edited": true
+    },
+    "night/night-files.json": {
+      "sha256": "af9269eb2456157098f32b85f9b0595071c253be4b2b9cd6a9c25bae0e8d1ec4"
+    },
+    "night/night-status.json": {
+      "sha256": "1957e0daae213c999bbe5a3a74e5f11c2a6822c919411d03e762f06cc1b47e28",
+      "source_sha256": "a0393bf3cbcbc8f6f4277348f406f122655112fb348bab1d5a1f1612438b1110",
+      "public_copy_edited": true
+    },
+    "night/night-summary.json": {
+      "sha256": "688dc6689e8eef08ce2899738ffa0835f562c335c75e64d6a5c1dc876bbc43e5"
+    },
+    "smoke/cpu-summary.json": {
+      "sha256": "76343c93108b801b7d79d8e1112afca8a68a6eca33eaf3a3075411d03e50a4f2"
+    },
+    "smoke/hailo-summary.json": {
+      "sha256": "05096cdb7b34d8808bbf117786a6ba0d1502d761787c73d083ff795b1844daab"
+    }
+  }
+}

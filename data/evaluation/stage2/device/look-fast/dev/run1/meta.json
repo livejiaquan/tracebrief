@@ -1,0 +1,67 @@
+{
+  "started_utc": "2026-11-09T11:51:57Z",
+  "conditions": "UGen300 over USB at 0.9 A (reduced-performance mode)",
+  "split": "dev",
+  "host": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.10.22",
+    "numpy": "2.2.6",
+    "pillow": "12.3.0"
+  },
+  "items": 30,
+  "modes": [
+    "look-v2",
+    "look-v2-fast-v1",
+    "describe"
+  ],
+  "prompts": {
+    "look-v2": {
+      "sha256": "d0b7f94a4a91f22e0c253fe9a433c14a386f66548e45c19460343fffb0c300f1",
+      "max_generated_tokens": 160
+    },
+    "look-v2-fast-v1": {
+      "text": "This image is cropped from a warehouse CCTV frame. Answer two questions with yes or no.\nFirst: is a forklift or similar powered industrial truck visible?\nSecond: is a person visible?\nReply with exactly two words separated by a space, for example \"yes no\", and nothing else.",
+      "sha256": "82c2b540c226b5df7bb01d8f70701a2f8ce09c9121cc0d6d9b6c0787ac48b363",
+      "max_generated_tokens": 6
+    },
+    "describe": {
+      "text": "This image is cropped from a warehouse CCTV frame. In one short sentence, at most 20 words, say where the person is relative to the forklift and what each is doing. Describe only what is visible.",
+      "sha256": "d4859887a41f8d704f2aa9e4ac430f9f3d4eeb71054e8eec700e885b659593c0",
+      "max_generated_tokens": 64
+    }
+  },
+  "system_prompt": "You are a helpful assistant that can see images.",
+  "seed": 19,
+  "decoding": "greedy (do_sample=False)",
+  "context": "cleared before and after every generation",
+  "hailort_version": "5.3.2",
+  "identity": {
+    "hailort_version": "5.3.2",
+    "devices": [
+      {
+        "id": "usb/001:032",
+        "architecture": "HAILO10H",
+        "firmware": "5.3.2 (release,app)",
+        "serial_number": null,
+        "part_number": null,
+        "product_name": null
+      }
+    ]
+  },
+  "hefs": {
+    "detector": {
+      "file": "yolox_s_warehouse_v4_o2s.hef",
+      "sha256": "87597f869386091b5bcdeddf0b2cb43e32ae3914be07969b3b8e96c72128053e",
+      "source": "scripts/hailo/compile_yolox_hef.py --optimization-level 2 (defaults: calibration seed 20261105, DFC calibset 64, QFT 1,024 frames x 4 epochs) with Dataflow Compiler 5.3.0 from weights/yolox-s-warehouse-v4.onnx (calibration: see hef-o2s/calibration_frames.json)",
+      "hash_s": 0.046
+    },
+    "vlm": {
+      "file": "Qwen2-VL-2B-Instruct.hef",
+      "sha256": "7b2a8ee15269172a6b5e63690ac88d3e59ff9eeaacb3d99d6e1049bc59fbc407",
+      "source": "https://dev-public.hailo.ai/v5.3.0/blob/Qwen2-VL-2B-Instruct.hef",
+      "hash_s": 7.884
+    }
+  },
+  "vlm_load_s": 10.64,
+  "ended_utc": "2026-11-09T12:06:55Z"
+}

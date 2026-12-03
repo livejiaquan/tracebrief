@@ -1,0 +1,24 @@
+{
+  "note": "SHA-256 hashes cover the released copies listed here. Local paths were normalised and unrelated process names were anonymised where present. Original hashes are retained where a published copy was edited. Entries may include original provenance or identify files written for the study.",
+  "files": {
+    "README.md": {
+      "sha256": "13145b7cfe493f6fc1507e8a6bad9c9ba9c97a61917b6881a87f6e33fdae2cb6"
+    },
+    "answers.jsonl": {
+      "sha256": "10c0126dc794905f30b256ee78c253ccd33223208f6c8061bacf1d0433012be6",
+      "source": "run_qwen2vl/answers.jsonl of the Zenbook lab run (working copy collected 2026-11-10)"
+    },
+    "items_test.json": {
+      "sha256": "43fc51f03784103a5712a0e6eb038e63255829c35819fa482206ca3fb7735a56",
+      "source": "items_test.json of the same lab run, built from the look benchmark's items.jsonl (split test)",
+      "source_sha256": "00f6dc6b9189a7b16ae2ccfa82e3729a7d508bc90126fb56c2f1563013d440e9",
+      "public_copy_edited": true
+    },
+    "meta.json": {
+      "sha256": "f85613eba806aa11d0d73d110695f0166c03127316f897dd63549f7ca9a7eff5",
+      "source": "run_qwen2vl/meta.json of the Zenbook lab run (working copy collected 2026-11-10)",
+      "source_sha256": "bd0b72a7871a6d4f8cd7b17978392b91a1b49fd36d74ee508a3f95d9a3e03685",
+      "public_copy_edited": true
+    }
+  }
+}

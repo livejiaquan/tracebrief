@@ -2,70 +2,147 @@
   "note": "SHA-256 hashes cover the released copies listed here. Local paths were normalised and unrelated process names were anonymised where present. Original hashes are retained where a published copy was edited. Entries may include original provenance or identify files written for the study.",
   "files": {
     "README.md": {
-      "sha256": "1da1b83a11ba991f1b2a045080efd854aa848f2786a5d720f8e8258ef7032994",
+      "sha256": "63629d79a4de0bf5638c29e34c249068e5f187cec4a65a5ab17c55420ba3056c",
       "copied_from": null,
-      "source_sha256": "85f016b2fea74c928855ef294c47373073d496ddb1b1d78f89b25c54fdf33acd",
+      "source_sha256": "5040887be760f58c0c0e633aab92cc7795be80347960094ce12e2170652f8a86",
       "public_copy_edited": true
     },
     "bench/bench-o0.json": {
-      "sha256": "8bede5050e476acf2e7faac7bd86171f475605e395453bf34555913387ba1cfc",
+      "sha256": "222e5e173e9808c24819ce0f5ae7da0ef140e4b290396cbe7e75409e72ce6638",
       "copied_from": "tracebrief\\bench\\bench_o0_run2.json",
-      "source_sha256": "2bd9fb99c65dd33cb4f6f155ca89147158b6ad8b006b03c01e1309621ad4ade8",
+      "source_sha256": "84479d8ba7dc31681397cc7fe7559f8b698ea68929759f64c575506f92b5b78f",
       "public_copy_edited": true
     },
     "bench/bench-o2s-phases.json": {
-      "sha256": "a0bdff871e9f188a862d7664c0a3e484338c4eb73735f462e688e9dee1d91a3e",
+      "sha256": "e0c2f8c0bd96d103e6edef6b9cbdd465551840679bbc7af3816e7c87fbdafb39",
       "copied_from": "tracebrief\\stage2-phases\\final\\bench-o2s-phases.json",
-      "source_sha256": "c3e248bd6a3e64c4e3f37c9711aa9f74ee0903b87ba57e7fb4c59c13fabda6fb",
+      "source_sha256": "5b5483fc7658e423b4cf54690c420249d9fddf034220229a934b94b9638f53ad",
       "public_copy_edited": true
     },
     "bench/bench-o2s.json": {
-      "sha256": "95ea0c60120e1644c0a4ca2ca3bd80d5c9f862339f439c7a38fde61551935714",
+      "sha256": "4f3d285a622ec3328ff52f56b6cacda204589f0d21a5d40eaa0a6e1e20c3776f",
       "copied_from": "tracebrief\\bench\\bench_o2s.json",
-      "source_sha256": "d4b077693626dc52e7a9e5fb908aea657a81ab67c491a54d2871fcb24ca41381",
+      "source_sha256": "1ec6163c8f3bb23678b989afb327aa058b2fc8ca09c88a7716043d201cb62d60",
       "public_copy_edited": true
     },
     "clip/clip-job.json": {
-      "sha256": "c21b9cf2faeb13b7fb89789711974fb1a5bd85a74ae9748bc2f6941a6c3b6087",
+      "sha256": "8011d979895d84a5fef12e0893104d7537b7528ae91d43967c09e17503ad1bca",
       "copied_from": "tracebrief\\stage2-phases\\final\\clip\\clip-job.json",
-      "source_sha256": "f700769a382d0f0aea23203e491211c37b2ca8f6008395d07a911c5d19afcd03",
+      "source_sha256": "b8e53a6ef9271178712ddeb4f2c83cedcc16667115acb191e692a21397618ec7",
       "public_copy_edited": true
     },
     "clip/clip-summary.json": {
-      "sha256": "39bbf862088cb4db92a10dc72faea7ae2277c967f3fc338c0a6b893be6e9c29a",
+      "sha256": "d5d2159811244468c82d0df993cf1c1e70dc882e2402e7b3bfd7f90bacb44d68",
       "copied_from": "tracebrief\\stage2-phases\\final\\clip\\clip-summary.json",
       "source_sha256": "82cd640722ae08a151d5016a8a5fd5e6b19eb2a2b10fe624be7affbe24a95ede",
       "public_copy_edited": true
     },
     "hef-o2s/acceptance.json": {
       "sha256": "5820c4d6d0dbb2fceff187706ab54baaba548ce5c699ff87dd1a2fd8919b3b57",
-      "copied_from": "hef-build/build/o2s/acceptance.json"
+      "copied_from": "<study>/hef-build/build/o2s/acceptance.json"
+    },
+    "hef-o2s/calibration_frames.json": {
+      "sha256": "ce40c5602c218c6c6ba7f90b69e5b7f963bf86485dad6743f20bc0126157bcfb",
+      "source_sha256": "0356b3ae0bab4bdf16c7e4aeb5c43129702aff6d6d493a6de5b956740fcce9ce",
+      "public_copy_edited": true
     },
     "hef-o2s/device_agreement.json": {
       "sha256": "946132c299bdf15a564d313ba3646d256ae89afc8503460075d486dc022c2d83",
-      "copied_from": "hef-build/build/o2s/device_agreement.json"
+      "copied_from": "<study>/hef-build/build/o2s/device_agreement.json"
     },
     "hef-o2s/device_run.json": {
-      "sha256": "099d7bb82c75737030c39059e7851ea98c77b4914bb56614dc98da0598f9bd04",
-      "copied_from": "hef-build/build/o2s/device/device_run.json",
-      "source_sha256": "7484d9013711dc522a3996daac9cb12c27de17843f7a007a86e53c2901f86516",
+      "sha256": "b5e23be1663fa7eddb06dc197b70f7594d112072a55f994988765faee37eb571",
+      "copied_from": "<study>/hef-build/build/o2s/device/device_run.json",
+      "source_sha256": "752c339d02990404a80966cf47a630f0806f731d297186e863816d0ee8884534",
       "public_copy_edited": true
     },
     "hef-o2s/kb_test_device_results.json": {
       "sha256": "8138988e6b25a4c844b9e0de763d79f91adb8a4258b8340b3f110efeeaba0342",
-      "copied_from": "hef-build/build/o2s/scores/device_hailo/kb_test_results.json"
+      "copied_from": "<study>/hef-build/build/o2s/scores/device_hailo/kb_test_results.json"
     },
     "hef-o2s/loco_test_device_results.json": {
       "sha256": "33c1c350a4444f1b5de2e26028d0041836f24a07007ad58916c49469896dea53",
-      "copied_from": "hef-build/build/o2s/scores/device_hailo/loco_test_results.json"
+      "copied_from": "<study>/hef-build/build/o2s/scores/device_hailo/loco_test_results.json"
     },
     "hef-o2s/stage1_device_eval.json": {
       "sha256": "143f901bfa20ef8fcc4f6cac86d35fcae04214f4f6825ee80473993479226938",
-      "copied_from": "hef-build/build/o2s/scores/device_hailo/stage1_eval.json"
+      "copied_from": "<study>/hef-build/build/o2s/scores/device_hailo/stage1_eval.json"
     },
     "held-guard.json": {
       "sha256": "74f3299f300ce92c49fc2ba55b3860ecd19cae0f25cb1def8a1d15e75a2f70d8",
       "copied_from": "tracebrief\\stage2-phases\\final\\held-guard.json"
+    },
+    "night/jobs/1ba60e13802c486f.json": {
+      "sha256": "991e9f89158dacbc1e2a87fd3ed858abf6544efc4cdfe9f708655922d2c141c7",
+      "copied_from": "tracebrief\\stage2-phases\\final-runtime-night\\jobs\\1ba60e13802c486f\\job.json",
+      "source_sha256": "d218effaca5a2b8474ba1a812a655540b02ba4833b65cffa7cdcfb1fb7c0db06",
+      "public_copy_edited": true
+    },
+    "night/jobs/413bba3e2956465b.json": {
+      "sha256": "1b22e9b6f9d9eae80452fd05ea54499682c069079289e3612288bd36fa667145",
+      "copied_from": "tracebrief\\stage2-phases\\final-runtime-night\\jobs\\413bba3e2956465b\\job.json",
+      "source_sha256": "d5ffcf699e98cd9b540078b1342b612bcc25220b366e1936d0d3f3c437b21515",
+      "public_copy_edited": true
+    },
+    "night/jobs/59625a9f94d5430f.json": {
+      "sha256": "23a42a3493088c9c9becce2069c348ad8d55d565b7afb49c5cd6a863cc4d1c77",
+      "copied_from": "tracebrief\\stage2-phases\\final-runtime-night\\jobs\\59625a9f94d5430f\\job.json",
+      "source_sha256": "0f42aa8a3ba7b4167d84a26e908eb2dac225eb789ee4c2b0267cca43621e6a85",
+      "public_copy_edited": true
+    },
+    "night/jobs/60e0bfa285694571.json": {
+      "sha256": "f7a00c7b8de1a7aa2f8dcca80476ab971a17a1c3db65d15f9e35d54e068b3d1a",
+      "copied_from": "tracebrief\\stage2-phases\\final-runtime-night\\jobs\\60e0bfa285694571\\job.json",
+      "source_sha256": "e71ffb1a8180e24d9e74cf47da2781b0c4a30db458b9cc5f3d784af12d159558",
+      "public_copy_edited": true
+    },
+    "night/jobs/790da1b457ec4581.json": {
+      "sha256": "79e615b26a087c946b563bff0a71af5f5bba614e4638274a21442da2d06ed20d",
+      "copied_from": "tracebrief\\stage2-phases\\final-runtime-night\\jobs\\790da1b457ec4581\\job.json",
+      "source_sha256": "0c4a5fe2ed087a3c3e0a16b7276879bd80240ac85b8e4ed945d821e959d3764a",
+      "public_copy_edited": true
+    },
+    "night/jobs/8e57ffd9ca924e94.json": {
+      "sha256": "e8e5b3b8c8aff7427b5e0c005c68bfa49a70fec2ff735bad7acec2c52fe5df19",
+      "copied_from": "tracebrief\\stage2-phases\\final-runtime-night\\jobs\\8e57ffd9ca924e94\\job.json",
+      "source_sha256": "6ed939383f143a8a3e203c72cd4a99838ee1cca2783b7600a9f33af6c9816b5a",
+      "public_copy_edited": true
+    },
+    "night/jobs/9fd30aaf59184c16.json": {
+      "sha256": "356a029df03d1cace3e835620cb64e5e361f447385ab2e0499b51387c5d37e2b",
+      "copied_from": "tracebrief\\stage2-phases\\final-runtime-night\\jobs\\9fd30aaf59184c16\\job.json",
+      "source_sha256": "8afc52a70e283838178e9e005ce1b45ac2a74368988a55af7f931b0ba3c12f15",
+      "public_copy_edited": true
+    },
+    "night/jobs/da657b2fb9fa4c1d.json": {
+      "sha256": "c8c6a7e67587770099fa551b02fc7d0ab0f5069f9e5faaba296801b04b61832a",
+      "copied_from": "tracebrief\\stage2-phases\\final-runtime-night\\jobs\\da657b2fb9fa4c1d\\job.json",
+      "source_sha256": "1bdccafb94076a6bbb40d7e03fbf4823ab8cdee5cac1271b0a04bd474dfb83ce",
+      "public_copy_edited": true
+    },
+    "night/night-files.json": {
+      "sha256": "a33c41330318dd659c41330477ef5377510ccb017f84a4d40cf9d0bc45f662c0",
+      "copied_from": "tracebrief\\stage2-phases\\final\\night\\night-files.json"
+    },
+    "night/night-status.json": {
+      "sha256": "1958d50dee8bef65fa734fa1c8f29d73dee4e9d726f6f42fd96775f18befebd0",
+      "copied_from": "tracebrief\\stage2-phases\\final\\night\\night-status.json",
+      "source_sha256": "002f55752ffe19a1097529c8daa73cebee2d88a452490ab7255b0208683eb78c",
+      "public_copy_edited": true
+    },
+    "night/night-summary.json": {
+      "sha256": "ebbbdac1e38ad9994df4c9de111be6e72a27e81b05b51d75f329f1377fba2a9c",
+      "copied_from": "tracebrief\\stage2-phases\\final\\night\\night-summary.json"
+    },
+    "probe_held.py": {
+      "sha256": "412a3aef69cc7b6c70c35bfa116dd1fdaff2cc7258ce286c9ebf4dc5cc02e3f4",
+      "copied_from": null
+    },
+    "run_phases.py": {
+      "sha256": "87d800b9c1d43d03ebc7d40c3dcf6dae49066a544f29bff75a888c4f1253e4a7",
+      "copied_from": null,
+      "source_sha256": "c6749630bd2a9d75ef77f68e767af1027a8afb221f5239771f685d647fef836b",
+      "public_copy_edited": true
     }
   }
 }

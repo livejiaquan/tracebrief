@@ -1,0 +1,258 @@
+{
+  "enabled": true,
+  "site": {
+    "id": "demo-warehouse",
+    "name": "Demo warehouse (synthetic sample footage)",
+    "watch": "tracebrief\\stage2-phases\\demo-site\\nvr-export",
+    "sample_fps": 1.0,
+    "drafts": "overnight",
+    "utc_offset": "+08:00",
+    "window": {
+      "start": "18:00",
+      "end": "07:00"
+    },
+    "cameras": {
+      "CAM01": {
+        "id": "CAM01",
+        "name": "Dock 1 east",
+        "zone": "Loading dock"
+      },
+      "CAM02": {
+        "id": "CAM02",
+        "name": "Aisle 3 crossing",
+        "zone": "Racking"
+      },
+      "CAM03": {
+        "id": "CAM03",
+        "name": "Racking north",
+        "zone": "Racking"
+      },
+      "CAM04": {
+        "id": "CAM04",
+        "name": "Yard gate",
+        "zone": "Yard"
+      }
+    }
+  },
+  "backend": "hailo",
+  "state": "idle",
+  "schedule": {
+    "mode": "phased",
+    "order": [
+      "detection",
+      "visual_check",
+      "draft"
+    ],
+    "phase": null,
+    "running": false,
+    "waiting_files": {
+      "detection": 0,
+      "visual_check": 0,
+      "draft": 0
+    },
+    "session": {
+      "detection": {
+        "files": 8,
+        "seconds": 18.197
+      },
+      "visual_check": {
+        "files": 8,
+        "seconds": 33.67
+      },
+      "draft": {
+        "files": 8,
+        "seconds": 458.046
+      }
+    },
+    "scanned": {
+      "detection": {
+        "files": 8,
+        "seconds": 17.068,
+        "candidates": 9
+      },
+      "visual_check": {
+        "files": 8,
+        "seconds": 32.453,
+        "candidates": 9
+      },
+      "draft": {
+        "files": 8,
+        "seconds": 456.284,
+        "candidates": 9
+      }
+    }
+  },
+  "paused": null,
+  "note": null,
+  "queue": {
+    "waiting": 0,
+    "queued": 0,
+    "processing": 0,
+    "done": 8,
+    "failed": 0,
+    "skipped": 1,
+    "missing": 0
+  },
+  "current": null,
+  "session": {
+    "since": "2026-11-09T12:50:36.277869+00:00",
+    "files": 8,
+    "footage_s": 99.9,
+    "processing_s": 506.13399999999996,
+    "candidates": 9,
+    "realtime_factor": 0.2
+  },
+  "scanned": {
+    "files": 8,
+    "footage_s": 99.9,
+    "processing_s": 506.1,
+    "candidates": 9,
+    "realtime_factor": 0.2
+  },
+  "nights": [
+    {
+      "night": "2026-11-04",
+      "files": 8,
+      "done": 8,
+      "pending": 0,
+      "failed": 0,
+      "candidates": 9
+    }
+  ],
+  "failed": [],
+  "last": {
+    "file": "CAM04/export-0002.mp4",
+    "camera_name": "Yard gate",
+    "finished_at": 1794229149.117027,
+    "footage_s": 10.0,
+    "processing_s": 44.161,
+    "candidates": 1,
+    "stats": {
+      "detection_s": 1.387,
+      "decode_wait_s": 0.845,
+      "decode_cpu_s": null,
+      "inference_s": 0.063,
+      "detector_s": 0.078,
+      "evidence_s": 0.219,
+      "hash_s": 0.031,
+      "model_load_s": 0.0,
+      "sampled_frames": 10,
+      "visual_check_s": 3.599,
+      "draft_s": 39.138,
+      "candidates": [
+        {
+          "id": "event-001",
+          "visual_check_s": 3.599,
+          "draft_s": 39.138
+        }
+      ],
+      "total_s": 44.161,
+      "phases": {
+        "detection": {
+          "seconds": 1.387,
+          "started_at": "2026-11-09T12:50:55.737742+00:00",
+          "sampled_frames": 10,
+          "candidates": 1,
+          "finished_at": "2026-11-09T12:50:57.123985+00:00",
+          "model_switches": 0
+        },
+        "visual_check": {
+          "seconds": 3.602,
+          "started_at": "2026-11-09T12:51:27.320916+00:00",
+          "candidates": 1,
+          "finished_at": "2026-11-09T12:51:30.923627+00:00",
+          "model_switches": 0
+        },
+        "draft": {
+          "seconds": 39.141,
+          "started_at": "2026-11-09T12:58:29.880444+00:00",
+          "candidates": 1,
+          "finished_at": "2026-11-09T12:59:09.031637+00:00",
+          "model_switches": 0
+        }
+      },
+      "backend": "hailo",
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": "d3d11va",
+        "hwaccel_reason": "d3d11va decoded a test second of this file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "verdicts": {
+        "confirmed": 1,
+        "check-suggested": 0,
+        "unavailable": 0
+      }
+    }
+  },
+  "device": {
+    "ok": true,
+    "version": "0.1.0",
+    "backend": "hailo",
+    "state": "ready",
+    "error": null,
+    "hardware": "HAILO10H · device usb/001:032 · firmware 5.3.2 (release,app) · HailoRT 5.3.2",
+    "hailort_version": "5.3.2",
+    "device": {
+      "backend": "hailo",
+      "hailort_version": "5.3.2",
+      "devices": [
+        {
+          "id": "usb/001:032",
+          "architecture": "HAILO10H",
+          "firmware": "5.3.2 (release,app)",
+          "serial_number": null,
+          "part_number": null,
+          "product_name": null
+        }
+      ],
+      "hefs": {
+        "detector": {
+          "file": "yolox_s_warehouse_v4_o2s.hef",
+          "sha256": "87597f869386091b5bcdeddf0b2cb43e32ae3914be07969b3b8e96c72128053e",
+          "source": "scripts/hailo/compile_yolox_hef.py --optimization-level 2 (defaults: calibration seed 20261105, DFC calibset 64, QFT 1,024 frames x 4 epochs) with Dataflow Compiler 5.3.0 from weights/yolox-s-warehouse-v4.onnx (calibration: see hef-o2s/calibration_frames.json)"
+        },
+        "vlm": {
+          "file": "Qwen2-VL-2B-Instruct.hef",
+          "sha256": "7b2a8ee15269172a6b5e63690ac88d3e59ff9eeaacb3d99d6e1049bc59fbc407",
+          "source": "https://dev-public.hailo.ai/v5.3.0/blob/Qwen2-VL-2B-Instruct.hef"
+        }
+      },
+      "load_seconds": {
+        "detector": 0.228,
+        "vlm": 10.312
+      },
+      "vdevice": {
+        "group_id": "SHARED",
+        "scheduling": "ROUND_ROBIN",
+        "models": "one at a time; jobs run in phases"
+      },
+      "detector": {
+        "confidence": 0.25,
+        "nms_iou": 0.45,
+        "batch_size": 8,
+        "max_boxes_per_class": 100,
+        "frames_per_submission": 8
+      },
+      "vlm": {
+        "frame_shape": [
+          336,
+          336,
+          3
+        ],
+        "system_prompt": "You are a helpful assistant that can see images.",
+        "decoding": "greedy (do_sample=False)",
+        "seed": 19
+      }
+    },
+    "local_generation_available": true,
+    "visual_check_available": true,
+    "offline": true
+  }
+}

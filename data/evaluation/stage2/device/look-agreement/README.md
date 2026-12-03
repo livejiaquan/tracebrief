@@ -7,7 +7,7 @@
 ## What was compared
 
 1. **Visual check.** The frozen look-v2 check (`HailoVLM.check`: the look-v2 prompt and parser of `scripts/look_local.py`, Hailo's system message, 160 tokens) on the 148 Stage I test crops, the exact published files: each crop's SHA-256 was checked against `data/evaluation/look/FREEZE.json` before the device was opened. One resident VLM, context cleared before and after every crop, the detector not loaded. Compared with the published CPU answers in `data/evaluation/look/results.json`, whose re-run on frame-exact crops gave the same 148 answers (`../../frame-timing/`).
-2. **Drafting.** 20 candidates fixed in `draft_events.json` before any device draft was made : the 7 distinct candidates with a visual-check description in earlier device job records of the bundled sample clips (checked on the device; those job records are not part of this repository) and the stored local jobs (one CPU-checked job; the other stored jobs repeat its prompt or have no visual check), then 13 of the 27 distinct Stage I candidate groups as the app forms them, with the published CPU look-v2 description as their visual check. Identical prompts were dropped because greedy decoding gives identical drafts. Each candidate was drafted by `device_pipeline.generate` on the device and by `cpu_pipeline.generate` through the resident CPU draft worker (4 threads), and both went through `generation.validate_draft` and `generation.compose`.
+2. **Drafting.** 20 candidates fixed in `draft_events.json` before any device draft was made (`build_draft_events.py` gives the rule): the 7 distinct candidates with a visual-check description in the demo-night jobs (`../night/jobs/`, checked on the device) and the stored local jobs (one CPU-checked job; the other stored jobs repeat its prompt or have no visual check), then 13 of the 27 distinct Stage I candidate groups as the app forms them, with the published CPU look-v2 description as their visual check. Identical prompts were dropped because greedy decoding gives identical drafts. Each candidate was drafted by `device_pipeline.generate` on the device and by `cpu_pipeline.generate` through the resident CPU draft worker (4 threads), and both went through `generation.validate_draft`, `generation.compose` and the evidence links of `evidence.py`.
 
 ## Results
 
@@ -51,15 +51,16 @@ In the first run 15 of the 148 device answers went on after the closing brace of
 | Passed the source checks (model draft shown) | **17 / 20** (selection 9 / 10, held-out 8 / 10) | **20 / 20** |
 | Labeled template shown instead | 3 / 20 | 0 / 20 |
 | Why rejected | a repetition loop to the 320-token limit (no JSON object); an invented evidence ID ("Unknown"); numbers absent from the input in the summary and a question | — |
+| Unsupported sentences in the briefs as shown (evidence links) | 1 sentence in 1 brief | 3 sentences in 2 briefs (of 43) |
 | Raw reply asks whether another camera view is available / which site procedure applies | 2 / 20, 0 / 20 | 20 / 20, 20 / 20 |
 | Raw reply cites every evidence ID | 15 / 20 | 20 / 20 |
 | Seconds per draft, median / p95 | 43.1 / 65.7 (first run); 41.9 / 63.8 after the fix (same 20 replies) | 11.6 / 13.1 |
 | Tokens per draft, median | 161 | 118.5 |
 | Summary as shown, words (median) | 39.5 | 38 |
 
-The source checks accept a device draft whose title is generic ("Review of Warehouse Key Frame" for 9 of the 20 candidates) and whose questions ask something else ("Is the forklift a powered industrial truck?"); they check citations, numbers and asserted consequences, not whether the draft follows the prompt. The device drafts were not audited by hand. The CPU drafts ran beside the first device run (which uses almost no host CPU), at 4 threads.
+The source checks and the evidence links accept a device draft whose title is generic ("Review of Warehouse Key Frame" for 9 of the 20 candidates) and whose questions ask something else ("Is the forklift a powered industrial truck?"); they check citations, numbers and asserted consequences, not whether the draft follows the prompt. The device drafts were not audited by hand. The CPU drafts ran beside the first device run (which uses almost no host CPU), at 4 threads.
 
-Reproducibility: the six device-checked candidates gave byte-identical device replies to the drafts first made for them on 2026-11-05, and the stored CPU job's draft was reproduced byte for byte by the CPU worker.
+Reproducibility: the six demo-night candidates gave byte-identical device replies to the drafts made in the demo night on 2026-11-05, and the stored CPU job's draft was reproduced byte for byte by the CPU worker.
 
 **Stricter device format hints (rejected).** Because 3 of 20 device drafts fell back to the template (none of the CPU's), two stricter device-only hints were tried, written as versioned constants in `src/tracebrief/drafting.py` (`draft-v2-device1`: spelled-out questions, every listed ID and no other, nothing after the object; `draft-v2-device2`: the same as a JSON skeleton), with `draft-v2` unchanged. The rule for choosing one (`SELECTION.json`) was written after the draft-v2-device run and before either hint ran, and used only the 10 selection candidates. Both did worse: 4 / 10 and 1 / 10 drafts passed (draft-v2-device: 9 / 10). device1 dropped `evidence_ids` or answered the questions instead of asking them; device2 dropped the questions or looped to the token limit. Neither was eligible, so the device keeps draft-v2-device, and the held-out comparison is draft-v2-device against the CPU on the other 10: 8 / 10 against 10 / 10.
 
@@ -75,12 +76,39 @@ Reproducibility: the six device-checked candidates gave byte-identical device re
 | `device_drafts.json`, `device_drafts_fixed.json` | Device audits with draft-v2-device (`device_pipeline.generate` records), before and after the fix |
 | `device_drafts_device1_selection.json`, `device_drafts_device2_selection.json` | The two stricter hints on the selection half, with the hint text |
 | `SELECTION.json` | The hint-selection rule, written before the hints ran |
-| `look_agreement.json`, `draft_comparison.json` | Every number above |
+| `look_agreement.json`, `draft_comparison.json` | Every number above, from `analyze.py` |
+| `look_device.py`, `draft_device.py`, `probe_early_stop.py` | Device drivers (Windows host) |
+| `build_draft_events.py`, `draft_cpu.py`, `analyze.py` | Candidate set, CPU drafts and the comparison (WSL) |
 | `MANIFEST.json` | SHA-256 of every file here |
 
 ## How they were made
 
-The device runs used the Windows interpreter of the device host (HailoRT 5.3.2, Python 3.10) with TraceBrief imported from this repository and a local manifest holding both HEF hashes; one process held the device at a time. Each driver loaded `HailoRuntime` once, then called `HailoVLM.check` on every crop (after checking its SHA-256 against `data/evaluation/look/FREEZE.json`) or `device_pipeline.generate` on every candidate of `draft_events.json`; the hint trials passed `--format draft-v2-device1` / `draft-v2-device2` on the selection split, and the runs after the stream fix repeated the same commands. The CPU drafts ran `cpu_pipeline.generate` through the resident draft worker (Qwen2.5-1.5B Q4_K_M, 4 threads). The driver scripts are here, `look_device.py`, `draft_device.py`, `probe_early_stop.py` and `draft_cpu.py` (the CPU drafts); they take every host path as an argument and `--src` for TraceBrief's `src/` (default: this checkout's), which replaced a fixed host path and is their only change since the runs. Host paths in the records are shortened to `tracebrief`.
+From WSL, with the Windows interpreter (`ugen310` plus `tracebrief\venv`) and a Windows working folder holding the local manifest; one process held the device at a time:
+
+```bash
+cd <device-run>/look-agreement
+EV='<repo>\data\evaluation\stage2\device\look-agreement'
+PY=../venv/Scripts/python.exe
+$PY "$EV\look_device.py" --manifest hailo-manifest.local.json --crops <Stage I test crops> --freeze <tracebrief>\data\evaluation\look\FREEZE.json --out look
+$PY "$EV\draft_device.py" --manifest hailo-manifest.local.json --out drafts-v2-device
+$PY "$EV\probe_early_stop.py" --manifest hailo-manifest.local.json --crops <…> --answers look/device_answers.jsonl --out probe_early_stop.json
+$PY "$EV\draft_device.py" --manifest hailo-manifest.local.json --out drafts-device1-selection --format draft-v2-device1 --split selection
+$PY "$EV\draft_device.py" --manifest hailo-manifest.local.json --out drafts-device2-selection --format draft-v2-device2 --split selection
+# after the fix in hailo_backend.py
+$PY "$EV\look_device.py" … --out look-fixed
+$PY "$EV\draft_device.py" --manifest hailo-manifest.local.json --out drafts-v2-device-fixed
+```
+
+and in the repository (the Stage I crops and the CPU models are outside it):
+
+```bash
+PYTHONPATH=src python data/evaluation/stage2/device/look-agreement/build_draft_events.py
+TRACEBRIEF_LLM_MODEL=<qwen2.5-1.5b-instruct-q4_k_m.gguf> TRACEBRIEF_LLM_PYTHON=<llama-cpp-python interpreter> \
+  PYTHONPATH=src python data/evaluation/stage2/device/look-agreement/draft_cpu.py --out <dir>
+PYTHONPATH=src python data/evaluation/stage2/device/look-agreement/analyze.py --cpu-usage <Stage I test-output.json>
+```
+
+The drivers imported TraceBrief from the WSL checkout through a fixed network path; that path is now their `--src` option (default: this checkout's `src/`), their only change since these runs, so their SHA-256 differs from the one in `MANIFEST.json`. Every other host path (manifest, HEFs, crops, output) is an argument.
 
 ## Limits
 

@@ -1,0 +1,118 @@
+{
+ "model": "yolox_s_warehouse_v4",
+ "contexts": 5,
+ "per_context": [
+  {
+   "context": 0,
+   "fps": 1972.0,
+   "ms_per_frame": 0.507,
+   "drain_ms": 0.21,
+   "lcu_util": 0.6,
+   "effective_mac_util": 0.653,
+   "inter_context_in_kB": 0.0,
+   "inter_context_out_kB": 507.0,
+   "layers": 30,
+   "weights_M": 0.796,
+   "GMACs": 1.53,
+   "bottleneck_layer": {
+    "name": "conv6",
+    "type": "conv",
+    "fps": 1972.0,
+    "in_hw": "104x104",
+    "cout": "32"
+   }
+  },
+  {
+   "context": 1,
+   "fps": 2054.8,
+   "ms_per_frame": 0.487,
+   "drain_ms": 0.516,
+   "lcu_util": 0.575,
+   "effective_mac_util": 0.485,
+   "inter_context_in_kB": 253.5,
+   "inter_context_out_kB": 211.2,
+   "layers": 27,
+   "weights_M": 3.691,
+   "GMACs": 0.899,
+   "bottleneck_layer": {
+    "name": "conv24",
+    "type": "conv",
+    "fps": 2054.8,
+    "in_hw": "26x26",
+    "cout": "128"
+   }
+  },
+  {
+   "context": 2,
+   "fps": 2687.4,
+   "ms_per_frame": 0.372,
+   "drain_ms": 0.105,
+   "lcu_util": 0.512,
+   "effective_mac_util": 0.547,
+   "inter_context_in_kB": 507.0,
+   "inter_context_out_kB": 845.0,
+   "layers": 16,
+   "weights_M": 0.648,
+   "GMACs": 0.955,
+   "bottleneck_layer": {
+    "name": "conv40",
+    "type": "conv",
+    "fps": 2687.4,
+    "in_hw": "26x26",
+    "cout": "128"
+   }
+  },
+  {
+   "context": 3,
+   "fps": 1901.7,
+   "ms_per_frame": 0.526,
+   "drain_ms": 0.055,
+   "lcu_util": 0.588,
+   "effective_mac_util": 0.685,
+   "inter_context_in_kB": 887.2,
+   "inter_context_out_kB": 253.5,
+   "layers": 17,
+   "weights_M": 1.657,
+   "GMACs": 1.721,
+   "bottleneck_layer": {
+    "name": "conv51",
+    "type": "conv",
+    "fps": 1901.7,
+    "in_hw": "52x52",
+    "cout": "128"
+   }
+  },
+  {
+   "context": 4,
+   "fps": 4676.0,
+   "ms_per_frame": 0.214,
+   "drain_ms": 0.115,
+   "lcu_util": 0.45,
+   "effective_mac_util": 0.522,
+   "inter_context_in_kB": 253.5,
+   "inter_context_out_kB": 0.0,
+   "layers": 19,
+   "weights_M": 2.134,
+   "GMACs": 0.511,
+   "bottleneck_layer": {
+    "name": "conv77",
+    "type": "conv",
+    "fps": 4676.0,
+    "in_hw": "13x13",
+    "cout": "128"
+   }
+  }
+ ],
+ "weights_bits_histogram": {
+  "8": 109
+ },
+ "lcus_total": "218",
+ "total_weights_M": 8.927,
+ "GMACs_per_frame": 5.615,
+ "compression_level": "0",
+ "optimization_level": "2",
+ "inter_context_traffic_kB_per_frame": 1901.2,
+ "derived_nn_only_b1_ms": 3.106,
+ "derived_nn_only_b1_fps": 321.9,
+ "derived_nn_only_b8_fps": 448.3
+}

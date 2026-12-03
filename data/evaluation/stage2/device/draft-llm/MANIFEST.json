@@ -4,7 +4,7 @@
     "detector": {
       "file": "yolox_s_warehouse_v4_o2s.hef",
       "sha256": "87597f869386091b5bcdeddf0b2cb43e32ae3914be07969b3b8e96c72128053e",
-      "source": "scripts/hailo/compile_yolox_hef.py --optimization-level 2 (defaults: calibration seed 20261105, DFC calibset 64, QFT 1,024 frames x 4 epochs) with Dataflow Compiler 5.3.0 from weights/yolox-s-warehouse-v4.onnx (calibration: hef-build/data/calib)",
+      "source": "scripts/hailo/compile_yolox_hef.py --optimization-level 2 (defaults: calibration seed 20261105, DFC calibset 64, QFT 1,024 frames x 4 epochs) with Dataflow Compiler 5.3.0 from weights/yolox-s-warehouse-v4.onnx (calibration: see hef-o2s/calibration_frames.json)",
       "hash_s": 0.029
     },
     "vlm": {
@@ -20,15 +20,18 @@
       "hash_s": 5.136
     }
   },
-  "note": "copied_from names where a copy came from on the device host; files without copied_from were written here. Host paths are shortened to C:\\tracebrief, in this manifest and in the records, so those records differ from their originals only in that path. Every SHA-256 is of the file as published here.",
+  "note": "Copies are byte-identical to their originals on the device host; files without copied_from were written here.",
   "files": {
     "PREREG.json": {
       "sha256": "2e7cf26a8f6d8046f4306d20194cc57df4aa3b7c2e79f0fb7ba21c841ced2162"
     },
     "README.md": {
-      "sha256": "024da7cacc0da0459b4c7347a4cb675c141705f191d6aa12dcbc1dd24f4d3578",
-      "source_sha256": "a90381204f24cc6e9b62dbd7b79d8ac0699ece4b6791778f0fbc727fa7178f64",
+      "sha256": "296afa1c22af0519906eccfa3b59aac879007465103aa572297ba8176e3351c6",
+      "source_sha256": "546628c1e4d5be148822a3cf8d47851b156c5a68e84271da1325bed4125120ef",
       "public_copy_edited": true
+    },
+    "analyze.py": {
+      "sha256": "78d25cb6cc3ac499b167a8f705e865faf4487b6efc248d366b9d8c83466fe4b2"
     },
     "comparison.json": {
       "sha256": "54c7ea49fb151142b356e5e924399778153e70ad247f2b7c6060cfc1fbf861e5"
@@ -37,25 +40,110 @@
       "sha256": "ad4b53f11ff0c2b55e75e11ab77b62256c96d570e047278e4d5d825d10cad3f1",
       "copied_from": "tracebrief\\draft-llm\\defaults.json"
     },
+    "draft_llm_device.py": {
+      "sha256": "5ed744a09ffeb5a6461739a0a320862c9b83ba3894e5d136bc27f4301c73937d",
+      "source_sha256": "6de177b95a0823ea4fcaf72fc206d0fbe6d8e5c86ca48c4a2d6466db5e453c27",
+      "public_copy_edited": true
+    },
     "llm_drafts.json": {
-      "sha256": "f8d736e9339d6aa29cc4b34ce0f5b41e2d76849a59191063bff6fd407aaf52cf",
-      "copied_from": "tracebrief\\draft-llm\\drafts-llm-v2-device\\llm_drafts.json"
+      "sha256": "52e48c3de6e973a3173944f3a46ea71db836d80870847fec124c1b090acb51e7",
+      "copied_from": "tracebrief\\draft-llm\\drafts-llm-v2-device\\llm_drafts.json",
+      "source_sha256": "f8d736e9339d6aa29cc4b34ce0f5b41e2d76849a59191063bff6fd407aaf52cf",
+      "public_copy_edited": true
     },
     "llm_drafts_device1_selection.json": {
-      "sha256": "72fd1039917c69c19b89aaf70f8a28839245f77b4f181e2059c3ac63006c56d0",
-      "copied_from": "tracebrief\\draft-llm\\drafts-llm-device1-selection\\llm_drafts.json"
+      "sha256": "ae7a1479f981a60751e20d893daad296250fa705238a1a68df83825d18a06e87",
+      "copied_from": "tracebrief\\draft-llm\\drafts-llm-device1-selection\\llm_drafts.json",
+      "source_sha256": "72fd1039917c69c19b89aaf70f8a28839245f77b4f181e2059c3ac63006c56d0",
+      "public_copy_edited": true
     },
     "llm_drafts_device2_selection.json": {
-      "sha256": "44401caa8f2978c190a73e71ef6aac18ec8a690671728d86b4fb3f717a2891d9",
-      "copied_from": "tracebrief\\draft-llm\\drafts-llm-device2-selection\\llm_drafts.json"
+      "sha256": "22d3ced12742fd4a2b566977303f5d23844f7641fa86d6d784301249f202a597",
+      "copied_from": "tracebrief\\draft-llm\\drafts-llm-device2-selection\\llm_drafts.json",
+      "source_sha256": "44401caa8f2978c190a73e71ef6aac18ec8a690671728d86b4fb3f717a2891d9",
+      "public_copy_edited": true
     },
     "llm_drafts_run1_replies.json": {
       "sha256": "85236d028559019dcb57748de983d3afcc46c9a11a97f9b7813773ef88cf69df",
       "made_from": "tracebrief\\draft-llm\\drafts-llm-v2-device-run1\\<key>\\generation-*-output.json"
     },
     "llm_switch.json": {
-      "sha256": "e15e638dd9b7eac41f3ea23261772931e799daf2c6e5e6fcd4990adefdd4cd0c",
-      "copied_from": "tracebrief\\draft-llm\\switch\\llm_drafts.json"
+      "sha256": "39344052c0cc30bf60f3bd49d6a0014f7da112682559c9d66e0a71e68b602a5d",
+      "copied_from": "tracebrief\\draft-llm\\switch\\llm_drafts.json",
+      "source_sha256": "e15e638dd9b7eac41f3ea23261772931e799daf2c6e5e6fcd4990adefdd4cd0c",
+      "public_copy_edited": true
+    },
+    "night/jobs/3437947d6cbe42e9.json": {
+      "sha256": "e67381493b55bad74d5f63b962a1317baad08b5a8bac0a1af86d25ce8da6feae",
+      "copied_from": "tracebrief\\draft-llm\\runtime-night\\jobs\\3437947d6cbe42e9\\job.json",
+      "source_sha256": "98781fe8b810f982e83843f83bd89523675dddf7b7a64e622eaa7b6cc976e4ed",
+      "public_copy_edited": true
+    },
+    "night/jobs/361f7f764adf4517.json": {
+      "sha256": "97d6be5a312709bbf866d338f36176fadd673c327e248cf337019b9c6ec590e7",
+      "copied_from": "tracebrief\\draft-llm\\runtime-night\\jobs\\361f7f764adf4517\\job.json",
+      "source_sha256": "c78cc1d85d215c550cf86b5f3a2e5e3b825a21a7a9199c1a397a4c02a2927ebc",
+      "public_copy_edited": true
+    },
+    "night/jobs/576f7ca4f8314d9c.json": {
+      "sha256": "7ea8a0e7eb34d49a6431717c18de7dbe9199389699d8934bc3c8203b760db6d7",
+      "copied_from": "tracebrief\\draft-llm\\runtime-night\\jobs\\576f7ca4f8314d9c\\job.json",
+      "source_sha256": "208a5caf4f96bf3af3175dc3ce612ba85ca2b865d57ea6381026e3cab774519c",
+      "public_copy_edited": true
+    },
+    "night/jobs/64d879f0f4064cee.json": {
+      "sha256": "e9b3dcae64732163d2778d1044d92174d0aecdf96c5cbc941c3eb00f51acc330",
+      "copied_from": "tracebrief\\draft-llm\\runtime-night\\jobs\\64d879f0f4064cee\\job.json",
+      "source_sha256": "ef41bb10bc7fc6cf307da2e262a9332383d4798d01b36745f5dd4b4b634bb5b9",
+      "public_copy_edited": true
+    },
+    "night/jobs/7cc8c9f623614232.json": {
+      "sha256": "e14332a3b78e985e60e70cee269cc3c83bee1e3ac0ff00f283793865f08c99b9",
+      "copied_from": "tracebrief\\draft-llm\\runtime-night\\jobs\\7cc8c9f623614232\\job.json",
+      "source_sha256": "5fe0f8e2a1a0468e14916fb637fa0e240833861e1063d24a999803d9cbe49552",
+      "public_copy_edited": true
+    },
+    "night/jobs/96241457f47146f5.json": {
+      "sha256": "b917dc772e72486ef09a8e19c03a0864541df4d227e059188cc913941231afb2",
+      "copied_from": "tracebrief\\draft-llm\\runtime-night\\jobs\\96241457f47146f5\\job.json",
+      "source_sha256": "b96ef5b59043e0eae7ee3d7f9d6a72fb639e2902b79fb8fb811ba6d2db8c689b",
+      "public_copy_edited": true
+    },
+    "night/jobs/c1181dfb3b764193.json": {
+      "sha256": "11292f07cb6ebeff092958a0c024450afcb36db49f68e8412a69ae2e2d040cb2",
+      "copied_from": "tracebrief\\draft-llm\\runtime-night\\jobs\\c1181dfb3b764193\\job.json",
+      "source_sha256": "989bd25f0ed6e242cc7b55039044c399da3a6ef0ae62ed2bf9bb7b128af88350",
+      "public_copy_edited": true
+    },
+    "night/jobs/d48cb7fb6bd445d2.json": {
+      "sha256": "05c6c352a3744aadbb963d62f9a4d239e4812cc1ed049992cf600435f7dddf36",
+      "copied_from": "tracebrief\\draft-llm\\runtime-night\\jobs\\d48cb7fb6bd445d2\\job.json",
+      "source_sha256": "a3864238ae599583df3b3a0092e2b4403f6dd4d63405d9c089282755b3238e67",
+      "public_copy_edited": true
+    },
+    "night/night-files.json": {
+      "sha256": "ea0bc61739481094696a70167eeac06ff3bb397fc5b0cbc6569b1f31fb94d1e8",
+      "copied_from": "tracebrief\\draft-llm\\night\\night-files.json"
+    },
+    "night/night-status.json": {
+      "sha256": "e83b36670bafe4df37739d105dae5d34b24858c4a1b890aff755352f9e95e825",
+      "copied_from": "tracebrief\\draft-llm\\night\\night-status.json",
+      "source_sha256": "c3da4ce548d3219dbfc3d434d709a2724cd642fe92f264068d2e430d238527e3",
+      "public_copy_edited": true
+    },
+    "night/night-summary.json": {
+      "sha256": "70928cf6cc52fa39cae562cf719bdbacb0c9db190d02ef34b95001a832ad3707",
+      "copied_from": "tracebrief\\draft-llm\\night\\night-summary.json"
+    },
+    "probe_defaults.py": {
+      "sha256": "a2cd107960427730f328d4952444d9f758ecae075ae4763411ae461e5fa1ee95",
+      "source_sha256": "a5de1b0a4c2d2d8f1b627cfbbe3b25f3bb7b3b429a1c5a672658b405493e8030",
+      "public_copy_edited": true
+    },
+    "probe_swap_back.py": {
+      "sha256": "649ac9cba37607487248e08087bafe8ceb9d15bb764d06f77d26a7fb3f9991c0",
+      "source_sha256": "c98d45a754a244ffb6856d3fa51c1f9f41ce3345b76bbc5f24ceb7355c0a0e22",
+      "public_copy_edited": true
     },
     "swapback_no_detector.json": {
       "sha256": "94eb3feafa7d2eeeb4f38146618933eb1f13fd648c73e22a2294d7dfc1f4edae",

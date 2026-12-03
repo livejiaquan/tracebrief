@@ -8,12 +8,12 @@
 
 ## The rule, fixed before the first draft
 
-[`PREREG.json`](PREREG.json) was written after a probe (`probe_defaults.py`) had read the two HEFs' default generation settings ([`defaults.json`](defaults.json); nothing generated) and before the LLM drafted anything. In short:
+[`PREREG.json`](PREREG.json) was written after [`probe_defaults.py`](probe_defaults.py) had read the two HEFs' default generation settings ([`defaults.json`](defaults.json); nothing generated) and before the LLM drafted anything. In short:
 
-- **Candidates and checks** as in [`../look-agreement`](../look-agreement/README.md): the 20 candidates of `draft_events.json`, with its own split (d01, d03, … selection; d02, d04, … held out), each drafted through `device_pipeline.generate` (parse, `generation.validate_draft`, compose, or the labeled template) and assessed by that study's analysis.
+- **Candidates and checks** as in [`../look-agreement`](../look-agreement/README.md): the 20 candidates of `draft_events.json`, with its own split (d01, d03, … selection; d02, d04, … held out), each drafted through `device_pipeline.generate` (parse, `generation.validate_draft`, compose, or the labeled template) and assessed by that study's `analyze.py`.
 - **Generation**: `hailo_backend.HailoLLM`, the draft-v2 messages with the device format hint appended (as for the VLM), plain-text message content, greedy, seed 19, at most 320 tokens, `frequency_penalty` 1.0, context cleared before and after each draft, and the stream left at the end of the first JSON object. The HEF's own default is `frequency_penalty` 1.1 (Qwen2.5's `repetition_penalty`); the CPU worker applies no repetition penalty (llama.cpp `repeat_penalty` 1.0), and the VLM HEF's default, which the VLM drafts used, is 1.0. There is no grammar on the device.
 - **Format hints**: draft-v2-device on all 20; the two stricter hints of the look-agreement study (draft-v2-device1, draft-v2-device2) on the selection half, chosen by that study's `SELECTION.json` rule with the LLM's draft-v2-device as the baseline; a chosen hint would then run on the held-out half.
-- **Decision**: adopt the LLM for the draft phase only if, with the chosen hint, (1) at least 8 of the 10 held-out drafts pass the source checks (the VLM's 8 of 10), (2) the shown held-out briefs hold at most 2 unsupported sentences (the CPU's count), (3) the median seconds per draft is below 41.891 s (the VLM's, all 20), and (4) the round-trip swap (VLM release + LLM load + LLM release + VLM load) costs less than 9 × the saving per draft (9 = the drafts of a nine-candidate draft phase).
+- **Decision**: adopt the LLM for the draft phase only if, with the chosen hint, (1) at least 8 of the 10 held-out drafts pass the source checks (the VLM's 8 of 10), (2) the shown held-out briefs hold at most 2 unsupported sentences (the CPU's count), (3) the median seconds per draft is below 41.891 s (the VLM's, all 20), and (4) the round-trip swap (VLM release + LLM load + LLM release + VLM load) costs less than 9 × the saving per draft (9 = the demo night's drafts).
 
 ## Results
 
@@ -49,7 +49,7 @@ In one process, with the detector HEF configured on the shared VDevice as the ap
 | Release the LLM | 0.46 (0.45–0.47) |
 | Load the VLM again (3.26 GB HEF) | **failed every time: 4 of 4 runs, 3 of 3 probes, and the first run** |
 
-Each time the VLM was loaded again, HailoRT lost the device while it sent the HEF (`Failed to write chunk file 11/42 … HAILO_COMMUNICATION_CLOSED`, then `LIBUSB_ERROR_IO` and `HAILO_SHUTDOWN_EVENT_SIGNALED`, about 8 s into the load), the detector could no longer be shut down, and the UGen300 came back under a new USB address (`usb/001:024` before the first failure, then `025`, `026`, …). The process had to end; a new process could open the device again. In `probe_defaults.py`, with no detector configured and nothing generated, the LLM had loaded and been released and the VLM had then loaded (10.1 s, 0.44 s, 10.5 s), but there the VLM had not been loaded before the LLM. A second probe (`probe_swap_back.py`) then changed one thing at a time, each in its own process: without the detector (`swapback_no_detector.json`), without any draft (`swapback_no_draft.json`) and with a 10 s pause before the VLM load (`swapback_settle10.json`) the VLM failed to load again in the same way, 8.4–8.6 s into the load; with no LLM in between (`swapback_no_llm.json`: VLM released and loaded again) it loaded in 13.6 s and answered the visual check. So on this setup a VDevice that has held the VLM and then the LLM cannot load the VLM again; whether that is the 0.9 A supply, the firmware or HailoRT 5.3.2 is open.
+Each time the VLM was loaded again, HailoRT lost the device while it sent the HEF (`Failed to write chunk file 11/42 … HAILO_COMMUNICATION_CLOSED`, then `LIBUSB_ERROR_IO` and `HAILO_SHUTDOWN_EVENT_SIGNALED`, about 8 s into the load), the detector could no longer be shut down, and the UGen300 came back under a new USB address (`usb/001:024` before the first failure, then `025`, `026`, …). The process had to end; a new process could open the device again. In `probe_defaults.py`, with no detector configured and nothing generated, the LLM had loaded and been released and the VLM had then loaded (10.1 s, 0.44 s, 10.5 s), but there the VLM had not been loaded before the LLM. [`probe_swap_back.py`](probe_swap_back.py) then changed one thing at a time, each in its own process: without the detector (`swapback_no_detector.json`), without any draft (`swapback_no_draft.json`) and with a 10 s pause before the VLM load (`swapback_settle10.json`) the VLM failed to load again in the same way, 8.4–8.6 s into the load; with no LLM in between (`swapback_no_llm.json`: VLM released and loaded again) it loaded in 13.6 s and answered the visual check. So on this setup a VDevice that has held the VLM and then the LLM cannot load the VLM again; whether that is the 0.9 A supply, the firmware or HailoRT 5.3.2 is open.
 
 So no round trip completed, and rule (4) cannot be met; at the measured times it could not have been either, since the LLM drafts were slower.
 
@@ -64,23 +64,62 @@ So no round trip completed, and rule (4) cannot be met; at the measured times it
 
 **Not adopted.** The app is unchanged: the device drafts with the resident Qwen2-VL-2B in text-only mode, and no model is swapped during a job. `hailo_backend.HailoLLM` and the `draft_model` switch in `device_pipeline.generate` stay, so these records can be reproduced; `HailoRuntime` never loads the LLM.
 
+### The demo night again, with the configuration kept
+
+`../run_phases.py night` on the demo site built again by `scripts/make_demo_site.py` (its nine recordings and `site.json` byte-identical to the 2026-11-05 night's), with the app unchanged: the VLM checks and drafts, and no model is swapped. Started 2026-11-06 05:10 (UTC+8).
+
+| | 2026-11-05 ([`../night`](../night/)) | 2026-11-06 ([`night/`](night/)) |
+|---|---|---|
+| Recordings scanned (one outside the window), candidates, confirmed by the visual check | 8 of 9, 9, 9 | 8 of 9, 9, 9 |
+| Detection phase | 16.4 s | 13.0 s |
+| Visual-check phase (per candidate, median) | 128.4 s (13.5 s) | 130.9 s (13.8 s) |
+| Draft phase (per draft, median; longest) | 368.2 s (36.4 s; 80.4 s) | 377.0 s (37.2 s; 82.4 s) |
+| Start to finish | 516.3 s | 524.1 s |
+| Model switches (detector → VLM) | 1 | 1 |
+| Device drafts passing the source checks | 8 of 9 | 8 of 9 |
+| Models loaded before the scan (VLM) | 22.8 s (13.1 s) | 17.7 s (10.3 s) |
+
+Every phase finished before the next began. All nine visual-check replies and all nine draft replies were the same, byte for byte, as in the 2026-11-05 night; the rejected draft is again the one that ran to the 320-token limit without a JSON object. The phase times differ by under 2.5% except detection (13.0 s against 16.4 s).
+
 ## Files
 
 | File | Contents |
 |---|---|
 | `PREREG.json` | The rule, written before the first LLM draft |
-| `defaults.json` | The two HEFs' default generation settings, context capacity (2,048) and the LLM's chat template; read before the rule was written |
+| `defaults.json`, `probe_defaults.py` | The two HEFs' default generation settings, context capacity (2,048) and the LLM's chat template; read before the rule was written |
 | `llm_drafts.json` | draft-v2-device on all 20 candidates (`device_pipeline.generate` audits), the swap times and the failed swap back |
 | `llm_drafts_run1_replies.json` | The first run's replies, kept to show the second run reproduced them |
 | `llm_switch.json` | The run meant to time three swaps (`--switch-only`): it ended at its first swap back |
 | `llm_drafts_device1_selection.json`, `llm_drafts_device2_selection.json` | The stricter hints on the selection half |
-| `swapback_*.json` | Which part of the swap back makes the device drop |
-| `comparison.json` | Every number above, from the records here and `../look-agreement` |
+| `swapback_*.json`, `probe_swap_back.py` | Which part of the swap back makes the device drop |
+| `night/` | The demo night again (`../run_phases.py night`) |
+| `comparison.json`, `analyze.py` | Every number above, from the records here and `../look-agreement` |
+| `draft_llm_device.py` | The device driver |
 | `MANIFEST.json` | SHA-256 of every file here |
 
 ## How they were made
 
-On the device host's Windows interpreter (HailoRT 5.3.2, Python 3.10), with TraceBrief imported from this repository, a local manifest holding the detector and VLM hashes and the LLM HEF downloaded from Hailo's resource server; one process held the device at a time. The driver loaded the app's `HailoRuntime`, swapped the VLM for `HailoLLM` on the same VDevice and drafted every candidate of `../look-agreement/draft_events.json` through `device_pipeline.generate` (`--switch-only --cycles 3` for the swap timing run; `--format draft-v2-device1` / `draft-v2-device2 --split selection` for the hint trials); the swap-back probes ran one variant per process (`--no-draft`, `--no-detector`, `--settle 10`, and no LLM). The driver and probe scripts are here, `draft_llm_device.py`, `probe_defaults.py` and `probe_swap_back.py` (for example `python probe_swap_back.py --manifest <local manifest> --llm <Qwen2.5-1.5B-Instruct.hef> --crop <crop.jpg> --out swapback-settle10.json --settle 10`); they take every host path as an argument and `--src` for TraceBrief's `src/` (default: this checkout's), which replaced a fixed host path and is their only change since the runs. Host paths in the records are shortened to `tracebrief`.
+From WSL, with the Windows interpreter (`ugen310` plus `tracebrief\venv`) in the working folder `tracebrief\draft-llm` (HailoRT logs and per-candidate request and output files stay there); one process held the device at a time:
+
+```bash
+cd <device-run>/draft-llm
+EV='<repo>\data\evaluation\stage2\device\draft-llm'
+PY=../venv/Scripts/python.exe; LLM='Downloads\UGen300\hef\Qwen2.5-1.5B-Instruct.hef'
+CROP='tracebrief\crops\05c6ae8f598c.jpg'
+$PY "$EV\probe_defaults.py" --llm "$LLM" --vlm 'C:\...\Qwen2-VL-2B-Instruct.hef' --out defaults.json
+$PY "$EV\draft_llm_device.py" --manifest ../hailo-manifest.local.json --llm "$LLM" --crop "$CROP" --out switch --switch-only --cycles 3
+$PY "$EV\draft_llm_device.py" --manifest ../hailo-manifest.local.json --llm "$LLM" --crop "$CROP" --out drafts-llm-v2-device --cycles 1
+$PY "$EV\draft_llm_device.py" … --out drafts-llm-device1-selection --format draft-v2-device1 --split selection --cycles 1
+$PY "$EV\draft_llm_device.py" … --out drafts-llm-device2-selection --format draft-v2-device2 --split selection --cycles 1
+$PY "$EV\probe_swap_back.py" --manifest ../hailo-manifest.local.json --llm "$LLM" --crop "$CROP" --out swapback-no-draft.json --no-draft
+$PY "$EV\probe_swap_back.py" … --out swapback-no-detector.json --no-detector
+$PY "$EV\probe_swap_back.py" … --out swapback-settle10.json --settle 10
+python3 <repo>/scripts/make_demo_site.py --out demo-site --drafts overnight --threads 2      # WSL
+export TRACEBRIEF_FFMPEG='C:\...\ffmpeg.exe' TRACEBRIEF_FFPROBE='C:\...\ffprobe.exe' WSLENV=TRACEBRIEF_FFMPEG:TRACEBRIEF_FFPROBE
+$PY '\\wsl.localhost\...\device\run_phases.py' night --manifest ../hailo-manifest.local.json --runtime runtime-night --out night --site demo-site\site.json
+```
+
+then, in the repository, `PYTHONPATH=src python data/evaluation/stage2/device/draft-llm/analyze.py`. The drivers imported TraceBrief from the WSL checkout through a fixed network path; that path is now their `--src` option (default: this checkout's `src/`), their only change since these runs, so their SHA-256 differs from the one in `MANIFEST.json`. Every other host path (manifest, HEFs, crops, output) is an argument.
 
 ## Limits
 

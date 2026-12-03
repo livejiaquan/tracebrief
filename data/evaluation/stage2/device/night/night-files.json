@@ -1,0 +1,743 @@
+[
+  {
+    "id": 2,
+    "path": "CAM01_20261104_194000.mp4",
+    "size": 32875277,
+    "mtime": 1793792420.0,
+    "seen_at": 1793883386.6081936,
+    "stable_since": 1793883386.6081936,
+    "state": "done",
+    "camera": "CAM01",
+    "camera_name": "Dock 1 east",
+    "camera_zone": "Loading dock",
+    "start": "2026-11-04T19:40:00+08:00",
+    "start_source": "filename",
+    "rule": "camera_date_time",
+    "night": "2026-11-04",
+    "duration": 20.0,
+    "job_id": "790da1b457ec4581",
+    "backend": "hailo",
+    "attempts": 0,
+    "unreadable": 0,
+    "error": null,
+    "note": null,
+    "queued_at": 1793883388.6482174,
+    "started_at": 1793883389.3667324,
+    "finished_at": 1793883613.5506642,
+    "processing_s": 112.46,
+    "candidates": 2,
+    "stats": {
+      "detection_s": 3.248,
+      "decode_wait_s": 0.562,
+      "decode_cpu_s": null,
+      "inference_s": 0.157,
+      "detector_s": 0.188,
+      "evidence_s": 0.672,
+      "hash_s": 0.094,
+      "model_load_s": 0.0,
+      "sampled_frames": 20,
+      "visual_check_s": 30.345,
+      "draft_s": 78.837,
+      "candidates": [
+        {
+          "id": "event-001",
+          "visual_check_s": 13.633,
+          "draft_s": 36.375
+        },
+        {
+          "id": "event-002",
+          "visual_check_s": 16.712,
+          "draft_s": 42.462
+        }
+      ],
+      "total_s": 112.46,
+      "phases": {
+        "detection": {
+          "seconds": 3.248,
+          "started_at": "2026-11-05T12:56:29.517806+00:00",
+          "sampled_frames": 20,
+          "candidates": 2,
+          "finished_at": "2026-11-05T12:56:32.778912+00:00",
+          "model_switches": 0
+        },
+        "visual_check": {
+          "seconds": 30.352,
+          "started_at": "2026-11-05T12:56:46.146278+00:00",
+          "candidates": 2,
+          "finished_at": "2026-11-05T12:57:16.499861+00:00",
+          "model_switches": 1
+        },
+        "draft": {
+          "seconds": 78.845,
+          "started_at": "2026-11-05T12:58:54.680565+00:00",
+          "candidates": 2,
+          "finished_at": "2026-11-05T13:00:13.529909+00:00",
+          "model_switches": 0
+        }
+      },
+      "backend": "hailo",
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": "d3d11va",
+        "hwaccel_reason": "d3d11va decoded a test second of this file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "verdicts": {
+        "confirmed": 2,
+        "check-suggested": 0,
+        "unavailable": 0
+      }
+    },
+    "phase": null
+  },
+  {
+    "id": 4,
+    "path": "CAM02_20261104_221000.mp4",
+    "size": 16166761,
+    "mtime": 1793801410.0,
+    "seen_at": 1793883386.6081936,
+    "stable_since": 1793883386.6081936,
+    "state": "done",
+    "camera": "CAM02",
+    "camera_name": "Aisle 3 crossing",
+    "camera_zone": "Racking",
+    "start": "2026-11-04T22:10:00+08:00",
+    "start_source": "filename",
+    "rule": "camera_date_time",
+    "night": "2026-11-04",
+    "duration": 10.0,
+    "job_id": "9fd30aaf59184c16",
+    "backend": "hailo",
+    "attempts": 0,
+    "unreadable": 0,
+    "error": null,
+    "note": null,
+    "queued_at": 1793883388.6482174,
+    "started_at": 1793883392.820125,
+    "finished_at": 1793883653.0273004,
+    "processing_s": 57.008,
+    "candidates": 1,
+    "stats": {
+      "detection_s": 0.997,
+      "decode_wait_s": 0.376,
+      "decode_cpu_s": null,
+      "inference_s": 0.078,
+      "detector_s": 0.078,
+      "evidence_s": 0.204,
+      "hash_s": 0.046,
+      "model_load_s": 0.0,
+      "sampled_frames": 10,
+      "visual_check_s": 16.715,
+      "draft_s": 39.289,
+      "candidates": [
+        {
+          "id": "event-001",
+          "visual_check_s": 16.715,
+          "draft_s": 39.289
+        }
+      ],
+      "total_s": 57.008,
+      "phases": {
+        "detection": {
+          "seconds": 0.997,
+          "started_at": "2026-11-05T12:56:33.003118+00:00",
+          "sampled_frames": 10,
+          "candidates": 1,
+          "finished_at": "2026-11-05T12:56:34.011154+00:00",
+          "model_switches": 0
+        },
+        "visual_check": {
+          "seconds": 16.718,
+          "started_at": "2026-11-05T12:57:16.691886+00:00",
+          "candidates": 1,
+          "finished_at": "2026-11-05T12:57:33.415613+00:00",
+          "model_switches": 0
+        },
+        "draft": {
+          "seconds": 39.293,
+          "started_at": "2026-11-05T13:00:13.715439+00:00",
+          "candidates": 1,
+          "finished_at": "2026-11-05T13:00:53.011079+00:00",
+          "model_switches": 0
+        }
+      },
+      "backend": "hailo",
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": "d3d11va",
+        "hwaccel_reason": "d3d11va decoded a test second of this file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "verdicts": {
+        "confirmed": 1,
+        "check-suggested": 0,
+        "unavailable": 0
+      }
+    },
+    "phase": null
+  },
+  {
+    "id": 6,
+    "path": "CAM03/20261104/231500.mp4",
+    "size": 32903565,
+    "mtime": 1793805320.0,
+    "seen_at": 1793883386.6081936,
+    "stable_since": 1793883386.6081936,
+    "state": "done",
+    "camera": "CAM03",
+    "camera_name": "Racking north",
+    "camera_zone": "Racking",
+    "start": "2026-11-04T23:15:00+08:00",
+    "start_source": "filename",
+    "rule": "camera/date/time",
+    "night": "2026-11-04",
+    "duration": 20.0,
+    "job_id": "da657b2fb9fa4c1d",
+    "backend": "hailo",
+    "attempts": 0,
+    "unreadable": 0,
+    "error": null,
+    "note": null,
+    "queued_at": 1793883388.6482174,
+    "started_at": 1793883394.0496638,
+    "finished_at": 1793883686.6435761,
+    "processing_s": 48.252,
+    "candidates": 1,
+    "stats": {
+      "detection_s": 1.516,
+      "decode_wait_s": 0.53,
+      "decode_cpu_s": null,
+      "inference_s": 0.14,
+      "detector_s": 0.156,
+      "evidence_s": 0.407,
+      "hash_s": 0.078,
+      "model_load_s": 0.0,
+      "sampled_frames": 20,
+      "visual_check_s": 13.296,
+      "draft_s": 33.433,
+      "candidates": [
+        {
+          "id": "event-001",
+          "visual_check_s": 13.296,
+          "draft_s": 33.433
+        }
+      ],
+      "total_s": 48.252,
+      "phases": {
+        "detection": {
+          "seconds": 1.516,
+          "started_at": "2026-11-05T12:56:34.217578+00:00",
+          "sampled_frames": 20,
+          "candidates": 1,
+          "finished_at": "2026-11-05T12:56:35.744678+00:00",
+          "model_switches": 0
+        },
+        "visual_check": {
+          "seconds": 13.299,
+          "started_at": "2026-11-05T12:57:33.636364+00:00",
+          "candidates": 1,
+          "finished_at": "2026-11-05T12:57:46.937562+00:00",
+          "model_switches": 0
+        },
+        "draft": {
+          "seconds": 33.437,
+          "started_at": "2026-11-05T13:00:53.181876+00:00",
+          "candidates": 1,
+          "finished_at": "2026-11-05T13:01:26.617263+00:00",
+          "model_switches": 0
+        }
+      },
+      "backend": "hailo",
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": "d3d11va",
+        "hwaccel_reason": "d3d11va decoded a test second of this file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "verdicts": {
+        "confirmed": 1,
+        "check-suggested": 0,
+        "unavailable": 0
+      }
+    },
+    "phase": null
+  },
+  {
+    "id": 8,
+    "path": "CAM04/export-0001.mp4",
+    "size": 16709314,
+    "mtime": 1793809210.0,
+    "seen_at": 1793883386.6081936,
+    "stable_since": 1793883386.6081936,
+    "state": "done",
+    "camera": "CAM04",
+    "camera_name": "Yard gate",
+    "camera_zone": "Yard",
+    "start": "2026-11-05T00:20:00+08:00",
+    "start_source": "creation_time",
+    "rule": "camera folder",
+    "night": "2026-11-04",
+    "duration": 10.0,
+    "job_id": "60e0bfa285694571",
+    "backend": "hailo",
+    "attempts": 0,
+    "unreadable": 0,
+    "error": null,
+    "note": null,
+    "queued_at": 1793883388.6482174,
+    "started_at": 1793883395.7862523,
+    "finished_at": 1793883723.2504091,
+    "processing_s": 51.371,
+    "candidates": 1,
+    "stats": {
+      "detection_s": 1.454,
+      "decode_wait_s": 0.454,
+      "decode_cpu_s": null,
+      "inference_s": 0.078,
+      "detector_s": 0.094,
+      "evidence_s": 0.484,
+      "hash_s": 0.047,
+      "model_load_s": 0.0,
+      "sampled_frames": 10,
+      "visual_check_s": 13.534,
+      "draft_s": 36.375,
+      "candidates": [
+        {
+          "id": "event-001",
+          "visual_check_s": 13.534,
+          "draft_s": 36.375
+        }
+      ],
+      "total_s": 51.371,
+      "phases": {
+        "detection": {
+          "seconds": 1.454,
+          "started_at": "2026-11-05T12:56:35.950321+00:00",
+          "sampled_frames": 10,
+          "candidates": 1,
+          "finished_at": "2026-11-05T12:56:37.417801+00:00",
+          "model_switches": 0
+        },
+        "visual_check": {
+          "seconds": 13.537,
+          "started_at": "2026-11-05T12:57:47.127305+00:00",
+          "candidates": 1,
+          "finished_at": "2026-11-05T12:58:00.677725+00:00",
+          "model_switches": 0
+        },
+        "draft": {
+          "seconds": 36.38,
+          "started_at": "2026-11-05T13:01:26.830518+00:00",
+          "candidates": 1,
+          "finished_at": "2026-11-05T13:02:03.212337+00:00",
+          "model_switches": 0
+        }
+      },
+      "backend": "hailo",
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": "d3d11va",
+        "hwaccel_reason": "d3d11va decoded a test second of this file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "verdicts": {
+        "confirmed": 1,
+        "check-suggested": 0,
+        "unavailable": 0
+      }
+    },
+    "phase": null
+  },
+  {
+    "id": 3,
+    "path": "CAM01_20261105_021500.mp4",
+    "size": 16195109,
+    "mtime": 1793816110.0,
+    "seen_at": 1793883386.6081936,
+    "stable_since": 1793883386.6081936,
+    "state": "done",
+    "camera": "CAM01",
+    "camera_name": "Dock 1 east",
+    "camera_zone": "Loading dock",
+    "start": "2026-11-05T02:15:00+08:00",
+    "start_source": "filename",
+    "rule": "camera_date_time",
+    "night": "2026-11-04",
+    "duration": 10.0,
+    "job_id": "8e57ffd9ca924e94",
+    "backend": "hailo",
+    "attempts": 0,
+    "unreadable": 0,
+    "error": null,
+    "note": null,
+    "queued_at": 1793883388.6482174,
+    "started_at": 1793883397.4598918,
+    "finished_at": 1793883754.4702575,
+    "processing_s": 45.453,
+    "candidates": 1,
+    "stats": {
+      "detection_s": 1.142,
+      "decode_wait_s": 0.5,
+      "decode_cpu_s": null,
+      "inference_s": 0.063,
+      "detector_s": 0.078,
+      "evidence_s": 0.281,
+      "hash_s": 0.047,
+      "model_load_s": 0.0,
+      "sampled_frames": 10,
+      "visual_check_s": 13.306,
+      "draft_s": 30.998,
+      "candidates": [
+        {
+          "id": "event-001",
+          "visual_check_s": 13.306,
+          "draft_s": 30.998
+        }
+      ],
+      "total_s": 45.453,
+      "phases": {
+        "detection": {
+          "seconds": 1.142,
+          "started_at": "2026-11-05T12:56:37.614858+00:00",
+          "sampled_frames": 10,
+          "candidates": 1,
+          "finished_at": "2026-11-05T12:56:38.763944+00:00",
+          "model_switches": 0
+        },
+        "visual_check": {
+          "seconds": 13.309,
+          "started_at": "2026-11-05T12:58:00.870740+00:00",
+          "candidates": 1,
+          "finished_at": "2026-11-05T12:58:14.181215+00:00",
+          "model_switches": 0
+        },
+        "draft": {
+          "seconds": 31.002,
+          "started_at": "2026-11-05T13:02:03.442401+00:00",
+          "candidates": 1,
+          "finished_at": "2026-11-05T13:02:34.445829+00:00",
+          "model_switches": 0
+        }
+      },
+      "backend": "hailo",
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": "d3d11va",
+        "hwaccel_reason": "d3d11va decoded a test second of this file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "verdicts": {
+        "confirmed": 1,
+        "check-suggested": 0,
+        "unavailable": 0
+      }
+    },
+    "phase": null
+  },
+  {
+    "id": 5,
+    "path": "CAM02_20261105_043000.mp4",
+    "size": 4951848,
+    "mtime": 1793824210.0,
+    "seen_at": 1793883386.6081936,
+    "stable_since": 1793883386.6081936,
+    "state": "done",
+    "camera": "CAM02",
+    "camera_name": "Aisle 3 crossing",
+    "camera_zone": "Racking",
+    "start": "2026-11-05T04:30:00+08:00",
+    "start_source": "filename",
+    "rule": "camera_date_time",
+    "night": "2026-11-04",
+    "duration": 10.0,
+    "job_id": "59625a9f94d5430f",
+    "backend": "hailo",
+    "attempts": 0,
+    "unreadable": 0,
+    "error": null,
+    "note": null,
+    "queued_at": 1793883388.6482174,
+    "started_at": 1793883398.805334,
+    "finished_at": 1793883791.0609212,
+    "processing_s": 54.417,
+    "candidates": 1,
+    "stats": {
+      "detection_s": 4.496,
+      "decode_wait_s": 3.782,
+      "decode_cpu_s": null,
+      "inference_s": 0.078,
+      "detector_s": 0.078,
+      "evidence_s": 0.375,
+      "hash_s": 0.015,
+      "model_load_s": 0.0,
+      "sampled_frames": 10,
+      "visual_check_s": 13.545,
+      "draft_s": 36.37,
+      "candidates": [
+        {
+          "id": "event-001",
+          "visual_check_s": 13.545,
+          "draft_s": 36.37
+        }
+      ],
+      "total_s": 54.417,
+      "phases": {
+        "detection": {
+          "seconds": 4.496,
+          "started_at": "2026-11-05T12:56:38.952657+00:00",
+          "sampled_frames": 10,
+          "candidates": 1,
+          "finished_at": "2026-11-05T12:56:43.460140+00:00",
+          "model_switches": 0
+        },
+        "visual_check": {
+          "seconds": 13.548,
+          "started_at": "2026-11-05T12:58:14.417087+00:00",
+          "candidates": 1,
+          "finished_at": "2026-11-05T12:58:27.969607+00:00",
+          "model_switches": 0
+        },
+        "draft": {
+          "seconds": 36.373,
+          "started_at": "2026-11-05T13:02:34.663625+00:00",
+          "candidates": 1,
+          "finished_at": "2026-11-05T13:03:11.039707+00:00",
+          "model_switches": 0
+        }
+      },
+      "backend": "hailo",
+      "sampling": {
+        "mode": "all",
+        "reason": "keyframes up to 2 s apart, more than the 1 s sampling interval",
+        "hwaccel": "d3d11va",
+        "hwaccel_reason": "d3d11va decoded a test second of this file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 2.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "verdicts": {
+        "confirmed": 1,
+        "check-suggested": 0,
+        "unavailable": 0
+      }
+    },
+    "phase": null
+  },
+  {
+    "id": 7,
+    "path": "CAM03/20261105/051000.mp4",
+    "size": 4638576,
+    "mtime": 1793826610.0,
+    "seen_at": 1793883386.6081936,
+    "stable_since": 1793883386.6081936,
+    "state": "done",
+    "camera": "CAM03",
+    "camera_name": "Racking north",
+    "camera_zone": "Racking",
+    "start": "2026-11-05T05:10:00+08:00",
+    "start_source": "filename",
+    "rule": "camera/date/time",
+    "night": "2026-11-04",
+    "duration": 9.9,
+    "job_id": "1ba60e13802c486f",
+    "backend": "hailo",
+    "attempts": 0,
+    "unreadable": 0,
+    "error": null,
+    "note": null,
+    "queued_at": 1793883388.6482174,
+    "started_at": 1793883403.4988964,
+    "finished_at": 1793883871.664942,
+    "processing_s": 94.129,
+    "candidates": 1,
+    "stats": {
+      "detection_s": 0.907,
+      "decode_wait_s": 0.391,
+      "decode_cpu_s": null,
+      "inference_s": 0.063,
+      "detector_s": 0.079,
+      "evidence_s": 0.188,
+      "hash_s": 0.015,
+      "model_load_s": 0.0,
+      "sampled_frames": 10,
+      "visual_check_s": 12.816,
+      "draft_s": 80.399,
+      "candidates": [
+        {
+          "id": "event-001",
+          "visual_check_s": 12.816,
+          "draft_s": 80.399
+        }
+      ],
+      "total_s": 94.129,
+      "phases": {
+        "detection": {
+          "seconds": 0.907,
+          "started_at": "2026-11-05T12:56:43.639329+00:00",
+          "sampled_frames": 10,
+          "candidates": 1,
+          "finished_at": "2026-11-05T12:56:44.558052+00:00",
+          "model_switches": 0
+        },
+        "visual_check": {
+          "seconds": 12.819,
+          "started_at": "2026-11-05T12:58:28.158356+00:00",
+          "candidates": 1,
+          "finished_at": "2026-11-05T12:58:40.976342+00:00",
+          "model_switches": 0
+        },
+        "draft": {
+          "seconds": 80.403,
+          "started_at": "2026-11-05T13:03:11.234950+00:00",
+          "candidates": 1,
+          "finished_at": "2026-11-05T13:04:31.636250+00:00",
+          "model_switches": 0
+        }
+      },
+      "backend": "hailo",
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": "d3d11va",
+        "hwaccel_reason": "d3d11va decoded a test second of this file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "verdicts": {
+        "confirmed": 1,
+        "check-suggested": 0,
+        "unavailable": 0
+      }
+    },
+    "phase": null
+  },
+  {
+    "id": 9,
+    "path": "CAM04/export-0002.mp4",
+    "size": 16195109,
+    "mtime": 1793831410.0,
+    "seen_at": 1793883386.6081936,
+    "stable_since": 1793883386.6081936,
+    "state": "done",
+    "camera": "CAM04",
+    "camera_name": "Yard gate",
+    "camera_zone": "Yard",
+    "start": "2026-11-05T06:30:00+08:00",
+    "start_source": "modified_time",
+    "rule": "camera folder",
+    "night": "2026-11-04",
+    "duration": 10.0,
+    "job_id": "413bba3e2956465b",
+    "backend": "hailo",
+    "attempts": 0,
+    "unreadable": 0,
+    "error": null,
+    "note": null,
+    "queued_at": 1793883388.6482174,
+    "started_at": 1793883404.5970216,
+    "finished_at": 1793883902.883931,
+    "processing_s": 45.461,
+    "candidates": 1,
+    "stats": {
+      "detection_s": 1.146,
+      "decode_wait_s": 0.422,
+      "decode_cpu_s": null,
+      "inference_s": 0.078,
+      "detector_s": 0.078,
+      "evidence_s": 0.36,
+      "hash_s": 0.047,
+      "model_load_s": 0.0,
+      "sampled_frames": 10,
+      "visual_check_s": 13.302,
+      "draft_s": 31.006,
+      "candidates": [
+        {
+          "id": "event-001",
+          "visual_check_s": 13.302,
+          "draft_s": 31.006
+        }
+      ],
+      "total_s": 45.461,
+      "phases": {
+        "detection": {
+          "seconds": 1.146,
+          "started_at": "2026-11-05T12:56:44.761058+00:00",
+          "sampled_frames": 10,
+          "candidates": 1,
+          "finished_at": "2026-11-05T12:56:45.920397+00:00",
+          "model_switches": 0
+        },
+        "visual_check": {
+          "seconds": 13.306,
+          "started_at": "2026-11-05T12:58:41.193916+00:00",
+          "candidates": 1,
+          "finished_at": "2026-11-05T12:58:54.502365+00:00",
+          "model_switches": 0
+        },
+        "draft": {
+          "seconds": 31.009,
+          "started_at": "2026-11-05T13:04:31.847900+00:00",
+          "candidates": 1,
+          "finished_at": "2026-11-05T13:05:02.859416+00:00",
+          "model_switches": 0
+        }
+      },
+      "backend": "hailo",
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": "d3d11va",
+        "hwaccel_reason": "d3d11va decoded a test second of this file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "verdicts": {
+        "confirmed": 1,
+        "check-suggested": 0,
+        "unavailable": 0
+      }
+    },
+    "phase": null
+  }
+]

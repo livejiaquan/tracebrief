@@ -1,0 +1,367 @@
+{
+ "rule": "Fix the 30 dev crops for the look-v2-fast prompt iteration (run once, before any look-v2-fast answer existed).",
+ "source": "Visual-check benchmark, development split",
+ "count": 30,
+ "items": [
+  {
+   "id": "de0383",
+   "crop": "crops/de0383.jpg",
+   "crop_sha256": "203ae8fcc4d9aa0e8855eb008e7ec34a969915a91a197d4d7260090ab8292dc1",
+   "source": "smartspaces",
+   "scene": "Warehouse_004",
+   "type": "true_pair",
+   "label": {
+    "forklift": "yes",
+    "person": "yes"
+   }
+  },
+  {
+   "id": "de0426",
+   "crop": "crops/de0426.jpg",
+   "crop_sha256": "73a6f934741514445f58b0a2eda886758a6ef2c6e364f179e0345894b26074f8",
+   "source": "smartspaces",
+   "scene": "Warehouse_006",
+   "type": "true_pair",
+   "label": {
+    "forklift": "yes",
+    "person": "yes"
+   }
+  },
+  {
+   "id": "de0409",
+   "crop": "crops/de0409.jpg",
+   "crop_sha256": "d5e73dc1cca66da55c3452350c546d0b7a920baab29680fcc9d74270701e0ada",
+   "source": "smartspaces",
+   "scene": "Warehouse_006",
+   "type": "true_pair",
+   "label": {
+    "forklift": "yes",
+    "person": "yes"
+   }
+  },
+  {
+   "id": "de0439",
+   "crop": "crops/de0439.jpg",
+   "crop_sha256": "1f80d191af2d3b4ef6b4559e7d41423e114e6962fa34fb259230fbb005805c5d",
+   "source": "smartspaces",
+   "scene": "Warehouse_006",
+   "type": "true_pair",
+   "label": {
+    "forklift": "yes",
+    "person": "yes"
+   }
+  },
+  {
+   "id": "de0373",
+   "crop": "crops/de0373.jpg",
+   "crop_sha256": "22f4401f6260e44a5473df176df162d823b15be026eed4a4c5b7592c69962a8c",
+   "source": "smartspaces",
+   "scene": "Warehouse_004",
+   "type": "true_pair",
+   "label": {
+    "forklift": "yes",
+    "person": "yes"
+   }
+  },
+  {
+   "id": "de0350",
+   "crop": "crops/de0350.jpg",
+   "crop_sha256": "93bf0d922fe89bada43e7e1395a7edfce46e9add831fdc9b0e15c0e57484ad7c",
+   "source": "smartspaces",
+   "scene": "Warehouse_004",
+   "type": "true_pair",
+   "label": {
+    "forklift": "yes",
+    "person": "yes"
+   }
+  },
+  {
+   "id": "de0428",
+   "crop": "crops/de0428.jpg",
+   "crop_sha256": "0c556dccab933a36832b2890bfc4a0c0d67c3a8039330e5ab1b8e616be8f573f",
+   "source": "smartspaces",
+   "scene": "Warehouse_006",
+   "type": "true_pair",
+   "label": {
+    "forklift": "yes",
+    "person": "yes"
+   }
+  },
+  {
+   "id": "de0375",
+   "crop": "crops/de0375.jpg",
+   "crop_sha256": "be899198441ea1adadb75d80872285414a86bf943347c252907df10546ac9e4f",
+   "source": "smartspaces",
+   "scene": "Warehouse_004",
+   "type": "true_pair",
+   "label": {
+    "forklift": "yes",
+    "person": "yes"
+   }
+  },
+  {
+   "id": "de0340",
+   "crop": "crops/de0340.jpg",
+   "crop_sha256": "86f026a011300cdb7c4a594db6ae38f87941e8d2f859ba99815eb1e7a6cdb44c",
+   "source": "sdg",
+   "scene": "0ef77f474925ee75eab1_run_27_seed_1731001393",
+   "type": "true_pair",
+   "label": {
+    "forklift": "yes",
+    "person": "yes"
+   }
+  },
+  {
+   "id": "de0335",
+   "crop": "crops/de0335.jpg",
+   "crop_sha256": "465b916060d1571e981136c17d0b7244409393632f7dd80f4dbd88e3f1002e42",
+   "source": "sdg",
+   "scene": "0d3bcadc238d9f6ce222_run_42_seed_1439785142",
+   "type": "true_pair",
+   "label": {
+    "forklift": "yes",
+    "person": "yes"
+   }
+  },
+  {
+   "id": "de0342",
+   "crop": "crops/de0342.jpg",
+   "crop_sha256": "8d5b9dcd6381e5a90e6563c453d2f1c1a87d33d1082c2eb2c076a0b1a4da099f",
+   "source": "sdg",
+   "scene": "0fc4477f0a60eb75f9b6_run_4_seed_506670939",
+   "type": "true_pair",
+   "label": {
+    "forklift": "yes",
+    "person": "yes"
+   }
+  },
+  {
+   "id": "de0328",
+   "crop": "crops/de0328.jpg",
+   "crop_sha256": "437eee3e564b485f7cc55640aa00a3e5e9ad26c9f523147402bdb2bdd3276f3a",
+   "source": "sdg",
+   "scene": "0b3cfb70346b22cfaf53_run_3_seed_938904625",
+   "type": "true_pair",
+   "label": {
+    "forklift": "yes",
+    "person": "yes"
+   }
+  },
+  {
+   "id": "de0345",
+   "crop": "crops/de0345.jpg",
+   "crop_sha256": "afc1bc2e9e217d7c24383cb05ed81cb5e519af9cc491eaa161cf29bfb5e2d630",
+   "source": "sdg",
+   "scene": "0fc4477f0a60eb75f9b6_run_4_seed_506670939",
+   "type": "true_pair",
+   "label": {
+    "forklift": "yes",
+    "person": "yes"
+   }
+  },
+  {
+   "id": "de0337",
+   "crop": "crops/de0337.jpg",
+   "crop_sha256": "aba1a8de6da96f9ae18b203e07cd7614b45a243a3912ced2bb2c26f0601e6950",
+   "source": "sdg",
+   "scene": "0d3bcadc238d9f6ce222_run_42_seed_1439785142",
+   "type": "true_pair",
+   "label": {
+    "forklift": "yes",
+    "person": "yes"
+   }
+  },
+  {
+   "id": "de0343",
+   "crop": "crops/de0343.jpg",
+   "crop_sha256": "63800582b14a8b0006643864051c6d63ba37d775160ad39caaeeddd3984b6a40",
+   "source": "sdg",
+   "scene": "0fc4477f0a60eb75f9b6_run_4_seed_506670939",
+   "type": "true_pair",
+   "label": {
+    "forklift": "yes",
+    "person": "yes"
+   }
+  },
+  {
+   "id": "de0470",
+   "crop": "crops/de0470.jpg",
+   "crop_sha256": "8e29319cdb06df7d84ad3ad3f482953a3184ff26c8f332add8bf48556210ce3c",
+   "source": "smartspaces",
+   "scene": "Warehouse_014",
+   "type": "forklift_is_background",
+   "label": {
+    "forklift": "no",
+    "person": "yes"
+   }
+  },
+  {
+   "id": "de0472",
+   "crop": "crops/de0472.jpg",
+   "crop_sha256": "5020ad779aa5c5fae263c0be90f23dc46063986c33eacb217289fff142c8ad63",
+   "source": "smartspaces",
+   "scene": "Warehouse_014",
+   "type": "forklift_is_humanoid",
+   "label": {
+    "forklift": "no",
+    "person": "yes"
+   }
+  },
+  {
+   "id": "de0475",
+   "crop": "crops/de0475.jpg",
+   "crop_sha256": "f852fad8ec760a992ce95015a25aca310088e8b23473b32485875b801a64aeb9",
+   "source": "smartspaces",
+   "scene": "Warehouse_014",
+   "type": "forklift_is_person",
+   "label": {
+    "forklift": "no",
+    "person": "yes"
+   }
+  },
+  {
+   "id": "de0450",
+   "crop": "crops/de0450.jpg",
+   "crop_sha256": "9d76a5a5882917a07162fc76ef01376b6d218f4d0197f7834ccb8b63dbda6685",
+   "source": "smartspaces",
+   "scene": "Warehouse_012",
+   "type": "forklift_is_transporter",
+   "label": {
+    "forklift": "no",
+    "person": "no"
+   }
+  },
+  {
+   "id": "de0417",
+   "crop": "crops/de0417.jpg",
+   "crop_sha256": "b2324670971b9a3e160bb3bff687afba6271d903dfa6c7ac834b70a595cc4a29",
+   "source": "smartspaces",
+   "scene": "Warehouse_006",
+   "type": "person_is_forklift",
+   "label": {
+    "forklift": "yes",
+    "person": "yes"
+   }
+  },
+  {
+   "id": "de0364",
+   "crop": "crops/de0364.jpg",
+   "crop_sha256": "9778671ef9148fd93377ba4b60eaefa39ec28bde0f8afc252e28ad50b0562d1b",
+   "source": "smartspaces",
+   "scene": "Warehouse_004",
+   "type": "person_is_no_person",
+   "label": {
+    "forklift": "yes",
+    "person": "no"
+   }
+  },
+  {
+   "id": "de0473",
+   "crop": "crops/de0473.jpg",
+   "crop_sha256": "b51fa226b85fba8d1ced737be750c9c9a5fdd39fd2e248fd502df37c5b4a7b03",
+   "source": "smartspaces",
+   "scene": "Warehouse_014",
+   "type": "forklift_is_background",
+   "label": {
+    "forklift": "no",
+    "person": "yes"
+   }
+  },
+  {
+   "id": "de0452",
+   "crop": "crops/de0452.jpg",
+   "crop_sha256": "2b706fc460ac5ff815da1c50cc9404dcd289f14d5a6be662453558e71b19acdd",
+   "source": "smartspaces",
+   "scene": "Warehouse_012",
+   "type": "forklift_is_humanoid",
+   "label": {
+    "forklift": "no",
+    "person": "no"
+   }
+  },
+  {
+   "id": "de0483",
+   "crop": "crops/de0483.jpg",
+   "crop_sha256": "12d64b660ed199bafe16e8ec4a8387560e866492ce73235969cad4316fcfe536",
+   "source": "smartspaces",
+   "scene": "Warehouse_014",
+   "type": "forklift_is_person",
+   "label": {
+    "forklift": "no",
+    "person": "yes"
+   }
+  },
+  {
+   "id": "de0447",
+   "crop": "crops/de0447.jpg",
+   "crop_sha256": "fa0ffd165a723f5c59c3faf819c905d4298f6389bb76e906f6acbc1d7d32d9e7",
+   "source": "smartspaces",
+   "scene": "Warehouse_012",
+   "type": "forklift_is_transporter",
+   "label": {
+    "forklift": "no",
+    "person": "yes"
+   }
+  },
+  {
+   "id": "de0389",
+   "crop": "crops/de0389.jpg",
+   "crop_sha256": "e28126e5bd4d8fe9852bf67bc3f448be08be9841017672acaeac5ee66c0366ef",
+   "source": "smartspaces",
+   "scene": "Warehouse_004",
+   "type": "person_is_forklift",
+   "label": {
+    "forklift": "yes",
+    "person": "yes"
+   }
+  },
+  {
+   "id": "de0427",
+   "crop": "crops/de0427.jpg",
+   "crop_sha256": "f9c0aa1ce28a74a87748b6861864b4ae83acd8a6d0de5dbe8e5999b4eed71524",
+   "source": "smartspaces",
+   "scene": "Warehouse_006",
+   "type": "person_is_no_person",
+   "label": {
+    "forklift": "yes",
+    "person": "yes"
+   }
+  },
+  {
+   "id": "de0462",
+   "crop": "crops/de0462.jpg",
+   "crop_sha256": "90d13bf9f47a25d84b8676f097801662f77b109856f063caa7cd6d573e728b7e",
+   "source": "smartspaces",
+   "scene": "Warehouse_013",
+   "type": "forklift_is_background",
+   "label": {
+    "forklift": "no",
+    "person": "yes"
+   }
+  },
+  {
+   "id": "de0484",
+   "crop": "crops/de0484.jpg",
+   "crop_sha256": "1937e15afae8f37c57a8ea2c0fc4a831280cf1da8af18178b1aed4ac2d9f8d0f",
+   "source": "smartspaces",
+   "scene": "Warehouse_014",
+   "type": "forklift_is_humanoid",
+   "label": {
+    "forklift": "no",
+    "person": "yes"
+   }
+  },
+  {
+   "id": "de0474",
+   "crop": "crops/de0474.jpg",
+   "crop_sha256": "e64c3f287d120ae6c4acb510446a7d939c4876d7e3e2d1d3872cfea6f05b8c6f",
+   "source": "smartspaces",
+   "scene": "Warehouse_014",
+   "type": "forklift_is_person",
+   "label": {
+    "forklift": "no",
+    "person": "yes"
+   }
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "hailort_version": "5.3.2",
+ "identity": {
+  "hailort_version": "5.3.2",
+  "devices": [
+   {
+    "id": "usb/001:005",
+    "architecture": "HAILO10H",
+    "firmware": "5.3.2 (release,app)",
+    "serial_number": null,
+    "part_number": null,
+    "product_name": null
+   }
+  ]
+ },
+ "hef": "tracebrief\\hef\\yolox_s_warehouse_v4_o2s.hef",
+ "hef_sha256": "87597f869386091b5bcdeddf0b2cb43e32ae3914be07969b3b8e96c72128053e",
+ "confidence": 0.05,
+ "nms_iou": 0.45,
+ "power_note": "Zenbook Thunderbolt 4 USB-C (3 A), AC",
+ "sets": {
+  "accept": {
+   "frames": 64,
+   "npz_load_s": 0.02,
+   "batch1_s": 0.66,
+   "batch1_fps_incl_host": 97.19,
+   "raw_parser_mismatching_frames": 0,
+   "boxes": 194,
+   "batch8_s": 0.21,
+   "batch8_frames_per_submission": 8,
+   "batch8_fps_incl_host": 304.76,
+   "batch8_equals_batch1": true,
+   "batch8_differing_frames": 0
+  },
+  "stage1": {
+   "frames": 100,
+   "npz_load_s": 0.08,
+   "batch1_s": 1.11,
+   "batch1_fps_incl_host": 90.17,
+   "raw_parser_mismatching_frames": 0,
+   "boxes": 198,
+   "batch8_s": 0.33,
+   "batch8_frames_per_submission": 8,
+   "batch8_fps_incl_host": 303.03,
+   "batch8_equals_batch1": true,
+   "batch8_differing_frames": 0
+  },
+  "kb_test": {
+   "frames": 42,
+   "npz_load_s": 0.04,
+   "batch1_s": 0.48,
+   "batch1_fps_incl_host": 87.53,
+   "raw_parser_mismatching_frames": 0,
+   "boxes": 108,
+   "batch8_s": 0.15,
+   "batch8_frames_per_submission": 8,
+   "batch8_fps_incl_host": 280.0,
+   "batch8_equals_batch1": true,
+   "batch8_differing_frames": 0
+  },
+  "loco_test": {
+   "frames": 873,
+   "npz_load_s": 0.71,
+   "batch1_s": 9.19,
+   "batch1_fps_incl_host": 94.96,
+   "raw_parser_mismatching_frames": 0,
+   "boxes": 545,
+   "batch8_s": 2.71,
+   "batch8_frames_per_submission": 8,
+   "batch8_fps_incl_host": 322.14,
+   "batch8_equals_batch1": true,
+   "batch8_differing_frames": 0
+  }
+ }
+}

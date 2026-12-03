@@ -1,0 +1,10 @@
+{
+ "source_har": "<study>/hef-build/build/o2s/yolox_s_warehouse_v4_optimized.har",
+ "extra_script": [
+  "performance_param(compiler_optimization_level=max)"
+ ],
+ "hef": "<study>/hef-variants/build/o2s-max/yolox_s_warehouse_v4.hef",
+ "sha256": "7d2b22325a0aee2f12c5bd03958bf208177fd0f38fa67375fc068c840a4832e3",
+ "hef_bytes": 14196736,
+ "compile_seconds": 6067.8
+}

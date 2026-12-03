@@ -1,0 +1,33 @@
+{
+ "written_utc": "2026-11-09T11:51:20Z",
+ "status": "Written before any look-v2-fast answer was generated on any crop (dev or test).",
+ "conditions": "UGen300 over USB at 0.9 A (reduced-performance mode), Qwen2-VL-2B-Instruct.hef (SHA-256 7b2a8ee15269172a6b5e63690ac88d3e59ff9eeaacb3d99d6e1049bc59fbc407), HailoRT 5.3.2, greedy decoding, seed 19, Hailo's system message, context cleared before and after every crop, VLM resident, detector not loaded.",
+ "question": "Can the device visual check ask Qwen2-VL-2B for a two-word verdict first (look-v2-fast) and generate the description only when needed, without changing its verdicts, and at no more than 4 s per crop?",
+ "candidate": {
+  "verdict": "look-v2-fast (src/tracebrief/look_fast.py): the two look-v2 questions (forklift or similar powered industrial truck visible; person visible) with a strictly constrained two-word yes/no answer, max_generated_tokens 6, reading stopped after the two answers (look_fast.VerdictEnd), parsed by look_fast.parse; verdict by look.verdict (confirmed iff both yes).",
+  "description": "look-v2's description request alone (look_fast.DESCRIBE_PROMPT), plain sentence, max_generated_tokens 64, generated lazily: on first open in the review UI or in the draft phase for kept candidates. Its cost is measured and reported; it is not part of the decision.",
+  "unchanged": "look-v2 (look_prompt.PROMPT, scripts/look_local.py) is not modified and stays the CPU path's check."
+ },
+ "dev": {
+  "crops": "DEV.json: 30 natural candidate crops from the dev split of <study>/look-bench (15 true pairs, 15 false candidates; none is a Stage I test crop or from a Stage I dev/test run), labels from ground truth; rule in select_dev.py.",
+  "reference": "Device look-v2 (HailoVLM.check) is run once on the 30 dev crops before any fast variant, in the same process.",
+  "iteration": "Prompt variants are tried on dev only, at most 5 (v1..v5), each written after seeing the earlier variants' dev results and recorded with its text in dev/ITERATIONS.json. Stop early when a variant has 30/30 verdict agreement with device look-v2, 30/30 readable answers and median <= 4 s.",
+  "selection": "Among variants with >= 29/30 readable answers and dev median generation seconds <= 4.0: the highest dev verdict agreement with device look-v2; ties broken by agreement with the dev ground-truth labels (both fields), then by lower median seconds, then by the earlier variant. If no variant qualifies, the variant with the highest agreement goes to test anyway (the test rule then decides). The chosen text becomes look_fast.PROMPT before the test run; it is not changed afterwards."
+ },
+ "test": {
+  "crops": "The 148 Stage I test crops (data/evaluation/look/FREEZE.json test_items, SHA-256 checked before the device is opened), run once with the chosen look-v2-fast prompt; then look_fast.DESCRIBE_PROMPT on the same 148 crops for its cost.",
+  "reference": "Device look-v2 answers after the end-of-object fix: ../look-agreement/device_answers_fixed.jsonl (not re-run). Visual labels: data/evaluation/look/test_labels.json.",
+  "metrics": {
+   "verdict_agreement": "crops whose look-v2-fast verdict (confirmed / check-suggested) equals device look-v2's; an unreadable fast answer counts as a disagreement",
+   "visual_labels": "crops where both fields (forklift, person) equal the visual labels; unreadable counts as wrong. Device look-v2: 141/148 (../look-agreement/look_agreement.json)",
+   "seconds": "median of HailoVLM generation seconds per crop (read_reply 'seconds': from clear_context to leaving the stream, VLM resident), the measure behind device look-v2's 14.4 s"
+  },
+  "adopt_if_all": [
+   "verdict agreement with device look-v2 >= 95% (>= 141/148)",
+   "visual-label agreement (both fields) >= 139/148 (not worse than look-v2's 141 by more than 2 crops)",
+   "median seconds per crop <= 4.0 at 0.9 A"
+  ],
+  "otherwise": "Keep look-v2 on the device; look_fast stays in the code unused and the result is reported."
+ },
+ "if_adopted": "Device mode only: the visual-check phase uses look-v2-fast; descriptions are generated lazily (an API endpoint asks for a candidate's description; the draft phase generates it for kept candidates before drafting). Phase invariants (detection, then visual checks, then drafts; one model at a time) are kept. The demo night is re-run on the device and its per-phase timings are compared with the previous run (516.3 s; 516-524 s across runs)."
+}

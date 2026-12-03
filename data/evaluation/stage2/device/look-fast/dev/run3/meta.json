@@ -1,0 +1,65 @@
+{
+  "started_utc": "2026-11-09T12:13:17Z",
+  "conditions": "UGen300 over USB at 0.9 A (reduced-performance mode)",
+  "split": "dev",
+  "host": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.10.22",
+    "numpy": "2.2.6",
+    "pillow": "12.3.0"
+  },
+  "items": 30,
+  "modes": [
+    "look-v2-fast-v3"
+  ],
+  "prompts": {
+    "look-v2": {
+      "sha256": "d0b7f94a4a91f22e0c253fe9a433c14a386f66548e45c19460343fffb0c300f1",
+      "max_generated_tokens": 160
+    },
+    "look-v2-fast-v3": {
+      "text": "This image is cropped from a warehouse CCTV frame. Reply with exactly two words and nothing else.\nWord 1: \"yes\" if a forklift or similar powered industrial truck is visible, otherwise \"no\".\nWord 2: \"yes\" if a person is visible, otherwise \"no\".",
+      "sha256": "43f4c8d98b7c11842404b2fe8940c3cdd1ad09a9cb54b97f4590fd5748cf4975",
+      "max_generated_tokens": 6
+    },
+    "describe": {
+      "text": "This image is cropped from a warehouse CCTV frame. In one short sentence, at most 20 words, say where the person is relative to the forklift and what each is doing. Describe only what is visible.",
+      "sha256": "d4859887a41f8d704f2aa9e4ac430f9f3d4eeb71054e8eec700e885b659593c0",
+      "max_generated_tokens": 64
+    }
+  },
+  "system_prompt": "You are a helpful assistant that can see images.",
+  "seed": 19,
+  "decoding": "greedy (do_sample=False)",
+  "context": "cleared before and after every generation",
+  "hailort_version": "5.3.2",
+  "identity": {
+    "hailort_version": "5.3.2",
+    "devices": [
+      {
+        "id": "usb/001:032",
+        "architecture": "HAILO10H",
+        "firmware": "5.3.2 (release,app)",
+        "serial_number": null,
+        "part_number": null,
+        "product_name": null
+      }
+    ]
+  },
+  "hefs": {
+    "detector": {
+      "file": "yolox_s_warehouse_v4_o2s.hef",
+      "sha256": "87597f869386091b5bcdeddf0b2cb43e32ae3914be07969b3b8e96c72128053e",
+      "source": "scripts/hailo/compile_yolox_hef.py --optimization-level 2 (defaults: calibration seed 20261105, DFC calibset 64, QFT 1,024 frames x 4 epochs) with Dataflow Compiler 5.3.0 from weights/yolox-s-warehouse-v4.onnx (calibration: see hef-o2s/calibration_frames.json)",
+      "hash_s": 0.029
+    },
+    "vlm": {
+      "file": "Qwen2-VL-2B-Instruct.hef",
+      "sha256": "7b2a8ee15269172a6b5e63690ac88d3e59ff9eeaacb3d99d6e1049bc59fbc407",
+      "source": "https://dev-public.hailo.ai/v5.3.0/blob/Qwen2-VL-2B-Instruct.hef",
+      "hash_s": 8.119
+    }
+  },
+  "vlm_load_s": 10.688,
+  "ended_utc": "2026-11-09T12:15:10Z"
+}

@@ -1,0 +1,306 @@
+{
+  "mode": "hailo",
+  "base": "http://127.0.0.1:8791",
+  "sample": "warehouse-1",
+  "profile": "fast",
+  "started": "2026-11-10T11:49:04",
+  "health_before": {
+    "ok": true,
+    "version": "0.1.0",
+    "backend": "hailo",
+    "state": "not-loaded",
+    "error": null,
+    "hardware": "UGen300 not loaded",
+    "hailort_version": "5.3.2",
+    "device": null,
+    "local_generation_available": false,
+    "visual_check_available": false,
+    "offline": true,
+    "pdf_browser": "Microsoft Edge",
+    "form_translation_available": true
+  },
+  "job_id": "7f50fed1f38d48b2",
+  "analysis_wall_s": 56.6,
+  "events": [
+    {
+      "id": "event-001",
+      "start": 0.0,
+      "end": 9.0,
+      "visual_check": "confirmed",
+      "visual_check_s": 1.99,
+      "description": "The person is standing next to a forklift, which is positioned on a pallet, possibly preparing to lift or move the pallet.",
+      "generation_method": "ugen300-qwen2-vl-draft",
+      "title": "Person standing next to forklift on pallet, possibly preparing to lift or move"
+    }
+  ],
+  "analysis_seconds": 36.19,
+  "hardware_label": "HAILO10H · device usb/001:005 · firmware 5.3.2 (release,app) · HailoRT 5.3.2",
+  "vision_timing": {
+    "wall_s": 1.434,
+    "sampled_frames": 10,
+    "model_load_s": 0.0,
+    "wall_without_model_load_s": 1.433589,
+    "inference_s": 0.054763,
+    "inference_ms_per_frame": 5.476
+  },
+  "vision_implementation": {
+    "vision_sha256": "5697a8df013e322e3d54e8124e5c94c35ebed51245718ca446b0e3f47dc8ce53",
+    "backend_sha256": "944eab02791e1ba14db2324c00aeddddfa03156431d3db53418e2d3a1dd15d50"
+  },
+  "device": {
+    "backend": "hailo",
+    "hailort_version": "5.3.2",
+    "devices": [
+      {
+        "id": "usb/001:005",
+        "architecture": "HAILO10H",
+        "firmware": "5.3.2 (release,app)",
+        "serial_number": null,
+        "part_number": null,
+        "product_name": null
+      }
+    ],
+    "hefs": {
+      "detector": {
+        "file": "yolox_s_warehouse_v4_o2s.hef",
+        "sha256": "87597f869386091b5bcdeddf0b2cb43e32ae3914be07969b3b8e96c72128053e",
+        "source": "scripts/hailo/compile_yolox_hef.py --optimization-level 2 (build o2s: Dataflow Compiler 5.3.0, calibration seed 20261105, QFT 1,024 frames x 4 epochs) from weights/yolox-s-warehouse-v4.onnx"
+      },
+      "vlm": {
+        "file": "Qwen2-VL-2B-Instruct.hef",
+        "sha256": "7b2a8ee15269172a6b5e63690ac88d3e59ff9eeaacb3d99d6e1049bc59fbc407",
+        "source": "https://dev-public.hailo.ai/v5.3.0/blob/Qwen2-VL-2B-Instruct.hef"
+      }
+    },
+    "load_seconds": {
+      "detector": 0.268,
+      "vlm": 11.529
+    },
+    "vdevice": {
+      "group_id": "SHARED",
+      "scheduling": "ROUND_ROBIN",
+      "models": "one at a time; jobs run in phases"
+    },
+    "detector": {
+      "confidence": 0.25,
+      "nms_iou": 0.45,
+      "batch_size": 8,
+      "max_boxes_per_class": 100,
+      "frames_per_submission": 8
+    },
+    "vlm": {
+      "frame_shape": [
+        336,
+        336,
+        3
+      ],
+      "system_prompt": "You are a helpful assistant that can see images.",
+      "decoding": "greedy (do_sample=False)",
+      "seed": 19
+    }
+  },
+  "job_phases": {
+    "detection": {
+      "seconds": 2.574,
+      "started_at": "2026-11-10T03:49:22.667720+00:00",
+      "sampled_frames": 10,
+      "inference_s": 0.054763,
+      "candidates": 1,
+      "finished_at": "2026-11-10T03:49:25.265462+00:00",
+      "model_switches": 0
+    },
+    "visual_check": {
+      "seconds": 2.756,
+      "started_at": "2026-11-10T03:49:25.269747+00:00",
+      "candidates": 1,
+      "finished_at": "2026-11-10T03:49:28.046430+00:00",
+      "model_switches": 1
+    },
+    "draft": {
+      "seconds": 30.707,
+      "started_at": "2026-11-10T03:49:28.070406+00:00",
+      "candidates": 1,
+      "finished_at": "2026-11-10T03:49:58.795833+00:00",
+      "model_switches": 0
+    }
+  },
+  "job_phase": "done",
+  "translation_wall_s": 12.2,
+  "translating": {
+    "status": "completed",
+    "done": 1,
+    "total": 1,
+    "finished_at": "2026-11-10T03:50:12.517809+00:00"
+  },
+  "health_after": {
+    "ok": true,
+    "version": "0.1.0",
+    "backend": "hailo",
+    "state": "ready",
+    "error": null,
+    "hardware": "HAILO10H · device usb/001:005 · firmware 5.3.2 (release,app) · HailoRT 5.3.2",
+    "hailort_version": "5.3.2",
+    "device": {
+      "backend": "hailo",
+      "hailort_version": "5.3.2",
+      "devices": [
+        {
+          "id": "usb/001:005",
+          "architecture": "HAILO10H",
+          "firmware": "5.3.2 (release,app)",
+          "serial_number": null,
+          "part_number": null,
+          "product_name": null
+        }
+      ],
+      "hefs": {
+        "detector": {
+          "file": "yolox_s_warehouse_v4_o2s.hef",
+          "sha256": "87597f869386091b5bcdeddf0b2cb43e32ae3914be07969b3b8e96c72128053e",
+          "source": "scripts/hailo/compile_yolox_hef.py --optimization-level 2 (build o2s: Dataflow Compiler 5.3.0, calibration seed 20261105, QFT 1,024 frames x 4 epochs) from weights/yolox-s-warehouse-v4.onnx"
+        },
+        "vlm": {
+          "file": "Qwen2-VL-2B-Instruct.hef",
+          "sha256": "7b2a8ee15269172a6b5e63690ac88d3e59ff9eeaacb3d99d6e1049bc59fbc407",
+          "source": "https://dev-public.hailo.ai/v5.3.0/blob/Qwen2-VL-2B-Instruct.hef"
+        }
+      },
+      "load_seconds": {
+        "detector": 0.268,
+        "vlm": 11.529
+      },
+      "vdevice": {
+        "group_id": "SHARED",
+        "scheduling": "ROUND_ROBIN",
+        "models": "one at a time; jobs run in phases"
+      },
+      "detector": {
+        "confidence": 0.25,
+        "nms_iou": 0.45,
+        "batch_size": 8,
+        "max_boxes_per_class": 100,
+        "frames_per_submission": 8
+      },
+      "vlm": {
+        "frame_shape": [
+          336,
+          336,
+          3
+        ],
+        "system_prompt": "You are a helpful assistant that can see images.",
+        "decoding": "greedy (do_sample=False)",
+        "seed": 19
+      }
+    },
+    "local_generation_available": true,
+    "visual_check_available": true,
+    "offline": true,
+    "pdf_browser": "Microsoft Edge",
+    "form_translation_available": true
+  },
+  "checks": [
+    {
+      "check": "health",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "check": "backend",
+      "ok": true,
+      "detail": "hailo"
+    },
+    {
+      "check": "pdf browser found",
+      "ok": true,
+      "detail": {
+        "pdf_browser": "Microsoft Edge"
+      }
+    },
+    {
+      "check": "job accepted",
+      "ok": true,
+      "detail": "HTTP 202 b'{\"id\": \"7f50fed1f38d48b2\", \"status\": \"queued\", \"progress\": 0, \"message\": \"Queued for local analysis\", \"created_at\": \"2026-11-10T03:49:04.200322+00:00\", \"source\": {\"id\": \"warehouse-1\", \"name\": \"Warehou'"
+    },
+    {
+      "check": "analysis completed",
+      "ok": true,
+      "detail": "completed: Analysis complete. Review each observation before approval. (56.6 s)"
+    },
+    {
+      "check": "candidates found",
+      "ok": true,
+      "detail": "1 candidate(s)"
+    },
+    {
+      "check": "visual check ran",
+      "ok": true,
+      "detail": [
+        "confirmed"
+      ]
+    },
+    {
+      "check": "draft produced",
+      "ok": true,
+      "detail": [
+        "ugen300-qwen2-vl-draft"
+      ]
+    },
+    {
+      "check": "form translation requested",
+      "ok": true,
+      "detail": "HTTP 202"
+    },
+    {
+      "check": "form translation finished",
+      "ok": true,
+      "detail": "12.2 s; {'status': 'completed', 'done': 1, 'total': 1, 'finished_at': '2026-11-10T03:50:12.517809+00:00'}"
+    },
+    {
+      "check": "export json",
+      "ok": true,
+      "detail": "HTTP 200, 27026 bytes, 0.0 s"
+    },
+    {
+      "check": "export html",
+      "ok": true,
+      "detail": "HTTP 200, 928284 bytes, 0.0 s"
+    },
+    {
+      "check": "export pdf",
+      "ok": true,
+      "detail": "HTTP 200, 794816 bytes, 3.3 s"
+    },
+    {
+      "check": "export form-zh.html",
+      "ok": true,
+      "detail": "HTTP 200, 928568 bytes, 0.1 s"
+    },
+    {
+      "check": "export form-en.html",
+      "ok": true,
+      "detail": "HTTP 200, 928067 bytes, 0.0 s"
+    },
+    {
+      "check": "export form-zh.pdf",
+      "ok": true,
+      "detail": "HTTP 200, 1417302 bytes, 5.5 s"
+    },
+    {
+      "check": "hash chain verifies with the video",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "entries": 2,
+        "head": "4d462a38b29eea3fb3c06df06fd81956b04d6d1d371efc9c2872b2c53fa5e7da",
+        "video_checked": true,
+        "message": null
+      }
+    },
+    {
+      "check": "device loaded",
+      "ok": true,
+      "detail": "ready  HAILO10H · device usb/001:005 · firmware 5.3.2 (release,app) · HailoRT 5.3.2"
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,194 @@
+{
+  "mode": "cpu",
+  "base": "http://127.0.0.1:8791",
+  "sample": "warehouse-1",
+  "profile": "fast",
+  "started": "2026-11-10T11:47:11",
+  "health_before": {
+    "ok": true,
+    "version": "0.1.0",
+    "backend": "cpu",
+    "local_generation_available": true,
+    "visual_check_available": true,
+    "hardware": "host-cpu",
+    "offline": true,
+    "resident_workers": true,
+    "workers": {},
+    "pdf_browser": "Microsoft Edge",
+    "form_translation_available": true
+  },
+  "job_id": "a07d99dceeb64de8",
+  "analysis_wall_s": 85.8,
+  "events": [
+    {
+      "id": "event-001",
+      "start": 0.0,
+      "end": 9.0,
+      "visual_check": "confirmed",
+      "visual_check_s": 43.61,
+      "description": "A person in a white uniform stands next to a blue forklift, which is positioned on a large, empty warehouse floor.",
+      "generation_method": "local-qwen-draft",
+      "title": "Person–forklift interaction for review"
+    }
+  ],
+  "analysis_seconds": 84.0,
+  "hardware_label": "Host CPU · Stage I prototype",
+  "vision_timing": {
+    "wall_s": 1.187,
+    "sampled_frames": 10,
+    "model_load_s": 0.125,
+    "wall_without_model_load_s": 1.062,
+    "inference_s": 0.484,
+    "inference_ms_per_frame": 48.4
+  },
+  "vision_implementation": {
+    "vision_sha256": "8c7a540237082d0f7bd42c9ca0d85b59a9ca8fc8c5590c3f6af1bc7205fc1a4e"
+  },
+  "translation_wall_s": 15.2,
+  "translating": {
+    "status": "completed",
+    "done": 1,
+    "total": 1,
+    "finished_at": "2026-11-10T03:48:50.592861+00:00"
+  },
+  "health_after": {
+    "ok": true,
+    "version": "0.1.0",
+    "backend": "cpu",
+    "local_generation_available": true,
+    "visual_check_available": true,
+    "hardware": "host-cpu",
+    "offline": true,
+    "resident_workers": true,
+    "workers": {
+      "look": {
+        "kind": "look",
+        "running": true,
+        "pid": 20780,
+        "starts": 1,
+        "requests": 1,
+        "error": null
+      },
+      "draft": {
+        "kind": "draft",
+        "running": true,
+        "pid": 15976,
+        "starts": 1,
+        "requests": 2,
+        "error": null
+      }
+    },
+    "pdf_browser": "Microsoft Edge",
+    "form_translation_available": true
+  },
+  "checks": [
+    {
+      "check": "health",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "check": "backend",
+      "ok": true,
+      "detail": "cpu"
+    },
+    {
+      "check": "pdf browser found",
+      "ok": true,
+      "detail": {
+        "pdf_browser": "Microsoft Edge"
+      }
+    },
+    {
+      "check": "local generation configured",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "visual check configured",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "job accepted",
+      "ok": true,
+      "detail": "HTTP 202 b'{\"id\": \"a07d99dceeb64de8\", \"status\": \"queued\", \"progress\": 0, \"message\": \"Queued for local analysis\", \"created_at\": \"2026-11-10T03:47:11.942044+00:00\", \"source\": {\"id\": \"warehouse-1\", \"name\": \"Warehou'"
+    },
+    {
+      "check": "analysis completed",
+      "ok": true,
+      "detail": "completed: Analysis complete. Review each observation before approval. (85.8 s)"
+    },
+    {
+      "check": "candidates found",
+      "ok": true,
+      "detail": "1 candidate(s)"
+    },
+    {
+      "check": "visual check ran",
+      "ok": true,
+      "detail": [
+        "confirmed"
+      ]
+    },
+    {
+      "check": "draft produced",
+      "ok": true,
+      "detail": [
+        "local-qwen-draft"
+      ]
+    },
+    {
+      "check": "form translation requested",
+      "ok": true,
+      "detail": "HTTP 202"
+    },
+    {
+      "check": "form translation finished",
+      "ok": true,
+      "detail": "15.2 s; {'status': 'completed', 'done': 1, 'total': 1, 'finished_at': '2026-11-10T03:48:50.592861+00:00'}"
+    },
+    {
+      "check": "export json",
+      "ok": true,
+      "detail": "HTTP 200, 22239 bytes, 0.0 s"
+    },
+    {
+      "check": "export html",
+      "ok": true,
+      "detail": "HTTP 200, 933389 bytes, 0.0 s"
+    },
+    {
+      "check": "export pdf",
+      "ok": true,
+      "detail": "HTTP 200, 795898 bytes, 2.2 s"
+    },
+    {
+      "check": "export form-zh.html",
+      "ok": true,
+      "detail": "HTTP 200, 933967 bytes, 0.1 s"
+    },
+    {
+      "check": "export form-en.html",
+      "ok": true,
+      "detail": "HTTP 200, 933521 bytes, 0.1 s"
+    },
+    {
+      "check": "export form-zh.pdf",
+      "ok": true,
+      "detail": "HTTP 200, 1403696 bytes, 4.5 s"
+    },
+    {
+      "check": "hash chain verifies with the video",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "entries": 2,
+        "head": "759b57b6d5967f231827a5aa73cb20801797399f4c0ee92331431a9562d9ff61",
+        "video_checked": true,
+        "message": null
+      }
+    }
+  ],
+  "passed": true
+}

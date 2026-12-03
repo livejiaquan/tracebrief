@@ -1,0 +1,1435 @@
+{
+ "reference": {
+  "look-v2": {
+   "items": 30,
+   "readable": 30,
+   "verdict_agreement": 30,
+   "field_agreement": {
+    "forklift": 30,
+    "person": 30
+   },
+   "labels_both_fields": 17,
+   "reference_labels_both_fields": 17,
+   "seconds_median": 16.393,
+   "seconds_p95": 20.423,
+   "seconds_range": [
+    13.136,
+    20.671
+   ],
+   "wall_median": 16.41,
+   "ttft_median": 2.557,
+   "tokens_median": 55.0,
+   "reference_seconds_median": 16.393,
+   "disagreements": []
+  }
+ },
+ "variants": {
+  "look-v2-fast-v1": {
+   "items": 30,
+   "readable": 30,
+   "verdict_agreement": 1,
+   "field_agreement": {
+    "forklift": 30,
+    "person": 1
+   },
+   "labels_both_fields": 1,
+   "reference_labels_both_fields": 17,
+   "seconds_median": 3.574,
+   "seconds_p95": 3.828,
+   "seconds_range": [
+    3.57,
+    3.831
+   ],
+   "wall_median": 3.593,
+   "ttft_median": 2.553,
+   "tokens_median": 3.0,
+   "reference_seconds_median": 16.393,
+   "disagreements": [
+    {
+     "id": "de0328",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0335",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0337",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0340",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0342",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0343",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0345",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0350",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0364",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "no"
+     }
+    },
+    {
+     "id": "de0373",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0375",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0383",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0389",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0409",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0417",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0426",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0428",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0439",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0447",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "no",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0450",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "no",
+      "person": "no"
+     }
+    },
+    {
+     "id": "de0452",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "no",
+      "person": "no"
+     }
+    },
+    {
+     "id": "de0462",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "no",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0470",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "no",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0472",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "no",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0473",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "no",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0474",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "no",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0475",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "no",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0483",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "no",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0484",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "no",
+      "person": "yes"
+     }
+    }
+   ]
+  },
+  "look-v2-fast-v2": {
+   "items": 30,
+   "readable": 27,
+   "verdict_agreement": 25,
+   "field_agreement": {
+    "forklift": 26,
+    "person": 25
+   },
+   "labels_both_fields": 17,
+   "reference_labels_both_fields": 17,
+   "seconds_median": 3.514,
+   "seconds_p95": 3.754,
+   "seconds_range": [
+    3.508,
+    3.76
+   ],
+   "wall_median": 3.524,
+   "ttft_median": 2.529,
+   "tokens_median": 4.0,
+   "reference_seconds_median": 16.393,
+   "disagreements": [
+    {
+     "id": "de0342",
+     "fast": "Yes, a forklift",
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0350",
+     "fast": "Yes, a forklift",
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0427",
+     "fast": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0447",
+     "fast": "Yes, a forklift",
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "no",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0452",
+     "fast": {
+      "forklift": "no",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "no",
+      "person": "no"
+     }
+    }
+   ]
+  },
+  "look-v2-fast-v3": {
+   "items": 30,
+   "readable": 7,
+   "verdict_agreement": 0,
+   "field_agreement": {
+    "forklift": 7,
+    "person": 0
+   },
+   "labels_both_fields": 0,
+   "reference_labels_both_fields": 17,
+   "seconds_median": 2.819,
+   "seconds_p95": 3.578,
+   "seconds_range": [
+    2.812,
+    3.579
+   ],
+   "wall_median": 2.836,
+   "ttft_median": 2.551,
+   "tokens_median": 2.0,
+   "reference_seconds_median": 16.393,
+   "disagreements": [
+    {
+     "id": "de0328",
+     "fast": "Yes",
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0335",
+     "fast": "Yes",
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0337",
+     "fast": "Yes",
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0340",
+     "fast": "Yes",
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0342",
+     "fast": "Yes",
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0343",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0345",
+     "fast": "Yes",
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0350",
+     "fast": "Yes",
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0364",
+     "fast": "Yes",
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "no"
+     }
+    },
+    {
+     "id": "de0373",
+     "fast": "Yes",
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0375",
+     "fast": "Yes",
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0383",
+     "fast": "Yes",
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0389",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0409",
+     "fast": "Yes",
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0417",
+     "fast": "Yes",
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0426",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0427",
+     "fast": "Yes",
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0428",
+     "fast": "Yes",
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0439",
+     "fast": "Yes",
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0447",
+     "fast": "Yes",
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "no",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0450",
+     "fast": "Yes",
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "no",
+      "person": "no"
+     }
+    },
+    {
+     "id": "de0452",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "no",
+      "person": "no"
+     }
+    },
+    {
+     "id": "de0462",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "no",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0470",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "no",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0472",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "no",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0473",
+     "fast": "Yes",
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "no",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0474",
+     "fast": "Yes",
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "no",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0475",
+     "fast": "Yes",
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "no",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0483",
+     "fast": "Yes",
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "no",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0484",
+     "fast": "Yes",
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "no",
+      "person": "yes"
+     }
+    }
+   ]
+  },
+  "look-v2-fast-v4": {
+   "items": 30,
+   "readable": 30,
+   "verdict_agreement": 11,
+   "field_agreement": {
+    "forklift": 29,
+    "person": 11
+   },
+   "labels_both_fields": 9,
+   "reference_labels_both_fields": 17,
+   "seconds_median": 3.511,
+   "seconds_p95": 3.521,
+   "seconds_range": [
+    3.506,
+    3.522
+   ],
+   "wall_median": 3.522,
+   "ttft_median": 2.529,
+   "tokens_median": 4.0,
+   "reference_seconds_median": 16.393,
+   "disagreements": [
+    {
+     "id": "de0328",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0335",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0340",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0345",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0350",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0364",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "no"
+     }
+    },
+    {
+     "id": "de0373",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0375",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0409",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0426",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0439",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0450",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "no",
+      "person": "no"
+     }
+    },
+    {
+     "id": "de0452",
+     "fast": {
+      "forklift": "no",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "no",
+      "person": "no"
+     }
+    },
+    {
+     "id": "de0462",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "no",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0472",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "no",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0473",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "no",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0474",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "no",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0475",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "no",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0484",
+     "fast": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "no",
+      "person": "yes"
+     }
+    }
+   ]
+  },
+  "look-v2-fast-v5": {
+   "items": 30,
+   "readable": 30,
+   "verdict_agreement": 28,
+   "field_agreement": {
+    "forklift": 29,
+    "person": 28
+   },
+   "labels_both_fields": 19,
+   "reference_labels_both_fields": 17,
+   "seconds_median": 3.579,
+   "seconds_p95": 3.586,
+   "seconds_range": [
+    3.575,
+    3.587
+   ],
+   "wall_median": 3.596,
+   "ttft_median": 2.554,
+   "tokens_median": 4.0,
+   "reference_seconds_median": 16.393,
+   "disagreements": [
+    {
+     "id": "de0427",
+     "fast": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "no"
+     },
+     "label": {
+      "forklift": "yes",
+      "person": "yes"
+     }
+    },
+    {
+     "id": "de0452",
+     "fast": {
+      "forklift": "no",
+      "person": "no"
+     },
+     "look_v2": "yes",
+     "look_v2_answer": {
+      "forklift": "yes",
+      "person": "yes"
+     },
+     "label": {
+      "forklift": "no",
+      "person": "no"
+     }
+    }
+   ]
+  }
+ },
+ "describe": {
+  "items": 60,
+  "readable": 60,
+  "seconds_median": 7.6,
+  "seconds_p95": 12.613,
+  "tokens_median": 21.0,
+  "words_median": 15.5,
+  "over_20_words": 12,
+  "repeats_powered_industrial_truck": 0
+ }
+}

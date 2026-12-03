@@ -1,0 +1,262 @@
+{
+  "note": "SHA-256 hashes cover the released copies listed here. Local paths were normalised and unrelated process names were anonymised where present. Original hashes are retained where a published copy was edited. Entries may include original provenance or identify files written for the study.",
+  "files": {
+    "README.md": {
+      "sha256": "898546c30cd53ff7a4586e99e70dbb2f08750a67947a4172f02b4b2e8d17bb59",
+      "source_sha256": "fb326c7e21ad1b2681c1b34cb8e970953997a660278ab0de17af267a3be60b31",
+      "public_copy_edited": true
+    },
+    "bench/bench_o2s.json": {
+      "sha256": "c1116560586c7fb0539bad5af04a651555800d500f09fa0eca4ef1e33d8e9c8b",
+      "source": "<study>/hef-variants/device/zen/bench_o2s.json",
+      "source_sha256": "1adca449fbaa39c952e012fb9c00ac3954ec63d512f31c1f5b102ad910a8ff33",
+      "public_copy_edited": true
+    },
+    "bench/bench_o2s_max.json": {
+      "sha256": "594c52f7d8553d1afa97b222ae06eb53125768bbc173fc484114293ade8442e4",
+      "source": "<study>/hef-variants/device/zen/bench_o2s_max.json",
+      "source_sha256": "3ca64afd133afa25113ec2c23ff645cf667f441f58086e22c4c3626632be1523",
+      "public_copy_edited": true
+    },
+    "bench/hailo-manifest.o2s_max.json": {
+      "sha256": "3d11315527ebb2c782bccf19f6de655237bf679801993a7e4db14752a377d719",
+      "source": "<study>/hef-variants/device/zen/hailo-manifest.o2s_max.json",
+      "source_sha256": "f80108173247077bd47eff9e99077226b39d4c54a927fc4d9b92b9a3f77f9b76",
+      "public_copy_edited": true
+    },
+    "compile/o2s_c1_max_profile_summary.json": {
+      "sha256": "c43e65d7a525bbfc567094514bc51913ae8e631147c5459d69cb1a189fd19141",
+      "source": "<study>/hef-variants/build/o2s-c1-max/profile_summary.json"
+    },
+    "compile/o2s_max_compile_record.json": {
+      "sha256": "2d4197e42b580ad36f8b8595dd66b6a3f5660311df94074f82b14f3510e6b71e",
+      "source": "<study>/hef-variants/build/o2s-max/compile_record.json",
+      "source_sha256": "716639aa2d7d94c09e8a1c8c380e82b6d9959de19852f1facfe7dd70cbdd9812",
+      "public_copy_edited": true
+    },
+    "compile/o2s_max_profile_summary.json": {
+      "sha256": "fa8487f0622eac3fb049357af2e5c20c2a8c8921353d3b4e5e764c8bc7be73fe",
+      "source": "<study>/hef-variants/build/o2s-max/profile_summary.json"
+    },
+    "compile/o2s_recompile_profile_summary.json": {
+      "sha256": "912fb684a6868c4b25553afd75aee748c79d1bef4e49653b0a0faab949727657",
+      "source": "<study>/hef-variants/profiler/profile_summary.json"
+    },
+    "compile/s320_o2_max_profile_summary.json": {
+      "sha256": "d8c8d1449a8e639b7b628df4c05deda4b892e0f1d058c2002b96bc496c336485",
+      "source": "<study>/hef-variants/build/s320-o2-max/profile_summary.json"
+    },
+    "detect/device_agreement_o2s_max.json": {
+      "sha256": "946132c299bdf15a564d313ba3646d256ae89afc8503460075d486dc022c2d83",
+      "source": "<study>/hef-variants/device/zen/device_agreement_o2s_max.json"
+    },
+    "detect/device_detect.py": {
+      "sha256": "223b5f57733b5e039fae5d62c085a488679257f4de5989040d94829a064785a1",
+      "source": "<study>/hef-variants/device/zen/device_detect.py",
+      "source_sha256": "952014a9e6aebff81ee6975a40adda87a960b7aa95063e24eed5ada497e2cb13",
+      "public_copy_edited": true
+    },
+    "detect/o2s/accept_device_detections.json": {
+      "sha256": "255e5e6f04738cb3664fdaf16de18c8f7deecca735e8ae5a3ccb6d97da90c590",
+      "source": "<study>/hef-variants/device/zen/o2s/accept_device_detections.json"
+    },
+    "detect/o2s/device_run.json": {
+      "sha256": "6746efdeff053daf02e3a21341844c3feafd92e4320024dd83e7d640f23688ab",
+      "source": "<study>/hef-variants/device/zen/o2s/device_run.json",
+      "source_sha256": "0e491406b9dad45c0117b930dafec571db0568d0fda6922a46ea557d6ade072e",
+      "public_copy_edited": true
+    },
+    "detect/o2s/kb_test_device_detections.json": {
+      "sha256": "a58574c703426603437cc9fff8a691d95557dd5354190569f7adc768c85b0830",
+      "source": "<study>/hef-variants/device/zen/o2s/kb_test_device_detections.json"
+    },
+    "detect/o2s/loco_test_device_detections.json": {
+      "sha256": "4ce1519e3300893599a74f0ff9e81a0ab753ea99f63b8bef5e7f0b534d9e7977",
+      "source": "<study>/hef-variants/device/zen/o2s/loco_test_device_detections.json"
+    },
+    "detect/o2s/stage1_device_detections.json": {
+      "sha256": "ea8a29b7db10198a6b7d54b58ead76cf266f68ee75f8c4d58d8135672c88dbb7",
+      "source": "<study>/hef-variants/device/zen/o2s/stage1_device_detections.json"
+    },
+    "detect/o2s_max/accept_device_detections.json": {
+      "sha256": "255e5e6f04738cb3664fdaf16de18c8f7deecca735e8ae5a3ccb6d97da90c590",
+      "source": "<study>/hef-variants/device/zen/o2s_max/accept_device_detections.json"
+    },
+    "detect/o2s_max/device_run.json": {
+      "sha256": "63e9e7a12037ff92444ba8516d93c7d4a1eb604c61402e16ed60aa6e87cb3edf",
+      "source": "<study>/hef-variants/device/zen/o2s_max/device_run.json",
+      "source_sha256": "b5b90a660001ae994598e3610671effe591178cece025833c95ffca6a01527d8",
+      "public_copy_edited": true
+    },
+    "detect/o2s_max/kb_test_device_detections.json": {
+      "sha256": "a58574c703426603437cc9fff8a691d95557dd5354190569f7adc768c85b0830",
+      "source": "<study>/hef-variants/device/zen/o2s_max/kb_test_device_detections.json"
+    },
+    "detect/o2s_max/loco_test_device_detections.json": {
+      "sha256": "4ce1519e3300893599a74f0ff9e81a0ab753ea99f63b8bef5e7f0b534d9e7977",
+      "source": "<study>/hef-variants/device/zen/o2s_max/loco_test_device_detections.json"
+    },
+    "detect/o2s_max/stage1_device_detections.json": {
+      "sha256": "ea8a29b7db10198a6b7d54b58ead76cf266f68ee75f8c4d58d8135672c88dbb7",
+      "source": "<study>/hef-variants/device/zen/o2s_max/stage1_device_detections.json"
+    },
+    "detect/scores/device_hailo/kb_test_dets.jsonl": {
+      "sha256": "ce578c5a9c9e2d593d8ec1a767f5ba44c60032b2f6020a7096775c3d40a31809",
+      "source": "<study>/hef-variants/device/zen/scores_o2s_max/device_hailo/kb_test_dets.jsonl"
+    },
+    "detect/scores/summary.json": {
+      "sha256": "51a37aa758fbd0610c0534500e3c9151794bd054ce262be4f88585c9252603c5",
+      "source": "<study>/hef-variants/device/zen/scores_o2s_max/summary.json",
+      "source_sha256": "fda08c579e2cbd21ea0e5e3700357466a0ce30c6c9786a615845ec026c05cd66",
+      "public_copy_edited": true
+    },
+    "night/jobs/3523d9c94408475f.json": {
+      "sha256": "eb26ef118cd733b807eaba4d350a2a857036570802fe2a749af9797c07cc945c",
+      "source": "<study>/hef-variants/device/zen-raw/night-zen-max/jobs/3523d9c94408475f/job.json",
+      "source_sha256": "a05108eee3119f7769f858d4470547f057ae15c6d4a32a9736ab04320339e0f8",
+      "public_copy_edited": true
+    },
+    "night/jobs/4ece429ab30d4cfb.json": {
+      "sha256": "ebd29067d5c8695b32ddd025278341de67ce93788ce4810180283b0820e5b3c0",
+      "source": "<study>/hef-variants/device/zen-raw/night-zen-max/jobs/4ece429ab30d4cfb/job.json",
+      "source_sha256": "ea30f4520481361493d6feb42bc7d6dbb18ed686299c478bb098f38c7b0a906b",
+      "public_copy_edited": true
+    },
+    "night/jobs/5734a66b8016413a.json": {
+      "sha256": "31c7af28c7e7e865f9cb2d910f274a6f085c2ceb40661240e9be44f9ad26cbaf",
+      "source": "<study>/hef-variants/device/zen-raw/night-zen-max/jobs/5734a66b8016413a/job.json",
+      "source_sha256": "fe40df81d5f1b87b131325479f8fefa4328508cf5398975bb4649ad63fa43176",
+      "public_copy_edited": true
+    },
+    "night/jobs/85d017a0c3ed4b5e.json": {
+      "sha256": "15f0509e8f878fb76a142c6f16ce1cb95c5aa86e3643d47cc337df1a960e3e64",
+      "source": "<study>/hef-variants/device/zen-raw/night-zen-max/jobs/85d017a0c3ed4b5e/job.json",
+      "source_sha256": "2e2eb00245d7413463f4652ea6c888d31a61524853100a9ccdf67e4512d0b9d4",
+      "public_copy_edited": true
+    },
+    "night/jobs/8cdd709f88804170.json": {
+      "sha256": "04cad18b9eb4c707075d0b9c894ba3e2a8f710b367958a034328418523d7c59e",
+      "source": "<study>/hef-variants/device/zen-raw/night-zen-max/jobs/8cdd709f88804170/job.json",
+      "source_sha256": "28c4bbebf5da64c68ee635e4cd0e22d79310d5078dfea5f925907c4de288ac26",
+      "public_copy_edited": true
+    },
+    "night/jobs/93ea10fb25a64126.json": {
+      "sha256": "46b2c8c47e277160c000f1bcf7ae5fc224742876d9cd04f77a500cf8fcd3e439",
+      "source": "<study>/hef-variants/device/zen-raw/night-zen-max/jobs/93ea10fb25a64126/job.json",
+      "source_sha256": "0397ee068b537f1bbc01314521220e97efaa2ab3d586c727320f5682bc1b8ff7",
+      "public_copy_edited": true
+    },
+    "night/jobs/abdddcd68c9f4691.json": {
+      "sha256": "5ff790b26b154d921f2f4d72ba77907a334b922bed870906781592f6f539d4b2",
+      "source": "<study>/hef-variants/device/zen-raw/night-zen-max/jobs/abdddcd68c9f4691/job.json",
+      "source_sha256": "86a944adfd6468a379a50e03ad5e9c79e44052e8d209016b63916ebf84da65a6",
+      "public_copy_edited": true
+    },
+    "night/jobs/f65304cadc834db9.json": {
+      "sha256": "bc9ec39d317232a2acdc45292e827701fb8ac59b59b4a74c0a5b6eca6bdcf9dd",
+      "source": "<study>/hef-variants/device/zen-raw/night-zen-max/jobs/f65304cadc834db9/job.json",
+      "source_sha256": "6b7af8fa4961f8536adced219e83f53059307a0ef4e3dbd02b6fac26261af7e8",
+      "public_copy_edited": true
+    },
+    "night/night-files.json": {
+      "sha256": "9b2a9bf754e234edfdcd802247eedd96ecc7af583bddc9b9889864d1374d2033",
+      "source": "<study>/hef-variants/device/zen-raw/night-zen-max/night-files.json"
+    },
+    "night/night-status.json": {
+      "sha256": "e850dd4026ca051728a7274f7e330c1f625950ac07ec6992b5d3f00eb00bb9dc",
+      "source": "<study>/hef-variants/device/zen-raw/night-zen-max/night-status.json",
+      "source_sha256": "2746cd32671616d697b2395672135e62169cf03b40087c0e28adef5fbf4f76d0",
+      "public_copy_edited": true
+    },
+    "night/night-summary.json": {
+      "sha256": "f2b2a9e2c3cc634ee4438f9a791514d7c85d416a699b933b70d8d7a00917552d",
+      "source": "<study>/hef-variants/device/zen-raw/night-zen-max/night-summary.json"
+    },
+    "run2/yolox_s_warehouse_v4_o2s-b1-r1.json": {
+      "sha256": "86ceeae380647f457fdf66d9b93ea205ed98a4d3a3614933161b3005097c4bea",
+      "source": "<study>/hef-variants/device/zen-raw/ctx-ab/yolox_s_warehouse_v4_o2s-b1-r1.json",
+      "source_sha256": "631ef2546dce7fcee08e479bea6b77500a1557a33de31c8861735ec9b54526f8",
+      "public_copy_edited": true
+    },
+    "run2/yolox_s_warehouse_v4_o2s-b1-r2.json": {
+      "sha256": "cc90a9bc249bdadf9b527a146096e55a1b302315c3903ca14ea25f1f8664dada",
+      "source": "<study>/hef-variants/device/zen-raw/ctx-ab/yolox_s_warehouse_v4_o2s-b1-r2.json",
+      "source_sha256": "f8aef217c020d4dbb4015566bec1ec8fce847bfe7bbeb5cdde3f3c024dfbeaf6",
+      "public_copy_edited": true
+    },
+    "run2/yolox_s_warehouse_v4_o2s-b8-r1.json": {
+      "sha256": "863f88f7a1544a4ca2738d5edb00f66dad6b79e91ed5824f553c9202d50e0b85",
+      "source": "<study>/hef-variants/device/zen-raw/ctx-ab/yolox_s_warehouse_v4_o2s-b8-r1.json",
+      "source_sha256": "8a36b3974f47faa0be999c43b5be3ad2de59d7ca078578d8a6141be80f27925c",
+      "public_copy_edited": true
+    },
+    "run2/yolox_s_warehouse_v4_o2s-b8-r2.json": {
+      "sha256": "39321916851181916128d2e7e04c0dbe114abaf82328a819b33e951898e0040f",
+      "source": "<study>/hef-variants/device/zen-raw/ctx-ab/yolox_s_warehouse_v4_o2s-b8-r2.json",
+      "source_sha256": "718008a378f1f73e17949cabe91e8cf04d2a1866c5763e8e5afac1afaefb0dfd",
+      "public_copy_edited": true
+    },
+    "run2/yolox_s_warehouse_v4_o2s_max-b1-r1.json": {
+      "sha256": "e58c4e7ea2d79d1d4a54cc7d817a5b2fa23e2df0a83c8a87d95374540e1e9595",
+      "source": "<study>/hef-variants/device/zen-raw/ctx-ab/yolox_s_warehouse_v4_o2s_max-b1-r1.json",
+      "source_sha256": "a133bffcc4eda698f25b4d7180f39c868cffc7d918d2ff6963569b2333ab00ea",
+      "public_copy_edited": true
+    },
+    "run2/yolox_s_warehouse_v4_o2s_max-b1-r2.json": {
+      "sha256": "df973f8f6b92868d5085cf542bef64558ea41e431f95e38a39480c195771123f",
+      "source": "<study>/hef-variants/device/zen-raw/ctx-ab/yolox_s_warehouse_v4_o2s_max-b1-r2.json",
+      "source_sha256": "9532634ddd81f9ac8ca5d2dce89564671c60e3e54983e38388034d5dc52023e5",
+      "public_copy_edited": true
+    },
+    "run2/yolox_s_warehouse_v4_o2s_max-b8-r1.json": {
+      "sha256": "81b579c12347e21b3247516aa9214f42a5a4c74db1ad9ef0bea82c4325524e32",
+      "source": "<study>/hef-variants/device/zen-raw/ctx-ab/yolox_s_warehouse_v4_o2s_max-b8-r1.json",
+      "source_sha256": "9a1fa3a7d8fd8c5304dc188e7e1b13fb3c7ffd1852dc800668568350ece3b1c4",
+      "public_copy_edited": true
+    },
+    "run2/yolox_s_warehouse_v4_o2s_max-b8-r2.json": {
+      "sha256": "125fb55f1c59cc6610afff88e95e33b6f540abf0acd57390a9dee5aa463f8d41",
+      "source": "<study>/hef-variants/device/zen-raw/ctx-ab/yolox_s_warehouse_v4_o2s_max-b8-r2.json",
+      "source_sha256": "1be87ec0c9ace1e887444a0d72381346cda1a9d7121dba44bc020c0ed2e2c89d",
+      "public_copy_edited": true
+    },
+    "run2/yolox_tiny_warehouse_o0-b1-r1.json": {
+      "sha256": "e46246d530ca03d8ae999d7b0e01dab0512744ad5d0fb4e865d29c7e0d62aad0",
+      "source": "<study>/hef-variants/device/zen-raw/ctx-ab/yolox_tiny_warehouse_o0-b1-r1.json",
+      "source_sha256": "c2ae302577dfed417343290cc49e63b08db07a13a9194f8d258fe5a70fe3382a",
+      "public_copy_edited": true
+    },
+    "run2/yolox_tiny_warehouse_o0-b1-r2.json": {
+      "sha256": "6474441a0ba86074e680f657e26daf3cc522bb68e9119a8f83f9fd0573f43839",
+      "source": "<study>/hef-variants/device/zen-raw/ctx-ab/yolox_tiny_warehouse_o0-b1-r2.json",
+      "source_sha256": "9fdcb559ff5d012e89ee0ff0ea30e45ad6a85aab256874ca20cd4566903b3ac0",
+      "public_copy_edited": true
+    },
+    "run2/yolox_tiny_warehouse_o0-b8-r1.json": {
+      "sha256": "8f99bd20bfbaf56c55dbdc439dae182ea28e473115e7b516567e8f507291426b",
+      "source": "<study>/hef-variants/device/zen-raw/ctx-ab/yolox_tiny_warehouse_o0-b8-r1.json",
+      "source_sha256": "fcd958b10314c67cfc3da153ef5efd52947f1228cb29e50533193ec372f03112",
+      "public_copy_edited": true
+    },
+    "run2/yolox_tiny_warehouse_o0-b8-r2.json": {
+      "sha256": "55c03a0ec32def0497cd0a59cb3b39f0b725a11b1faf4e04083ca96049a04c82",
+      "source": "<study>/hef-variants/device/zen-raw/ctx-ab/yolox_tiny_warehouse_o0-b8-r2.json",
+      "source_sha256": "66dca91854fb54d132a7719ec32cc1445c38665334d1a09b22d545408b1931f4",
+      "public_copy_edited": true
+    },
+    "scores/device_hailo/loco_test_results.json": {
+      "sha256": "05bfab2c61b852823911d08794a53cbd0cf5f6faeeca25a299206668708a5f3a",
+      "source": "<study>/hef-variants/device/zen/scores_o2s_max/device_hailo/loco_test_results.json",
+      "local_paths_shortened": true,
+      "source_sha256": "4d847d0c3cb55723d0b871a35db56b1c5ff1e00963e3473a209ff65feb1a6f80",
+      "public_copy_edited": true
+    },
+    "scores/device_hailo/kb_test_results.json": {
+      "sha256": "d0a9b758163d5e301d39d54a3a91afa10878cbeee64fe2f87fe832d4e7fe0655",
+      "source": "<study>/hef-variants/device/zen/scores_o2s_max/device_hailo/kb_test_results.json",
+      "local_paths_shortened": true,
+      "source_sha256": "f586b2b638e1b67b0fb5b9c0ea68eb14a033c4b526efe856f100ceb0960c55b3",
+      "public_copy_edited": true
+    }
+  }
+}

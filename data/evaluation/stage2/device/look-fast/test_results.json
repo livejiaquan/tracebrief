@@ -1,0 +1,46 @@
+{
+ "conditions": "UGen300 over USB at 0.9 A (reduced-performance mode)",
+ "test": {
+  "items": 148,
+  "readable": 148,
+  "verdict_agreement": 148,
+  "field_agreement": {
+   "forklift": 148,
+   "person": 148
+  },
+  "labels_both_fields": 141,
+  "reference_labels_both_fields": 141,
+  "seconds_median": 3.511,
+  "seconds_p95": 3.521,
+  "seconds_range": [
+   3.506,
+   3.524
+  ],
+  "wall_median": 3.524,
+  "ttft_median": 2.528,
+  "tokens_median": 4.0,
+  "reference_seconds_median": 14.393,
+  "disagreements": [],
+  "rule": {
+   "verdict_agreement_min": 141,
+   "labels_min": 139,
+   "seconds_median_max": 4.0
+  },
+  "passes": {
+   "verdict_agreement": true,
+   "labels": true,
+   "seconds": true
+  },
+  "adopt": true
+ },
+ "describe": {
+  "items": 148,
+  "readable": 148,
+  "seconds_median": 7.415,
+  "seconds_p95": 8.867,
+  "tokens_median": 21.0,
+  "words_median": 16.0,
+  "over_20_words": 7,
+  "repeats_powered_industrial_truck": 0
+ }
+}

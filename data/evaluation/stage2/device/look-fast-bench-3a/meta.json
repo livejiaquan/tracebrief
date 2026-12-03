@@ -1,0 +1,64 @@
+{
+ "started_utc": "2026-11-10T09:10:43Z",
+ "hailort_version": "5.3.2",
+ "identity": {
+  "hailort_version": "5.3.2",
+  "devices": [
+   {
+    "id": "usb/001:005",
+    "architecture": "HAILO10H",
+    "firmware": "5.3.2 (release,app)",
+    "serial_number": null,
+    "part_number": null,
+    "product_name": null
+   }
+  ]
+ },
+ "hef": "tracebrief\\hef\\Qwen2-VL-2B-Instruct.hef",
+ "hef_bytes": 3255444179,
+ "prompts": {
+  "verdict": {
+   "version": "look-v2-fast",
+   "sha256": "e572f20325bd3eefe5a191d9380630b0bff6e6c6283ea777a0a31b86f3dc7e1c",
+   "max_tokens": 6
+  },
+  "describe": {
+   "version": "look-v2-describe",
+   "sha256": "d4859887a41f8d704f2aa9e4ac430f9f3d4eeb71054e8eec700e885b659593c0",
+   "max_tokens": 64
+  },
+  "system": "You are a helpful assistant that can see images.",
+  "seed": 19,
+  "decoding": "greedy (do_sample=False)"
+ },
+ "load_s": 10.186,
+ "api": {
+  "input_frame_shape": [
+   336,
+   336,
+   3
+  ],
+  "input_frame_format_type": "uint8",
+  "input_frame_format_order": "FormatOrder.NHWC",
+  "input_frame_size": 338688,
+  "max_context_capacity": 2048,
+  "get_stop_tokens": [
+   "<|im_end|>",
+   "<|endoftext|>"
+  ],
+  "prompt_template": "{% set image_count = namespace(value=0) %}{% set video_count = namespace(value=0) %}{% for message in messages %}{% if loop.first and message['role'] != 'system' %}<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n{% endif %}<|im_start|>{{ message['role'] }}\n{% if message['content'] is string %}{{ message['content'] }}<|im_end|>\n{% else %}{% for content in message['content'] %}{% if content['type'] == 'image' or 'image' in content or 'image_url' in content %}{% set image_count.value = image_count.value + 1 %}{% if add_vision_id %}Picture {{ image_count.value }}: {% endif %}<|vision_start|><|image_pad|><|vision_end|>{% elif content['type'] == 'video' or 'video' in content %}{% set video_count.value = video_count.value + 1 %}{% if add_vision_id %}Video {{ video_count.value }}: {% endif %}<|vision_start|><|video_pad|><|vision_end|>{% elif 'text' in content %}{{ content['text'] }}{% endif %}{% endfor %}<|im_end|>\n{% endif %}{% endfor %}{% if add_generation_prompt %}<|im_start|>assistant\n{% endif %}",
+  "get_generation_recovery_sequence": "<|im_end|>"
+ },
+ "label": "qwen2vl",
+ "items": 343,
+ "describe_ids": [
+  "te0529",
+  "te0562",
+  "te0624",
+  "te0645",
+  "te0659",
+  "te0684"
+ ],
+ "preproc": "pad_aspect",
+ "ended_utc": "2026-11-10T09:22:55Z"
+}

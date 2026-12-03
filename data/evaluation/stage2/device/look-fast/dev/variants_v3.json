@@ -1,0 +1,1 @@
+[{"version": "look-v2-fast-v3", "prompt": "This image is cropped from a warehouse CCTV frame. Reply with exactly two words and nothing else.\nWord 1: \"yes\" if a forklift or similar powered industrial truck is visible, otherwise \"no\".\nWord 2: \"yes\" if a person is visible, otherwise \"no\"."}]

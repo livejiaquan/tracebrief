@@ -1,0 +1,78 @@
+{
+ "model": "yolox_s_warehouse_v4",
+ "contexts": 3,
+ "per_context": [
+  {
+   "context": 0,
+   "fps": 3227.9,
+   "ms_per_frame": 0.31,
+   "drain_ms": 0.319,
+   "lcu_util": 0.725,
+   "effective_mac_util": 0.627,
+   "inter_context_in_kB": 0.0,
+   "inter_context_out_kB": 325.0,
+   "layers": 40,
+   "weights_M": 2.501,
+   "GMACs": 1.194,
+   "bottleneck_layer": {
+    "name": "conv22",
+    "type": "conv",
+    "fps": 3227.9,
+    "in_hw": "20x20",
+    "cout": "128"
+   }
+  },
+  {
+   "context": 1,
+   "fps": 3434.0,
+   "ms_per_frame": 0.291,
+   "drain_ms": 0.269,
+   "lcu_util": 0.787,
+   "effective_mac_util": 0.507,
+   "inter_context_in_kB": 350.0,
+   "inter_context_out_kB": 525.0,
+   "layers": 33,
+   "weights_M": 2.634,
+   "GMACs": 0.808,
+   "bottleneck_layer": {
+    "name": "conv48",
+    "type": "conv",
+    "fps": 3434.0,
+    "in_hw": "40x40",
+    "cout": "128"
+   }
+  },
+  {
+   "context": 2,
+   "fps": 2930.7,
+   "ms_per_frame": 0.341,
+   "drain_ms": 0.257,
+   "lcu_util": 0.8,
+   "effective_mac_util": 0.645,
+   "inter_context_in_kB": 525.0,
+   "inter_context_out_kB": 0.0,
+   "layers": 36,
+   "weights_M": 3.792,
+   "GMACs": 1.321,
+   "bottleneck_layer": {
+    "name": "conv51",
+    "type": "conv",
+    "fps": 2930.7,
+    "in_hw": "40x40",
+    "cout": "128"
+   }
+  }
+ ],
+ "weights_bits_histogram": {
+  "8": 109
+ },
+ "lcus_total": "185",
+ "total_weights_M": 8.927,
+ "GMACs_per_frame": 3.323,
+ "compression_level": "0",
+ "optimization_level": "2",
+ "inter_context_traffic_kB_per_frame": 875.0,
+ "derived_nn_only_b1_ms": 1.786,
+ "derived_nn_only_b1_fps": 559.8,
+ "derived_nn_only_b8_fps": 954.4
+}

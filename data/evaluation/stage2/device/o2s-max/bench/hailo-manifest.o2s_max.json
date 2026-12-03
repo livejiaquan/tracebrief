@@ -1,0 +1,17 @@
+{
+  "hailort": "5.3",
+  "note": "Copy for the o2s_max adoption check only (abcheck); not the kit manifest.",
+  "models": {
+    "detector": {
+      "file": "tracebrief/hef/yolox_s_warehouse_v4_o2s_max.hef",
+      "sha256": "7d2b22325a0aee2f12c5bd03958bf208177fd0f38fa67375fc068c840a4832e3",
+      "source": "o2s optimized HAR recompiled with performance_param(compiler_optimization_level=max), Dataflow Compiler 5.3.0 (<study>/hef-variants/build/o2s-max)",
+      "onnx_sha256": "fdcc92d11740c6a33125ef7c6d1412a7e55785a096c72a5fa899288571f05be2"
+    },
+    "vlm": {
+      "file": "tracebrief/hef/Qwen2-VL-2B-Instruct.hef",
+      "sha256": "7b2a8ee15269172a6b5e63690ac88d3e59ff9eeaacb3d99d6e1049bc59fbc407",
+      "source": "https://dev-public.hailo.ai/v5.3.0/blob/Qwen2-VL-2B-Instruct.hef"
+    }
+  }
+}
