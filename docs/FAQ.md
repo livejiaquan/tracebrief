@@ -1,25 +1,29 @@
 # Frequently asked questions
 
-**Who is TraceBrief for?**
-The warehouse supervisor or EHS lead who has to answer "what happened?" after a forklift close call is reported: find the right seconds in the recordings, check what is visible and hand over a written record.
+### Who is TraceBrief for?
 
-**How is this different from a safety-analytics platform such as Protex AI?**
-Those platforms monitor sites continuously and are sold as site-wide systems. TraceBrief starts with the job every site already does by hand: reviewing a recording and writing it up. It runs on the PC that already stores the NVR exports, links every sentence of the report to a frame, and keeps the full edit history. Footage never leaves the site.
+Warehouse supervisors and EHS leads reviewing exported CCTV. The workspace queues possible close calls, links observations to frames and helps the reviewer prepare a record for handover.
 
-**Why does it need a vision-language model?**
-The detector only knows where boxes are. In our tests it also boxed shelving as forklifts and flagged parked forklifts. The visual check looks at a crop around each detected pair and says whether a person and a forklift are actually there and what they are doing. That turns "boxes overlap at 3 s" into a sentence a supervisor can check against the frame. On held-out crops it confirmed <!-- fact: look.tp_confirmed -->104 of 106 real pairs; it does not yet reject shelving reliably, and about one description in four contained a factual error, so its output is shown as a model note. Nothing is dismissed automatically.
+### How do I configure Overnight for a camera export?
 
-**Why UGen300 rather than the CPU alone?**
-On a CPU the prototype handles one clip at a time: the visual check takes a median <!-- fact: look.median_s -->8.3 s per candidate on 12 threads, and every model shares the CPU with everything else on the site PC. On the UGen300 our detector v4 HEF ran at <!-- fact: device.detector_fps_b8 -->202–205 FPS (batch 8) and Qwen2-VL-2B at <!-- fact: device.vlm_speed -->2.54–2.56 s to first token and 4.0–4.1 tokens/s, measured on a USB port that supplied only 0.9 A, so the module ran in reduced-performance mode and these numbers are a floor to re-measure at 3 A. That is the split we use: the detector, the visual check and the draft (the same Qwen2-VL-2B in text-only mode) on the UGen300, taking turns in phases; decoding, the source checks, review and export on the host. Details and caveats: [HARDWARE_PLAN.md](HARDWARE_PLAN.md).
+Generate a working example with `python scripts/make_demo_site.py`. Copy its `site.json` or start with [the site template](../config/site.example.json). Set `watch` to the folder where exports arrive, `utc_offset` and `window` to the site schedule, and `cameras` and `rules` to match export names. Set `TRACEBRIEF_SITE` to that config before starting the server and open **Overnight**. The scan waits for files to settle. Choose `on-open` to defer drafting or `overnight` to draft during the scan.
 
-**Are these real incidents?**
-No. The bundled clips and the Stage I tests are a public synthetic warehouse dataset (S9), labeled as synthetic everywhere it appears. Detector v4 was also tested on public real-image sets (LOCO and keremberke), which show warehouses and forklifts, not incidents. A one-camera site pilot is the next step after device integration.
+### What does the visual check add?
 
-**Can the tool decide whether a collision or a violation happened?**
-No. A candidate means a predicted person box and forklift box were close in the image. Distance, contact and responsibility are decided by the reviewer from the footage.
+The detector proposes pairs from boxes in the image, so shelving or parked equipment can trigger a candidate. The visual check reads the candidate crop and adds a provisional verdict and description. A reviewer can dismiss any candidate. The software records the reason and the evidence.
 
-**What happens when the detector misses someone?**
-A missed detection can hide a candidate, so the default search profile favors recall, and every miss in our test set is listed in [VISION_RESULTS.md](VISION_RESULTS.md).
+### Where does the sample footage come from?
 
-**How were the numbers measured?**
-Training, tuning and test footage come from separate simulation runs. Settings were frozen before the test clips were processed, every prediction is kept, and the scripts in `scripts/` re-score each published number from the raw records in `data/evaluation/`. [FACTS.md](FACTS.md) lists every headline number with its source file and frozen setting, and a test checks the documents against it. The visual-check prompt was frozen on development crops before the test crops were labeled and run; the labels come from a single pass over contact sheets with no independent second labeler, and an independent re-label is part of Stage II. See `data/evaluation/look/`.
+The bundled clips and original evaluation runs come from a public synthetic warehouse dataset (S9). A public synthetic multi-camera dataset (S21) also contributed training and evaluation data. Later studies include real warehouse images and factory recordings, whose results are scoped separately in [FACTS.md](FACTS.md). There has been no customer pilot.
+
+### Can a candidate establish a collision or a violation?
+
+A candidate marks image proximity worth checking against the footage. Occlusion, camera angle and detector misses can change what appears in the list. Any estimate of floor distance depends on camera calibration. A supervisor decides what the footage supports.
+
+### What does verification cover?
+
+The verifier checks the record chain and compares available source video and evidence images with their recorded hashes. Keep the latest head hash separately and pass it with `--head` to detect replacement with a different chain. Verification checks record consistency. The reviewer validates the observations.
+
+### Can I use voice notes without the device?
+
+You can type a note on the CPU path. Transcription uses the optional Whisper HEF on the UGen300. Review the proposed transcript before saving, especially if the Chinese decoder returns replacement characters (`U+FFFD`). The published benchmark used synthetic speech with the language selected explicitly. [Voice protocol](../data/evaluation/stage2/voice-accuracy/PROTOCOL.md)

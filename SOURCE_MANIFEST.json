@@ -17,13 +17,13 @@
     },
     {
       "path": "NOTICE",
-      "bytes": 801,
-      "sha256": "429b53128acad07e2d918d082aeb841c21db7d31a8581379ccde2fa1f21be43d"
+      "bytes": 1128,
+      "sha256": "7d891b4c67a01d741db08e3b196c2b29cd933b53f244a921c5e8b34a86c207e3"
     },
     {
       "path": "README.md",
-      "bytes": 32428,
-      "sha256": "826da77f7b755e4ae58a10c6bd4956a06db2d35e3596fe519d6c4a7e319bddcf"
+      "bytes": 11739,
+      "sha256": "1af565add620789e89ca94c6bcce4708e99ac0e4ef6d919ccc1a390cc5ab030a"
     },
     {
       "path": "config/hailo-manifest.json",
@@ -73,7 +73,7 @@
     {
       "path": "data/evaluation/README.md",
       "bytes": 3881,
-      "sha256": "e7370588c672ea5480d0d3eb66364ea02f5df09c1e54e7cfabea80f018a57d1e"
+      "sha256": "096f61a3543f015523673a68c8fe09c6507505e54782f96de7eb8a350cc334d8"
     },
     {
       "path": "data/evaluation/baseline-source/hashes.json",
@@ -577,8 +577,8 @@
     },
     {
       "path": "data/evaluation/phase2/README.md",
-      "bytes": 4793,
-      "sha256": "933d67b071d5087c32fb68f23c2105e0aee9c770758d4f3fc982aad3f2b9c3f6"
+      "bytes": 4785,
+      "sha256": "d385807feaf57c70465d2c8f5fa84e1b6d6d1d724b48e93e128a139a291d6db8"
     },
     {
       "path": "data/evaluation/phase2/comparator_v1/README.md",
@@ -1044,6 +1044,11 @@
       "path": "data/evaluation/sources.json",
       "bytes": 34802,
       "sha256": "8783e9968d63a504947eac2255b81a32086f1c52eeda9dc51ffc0097adcb02e4"
+    },
+    {
+      "path": "data/evaluation/stage2/README.md",
+      "bytes": 5356,
+      "sha256": "ccac4a60641057c4047b070901193983d7b8127e96429c3ecf3f3afe498237e6"
     },
     {
       "path": "data/evaluation/stage2/capacity/COPY_MANIFEST.json",
@@ -4382,23 +4387,23 @@
     },
     {
       "path": "docs/COMPACT_DETECTOR.md",
-      "bytes": 16977,
-      "sha256": "a997ebda297917975b30700d96017636475f4156f55975496065a4aed2fda93f"
+      "bytes": 17441,
+      "sha256": "c7fcbb68c5ba84c23eb629fd00b9fc48cfd14ca09cbf26c549455fb53e465d25"
     },
     {
       "path": "docs/ERRATA.md",
-      "bytes": 4824,
-      "sha256": "a5959708b2916a88159e47388eb31c4c6afd5018b5bc3861244f745db28def42"
+      "bytes": 5340,
+      "sha256": "da08199919d4d7a371e05d1e0a9c5627607397aabcc65e9a20e2b6e673632d0b"
     },
     {
       "path": "docs/FACTS.md",
-      "bytes": 43450,
-      "sha256": "d858e9418d4c51d72db6e72bda026f48758a108d77d45af7ff86f31734c5435c"
+      "bytes": 134083,
+      "sha256": "42b90fc2a428e62aaf5c30408cb2caf501e69b21e169419e542d039c2165b470"
     },
     {
       "path": "docs/FAQ.md",
-      "bytes": 3767,
-      "sha256": "4dd431fdf4e2df47d47ca8f4768f0607f77d93f35539e2eb693da7df6d257dad"
+      "bytes": 2620,
+      "sha256": "9e9bdba28b46f8b9a8537f719ff44482112535c57790e559db24ec265a33fb89"
     },
     {
       "path": "docs/GENERATION_RESULTS.md",
@@ -4407,13 +4412,13 @@
     },
     {
       "path": "docs/HARDWARE_PLAN.md",
-      "bytes": 22218,
-      "sha256": "28484f3ed750f3cfe7636e23457f9ab77ec2fc7cc2edd047f61dd44998699fd3"
+      "bytes": 35459,
+      "sha256": "9be516f638aeaed61549c7f63a3cc4009b80002adb1271ea978f7f64cf035fc8"
     },
     {
       "path": "docs/INSTALLATION_CHECKS.md",
-      "bytes": 3110,
-      "sha256": "c4b2b4f932aac62462f7357ee76615de3c42e877bf1a218dca14ba664f12dc2a"
+      "bytes": 3398,
+      "sha256": "665afe34406d5b22e67ecc72489b1b2f26cfffeb439efd70ffdeae28a4ccbd55"
     },
     {
       "path": "docs/SOURCES.md",
@@ -4422,18 +4427,23 @@
     },
     {
       "path": "docs/THIRD_PARTY_NOTICES.md",
-      "bytes": 12202,
-      "sha256": "2c0b11062ecf7921dee4e4de52ddd0e3678ffb8c415f2b03d61ef43b4686cc47"
+      "bytes": 14926,
+      "sha256": "234a09c7c121c025752fbc91b15c47047fc01f38644d7c3119886b45ce6d1c6e"
     },
     {
       "path": "docs/VISION.md",
-      "bytes": 7920,
-      "sha256": "ac47d8db298238698d540f0c774946c17a6db5cca1c1871790a4d75325862460"
+      "bytes": 7969,
+      "sha256": "34fa395834b34b8d2f8495cff4b78064d0496cbcc4c13031a156dfa99aa4c65c"
     },
     {
       "path": "docs/VISION_RESULTS.md",
-      "bytes": 14066,
-      "sha256": "113c9dd5d13e5f38785fc6e617b5ac19a16b39f9e8e9c5b5c6aa0a261de4ce5f"
+      "bytes": 14057,
+      "sha256": "5faae80dd3d6712e6b563b68e6a8250440f175c39ed0baa4af84a62f926f72b0"
+    },
+    {
+      "path": "docs/images/review-workspace.png",
+      "bytes": 410720,
+      "sha256": "646737285df221134395bba34f76bfc100d94e45c318a150eb4898b35710b2d6"
     },
     {
       "path": "docs/licenses/DejaVu-font-notice.txt",

@@ -1,5 +1,7 @@
 # Source installation checks
 
+For the Windows device path, follow the [UGen300 quick start](../README.md#windows--ugen300-quick-start). Run `scripts/check_setup.py` with the device interpreter and local manifest to check FFmpeg, imports, search profiles and HEF pins before loading the device.
+
 Checked 2026-10-04 on Linux, Python 3.13.5. A separate copy of the source tree and three newly created virtual environments were used. This was an isolated-environment check on the development host, not a clean operating-system installation or cross-platform certification.
 
 ## Passed
@@ -22,6 +24,6 @@ Malformed observation entries and a numeric upload identifier initially caused d
 
 ## Packaging boundary
 
-The release is a **source checkout / source ZIP**. A wheel audit confirmed that the present wheel does not include browser assets or worker scripts. Use the README's `PYTHONPATH=src` launch with the complete source directory; do not distribute the wheel as a standalone application.
+The release is a **source checkout / source ZIP**. A wheel audit confirmed that the present wheel does not include browser assets or worker scripts. Use the README launcher from the complete checkout so it can find browser assets, models and workers.
 
-The release builder uses an explicit allowlist, validates sample hashes, and scans included text for common secret patterns and private home-directory paths. These checks supplement manual review and license provenance; they cannot guarantee the absence of every possible sensitive string or rights issue.
+The release builder uses an explicit allowlist, validates sample hashes, and scans included text, including copied NDJSON and UTF-16 records, for secret shapes, local paths and development-environment references. These checks supplement manual review and license provenance; they cannot guarantee the absence of every possible sensitive string or rights issue.

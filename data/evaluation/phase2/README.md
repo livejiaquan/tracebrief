@@ -36,7 +36,7 @@ python scripts/vision_fetch_eval.py --manifest data/evaluation/phase2/sources.js
 python scripts/vision_fetch_eval.py --manifest data/evaluation/phase2/sources.json --cohort routine --output data/phase2-routine --max-mib 512
 ```
 
-Origin: a public synthetic warehouse dataset (S9). The revision is recorded in `sources.json`. See [Third-party notices](../../../docs/THIRD_PARTY_NOTICES.md) for attribution and license terms.
+The source is a public synthetic warehouse dataset (S9). The revision is in `sources.json`. See the [third-party notices](../../../docs/THIRD_PARTY_NOTICES.md) for the origin and terms.
 
 Retrieve available primary annotations and reproduce the alignment audit (the excluded source file remains in the manifest):
 

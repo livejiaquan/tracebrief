@@ -74,6 +74,6 @@ A prospective second evaluation selects ten new ceiling-camera and ten new routi
 
 A separate evaluator maps `Worker` annotations to `person` and `forklift` annotations to `forklift`. It measures class localization at IoU 0.50 and sampled-frame candidate agreement against the same 2D proximity rule computed from annotation boxes. This is an explicitly limited proxy, not a physical near-miss benchmark. Ground-truth boxes can be conservative or occlusion-dependent. Same-scenario far-apart frames are hard negatives within a run; they are not independent negative videos. The previous requirement of ten positive plus ten independent hard-negative videos remains unproven.
 
-Dataset origin: a public synthetic warehouse dataset (S9), synthetic RGB and annotations under OpenMDW-1.1. Model selection and evaluation are entirely local. No human-subject data is collected.
+The RGB and annotation source is a public synthetic warehouse dataset (S9). See the [third-party notices](THIRD_PARTY_NOTICES.md) for attribution and terms. Model selection and evaluation are entirely local. No human-subject data is collected.
 
 Frozen-run metrics are in [VISION_RESULTS.md](VISION_RESULTS.md).

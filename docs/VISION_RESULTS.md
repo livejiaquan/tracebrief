@@ -110,4 +110,4 @@ All ten runs completed: 140 sampled frames produced nine review groups in seven 
 
 The [portable evaluation bundle](../data/evaluation/README.md) contains sanitized per-run predictions, sampled gold boxes, exact video/annotation hashes, pinned source URLs, frozen settings and aggregate results. Re-scoring from the portable compact gold exactly matched re-scoring from original annotations. A separate download of a pinned video reproduced its SHA-256 under a 32 MiB transfer cap.
 
-All original RGB and annotation material derives from a public synthetic warehouse dataset (S9), with OpenMDW-1.1 origin/license notices. Model weights are not included in the source archive. See the bundle and model documentation for rights and retrieval instructions.
+The original RGB and annotations come from a public synthetic warehouse dataset (S9). The source archive bundles the project detector weights and sample clips. See the [third-party notices](THIRD_PARTY_NOTICES.md) for origins, terms and retrieval instructions.

@@ -14,3 +14,9 @@ weights/yolox-s-warehouse-v4.onnx (detector v4) was trained in part on
 NVIDIA PhysicalAI-SmartSpaces (NVIDIA Corporation, CC BY 4.0) and on the
 Forklift Dataset by Mohamed Traore, Roboflow Universe (CC BY 4.0). Changes
 and full attribution: docs/THIRD_PARTY_NOTICES.md.
+
+weights/yolox-s-warehouse-v5.onnx (detector v5) is detector v4 trained
+further, in part on the same data and on frames of Onal, O., Dandil, E.
+(2024), Video Dataset for Safe and Unsafe Behaviours, v1, Mendeley Data,
+https://doi.org/10.17632/xjmtb22pff.1 (CC BY 4.0). Changes and full
+attribution: docs/THIRD_PARTY_NOTICES.md.

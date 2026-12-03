@@ -2,6 +2,8 @@
 
 # Inspectable synthetic evaluation
 
+[Stage II evidence index](stage2/README.md) covers the device, detector, overnight, energy and voice studies.
+
 This bundle supports re-scoring the reported results without downloading videos, weights or private workspace files. The original model outputs are preserved, with local paths and JPEG references removed for portability.
 
 - `freeze.json`: model/configuration and 24 primary run IDs fixed before heldout inference; source implementation SHA-256.
@@ -31,4 +33,4 @@ The 24 primary clips use a frozen 1 Hz RGB predictor, never simulator annotation
 
 The stricter pair-evidence metric was added during the evaluator audit after predictor freeze: both predicted actor boxes must match a gold proximity pair at IoU≥0.50. It is supplementary; the prespecified binary frame agreement remains reported separately. Temporal candidate groups are not independently labeled event truth.
 
-Dataset-derived boxes and any redistributed NVIDIA clips are provided with the original [OpenMDW-1.1 license](../../docs/licenses/OpenMDW-1.1.txt). Origin: NVIDIA, *PhysicalAI WorldModel Synthetic Warehouse Operations Scenes*. Preserve this notice and the license on redistribution. Grounding DINO model rights are documented separately; weights are not in this bundle.
+The boxes and bundled clips come from a public synthetic warehouse dataset (S9). See the [third-party notices](../../docs/THIRD_PARTY_NOTICES.md) for the origin and terms. Grounding DINO model rights are documented separately; weights are not in this bundle.
