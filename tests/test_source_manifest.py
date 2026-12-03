@@ -35,3 +35,37 @@ def test_source_manifest_matches_the_tree():
     assert sorted(set(listed) - set(present)) == [], f"{release.MANIFEST} lists files that are not in the tree; {rerun}"
     stale = sorted(name for name, path in present.items() if listed[name] not in digest(path))
     assert stale == [], f"{release.MANIFEST} has stale hashes; {rerun}"
+
+
+def test_release_scans_ndjson_only_in_stage2(tmp_path):
+    stage2 = tmp_path / "data/evaluation/stage2/run/samples.ndjson"
+    assert release.allowed(stage2, tmp_path)
+    assert not release.allowed(tmp_path / "data/evaluation/look/samples.ndjson", tmp_path)
+
+
+@pytest.mark.parametrize(("value", "kind"), [
+    ("tb-" + "DEVICE", "local-device-path"),
+    ("tracebrief-" + "dev", "local-device-path"),
+    (r"work\STAGE" + "1", "private-workspace-path"),
+    ("work/" + "stage" + "2", "private-workspace-path"),
+    ("SMILE-" + "ADMIN", "local-account-name"),
+    ("Smile" + "Lab", "local-account-name"),
+    ("c" + "laude", "development-tool-name"),
+    ("c" + "odex", "development-tool-name"),
+    ("a" + "nthropic", "development-tool-name"),
+    ("o" + "penai", "development-tool-name"),
+])
+def test_release_scans_copied_windows_records(value, kind):
+    content = ("settings\n" + value).encode("utf-16")
+    assert list(release.scan_text("samples.ndjson", content)) == [
+        {"file": "samples.ndjson", "line": 2, "kind": kind},
+    ]
+
+
+def test_release_limits_development_term_exemptions():
+    vendor = "o" + "penai"
+    url = f"https://huggingface.co/{vendor}/example"
+    assert not list(release.scan_text("docs/example.md", url.encode()))
+    assert not list(release.scan_text("docs/licenses/Example-Apache-2.0.txt", vendor.encode()))
+    findings = list(release.scan_text("docs/example.md", f"{url} points to {vendor}".encode()))
+    assert [f["kind"] for f in findings] == ["development-tool-name"]

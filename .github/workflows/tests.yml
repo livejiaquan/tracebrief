@@ -46,7 +46,6 @@ jobs:
         run: python -m pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cpu
       - name: Install scripts/${{ matrix.file }}
         env:
-          CMAKE_ARGS: -DGGML_CUDA=OFF
           CMAKE_BUILD_PARALLEL_LEVEL: "4"
         run: python -m pip install -r scripts/${{ matrix.file }}
       - name: Check the installed set

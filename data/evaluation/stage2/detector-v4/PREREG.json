@@ -9,9 +9,9 @@
    "confidence": 0.4
   },
   "v3": {
-   "onnx": "work/stage2/detector-v3/freeze/v3/yolox-tiny-warehouse-v3.onnx",
+   "onnx": "<study>/detector-v3/freeze/v3/yolox-tiny-warehouse-v3.onnx",
    "onnx_sha256": "0c867580ebdb408f9c747fa4b0864c74062882b4f482aea7b41b380a1b5afbdf",
-   "settings": "work/stage2/detector-v3/freeze/v3/vision-compact-v3.json",
+   "settings": "<study>/detector-v3/freeze/v3/vision-compact-v3.json",
    "confidence": 0.35
   },
   "v4-T": {
@@ -29,7 +29,7 @@
  },
  "data": {
   "sdg": {
-   "source": "work/stage2/detector-v3/data/sdg_coco",
+   "source": "<study>/detector-v3/data/sdg_coco",
    "train": "34 runs / 2040 frames",
    "val": "8 runs / 480 frames",
    "audit": {
@@ -774,11 +774,11 @@
   "tracebrief/scripts/vision_evaluate.py": "c16c536a6481895140bda273b5c29e8f95d1ffedaa6fdfefabbaec30507d4692",
   "tracebrief/scripts/hailo/compile_yolox_hef.py": "86b2e34249f3b6b12b39c95cc1da34eb1cf0c808d4accc9ff8eca381510b28bc",
   "tracebrief/config/vision-compact.json": "663c04eb0ea80ccaf39f2808bce308fcd6c2f1f145abecc72f160adbfb6c2862",
-  "work/stage2/smartspaces/code/score.py": "3413ae2a70b2be0d189b9131d86b76e572d9f0726d4081c1594b3a9a444c98a1",
-  "work/stage2/smartspaces/code/ssbench.py": "cdd77e24370f83247e62fe03d08b197e42a6995c75f5bd344f51d9051ed09d03",
-  "work/stage2/eval-events/scripts/score_a1.py": "98820ac77e3c06b648730f7d8cf01665fa429e90657bd1294480856213a2b275",
-  "work/stage2/eval-events/scripts/score.py": "2a987336cb099c8b592f6e8e0f0794c509ee43e22ee83c444bc0a391384fba6f",
-  "work/stage1/compact-detector/YOLOX (commit)": "6ddff4824372906469a7fae2dc3206c7aa4bbaee"
+  "<study>/smartspaces/code/score.py": "3413ae2a70b2be0d189b9131d86b76e572d9f0726d4081c1594b3a9a444c98a1",
+  "<study>/smartspaces/code/ssbench.py": "cdd77e24370f83247e62fe03d08b197e42a6995c75f5bd344f51d9051ed09d03",
+  "<study>/eval-events/scripts/score_a1.py": "98820ac77e3c06b648730f7d8cf01665fa429e90657bd1294480856213a2b275",
+  "<study>/eval-events/scripts/score.py": "2a987336cb099c8b592f6e8e0f0794c509ee43e22ee83c444bc0a391384fba6f",
+  "<study>/compact-detector/YOLOX (commit)": "6ddff4824372906469a7fae2dc3206c7aa4bbaee"
  },
  "inputs_sha256": {
   "PROTOCOL.md": "dc662d0261586e019c8bd4dfe0f84d778d00abb28f48caa198a70ec3d3f55ca6",

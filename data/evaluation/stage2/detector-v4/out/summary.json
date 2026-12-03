@@ -466,7 +466,7 @@
       }
      }
     },
-    "source": "work/stage2/detector-v3/out/old/ss_results.json"
+    "source": "<study>/detector-v3/out/old/ss_results.json"
    },
    "loco_test": {
     "set": "loco_test",
@@ -1048,7 +1048,7 @@
       }
      }
     },
-    "source": "work/stage2/detector-v3/out/v3/ss_results.json"
+    "source": "<study>/detector-v3/out/v3/ss_results.json"
    },
    "loco_test": {
     "set": "loco_test",
@@ -1743,7 +1743,7 @@
       }
      }
     },
-    "source": "work/stage2/detector-v4/out/v4-T/ss_results.json"
+    "source": "<study>/detector-v4/out/v4-T/ss_results.json"
    },
    "loco_test": {
     "set": "loco_test",
@@ -2462,7 +2462,7 @@
       }
      }
     },
-    "source": "work/stage2/detector-v4/out/v4-S/ss_results.json"
+    "source": "<study>/detector-v4/out/v4-S/ss_results.json"
    },
    "loco_test": {
     "set": "loco_test",

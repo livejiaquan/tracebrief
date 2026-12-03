@@ -1,7 +1,7 @@
 {
  "frozen_utc": "2026-11-05T00:55:30Z",
  "name": "v4-T",
- "run_dir": "work/stage2/detector-v4/runs/T",
+ "run_dir": "<study>/detector-v4/runs/T",
  "arm": "T",
  "checkpoint_epoch": 11,
  "checkpoint_sha256": "a7c01fd7ca721dfbecc0b4aebadfb33c9c2deff32cc9dc4b3bab385a879d89d4",
@@ -338,49 +338,49 @@
  "parity": [
   {
    "val_index": 0,
-   "path": "work/stage2/detector-v3/data/sdg_coco/images/09789d1476cddc454371_run_1_seed_584839674.ceiling_00_000000.jpg",
+   "path": "<study>/detector-v3/data/sdg_coco/images/09789d1476cddc454371_run_1_seed_584839674.ceiling_00_000000.jpg",
    "max_abs_error": 7.152557373046875e-06,
    "app_decode_detections_at_0.25": 2
   },
   {
    "val_index": 479,
-   "path": "work/stage2/detector-v3/data/sdg_coco/images/0b3cfb70346b22cfaf53_run_3_seed_938904625.eye_04_000285.jpg",
+   "path": "<study>/detector-v3/data/sdg_coco/images/0b3cfb70346b22cfaf53_run_3_seed_938904625.eye_04_000285.jpg",
    "max_abs_error": 6.079673767089844e-06,
    "app_decode_detections_at_0.25": 2
   },
   {
    "val_index": 480,
-   "path": "work/stage2/detector-v3/data/ss_frames/images/ss_strict_train/Warehouse_012_Camera_0000_000000.jpg",
+   "path": "<study>/detector-v3/data/ss_frames/images/ss_strict_train/Warehouse_012_Camera_0000_000000.jpg",
    "max_abs_error": 1.0788440704345703e-05,
    "app_decode_detections_at_0.25": 6
   },
   {
    "val_index": 1479,
-   "path": "work/stage2/detector-v3/data/ss_frames/images/ss_strict_train/Warehouse_016_Camera_0010_008550.jpg",
+   "path": "<study>/detector-v3/data/ss_frames/images/ss_strict_train/Warehouse_016_Camera_0010_008550.jpg",
    "max_abs_error": 8.463859558105469e-06,
    "app_decode_detections_at_0.25": 7
   },
   {
    "val_index": 1480,
-   "path": "work/stage2/detector-v4/data/real_frames/kb_val/0000.jpg",
+   "path": "<study>/detector-v4/data/real_frames/kb_val/0000.jpg",
    "max_abs_error": 9.5367431640625e-06,
    "app_decode_detections_at_0.25": 1
   },
   {
    "val_index": 1563,
-   "path": "work/stage2/detector-v4/data/real_frames/kb_val/0083.jpg",
+   "path": "<study>/detector-v4/data/real_frames/kb_val/0083.jpg",
    "max_abs_error": 1.0967254638671875e-05,
    "app_decode_detections_at_0.25": 1
   },
   {
    "val_index": 1564,
-   "path": "work/stage2/detector-v4/data/real_frames/loco_val/sub2_14244.jpg",
+   "path": "<study>/detector-v4/data/real_frames/loco_val/sub2_14244.jpg",
    "max_abs_error": 1.1742115020751953e-05,
    "app_decode_detections_at_0.25": 0
   },
   {
    "val_index": 2141,
-   "path": "work/stage2/detector-v4/data/real_frames/loco_val/sub5_24447.jpg",
+   "path": "<study>/detector-v4/data/real_frames/loco_val/sub5_24447.jpg",
    "max_abs_error": 8.553266525268555e-06,
    "app_decode_detections_at_0.25": 0
   }
@@ -404,7 +404,7 @@
  },
  "app_settings": {
   "backend": "compact-onnx",
-  "model_path": "work/stage2/detector-v4/freeze/v4-T/yolox-tiny-warehouse-v4-T.onnx",
+  "model_path": "<study>/detector-v4/freeze/v4-T/yolox-tiny-warehouse-v4-T.onnx",
   "model_sha256": "88de60de6f41f6267744325b64944091b7a5d548a278004c6525462b82f4ea4b",
   "model_id": "YOLOX-tiny-warehouse-person-forklift-v4-T",
   "model_revision": "a7c01fd7ca721dfbecc0b4aebadfb33c9c2deff32cc9dc4b3bab385a879d89d4",
@@ -497,7 +497,7 @@
    "kb_precision_pooled": 0.6,
    "loco_forklift_precision": 0.5
   },
-  "pretrained": "work/stage1/compact-detector/yolox_tiny_coco.pth",
+  "pretrained": "<study>/compact-detector/yolox_tiny_coco.pth",
   "pretrained_sha256": "9de513de589ac98bb92d3bca53b5af7b9acfa9b0bacb831f7999d0f7afaee8f0",
   "pretrained_tensors_loaded": [
    456,

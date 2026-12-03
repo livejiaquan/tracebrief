@@ -35,7 +35,7 @@ The returned schema includes video SHA-256 and duration; model ID/revision; effe
 
 The default is [IDEA Research Grounding DINO tiny](https://huggingface.co/IDEA-Research/grounding-dino-tiny), pinned to revision `a2bb814dd30d776dcf7e30523b00659f4f141c71`. The official model card identifies Apache-2.0. Its text prompt is exactly `a person. a forklift.`. Model weights are downloaded separately with a SHA-256 manifest.
 
-A development-only comparison used 12 frames from three previously explored NVIDIA synthetic runs. OWLv2 ensemble took 8.27 seconds per frame on this CPU probe, missed the forklift on two frames at confidence 0.10, and produced shelf-edge false detections. Grounding DINO took 7.12 seconds per frame in the same probe and produced person and forklift detections on all 12 frames, with one additional detection at threshold 0.20. These tiny development results selected a model; they are not final accuracy claims. COCO-only models do not contain a forklift class. Dedicated keremberke forklift weights were considered but not downloaded or selected because their public model card did not state a license.
+A development-only comparison used 12 frames from three previously explored synthetic runs. OWLv2 ensemble took 8.27 seconds per frame on this CPU probe, missed the forklift on two frames at confidence 0.10, and produced shelf-edge false detections. Grounding DINO took 7.12 seconds per frame in the same probe and produced person and forklift detections on all 12 frames, with one additional detection at threshold 0.20. These tiny development results selected a model; they are not final accuracy claims. COCO-only models do not contain a forklift class. Dedicated keremberke forklift weights were considered but not downloaded or selected because their public model card did not state a license.
 
 Grounding DINO CPU execution is a Stage I feasibility path, not an asserted Hailo-compatible detector. Stage II requires a separate compatible detector/compilation strategy and accelerator measurements. No UGen300 performance is measured here.
 
@@ -74,6 +74,6 @@ A prospective second evaluation selects ten new ceiling-camera and ten new routi
 
 A separate evaluator maps `Worker` annotations to `person` and `forklift` annotations to `forklift`. It measures class localization at IoU 0.50 and sampled-frame candidate agreement against the same 2D proximity rule computed from annotation boxes. This is an explicitly limited proxy, not a physical near-miss benchmark. Ground-truth boxes can be conservative or occlusion-dependent. Same-scenario far-apart frames are hard negatives within a run; they are not independent negative videos. The previous requirement of ten positive plus ten independent hard-negative videos remains unproven.
 
-Dataset origin: [NVIDIA PhysicalAI WorldModel Synthetic Warehouse Operations Scenes](https://huggingface.co/datasets/nvidia/PhysicalAI-WorldModel-Synthetic-Warehouse-Operations-Scenes), synthetic RGB and annotations under OpenMDW-1.1. Model selection and evaluation are entirely local. No human-subject data is collected.
+Dataset origin: a public synthetic warehouse dataset (S9), synthetic RGB and annotations under OpenMDW-1.1. Model selection and evaluation are entirely local. No human-subject data is collected.
 
 Frozen-run metrics are in [VISION_RESULTS.md](VISION_RESULTS.md).

@@ -2,7 +2,7 @@
 """Build a source-only release from an explicit allowlist after local content checks.
 
 Environments, runtime records, private research, caches and Git metadata are
-excluded; our two detector weights in weights/ are included, and every file must
+excluded; the detector weights in weights/ are included, and every file must
 stay under GitHub's 100 MB per-file limit. Run --check while documents are still
 being edited; package only after final review. The scan supplements manual
 review, not a secrets guarantee.
@@ -25,16 +25,26 @@ WEIGHTS = {'.onnx'}
 MANIFEST = 'SOURCE_MANIFEST.json'
 GITHUB_FILE_LIMIT = 100 * 1024 * 1024  # GitHub rejects larger files in a push
 EXCLUDE = {'__pycache__', 'pycache', '.pytest_cache', '.runtime', '.git', 'models', 'dist', 'build'}
+EXCLUDED_FILES = {
+    'data/evaluation/stage2/device/o2s-max/run2/all.txt',
+    'data/evaluation/stage2/device/o2s-max/run2/identify.txt',
+}
 TEXT_SUFFIXES = {'.py', '.js', '.html', '.css', '.md', '.json', '.toml', '.txt', '.sh', '.ps1', '.yml', '.yaml'}
 PATTERNS = {
     'private-home-path': re.compile(r'/(?:home|Users)/[A-Za-z0-9_.-]+/'),
     'Windows-user-path': re.compile(r'[A-Za-z]:(?:\\{1,2}|/)Users(?:\\{1,2}|/)[A-Za-z0-9_.-]+'),  # also JSON-escaped
+    'local-device-path': re.compile(r'\b(?:[t]b-device|[t]racebrief-dev)\b', re.IGNORECASE),
+    'private-workspace-path': re.compile(r'\bwork[/\\]+stage[12]\b', re.IGNORECASE),
+    'local-account-name': re.compile(r'\b[s]mile(?:-admin|lab)\b', re.IGNORECASE),
+    'development-tool-name': re.compile(r'\b(?:[c]laude|[c]odex|[a]nthropic|[o]penai)\b', re.IGNORECASE),
     'provider-secret-shape': re.compile(r'\b(?:sk-[A-Za-z0-9_-]{24,}|gh[pousr]_[A-Za-z0-9]{30,}|hf_[A-Za-z0-9]{24,}|AKIA[A-Z0-9]{16})\b'),
 }
 
 
 def allowed(path, root=ROOT):
     relative = path.relative_to(root)
+    if relative.as_posix() in EXCLUDED_FILES:
+        return False
     if any(part in EXCLUDE or part.startswith('.venv') for part in relative.parts):
         return False
     if len(relative.parts) == 1:
@@ -46,12 +56,12 @@ def allowed(path, root=ROOT):
     if relative.parts[:2] == ('tests', 'fixtures'):
         return path.suffix in TEXT_SUFFIXES or path.suffix == '.npz'
     if relative.parts[0] in TREES:
-        return path.suffix in TEXT_SUFFIXES or relative.name.startswith(('LICENSE', 'NOTICE'))
+        return path.suffix in TEXT_SUFFIXES or (not path.suffix and relative.name.startswith(('LICENSE', 'NOTICE')))
     if relative.parts[:3] == ('data', 'evaluation', 'look'):
         return path.suffix in {'.json', '.md', '.jpg'}
     if relative.parts[:3] == ('data', 'evaluation', 'stage2'):
-        # Device records ship with the scripts that drove the device (host paths are arguments).
-        return path.suffix in {'.json', '.jsonl', '.md', '.csv', '.txt', '.py'}
+        # Device and host-load records ship with the scripts that drove the device (host paths are arguments).
+        return path.suffix in {'.json', '.jsonl', '.ndjson', '.md', '.csv', '.txt', '.py'}
     if relative.parts[:2] == ('data', 'evaluation'):
         return path.suffix in {'.json', '.jsonl', '.md', '.csv', '.txt'}
     if relative.parts[:2] == ('data', 'samples'):
@@ -67,6 +77,35 @@ def release_files(root=ROOT):
 def manifest_entry(path, root=ROOT):
     content = path.read_bytes()
     return {'path': path.relative_to(root).as_posix(), 'bytes': len(content), 'sha256': hashlib.sha256(content).hexdigest()}
+
+
+MODEL_CARD_URL = re.compile(
+    r'https://(?:www\.)?huggingface\.co/(?!datasets/|spaces/)[\w.-]+/[\w.-]+(?:/[^\s`<>"\])}]*)?',
+    re.IGNORECASE,
+)
+
+
+def scan_text(relative, content):
+    """Find private paths, secret shapes and development references in release text."""
+    if content.startswith((b'\xff\xfe', b'\xfe\xff')):
+        text = content.decode('utf-16', errors='replace')
+    else:
+        text = content.decode('utf-8-sig', errors='replace')
+    path = Path(relative)
+    license_text = path.parts[:2] == ('docs', 'licenses') and (
+        'license' in path.name.lower() or 'apache' in path.name.lower()
+        or 'openmdw' in path.name.lower() or path.name.startswith('CC-')
+        or path.name.endswith(('-MIT.txt', '-notice.txt'))
+    ) and 'model-card' not in path.name.lower()
+    for label, pattern in PATTERNS.items():
+        if label == 'development-tool-name':
+            if license_text:
+                continue
+            searchable = MODEL_CARD_URL.sub(lambda match: ' ' * len(match[0]), text)
+        else:
+            searchable = text
+        for match in pattern.finditer(searchable):
+            yield {'file': relative, 'line': text.count('\n', 0, match.start()) + 1, 'kind': label}
 
 
 def main():
@@ -90,10 +129,7 @@ def main():
         payloads[relative] = content
         entries.append(manifest_entry(path))
         if path.suffix not in {'.mp4', '.jpg', '.png', '.onnx', '.npz'}:
-            text = content.decode('utf-8', errors='replace')
-            for label, pattern in PATTERNS.items():
-                for match in pattern.finditer(text):
-                    issues.append({'file': relative, 'line': text.count('\n', 0, match.start())+1, 'kind': label})
+            issues.extend(scan_text(relative, content))
     manifest_path = ROOT/'data'/'samples'/'manifest.json'
     for sample in json.loads(manifest_path.read_text(encoding='utf-8')).get('samples', []):
         clip = ROOT/'data'/'samples'/sample['path']

@@ -2,7 +2,7 @@
 
 Numbered clips (tests/conftest.py) spell each frame's number in its pixels. A single-clip detector
 (compact_vision, vision, device_pipeline) analyses the n-th frame OpenCV's sequential read returns
-and records it at round(n / fps, 3). The fragmented layout is the SDG-Warehouse one: one fragment
+and records it at round(n / fps, 3). The fragmented layout is the S9 one: one fragment
 per frame, every frame flagged as a sync sample, where the frozen look.crop_frame (-ss) returned a
 later frame than the detector's (docs/ERRATA.md).
 """

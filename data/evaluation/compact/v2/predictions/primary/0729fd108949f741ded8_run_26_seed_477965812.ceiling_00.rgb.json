@@ -1,7 +1,7 @@
 {
  "schema_version": "1.0",
  "video": {
-  "path": "work/stage1/vision/phase2/data/0729fd108949f741ded8_run_26_seed_477965812.ceiling_00.rgb.mp4",
+  "path": "<study>/vision/phase2/data/0729fd108949f741ded8_run_26_seed_477965812.ceiling_00.rgb.mp4",
   "sha256": "34d826840d50cc85b7a38a1aadd26f98c8d7dbb776418e39b35085ee22a69e9c",
   "duration_s": 10.0,
   "fps": 30.0,
@@ -27,7 +27,7 @@
   "model_revision": "38594a40597b579d9fa7efe0212185b75c1ac83eb350babdb279a1444cd826bc",
   "backend": "compact-onnx",
   "input_size": 416,
-  "model_path": "work/stage1/compact-detector/v2/yolox_tiny_warehouse.onnx",
+  "model_path": "<study>/compact-detector/v2/yolox_tiny_warehouse.onnx",
   "model_sha256": "e2589b581ca7aef7fcae7bcc3b2d16e1d080e6c1a3c9a9daa416911897528219"
  },
  "observations": [

@@ -56,4 +56,4 @@ The ten routine clips produced 11 retained candidate groups. Routine annotations
 
 ## Files
 
-`FREEZE.json` (weights and ONNX hashes, settings), `best_validation.json`, `camera_selection.json`, `annotation_integrity.json`, `comparison.json`, `evaluation_fps1.json` and `predictions/`. Data come from NVIDIA PhysicalAI SDG-Warehouse, dataset revision `d5b88d3abcf659f304a107f4336b71b4e2159133`, under OpenMDW-1.1. Architecture, preprocessing and the raw two-class output match v1, so the Hailo comparison in `../v1/HAILO_COMPATIBILITY.md` also applies.
+`FREEZE.json` (weights and ONNX hashes, settings), `best_validation.json`, `camera_selection.json`, `annotation_integrity.json`, `comparison.json`, `evaluation_fps1.json` and `predictions/`. Data come from a public synthetic warehouse dataset (S9), dataset revision `d5b88d3abcf659f304a107f4336b71b4e2159133`, under OpenMDW-1.1. Architecture, preprocessing and the raw two-class output match v1, so the Hailo comparison in `../v1/HAILO_COMPATIBILITY.md` also applies.

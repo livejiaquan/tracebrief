@@ -17,11 +17,11 @@
    "tracebrief/data/evaluation/phase2/sources.json:routine": 10,
    "tracebrief/data/evaluation/phase2/gold.json": 9,
    "tracebrief/data/evaluation/phase2/coverage_exclusions.json": 1,
-   "work/stage2/eval-events/inputs/heldout_runs.json": 33,
-   "work/stage2/eval-events/inputs/dev_runs.json": 3,
-   "work/stage2/eval-events/inputs/inventory.json:heldout_pool": 37,
-   "work/stage2/eval-events/inputs/inventory.json:routine_runs_excluded_from_event_gt": 20,
-   "work/stage2/eval-events/inputs/inventory.json:role_table non-training roles": 63
+   "<study>/eval-events/inputs/heldout_runs.json": 33,
+   "<study>/eval-events/inputs/dev_runs.json": 3,
+   "<study>/eval-events/inputs/inventory.json:heldout_pool": 37,
+   "<study>/eval-events/inputs/inventory.json:routine_runs_excluded_from_event_gt": 20,
+   "<study>/eval-events/inputs/inventory.json:role_table non-training roles": 63
   },
   "overlap_with_heldout_lists": {
    "tracebrief/data/evaluation/sources.json:primary": [],
@@ -32,11 +32,11 @@
    "tracebrief/data/evaluation/phase2/sources.json:routine": [],
    "tracebrief/data/evaluation/phase2/gold.json": [],
    "tracebrief/data/evaluation/phase2/coverage_exclusions.json": [],
-   "work/stage2/eval-events/inputs/heldout_runs.json": [],
-   "work/stage2/eval-events/inputs/dev_runs.json": [],
-   "work/stage2/eval-events/inputs/inventory.json:heldout_pool": [],
-   "work/stage2/eval-events/inputs/inventory.json:routine_runs_excluded_from_event_gt": [],
-   "work/stage2/eval-events/inputs/inventory.json:role_table non-training roles": []
+   "<study>/eval-events/inputs/heldout_runs.json": [],
+   "<study>/eval-events/inputs/dev_runs.json": [],
+   "<study>/eval-events/inputs/inventory.json:heldout_pool": [],
+   "<study>/eval-events/inputs/inventory.json:routine_runs_excluded_from_event_gt": [],
+   "<study>/eval-events/inputs/inventory.json:role_table non-training roles": []
   },
   "total_overlap": 0,
   "role_check": {

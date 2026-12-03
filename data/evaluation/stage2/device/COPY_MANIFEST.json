@@ -1,29 +1,41 @@
 {
-  "note": "copied_from names where a copy came from on the device host; files without copied_from were written here. Host paths are shortened to C:\\tb-device, in this manifest and in the records, so those records differ from their originals only in that path. Every SHA-256 is of the file as published here.",
+  "note": "SHA-256 hashes cover the released copies listed here. Local paths were normalised and unrelated process names were anonymised where present. Original hashes are retained where a published copy was edited. Entries may include original provenance or identify files written for the study.",
   "files": {
     "README.md": {
-      "sha256": "85f016b2fea74c928855ef294c47373073d496ddb1b1d78f89b25c54fdf33acd",
-      "copied_from": null
+      "sha256": "1da1b83a11ba991f1b2a045080efd854aa848f2786a5d720f8e8258ef7032994",
+      "copied_from": null,
+      "source_sha256": "85f016b2fea74c928855ef294c47373073d496ddb1b1d78f89b25c54fdf33acd",
+      "public_copy_edited": true
     },
     "bench/bench-o0.json": {
-      "sha256": "2bd9fb99c65dd33cb4f6f155ca89147158b6ad8b006b03c01e1309621ad4ade8",
-      "copied_from": "C:\\tb-device\\bench\\bench_o0_run2.json"
+      "sha256": "8bede5050e476acf2e7faac7bd86171f475605e395453bf34555913387ba1cfc",
+      "copied_from": "tracebrief\\bench\\bench_o0_run2.json",
+      "source_sha256": "2bd9fb99c65dd33cb4f6f155ca89147158b6ad8b006b03c01e1309621ad4ade8",
+      "public_copy_edited": true
     },
     "bench/bench-o2s-phases.json": {
-      "sha256": "c3e248bd6a3e64c4e3f37c9711aa9f74ee0903b87ba57e7fb4c59c13fabda6fb",
-      "copied_from": "C:\\tb-device\\stage2-phases\\final\\bench-o2s-phases.json"
+      "sha256": "a0bdff871e9f188a862d7664c0a3e484338c4eb73735f462e688e9dee1d91a3e",
+      "copied_from": "tracebrief\\stage2-phases\\final\\bench-o2s-phases.json",
+      "source_sha256": "c3e248bd6a3e64c4e3f37c9711aa9f74ee0903b87ba57e7fb4c59c13fabda6fb",
+      "public_copy_edited": true
     },
     "bench/bench-o2s.json": {
-      "sha256": "d4b077693626dc52e7a9e5fb908aea657a81ab67c491a54d2871fcb24ca41381",
-      "copied_from": "C:\\tb-device\\bench\\bench_o2s.json"
+      "sha256": "95ea0c60120e1644c0a4ca2ca3bd80d5c9f862339f439c7a38fde61551935714",
+      "copied_from": "tracebrief\\bench\\bench_o2s.json",
+      "source_sha256": "d4b077693626dc52e7a9e5fb908aea657a81ab67c491a54d2871fcb24ca41381",
+      "public_copy_edited": true
     },
     "clip/clip-job.json": {
-      "sha256": "f700769a382d0f0aea23203e491211c37b2ca8f6008395d07a911c5d19afcd03",
-      "copied_from": "C:\\tb-device\\stage2-phases\\final\\clip\\clip-job.json"
+      "sha256": "c21b9cf2faeb13b7fb89789711974fb1a5bd85a74ae9748bc2f6941a6c3b6087",
+      "copied_from": "tracebrief\\stage2-phases\\final\\clip\\clip-job.json",
+      "source_sha256": "f700769a382d0f0aea23203e491211c37b2ca8f6008395d07a911c5d19afcd03",
+      "public_copy_edited": true
     },
     "clip/clip-summary.json": {
-      "sha256": "82cd640722ae08a151d5016a8a5fd5e6b19eb2a2b10fe624be7affbe24a95ede",
-      "copied_from": "C:\\tb-device\\stage2-phases\\final\\clip\\clip-summary.json"
+      "sha256": "39bbf862088cb4db92a10dc72faea7ae2277c967f3fc338c0a6b893be6e9c29a",
+      "copied_from": "tracebrief\\stage2-phases\\final\\clip\\clip-summary.json",
+      "source_sha256": "82cd640722ae08a151d5016a8a5fd5e6b19eb2a2b10fe624be7affbe24a95ede",
+      "public_copy_edited": true
     },
     "hef-o2s/acceptance.json": {
       "sha256": "5820c4d6d0dbb2fceff187706ab54baaba548ce5c699ff87dd1a2fd8919b3b57",
@@ -34,8 +46,10 @@
       "copied_from": "hef-build/build/o2s/device_agreement.json"
     },
     "hef-o2s/device_run.json": {
-      "sha256": "7484d9013711dc522a3996daac9cb12c27de17843f7a007a86e53c2901f86516",
-      "copied_from": "hef-build/build/o2s/device/device_run.json"
+      "sha256": "099d7bb82c75737030c39059e7851ea98c77b4914bb56614dc98da0598f9bd04",
+      "copied_from": "hef-build/build/o2s/device/device_run.json",
+      "source_sha256": "7484d9013711dc522a3996daac9cb12c27de17843f7a007a86e53c2901f86516",
+      "public_copy_edited": true
     },
     "hef-o2s/kb_test_device_results.json": {
       "sha256": "8138988e6b25a4c844b9e0de763d79f91adb8a4258b8340b3f110efeeaba0342",
@@ -51,7 +65,7 @@
     },
     "held-guard.json": {
       "sha256": "74f3299f300ce92c49fc2ba55b3860ecd19cae0f25cb1def8a1d15e75a2f70d8",
-      "copied_from": "C:\\tb-device\\stage2-phases\\final\\held-guard.json"
+      "copied_from": "tracebrief\\stage2-phases\\final\\held-guard.json"
     }
   }
 }

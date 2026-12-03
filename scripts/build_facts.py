@@ -288,7 +288,7 @@ def detector_v4(root: Path, configs: dict) -> list:
              f"{show(kb(old)['forklift']['ap50'], 3)} / {show(kb(old)['person']['ap50'], 3)} / {show(kb(old)['pair']['recall'], 2)} "
              f"forklift AP50 / person AP50 / pair recall of the Stage I model on the same images", source, old_setting),
     ]
-    ss_note = "NVIDIA SmartSpaces Warehouse_010/018/019/022: a re-used test (3rd use), not fresh evidence."
+    ss_note = "a public synthetic multi-camera dataset (S21) Warehouse_010/018/019/022: a re-used test (3rd use), not fresh evidence."
     for prefix, model, label, model_setting in (("v4.", small, "v4-S", setting), ("v4.old_", old, "the Stage I model", old_setting),
                                                 ("v4.v3_", v3, "v3, not shipped", "v3 YOLOX-tiny (detector-v3 study), confidence 0.35")):
         ss = model["ss"]
@@ -296,15 +296,15 @@ def detector_v4(root: Path, configs: dict) -> list:
                         for name in ("FourierGR1T2", "AgilityDigit"))
         facts += [
             Fact(f"{prefix}ss_found", [dec(ss["found_pooled"])], f"{show(ss['found_pooled'], 3)} forklift found rate per camera, {label} "
-                 "(SmartSpaces, re-used test, 3rd use)", source, model_setting, ss_note),
+                 "(S21, re-used test, 3rd use)", source, model_setting, ss_note),
             Fact(f"{prefix}ss_person", [dec(ss["person"]["P"]), dec(ss["person"]["R"])],
-                 f"{show(ss['person']['P'], 3)} / {show(ss['person']['R'], 3)} person precision / recall, {label} (SmartSpaces, re-used test, 3rd use)",
+                 f"{show(ss['person']['P'], 3)} / {show(ss['person']['R'], 3)} person precision / recall, {label} (S21, re-used test, 3rd use)",
                  source, model_setting),
             Fact(f"{prefix}ss_alerts", [Decimal(ss["alerts"]["strict"]), Decimal(ss["alerts"]["false_alerts"])],
                  f"{ss['alerts']['strict']} / {ss['alerts']['false_alerts']} strict / false alerts, {label} "
-                 f"(of {ss['alerts']['events']} annotated events; SmartSpaces, re-used test, 3rd use)", source, model_setting),
+                 f"(of {ss['alerts']['events']} annotated events; a public synthetic multi-camera dataset (S21), re-used test, 3rd use)", source, model_setting),
             Fact(f"{prefix}ss_humanoid_fp", [Decimal(humanoids)], f"{humanoids} false person boxes on humanoid robots, {label} "
-                 "(SmartSpaces, re-used test, 3rd use)", source, model_setting, "FourierGR1T2 and AgilityDigit robots; secondary measure."),
+                 "(S21, re-used test, 3rd use)", source, model_setting, "FourierGR1T2 and AgilityDigit robots; secondary measure."),
         ]
     runs = [load(root, f"{base}/out/{name}.json")["models"] for name in ("cpu_latency", "cpu_latency_run2")]
     ms = lambda name: [dec(run[name]["session_run_ms"]["mean"]) for run in runs]
@@ -773,8 +773,8 @@ def render(report: Report) -> str:
         "README.md and the files in `docs/` mark a quoted value with an HTML comment, `<!-- fact: key -->`, just before the number, "
         "and `tests/test_facts.py` checks every marked number against this list, rounded to the decimals the document prints.",
         "",
-        "Accuracy figures are on NVIDIA's synthetic warehouse footage, except in the detector v4 section, which also reports two "
-        "real-image test sets (LOCO and keremberke) and NVIDIA SmartSpaces (a re-used test). Times are CPU measurements on our "
+        "Accuracy figures are from a public synthetic warehouse dataset (S9), except in the detector v4 section, which also reports two "
+        "real-image test sets (LOCO and keremberke) and a public synthetic multi-camera dataset (S21) (a re-used test). Times are CPU measurements on our "
         "Intel Core i7-10700 workstation, which was shared with other work, except in the UGen300 section: those were measured "
         "on the device over USB with a source advertising 0.9 A, so HailoRT ran it in reduced-performance mode; re-measure on "
         "a 3 A USB-C port before quoting them as the device's speed.",

@@ -18,7 +18,7 @@
     "detector": {
       "file": "yolox_s_warehouse_v4.hef",
       "sha256": "4a0979dad643e90ee8359bf9fe077ad019d8351a621f1d59b45bcfa67892626a",
-      "source": "scripts/hailo/compile_yolox_hef.py --optimization-level 0 with Dataflow Compiler 5.3.0 from weights/yolox-s-warehouse-v4.onnx (calibration: 1,024 v4-S training frames, work/stage2/hef-build)",
+      "source": "scripts/hailo/compile_yolox_hef.py --optimization-level 0 with Dataflow Compiler 5.3.0 from weights/yolox-s-warehouse-v4.onnx (calibration: 1,024 v4-S training frames, <study>/hef-build)",
       "hash_s": 0.028
     },
     "vlm": {
@@ -28,7 +28,7 @@
       "hash_s": 6.851
     }
   },
-  "video": "C:\\tb-device\\warehouse-1.mp4",
+  "video": "tracebrief\\warehouse-1.mp4",
   "settings": {
     "confidence": 0.25,
     "nms_iou": 0.45

@@ -26,7 +26,7 @@
 | export | pass | pass |
 | all_pass | FAIL | pass |
 
-SmartSpaces per scene (forklift found per camera, person P/R):
+a public synthetic multi-camera dataset (S21) per scene (forklift found per camera, person P/R):
 old {'Warehouse_010': (0.201, 0.636, 0.244), 'Warehouse_018': (0.021, 0.43, 0.321), 'Warehouse_019': (0.029, 0.823, 0.279), 'Warehouse_022': (0.0, 0.931, 0.278)}
 v3 {'Warehouse_010': (0.481, 0.796, 0.588), 'Warehouse_018': (0.014, 0.699, 0.729), 'Warehouse_019': (0.001, 0.833, 0.585), 'Warehouse_022': (0.0, 0.793, 0.433)}
 v4-T {'Warehouse_010': (0.365, 0.918, 0.489), 'Warehouse_018': (0.139, 0.978, 0.795), 'Warehouse_019': (0.196, 0.83, 0.673), 'Warehouse_022': (0.452, 0.946, 0.667)}

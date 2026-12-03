@@ -577,7 +577,7 @@ def has_encoder(name: str) -> bool:
 
 
 def mark_every_sample_sync(path):
-    """Flag every sample of a fragmented MP4 as a sync sample, as the SDG-Warehouse exports do.
+    """Flag every sample of a fragmented MP4 as a sync sample, as the S9 exports do.
 
     Their fragments (one per frame, no index) give each frame the flags sample_depends_on = 2 and
     not non-sync, so ffmpeg's seek index takes every frame for a keyframe: -ss lands on a frame the
@@ -621,7 +621,7 @@ def make_numbered_video(path, count=300, fps=30, gop=30, layout="mp4", codec="mp
     """A clip of count numbered frames (numbered_frame) with a keyframe every gop frames.
 
     layout: "mp4", or "fragmented": one fragment per frame, no index, every sample flagged sync (the
-    SDG-Warehouse layout, mark_every_sample_sync). codec: "mpeg4" (ffmpeg's own encoder) or "libx264".
+    S9 layout, mark_every_sample_sync). codec: "mpeg4" (ffmpeg's own encoder) or "libx264".
     drop_after: keep every frame before it, then every other one, with the original timestamps
     (a variable frame rate; frame k then shows source frame number k, k + (k - drop_after), ...).
     drop: source frames left out with the others' timestamps kept, as a camera that drops a frame

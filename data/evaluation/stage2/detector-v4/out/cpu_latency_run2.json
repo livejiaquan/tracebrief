@@ -8,7 +8,7 @@
  "timed_runs": 300,
  "models": {
   "v4-S": {
-   "onnx": "work/stage2/detector-v4/freeze/v4-S/yolox-s-warehouse-v4-S.onnx",
+   "onnx": "<study>/detector-v4/freeze/v4-S/yolox-s-warehouse-v4-S.onnx",
    "onnx_sha256": "fdcc92d11740c6a33125ef7c6d1412a7e55785a096c72a5fa899288571f05be2",
    "onnx_bytes": 35776936,
    "session_run_ms": {
@@ -23,7 +23,7 @@
    }
   },
   "v4-T": {
-   "onnx": "work/stage2/detector-v4/freeze/v4-T/yolox-tiny-warehouse-v4-T.onnx",
+   "onnx": "<study>/detector-v4/freeze/v4-T/yolox-tiny-warehouse-v4-T.onnx",
    "onnx_sha256": "88de60de6f41f6267744325b64944091b7a5d548a278004c6525462b82f4ea4b",
    "onnx_bytes": 20168705,
    "session_run_ms": {
@@ -38,7 +38,7 @@
    }
   },
   "v3": {
-   "onnx": "work/stage2/detector-v3/freeze/v3/yolox-tiny-warehouse-v3.onnx",
+   "onnx": "<study>/detector-v3/freeze/v3/yolox-tiny-warehouse-v3.onnx",
    "onnx_sha256": "0c867580ebdb408f9c747fa4b0864c74062882b4f482aea7b41b380a1b5afbdf",
    "onnx_bytes": 20168677,
    "session_run_ms": {

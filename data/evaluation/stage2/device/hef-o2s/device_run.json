@@ -13,7 +13,7 @@
    }
   ]
  },
- "hef": "C:\\tb-device\\yolox_s_warehouse_v4_o2s.hef",
+ "hef": "tracebrief\\yolox_s_warehouse_v4_o2s.hef",
  "hef_sha256": "87597f869386091b5bcdeddf0b2cb43e32ae3914be07969b3b8e96c72128053e",
  "confidence": 0.05,
  "nms_iou": 0.45,

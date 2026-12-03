@@ -16,7 +16,9 @@
   },
   "files": {
     "README.md": {
-      "sha256": "2e809adda4f84c98b56edfee541e71568ddff9f84bd17ca9208bca5bf9680cf4"
+      "sha256": "6fa09686c047a3d539322fd9694cb5db3208182f70dff1c5e98cd187314ff4de",
+      "source_sha256": "2e809adda4f84c98b56edfee541e71568ddff9f84bd17ca9208bca5bf9680cf4",
+      "public_copy_edited": true
     },
     "SELECTION.json": {
       "sha256": "2601f66618113f74997504fdc6968cf635aafbf213bfeadf220c5d3f7c38e069"
@@ -33,27 +35,27 @@
     },
     "device_drafts.json": {
       "sha256": "ed3ef8f5cee4884979b3db8b61e33e0ad4becf25d883af84bb33938859e71c85",
-      "copied_from": "C:\\tb-device\\look-agreement\\drafts-v2-device\\device_drafts.json"
+      "copied_from": "tracebrief\\look-agreement\\drafts-v2-device\\device_drafts.json"
     },
     "device_drafts_device1_selection.json": {
       "sha256": "2f320b2a09ec263df6c6210a07930c826676673c29912a0e6859ed385381297a",
-      "copied_from": "C:\\tb-device\\look-agreement\\drafts-device1-selection\\device_drafts.json"
+      "copied_from": "tracebrief\\look-agreement\\drafts-device1-selection\\device_drafts.json"
     },
     "device_drafts_device2_selection.json": {
       "sha256": "32d3bfcc39c52722b15b451679f5b75ba4cae8210e5adbbbab81faf04e213053",
-      "copied_from": "C:\\tb-device\\look-agreement\\drafts-device2-selection\\device_drafts.json"
+      "copied_from": "tracebrief\\look-agreement\\drafts-device2-selection\\device_drafts.json"
     },
     "device_drafts_fixed.json": {
       "sha256": "3be988464c4fa71309f7a5de4656691294a104dec4602f05147ba3c104060259",
-      "copied_from": "C:\\tb-device\\look-agreement\\drafts-v2-device-fixed\\device_drafts.json"
+      "copied_from": "tracebrief\\look-agreement\\drafts-v2-device-fixed\\device_drafts.json"
     },
     "device_meta.json": {
       "sha256": "fd4977efc5c3cbfaf675635b5505eb61e4d51e8f462d0db1b95dbb90eb93922a",
-      "copied_from": "C:\\tb-device\\look-agreement\\look\\device_meta.json"
+      "copied_from": "tracebrief\\look-agreement\\look\\device_meta.json"
     },
     "device_meta_fixed.json": {
       "sha256": "e88626ab9d98d4ec4cb100d34c925e56751ec0d0b5f17b5a4dcdc155e103cb70",
-      "copied_from": "C:\\tb-device\\look-agreement\\look-fixed\\device_meta.json"
+      "copied_from": "tracebrief\\look-agreement\\look-fixed\\device_meta.json"
     },
     "draft_comparison.json": {
       "sha256": "199e5af582f1118b31e138333d6a0f3d39fa1dd6c04b15e02cae71659498ce8b"
@@ -66,8 +68,8 @@
     },
     "probe_early_stop.json": {
       "sha256": "d83226df0fb38761e65cf3b0eff56c05d5b52d885aef65e0a3a580f75415b790",
-      "copied_from": "C:\\tb-device\\look-agreement\\probe_early_stop.json"
+      "copied_from": "tracebrief\\look-agreement\\probe_early_stop.json"
     }
   },
-  "note": "copied_from names where a copy came from on the device host; files without copied_from were written here. Host paths are shortened to C:\\tb-device, in this manifest and in the records, so those records differ from their originals only in that path. Every SHA-256 is of the file as published here."
+  "note": "copied_from names where a copy came from on the device host; files without copied_from were written here. Host paths are shortened to C:\\tracebrief, in this manifest and in the records, so those records differ from their originals only in that path. Every SHA-256 is of the file as published here."
 }

@@ -2,7 +2,7 @@
  "label": "v3",
  "settings": {
   "backend": "compact-onnx",
-  "model_path": "work/stage2/detector-v3/freeze/v3/yolox-tiny-warehouse-v3.onnx",
+  "model_path": "<study>/detector-v3/freeze/v3/yolox-tiny-warehouse-v3.onnx",
   "model_sha256": "0c867580ebdb408f9c747fa4b0864c74062882b4f482aea7b41b380a1b5afbdf",
   "model_id": "YOLOX-tiny-warehouse-person-forklift-v3",
   "model_revision": "7f6019f85b82cf1259759f63260b1b171d8cd9c9728acdf17045de3c0708ea2f",

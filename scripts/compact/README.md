@@ -4,7 +4,7 @@ These scripts record how the YOLOX-tiny person/forklift detector in `weights/` w
 
 Log messages were translated to English after the run, and the machine-specific input paths were replaced by these options; SHA-256 values in `data/evaluation/compact/v1/experiment_code_sha256.json` refer to the as-run files.
 
-1. `prepare_data.py` — selects new NVIDIA synthetic runs that do not overlap any evaluation run, fetches annotations and video by byte range, and checks frame/annotation alignment.
+1. `prepare_data.py` — selects new synthetic runs that do not overlap any evaluation run, fetches annotations and video by byte range, and checks frame/annotation alignment.
 2. `build_coco.py` — samples frames at 2 fps and writes COCO-format person/forklift boxes, split by simulation run.
 3. `train_cpu.py` — fine-tunes the official Apache-2.0 YOLOX-tiny COCO checkpoint on CPU at 416×416 with early stopping on validation recall.
 4. `freeze_export.py` — selects the epoch and confidence on validation only, writes the freeze record and exports ONNX (opset 11).

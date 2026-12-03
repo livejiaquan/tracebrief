@@ -15,7 +15,7 @@ one the DFC picks level 0 when no level is given, and an explicit level runs on 
     python scripts/hailo/compile_yolox_hef.py --calibration-dir CALIB/ --eval-dir HELDOUT/ --output build/hailo
 
 CALIB/ holds at least 1,024 JPEG frames sampled only from the training data of the model being
-compiled, never from a test set (detector v4: its SDG training runs and the SmartSpaces, LOCO and
+compiled, never from a test set (detector v4: the S9 and S21 training runs, LOCO and
 keremberke training splits in data/evaluation/stage2/detector-v4/PROTOCOL.md; Stage I: the 51
 training runs); HELDOUT/ holds frames the calibration never saw, for the acceptance check. Frames
 are letterboxed exactly as src/tracebrief/compact_vision.py does for the ONNX model: BGR, 0-255,

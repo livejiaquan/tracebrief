@@ -9,9 +9,9 @@ POSIX or Scripts\\python.exe on Windows, and the models where the download scrip
 (models/grounding-dino-tiny, models/qwen, models/qwen2-vl). A JSON config file can name another
 install folder and set any environment variable; --set overrides both:
 
-    {"install": "../clean-install/tracebrief", "port": 8786,
+    {"install": ".", "port": 8786,
      "env": {"TRACEBRIEF_VLM_MODEL": "../vlm/Qwen2-VL-2B-Instruct-Q4_K_M.gguf",
-             "TRACEBRIEF_FFMPEG": "C:/ffmpeg/bin/ffmpeg.exe"}}
+             "TRACEBRIEF_FFMPEG": "ffmpeg"}}
 
 Relative paths in the file are read from the file's folder. The server and every model process
 get PYTHONUTF8=1 and offline Hugging Face settings. Standard library only; any Python 3.10+ runs it.

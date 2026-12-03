@@ -10,7 +10,7 @@
     "description": "Synthetic warehouse footage. Development example; review candidate interactions, not a verified safety incident.",
     "path": "warehouse-1.mp4",
     "duration": 10.0,
-    "source_label": "NVIDIA synthetic warehouse · development example",
+    "source_label": "Synthetic warehouse · development example",
     "source_url": "https://huggingface.co/datasets/nvidia/PhysicalAI-WorldModel-Synthetic-Warehouse-Operations-Scenes",
     "source_file": "0851b7a332077a4fc0e2_01021d3989e38beb3395_run_10_seed_213384163.ceiling_00.rgb.mp4",
     "license": "OpenMDW-1.1",
@@ -69,7 +69,7 @@
     "title": "Warehouse interaction 01",
     "video_url": "/media/samples/warehouse-1",
     "duration": 10.0,
-    "source_label": "NVIDIA synthetic warehouse · development example",
+    "source_label": "Synthetic warehouse · development example",
     "source_url": "https://huggingface.co/datasets/nvidia/PhysicalAI-WorldModel-Synthetic-Warehouse-Operations-Scenes",
     "source_sha256": "802f70b61ac677b13168acf80e07469b7b94684ef724ef7b60b3da3111957344",
     "method_label": "YOLOX-s-warehouse-person-forklift-v4-S",
@@ -130,7 +130,7 @@
             {
               "frame_index": 0,
               "time_s": 0.0,
-              "image_path": "C:\\tb-device\\stage2-phases\\final-runtime-clip\\jobs\\fd8aad5854b3455d\\vision\\frame_000000.jpg",
+              "image_path": "C:\\tracebrief\\stage2-phases\\final-runtime-clip\\jobs\\fd8aad5854b3455d\\vision\\frame_000000.jpg",
               "pairs": [
                 {
                   "person_bbox": [
@@ -155,7 +155,7 @@
             {
               "frame_index": 60,
               "time_s": 2.0,
-              "image_path": "C:\\tb-device\\stage2-phases\\final-runtime-clip\\jobs\\fd8aad5854b3455d\\vision\\frame_000060.jpg",
+              "image_path": "C:\\tracebrief\\stage2-phases\\final-runtime-clip\\jobs\\fd8aad5854b3455d\\vision\\frame_000060.jpg",
               "pairs": [
                 {
                   "person_bbox": [
@@ -180,7 +180,7 @@
             {
               "frame_index": 90,
               "time_s": 3.0,
-              "image_path": "C:\\tb-device\\stage2-phases\\final-runtime-clip\\jobs\\fd8aad5854b3455d\\vision\\frame_000090.jpg",
+              "image_path": "C:\\tracebrief\\stage2-phases\\final-runtime-clip\\jobs\\fd8aad5854b3455d\\vision\\frame_000090.jpg",
               "pairs": [
                 {
                   "person_bbox": [
@@ -205,7 +205,7 @@
             {
               "frame_index": 120,
               "time_s": 4.0,
-              "image_path": "C:\\tb-device\\stage2-phases\\final-runtime-clip\\jobs\\fd8aad5854b3455d\\vision\\frame_000120.jpg",
+              "image_path": "C:\\tracebrief\\stage2-phases\\final-runtime-clip\\jobs\\fd8aad5854b3455d\\vision\\frame_000120.jpg",
               "pairs": [
                 {
                   "person_bbox": [
@@ -230,7 +230,7 @@
             {
               "frame_index": 150,
               "time_s": 5.0,
-              "image_path": "C:\\tb-device\\stage2-phases\\final-runtime-clip\\jobs\\fd8aad5854b3455d\\vision\\frame_000150.jpg",
+              "image_path": "C:\\tracebrief\\stage2-phases\\final-runtime-clip\\jobs\\fd8aad5854b3455d\\vision\\frame_000150.jpg",
               "pairs": [
                 {
                   "person_bbox": [
@@ -255,7 +255,7 @@
             {
               "frame_index": 180,
               "time_s": 6.0,
-              "image_path": "C:\\tb-device\\stage2-phases\\final-runtime-clip\\jobs\\fd8aad5854b3455d\\vision\\frame_000180.jpg",
+              "image_path": "C:\\tracebrief\\stage2-phases\\final-runtime-clip\\jobs\\fd8aad5854b3455d\\vision\\frame_000180.jpg",
               "pairs": [
                 {
                   "person_bbox": [
@@ -280,7 +280,7 @@
             {
               "frame_index": 210,
               "time_s": 7.0,
-              "image_path": "C:\\tb-device\\stage2-phases\\final-runtime-clip\\jobs\\fd8aad5854b3455d\\vision\\frame_000210.jpg",
+              "image_path": "C:\\tracebrief\\stage2-phases\\final-runtime-clip\\jobs\\fd8aad5854b3455d\\vision\\frame_000210.jpg",
               "pairs": [
                 {
                   "person_bbox": [
@@ -305,7 +305,7 @@
             {
               "frame_index": 240,
               "time_s": 8.0,
-              "image_path": "C:\\tb-device\\stage2-phases\\final-runtime-clip\\jobs\\fd8aad5854b3455d\\vision\\frame_000240.jpg",
+              "image_path": "C:\\tracebrief\\stage2-phases\\final-runtime-clip\\jobs\\fd8aad5854b3455d\\vision\\frame_000240.jpg",
               "pairs": [
                 {
                   "person_bbox": [
@@ -508,7 +508,7 @@
       "description": "Synthetic warehouse footage. Development example; review candidate interactions, not a verified safety incident.",
       "path": "warehouse-1.mp4",
       "duration": 10.0,
-      "source_label": "NVIDIA synthetic warehouse · development example",
+      "source_label": "Synthetic warehouse · development example",
       "source_url": "https://huggingface.co/datasets/nvidia/PhysicalAI-WorldModel-Synthetic-Warehouse-Operations-Scenes",
       "source_file": "0851b7a332077a4fc0e2_01021d3989e38beb3395_run_10_seed_213384163.ceiling_00.rgb.mp4",
       "license": "OpenMDW-1.1",
@@ -532,7 +532,7 @@
         "detector": {
           "file": "yolox_s_warehouse_v4_o2s.hef",
           "sha256": "87597f869386091b5bcdeddf0b2cb43e32ae3914be07969b3b8e96c72128053e",
-          "source": "scripts/hailo/compile_yolox_hef.py --optimization-level 2 (defaults: calibration seed 20261105, DFC calibset 64, QFT 1,024 frames x 4 epochs) with Dataflow Compiler 5.3.0 from weights/yolox-s-warehouse-v4.onnx (calibration: work/stage2/hef-build/data/calib)"
+          "source": "scripts/hailo/compile_yolox_hef.py --optimization-level 2 (defaults: calibration seed 20261105, DFC calibset 64, QFT 1,024 frames x 4 epochs) with Dataflow Compiler 5.3.0 from weights/yolox-s-warehouse-v4.onnx (calibration: <study>/hef-build/data/calib)"
         },
         "vlm": {
           "file": "Qwen2-VL-2B-Instruct.hef",

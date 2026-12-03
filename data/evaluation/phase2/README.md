@@ -36,7 +36,7 @@ python scripts/vision_fetch_eval.py --manifest data/evaluation/phase2/sources.js
 python scripts/vision_fetch_eval.py --manifest data/evaluation/phase2/sources.json --cohort routine --output data/phase2-routine --max-mib 512
 ```
 
-Origin: NVIDIA PhysicalAI WorldModel Synthetic Warehouse Operations Scenes, revision recorded in `sources.json`, OpenMDW-1.1. See `docs/licenses/` for complete license and origin notices.
+Origin: a public synthetic warehouse dataset (S9). The revision is recorded in `sources.json`. See [Third-party notices](../../../docs/THIRD_PARTY_NOTICES.md) for attribution and license terms.
 
 Retrieve available primary annotations and reproduce the alignment audit (the excluded source file remains in the manifest):
 
