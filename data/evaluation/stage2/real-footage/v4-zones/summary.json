@@ -1,0 +1,140 @@
+{
+ "by_camera": {
+  "CAM01": {
+   "files": 251,
+   "files_done": 251,
+   "footage_h": 0.5133,
+   "frames": 1896,
+   "frames_forklift_kept": 35,
+   "frames_person_kept": 1633,
+   "forklift_kept": 35,
+   "person_kept": 3263,
+   "ignored": {
+    "forklift": 516,
+    "person": 0,
+    "frames": 516
+   },
+   "ignored_by_zone": {
+    "Coil feeder (accepted suggestion)": 516
+   },
+   "files_with_drop": 175,
+   "candidates": 1,
+   "events": 1,
+   "candidates_per_cam_h": 1.9,
+   "events_per_cam_h": 1.9,
+   "event_verdicts": {
+    "confirmed": 1,
+    "check-suggested": 0,
+    "unavailable": 0
+   },
+   "events_moving_forklift": 0
+  },
+  "CAM02": {
+   "files": 245,
+   "files_done": 245,
+   "footage_h": 0.6411,
+   "frames": 2318,
+   "frames_forklift_kept": 8,
+   "frames_person_kept": 1847,
+   "forklift_kept": 8,
+   "person_kept": 3717,
+   "ignored": {
+    "forklift": 427,
+    "person": 0,
+    "frames": 395
+   },
+   "ignored_by_zone": {
+    "Press, blue/cream (hand-drawn test)": 239,
+    "Press, left edge (hand-drawn test)": 188
+   },
+   "files_with_drop": 131,
+   "candidates": 0,
+   "events": 0,
+   "candidates_per_cam_h": 0.0,
+   "events_per_cam_h": 0.0,
+   "event_verdicts": {
+    "confirmed": 0,
+    "check-suggested": 0,
+    "unavailable": 0
+   },
+   "events_moving_forklift": 0
+  },
+  "CAM03": {
+   "files": 70,
+   "files_done": 70,
+   "footage_h": 0.1394,
+   "frames": 514,
+   "frames_forklift_kept": 290,
+   "frames_person_kept": 93,
+   "forklift_kept": 321,
+   "person_kept": 106,
+   "ignored": {
+    "forklift": 0,
+    "person": 0,
+    "frames": 0
+   },
+   "ignored_by_zone": {},
+   "files_with_drop": 0,
+   "candidates": 0,
+   "events": 0,
+   "candidates_per_cam_h": 0.0,
+   "events_per_cam_h": 0.0,
+   "event_verdicts": {
+    "confirmed": 0,
+    "check-suggested": 0,
+    "unavailable": 0
+   },
+   "events_moving_forklift": 0
+  }
+ },
+ "night_summary": {
+  "files": 566,
+  "files_done": 566,
+  "files_pending": 0,
+  "files_failed": 0,
+  "cameras_scanned": [
+   "CAM01",
+   "CAM02",
+   "CAM03"
+  ],
+  "cameras": 3,
+  "footage_hours": 1.294,
+  "processing_seconds": 790.7,
+  "counts": {
+   "confirmed": 1,
+   "check-suggested": 0,
+   "unavailable": 0,
+   "total": 1
+  },
+  "events": 1,
+  "ignored": {
+   "CAM01": {
+    "forklift": 516,
+    "person": 0,
+    "frames": 516,
+    "files": 251,
+    "zones": 1
+   },
+   "CAM02": {
+    "forklift": 427,
+    "person": 0,
+    "frames": 395,
+    "files": 245,
+    "zones": 2
+   }
+  },
+  "dismissed": {
+   "total": 0,
+   "reasons": []
+  }
+ },
+ "scanned": {
+  "files": 566,
+  "footage_s": 4657.7,
+  "processing_s": 790.7,
+  "candidates": 1,
+  "realtime_factor": 5.89
+ },
+ "failed": [],
+ "ignore_status": null
+}

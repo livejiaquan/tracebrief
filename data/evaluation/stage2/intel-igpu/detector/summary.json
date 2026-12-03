@@ -1,0 +1,406 @@
+[
+ {
+  "run": "ort_cpu4-b1",
+  "fps": 6.31,
+  "infer_only_fps": 6.41,
+  "lat": {
+   "p50_ms": 157.843,
+   "p95_ms": 163.763,
+   "samples": 256
+  },
+  "wall_s_per_1000": 158.48,
+  "process_cpu_s_per_1000": 632.39,
+  "process_busy_cores": 3.99,
+  "system_busy_cores_mean": 4.77,
+  "t_unix": [
+   1794623281.7441454,
+   1794623322.3382041
+  ],
+  "load_s": 0.091,
+  "infer_requests": null,
+  "precision": null,
+  "streams": null,
+  "agreement": {
+   "frames": 256,
+   "frames_same_count": 256,
+   "ref_boxes": 486,
+   "test_boxes": 486,
+   "ref_boxes_matched_iou50": 486,
+   "mean_iou_matched": 1.0
+  }
+ },
+ {
+  "run": "ort_cpu4-b8",
+  "fps": 6.5,
+  "infer_only_fps": 6.59,
+  "lat": {
+   "p50_ms": 1230.946,
+   "p95_ms": 1245.253,
+   "samples": 32
+  },
+  "wall_s_per_1000": 153.85,
+  "process_cpu_s_per_1000": 613.83,
+  "process_busy_cores": 3.99,
+  "system_busy_cores_mean": 4.59,
+  "t_unix": [
+   1794623367.472227,
+   1794623406.8675222
+  ],
+  "load_s": 0.136,
+  "infer_requests": null,
+  "precision": null,
+  "streams": null,
+  "agreement": {
+   "frames": 256,
+   "frames_same_count": 256,
+   "ref_boxes": 486,
+   "test_boxes": 486,
+   "ref_boxes_matched_iou50": 486,
+   "mean_iou_matched": 1.0
+  }
+ },
+ {
+  "run": "ov_cpu-b1",
+  "fps": 5.96,
+  "infer_only_fps": 6.06,
+  "lat": {
+   "p50_ms": 167.494,
+   "p95_ms": 185.064,
+   "samples": 256
+  },
+  "wall_s_per_1000": 167.79,
+  "process_cpu_s_per_1000": 1006.59,
+  "process_busy_cores": 6.0,
+  "system_busy_cores_mean": 6.67,
+  "t_unix": [
+   1794623454.7503495,
+   1794623497.6951468
+  ],
+  "load_s": 0.201,
+  "infer_requests": null,
+  "precision": "<Type: 'float32'>",
+  "streams": "1",
+  "agreement": {
+   "frames": 256,
+   "frames_same_count": 256,
+   "ref_boxes": 486,
+   "test_boxes": 486,
+   "ref_boxes_matched_iou50": 486,
+   "mean_iou_matched": 1.0
+  }
+ },
+ {
+  "run": "ov_cpu-b8",
+  "fps": 7.88,
+  "infer_only_fps": 8.03,
+  "lat": {
+   "p50_ms": 986.086,
+   "p95_ms": 1444.135,
+   "samples": 32
+  },
+  "wall_s_per_1000": 126.9,
+  "process_cpu_s_per_1000": 792.05,
+  "process_busy_cores": 6.25,
+  "system_busy_cores_mean": 6.91,
+  "t_unix": [
+   1794623536.233802,
+   1794623568.6936653
+  ],
+  "load_s": 0.208,
+  "infer_requests": null,
+  "precision": "<Type: 'float32'>",
+  "streams": "1",
+  "agreement": {
+   "frames": 256,
+   "frames_same_count": 256,
+   "ref_boxes": 486,
+   "test_boxes": 486,
+   "ref_boxes_matched_iou50": 486,
+   "mean_iou_matched": 1.0
+  }
+ },
+ {
+  "run": "ov_cpu-tput",
+  "fps": 8.5,
+  "infer_only_fps": null,
+  "lat": null,
+  "wall_s_per_1000": 117.65,
+  "process_cpu_s_per_1000": 1390.26,
+  "process_busy_cores": 11.82,
+  "system_busy_cores_mean": 13.28,
+  "t_unix": [
+   1794623604.4293835,
+   1794623634.5428004
+  ],
+  "load_s": 0.207,
+  "infer_requests": 4,
+  "precision": "<Type: 'float32'>",
+  "streams": "4",
+  "agreement": {
+   "frames": 256,
+   "frames_same_count": 256,
+   "ref_boxes": 486,
+   "test_boxes": 486,
+   "ref_boxes_matched_iou50": 486,
+   "mean_iou_matched": 1.0
+  }
+ },
+ {
+  "run": "ov_cpu4-b1",
+  "fps": 7.55,
+  "infer_only_fps": 7.71,
+  "lat": {
+   "p50_ms": 120.587,
+   "p95_ms": 222.998,
+   "samples": 256
+  },
+  "wall_s_per_1000": 132.45,
+  "process_cpu_s_per_1000": 459.11,
+  "process_busy_cores": 3.46,
+  "system_busy_cores_mean": 4.19,
+  "t_unix": [
+   1794623673.3367295,
+   1794623707.267814
+  ],
+  "load_s": 0.199,
+  "infer_requests": null,
+  "precision": "<Type: 'float32'>",
+  "streams": "1",
+  "agreement": {
+   "frames": 256,
+   "frames_same_count": 256,
+   "ref_boxes": 486,
+   "test_boxes": 486,
+   "ref_boxes_matched_iou50": 486,
+   "mean_iou_matched": 1.0
+  }
+ },
+ {
+  "run": "ov_cpu_int8-b1",
+  "fps": 20.6,
+  "infer_only_fps": 21.88,
+  "lat": {
+   "p50_ms": 35.227,
+   "p95_ms": 106.886,
+   "samples": 512
+  },
+  "wall_s_per_1000": 48.54,
+  "process_cpu_s_per_1000": 163.97,
+  "process_busy_cores": 3.38,
+  "system_busy_cores_mean": 4.94,
+  "t_unix": [
+   1794623911.1446328,
+   1794623936.0052686
+  ],
+  "load_s": 0.396,
+  "infer_requests": null,
+  "precision": "<Type: 'float32'>",
+  "streams": "1",
+  "agreement": {
+   "frames": 256,
+   "frames_same_count": 253,
+   "ref_boxes": 486,
+   "test_boxes": 485,
+   "ref_boxes_matched_iou50": 484,
+   "mean_iou_matched": 0.9615
+  }
+ },
+ {
+  "run": "ov_cpu_int8-tput",
+  "fps": 26.47,
+  "infer_only_fps": null,
+  "lat": null,
+  "wall_s_per_1000": 37.78,
+  "process_cpu_s_per_1000": 478.17,
+  "process_busy_cores": 12.66,
+  "system_busy_cores_mean": 13.97,
+  "t_unix": [
+   1794623953.2828834,
+   1794623982.2923625
+  ],
+  "load_s": 0.431,
+  "infer_requests": 4,
+  "precision": "<Type: 'float32'>",
+  "streams": "4",
+  "agreement": {
+   "frames": 256,
+   "frames_same_count": 253,
+   "ref_boxes": 486,
+   "test_boxes": 485,
+   "ref_boxes_matched_iou50": 484,
+   "mean_iou_matched": 0.9615
+  }
+ },
+ {
+  "run": "ov_gpu_fp16-b1",
+  "fps": 33.07,
+  "infer_only_fps": 38.24,
+  "lat": {
+   "p50_ms": 26.34,
+   "p95_ms": 51.915,
+   "samples": 768
+  },
+  "wall_s_per_1000": 30.24,
+  "process_cpu_s_per_1000": 29.66,
+  "process_busy_cores": 0.98,
+  "system_busy_cores_mean": 2.34,
+  "t_unix": [
+   1794623732.4107032,
+   1794623755.6356626
+  ],
+  "load_s": 9.158,
+  "infer_requests": null,
+  "precision": "<Type: 'float16'>",
+  "streams": "1",
+  "agreement": {
+   "frames": 256,
+   "frames_same_count": 256,
+   "ref_boxes": 486,
+   "test_boxes": 486,
+   "ref_boxes_matched_iou50": 486,
+   "mean_iou_matched": 0.9949
+  }
+ },
+ {
+  "run": "ov_gpu_fp16-b8",
+  "fps": 38.26,
+  "infer_only_fps": 45.29,
+  "lat": {
+   "p50_ms": 181.521,
+   "p95_ms": 302.279,
+   "samples": 96
+  },
+  "wall_s_per_1000": 26.14,
+  "process_cpu_s_per_1000": 25.55,
+  "process_busy_cores": 0.98,
+  "system_busy_cores_mean": 2.02,
+  "t_unix": [
+   1794623790.3480911,
+   1794623810.4269755
+  ],
+  "load_s": 15.481,
+  "infer_requests": null,
+  "precision": "<Type: 'float16'>",
+  "streams": "1",
+  "agreement": {
+   "frames": 256,
+   "frames_same_count": 256,
+   "ref_boxes": 486,
+   "test_boxes": 486,
+   "ref_boxes_matched_iou50": 486,
+   "mean_iou_matched": 0.9951
+  }
+ },
+ {
+  "run": "ov_gpu_fp16-tput",
+  "fps": 30.72,
+  "infer_only_fps": null,
+  "lat": null,
+  "wall_s_per_1000": 32.55,
+  "process_cpu_s_per_1000": 46.67,
+  "process_busy_cores": 1.43,
+  "system_busy_cores_mean": 3.68,
+  "t_unix": [
+   1794623853.12985,
+   1794623878.1407645
+  ],
+  "load_s": 21.051,
+  "infer_requests": 16,
+  "precision": "<Type: 'float16'>",
+  "streams": "2",
+  "agreement": {
+   "frames": 256,
+   "frames_same_count": 256,
+   "ref_boxes": 486,
+   "test_boxes": 486,
+   "ref_boxes_matched_iou50": 486,
+   "mean_iou_matched": 0.9951
+  }
+ },
+ {
+  "run": "ov_gpu_int8-b1",
+  "fps": 54.01,
+  "infer_only_fps": 65.89,
+  "lat": {
+   "p50_ms": 17.35,
+   "p95_ms": 23.762,
+   "samples": 1280
+  },
+  "wall_s_per_1000": 18.52,
+  "process_cpu_s_per_1000": 18.43,
+  "process_busy_cores": 1.0,
+  "system_busy_cores_mean": 1.99,
+  "t_unix": [
+   1794624013.1998987,
+   1794624036.904363
+  ],
+  "load_s": 15.313,
+  "infer_requests": null,
+  "precision": "<Type: 'float16'>",
+  "streams": "1",
+  "agreement": {
+   "frames": 256,
+   "frames_same_count": 252,
+   "ref_boxes": 486,
+   "test_boxes": 484,
+   "ref_boxes_matched_iou50": 483,
+   "mean_iou_matched": 0.9613
+  }
+ },
+ {
+  "run": "ov_gpu_int8-b8",
+  "fps": 69.5,
+  "infer_only_fps": 93.03,
+  "lat": {
+   "p50_ms": 96.054,
+   "p95_ms": 201.0,
+   "samples": 192
+  },
+  "wall_s_per_1000": 14.39,
+  "process_cpu_s_per_1000": 14.24,
+  "process_busy_cores": 0.99,
+  "system_busy_cores_mean": 2.32,
+  "t_unix": [
+   1794624066.4018295,
+   1794624088.5033503
+  ],
+  "load_s": 14.346,
+  "infer_requests": null,
+  "precision": "<Type: 'float16'>",
+  "streams": "1",
+  "agreement": {
+   "frames": 256,
+   "frames_same_count": 252,
+   "ref_boxes": 486,
+   "test_boxes": 484,
+   "ref_boxes_matched_iou50": 483,
+   "mean_iou_matched": 0.9613
+  }
+ },
+ {
+  "run": "ov_gpu_int8-tput",
+  "fps": 58.84,
+  "infer_only_fps": null,
+  "lat": null,
+  "wall_s_per_1000": 17.0,
+  "process_cpu_s_per_1000": 21.75,
+  "process_busy_cores": 1.28,
+  "system_busy_cores_mean": 4.12,
+  "t_unix": [
+   1794624142.2259748,
+   1794624163.986534
+  ],
+  "load_s": 36.984,
+  "infer_requests": 32,
+  "precision": "<Type: 'float16'>",
+  "streams": "2",
+  "agreement": {
+   "frames": 256,
+   "frames_same_count": 252,
+   "ref_boxes": 486,
+   "test_boxes": 484,
+   "ref_boxes_matched_iou50": 483,
+   "mean_iou_matched": 0.9613
+  }
+ }
+]

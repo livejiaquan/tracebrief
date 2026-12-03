@@ -1,0 +1,189 @@
+{
+ "unit_note": "Energy counter is pico-watt-hour (1 count=3.6e-9 J); verified vs integrated Power within ~1-3%",
+ "idle": {
+  "idle_no_server": {
+   "duration_s": 118.8,
+   "mean_W": 1.783,
+   "median_W": 1.193,
+   "peak_W": 13.32,
+   "pp0_mean_W": 0.434,
+   "n": 70
+  },
+  "cpu_server_loaded_idle": {
+   "duration_s": 58.5,
+   "mean_W": 1.783,
+   "median_W": 1.33,
+   "peak_W": 9.58,
+   "pp0_mean_W": 0.426,
+   "n": 35
+  },
+  "hailo_server_loaded_idle": {
+   "duration_s": 58.5,
+   "mean_W": 2.287,
+   "median_W": 1.813,
+   "peak_W": 7.27,
+   "pp0_mean_W": 0.739,
+   "n": 35
+  }
+ },
+ "runs": {
+  "cpu": [
+   {
+    "run": 1,
+    "wall_s": 35.61,
+    "window_s": 36.67,
+    "energy_J": 615.5,
+    "energy_Wh": 0.171,
+    "mean_W": 16.78,
+    "peak_W": 25.2,
+    "pp0_mean_W": 11.42,
+    "above_noserver_idle_J": 550.1,
+    "above_own_loaded_idle_J": 550.1,
+    "job_id": "ed23140b031548ad"
+   },
+   {
+    "run": 2,
+    "wall_s": 35.64,
+    "window_s": 36.64,
+    "energy_J": 610.7,
+    "energy_Wh": 0.1696,
+    "mean_W": 16.67,
+    "peak_W": 25.2,
+    "pp0_mean_W": 11.34,
+    "above_noserver_idle_J": 545.3,
+    "above_own_loaded_idle_J": 545.3,
+    "job_id": "093c2b67cf234259"
+   },
+   {
+    "run": 3,
+    "wall_s": 40.61,
+    "window_s": 41.62,
+    "energy_J": 605.1,
+    "energy_Wh": 0.1681,
+    "mean_W": 14.54,
+    "peak_W": 25.5,
+    "pp0_mean_W": 9.27,
+    "above_noserver_idle_J": 530.9,
+    "above_own_loaded_idle_J": 530.9,
+    "job_id": "ddcafb5ed9564acc"
+   }
+  ],
+  "hailo": [
+   {
+    "run": 1,
+    "wall_s": 35.26,
+    "window_s": 36.3,
+    "energy_J": 120.1,
+    "energy_Wh": 0.0334,
+    "mean_W": 3.31,
+    "peak_W": 18.7,
+    "pp0_mean_W": 1.8,
+    "above_noserver_idle_J": 55.4,
+    "above_own_loaded_idle_J": 37.1,
+    "job_id": "67557e5040d043dd"
+   },
+   {
+    "run": 2,
+    "wall_s": 34.25,
+    "window_s": 35.29,
+    "energy_J": 92.3,
+    "energy_Wh": 0.0257,
+    "mean_W": 2.62,
+    "peak_W": 18.7,
+    "pp0_mean_W": 1.65,
+    "above_noserver_idle_J": 29.4,
+    "above_own_loaded_idle_J": 11.6,
+    "job_id": "d8c367bed58443dc"
+   },
+   {
+    "run": 3,
+    "wall_s": 35.3,
+    "window_s": 36.31,
+    "energy_J": 104.6,
+    "energy_Wh": 0.029,
+    "mean_W": 2.88,
+    "peak_W": 20.3,
+    "pp0_mean_W": 1.73,
+    "above_noserver_idle_J": 39.8,
+    "above_own_loaded_idle_J": 21.5,
+    "job_id": "16d6495a81a842c9"
+   }
+  ]
+ },
+ "aggregate": {
+  "cpu": {
+   "wall_s": {
+    "mean": 37.287,
+    "min": 35.61,
+    "max": 40.61
+   },
+   "energy_J": {
+    "mean": 610.433,
+    "min": 605.1,
+    "max": 615.5
+   },
+   "energy_Wh": {
+    "mean": 0.17,
+    "min": 0.1681,
+    "max": 0.171
+   },
+   "mean_W": {
+    "mean": 15.997,
+    "min": 14.54,
+    "max": 16.78
+   },
+   "peak_W": {
+    "mean": 25.3,
+    "min": 25.2,
+    "max": 25.5
+   },
+   "above_noserver_idle_J": {
+    "mean": 542.1,
+    "min": 530.9,
+    "max": 550.1
+   },
+   "above_own_loaded_idle_J": {
+    "mean": 542.1,
+    "min": 530.9,
+    "max": 550.1
+   }
+  },
+  "hailo": {
+   "wall_s": {
+    "mean": 34.937,
+    "min": 34.25,
+    "max": 35.3
+   },
+   "energy_J": {
+    "mean": 105.667,
+    "min": 92.3,
+    "max": 120.1
+   },
+   "energy_Wh": {
+    "mean": 0.029,
+    "min": 0.0257,
+    "max": 0.0334
+   },
+   "mean_W": {
+    "mean": 2.937,
+    "min": 2.62,
+    "max": 3.31
+   },
+   "peak_W": {
+    "mean": 19.233,
+    "min": 18.7,
+    "max": 20.3
+   },
+   "above_noserver_idle_J": {
+    "mean": 41.533,
+    "min": 29.4,
+    "max": 55.4
+   },
+   "above_own_loaded_idle_J": {
+    "mean": 23.4,
+    "min": 11.6,
+    "max": 37.1
+   }
+  }
+ }
+}

@@ -1,0 +1,1107 @@
+{
+  "backend": "hailo",
+  "started_at": "2026-11-12T08:49:17.978052+00:00",
+  "site": "host-load-g1",
+  "cameras": 16,
+  "hwaccel_requested": "auto",
+  "review_requested": 24,
+  "host": {
+    "platform": "Windows-10-10.0.26100-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "python": "3.10.22",
+    "logical_cpus": 16
+  },
+  "settings": {
+    "sample_fps": 1.0,
+    "decode": "auto",
+    "decode_threads": 2,
+    "drafts": "overnight",
+    "search_profile": "fast"
+  },
+  "env": {
+    "TRACEBRIEF_VLM_THREADS": null,
+    "TRACEBRIEF_CPU_WORKERS": null,
+    "TRACEBRIEF_VLM_MODEL": "tracebrief/models/qwen2-vl/Qwen2-VL-2B-Instruct-Q4_K_M.gguf",
+    "TRACEBRIEF_VLM_PROJECTOR": "tracebrief/models/qwen2-vl/mmproj-Qwen2-VL-2B-Instruct-Q8_0.gguf",
+    "TRACEBRIEF_LLM_MODEL": "tracebrief/models/qwen/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "TRACEBRIEF_FFMPEG": "ffmpeg.exe"
+  },
+  "phases": [
+    {
+      "phase": "baseline",
+      "start": 1794473358.097,
+      "end": 1794473418.108
+    },
+    {
+      "phase": "load",
+      "start": 1794473418.108,
+      "end": 1794473435.977,
+      "load_seconds": {
+        "detector": 0.297,
+        "vlm": 10.455
+      }
+    },
+    {
+      "phase": "detection",
+      "start": 1794473435.994,
+      "end": 1794476848.175,
+      "files": 16,
+      "exit_code": 0
+    },
+    {
+      "phase": "visual_check",
+      "start": 1794476851.832,
+      "end": 1794476926.948,
+      "candidates": 24
+    },
+    {
+      "phase": "draft",
+      "start": 1794476926.948,
+      "end": 1794477614.222,
+      "candidates": 24
+    }
+  ],
+  "device": {
+    "hardware": "HAILO10H \u00b7 device usb/001:002 \u00b7 firmware 5.3.2 (release,app) \u00b7 HailoRT 5.3.2",
+    "hailort": "5.3.2",
+    "hefs": {
+      "detector": {
+        "file": "yolox_s_warehouse_v4_o2s_max.hef",
+        "sha256": "7d2b22325a0aee2f12c5bd03958bf208177fd0f38fa67375fc068c840a4832e3",
+        "source": "scripts/hailo/compile_yolox_hef.py --optimization-level 2 (build o2s_max, compiler_optimization_level=max, 3 contexts: Dataflow Compiler 5.3.0, calibration seed 20261105, QFT 1,024 frames x 4 epochs) from weights/yolox-s-warehouse-v4.onnx"
+      },
+      "vlm": {
+        "file": "Qwen2-VL-2B-Instruct.hef",
+        "sha256": "7b2a8ee15269172a6b5e63690ac88d3e59ff9eeaacb3d99d6e1049bc59fbc407",
+        "source": "https://dev-public.hailo.ai/v5.3.0/blob/Qwen2-VL-2B-Instruct.hef"
+      }
+    }
+  },
+  "files": [
+    {
+      "file": "CAM01_20261104_220000.mp4",
+      "start": 1794473438.907,
+      "end": 1794473616.918,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 176.922,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 176.922,
+        "inference_s": 15.909,
+        "inference_ms_per_frame": 4.419,
+        "decode_wait_s": 47.346,
+        "decode_cpu_s": null,
+        "detector_s": 20.924,
+        "evidence_s": 83.91,
+        "hash_s": 10.454,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": "d3d11va",
+        "hwaccel_reason": "d3d11va decoded a test second of this file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM02_20261104_220000.mp4",
+      "start": 1794473628.125,
+      "end": 1794473796.128,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 167.391,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 167.391,
+        "inference_s": 15.838,
+        "inference_ms_per_frame": 4.399,
+        "decode_wait_s": 47.279,
+        "decode_cpu_s": null,
+        "detector_s": 20.266,
+        "evidence_s": 76.201,
+        "hash_s": 10.61,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": "d3d11va",
+        "hwaccel_reason": "d3d11va decoded a test second of this file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM03_20261104_220000.mp4",
+      "start": 1794473807.196,
+      "end": 1794473977.907,
+      "candidates": 241,
+      "timing": {
+        "wall_s": 170.125,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 170.125,
+        "inference_s": 16.073,
+        "inference_ms_per_frame": 4.465,
+        "decode_wait_s": 44.001,
+        "decode_cpu_s": null,
+        "detector_s": 20.341,
+        "evidence_s": 80.341,
+        "hash_s": 10.797,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": "d3d11va",
+        "hwaccel_reason": "d3d11va decoded a test second of this file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM04_20261104_220000.mp4",
+      "start": 1794473988.946,
+      "end": 1794474162.501,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 172.969,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 172.969,
+        "inference_s": 15.767,
+        "inference_ms_per_frame": 4.38,
+        "decode_wait_s": 46.914,
+        "decode_cpu_s": null,
+        "detector_s": 20.177,
+        "evidence_s": 81.11,
+        "hash_s": 10.75,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": "d3d11va",
+        "hwaccel_reason": "d3d11va decoded a test second of this file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM05_20261104_220000.mp4",
+      "start": 1794474173.512,
+      "end": 1794474341.372,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 167.282,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 167.282,
+        "inference_s": 15.867,
+        "inference_ms_per_frame": 4.408,
+        "decode_wait_s": 48.076,
+        "decode_cpu_s": null,
+        "detector_s": 20.052,
+        "evidence_s": 75.709,
+        "hash_s": 10.563,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": "d3d11va",
+        "hwaccel_reason": "d3d11va decoded a test second of this file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM06_20261104_220000.mp4",
+      "start": 1794474352.432,
+      "end": 1794474523.303,
+      "candidates": 241,
+      "timing": {
+        "wall_s": 170.25,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 170.25,
+        "inference_s": 15.643,
+        "inference_ms_per_frame": 4.345,
+        "decode_wait_s": 45.108,
+        "decode_cpu_s": null,
+        "detector_s": 20.015,
+        "evidence_s": 80.01,
+        "hash_s": 10.594,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": "d3d11va",
+        "hwaccel_reason": "d3d11va decoded a test second of this file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM07_20261104_220000.mp4",
+      "start": 1794474534.312,
+      "end": 1794474706.859,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 171.953,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 171.953,
+        "inference_s": 15.901,
+        "inference_ms_per_frame": 4.417,
+        "decode_wait_s": 46.661,
+        "decode_cpu_s": null,
+        "detector_s": 20.212,
+        "evidence_s": 79.718,
+        "hash_s": 10.765,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": "d3d11va",
+        "hwaccel_reason": "d3d11va decoded a test second of this file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM08_20261104_220000.mp4",
+      "start": 1794474717.926,
+      "end": 1794474889.655,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 171.125,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 171.125,
+        "inference_s": 15.606,
+        "inference_ms_per_frame": 4.335,
+        "decode_wait_s": 47.693,
+        "decode_cpu_s": null,
+        "detector_s": 20.159,
+        "evidence_s": 78.791,
+        "hash_s": 10.578,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": "d3d11va",
+        "hwaccel_reason": "d3d11va decoded a test second of this file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM09_20261104_220000.mp4",
+      "start": 1794474900.672,
+      "end": 1794475073.936,
+      "candidates": 241,
+      "timing": {
+        "wall_s": 172.672,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 172.672,
+        "inference_s": 15.744,
+        "inference_ms_per_frame": 4.373,
+        "decode_wait_s": 44.965,
+        "decode_cpu_s": null,
+        "detector_s": 20.298,
+        "evidence_s": 82.234,
+        "hash_s": 10.515,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": "d3d11va",
+        "hwaccel_reason": "d3d11va decoded a test second of this file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM10_20261104_220000.mp4",
+      "start": 1794475085.011,
+      "end": 1794475257.849,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 172.234,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 172.234,
+        "inference_s": 15.927,
+        "inference_ms_per_frame": 4.424,
+        "decode_wait_s": 46.33,
+        "decode_cpu_s": null,
+        "detector_s": 20.206,
+        "evidence_s": 80.55,
+        "hash_s": 10.672,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": "d3d11va",
+        "hwaccel_reason": "d3d11va decoded a test second of this file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM11_20261104_220000.mp4",
+      "start": 1794475268.828,
+      "end": 1794475444.025,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 174.578,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 174.578,
+        "inference_s": 15.889,
+        "inference_ms_per_frame": 4.414,
+        "decode_wait_s": 46.478,
+        "decode_cpu_s": null,
+        "detector_s": 20.314,
+        "evidence_s": 82.19,
+        "hash_s": 10.547,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": "d3d11va",
+        "hwaccel_reason": "d3d11va decoded a test second of this file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM12_20261104_220000.mp4",
+      "start": 1794475455.132,
+      "end": 1794475625.917,
+      "candidates": 241,
+      "timing": {
+        "wall_s": 170.172,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 170.172,
+        "inference_s": 15.916,
+        "inference_ms_per_frame": 4.421,
+        "decode_wait_s": 45.177,
+        "decode_cpu_s": null,
+        "detector_s": 19.938,
+        "evidence_s": 79.977,
+        "hash_s": 10.781,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": "d3d11va",
+        "hwaccel_reason": "d3d11va decoded a test second of this file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM13_20261104_220000.mp4",
+      "start": 1794475637.034,
+      "end": 1794475813.6,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 175.969,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 175.969,
+        "inference_s": 15.974,
+        "inference_ms_per_frame": 4.437,
+        "decode_wait_s": 48.124,
+        "decode_cpu_s": null,
+        "detector_s": 20.231,
+        "evidence_s": 82.424,
+        "hash_s": 10.609,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": "d3d11va",
+        "hwaccel_reason": "d3d11va decoded a test second of this file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM14_20261104_220000.mp4",
+      "start": 1794475824.578,
+      "end": 1794475996.811,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 171.641,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 171.641,
+        "inference_s": 15.953,
+        "inference_ms_per_frame": 4.431,
+        "decode_wait_s": 49.162,
+        "decode_cpu_s": null,
+        "detector_s": 20.201,
+        "evidence_s": 77.188,
+        "hash_s": 11.593,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": "d3d11va",
+        "hwaccel_reason": "d3d11va decoded a test second of this file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM15_20261104_220000.mp4",
+      "start": 1794476007.855,
+      "end": 1794476180.753,
+      "candidates": 241,
+      "timing": {
+        "wall_s": 172.375,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 172.375,
+        "inference_s": 15.878,
+        "inference_ms_per_frame": 4.411,
+        "decode_wait_s": 48.677,
+        "decode_cpu_s": null,
+        "detector_s": 20.129,
+        "evidence_s": 79.327,
+        "hash_s": 10.578,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": "d3d11va",
+        "hwaccel_reason": "d3d11va decoded a test second of this file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM16_20261104_220000.mp4",
+      "start": 1794476191.849,
+      "end": 1794476363.625,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 171.141,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 171.141,
+        "inference_s": 15.937,
+        "inference_ms_per_frame": 4.427,
+        "decode_wait_s": 45.194,
+        "decode_cpu_s": null,
+        "detector_s": 20.519,
+        "evidence_s": 81.443,
+        "hash_s": 10.641,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": "d3d11va",
+        "hwaccel_reason": "d3d11va decoded a test second of this file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    }
+  ],
+  "candidates_detected": 3845,
+  "files_done": 16,
+  "footage_s": 57600.0,
+  "candidate_timings": [
+    {
+      "step": "visual_check",
+      "timings": [
+        {
+          "job": "6291e0a70d864862",
+          "id": "event-001",
+          "visual_check_s": 3.271
+        },
+        {
+          "job": "6291e0a70d864862",
+          "id": "event-002",
+          "visual_check_s": 3.027
+        },
+        {
+          "job": "f5273fa1eca3444f",
+          "id": "event-001",
+          "visual_check_s": 3.004
+        },
+        {
+          "job": "f5273fa1eca3444f",
+          "id": "event-002",
+          "visual_check_s": 3.364
+        },
+        {
+          "job": "8776160500dc4e0d",
+          "id": "event-001",
+          "visual_check_s": 3.064
+        },
+        {
+          "job": "8776160500dc4e0d",
+          "id": "event-002",
+          "visual_check_s": 3.069
+        },
+        {
+          "job": "f121d002efee4207",
+          "id": "event-001",
+          "visual_check_s": 3.032
+        },
+        {
+          "job": "f121d002efee4207",
+          "id": "event-002",
+          "visual_check_s": 3.053
+        },
+        {
+          "job": "3fc638ed01c343de",
+          "id": "event-001",
+          "visual_check_s": 3.385
+        },
+        {
+          "job": "3fc638ed01c343de",
+          "id": "event-002",
+          "visual_check_s": 3.057
+        },
+        {
+          "job": "e2bdcd8d0d514eed",
+          "id": "event-001",
+          "visual_check_s": 3.047
+        },
+        {
+          "job": "e2bdcd8d0d514eed",
+          "id": "event-002",
+          "visual_check_s": 3.091
+        },
+        {
+          "job": "6097f2f5b0ef49d3",
+          "id": "event-001",
+          "visual_check_s": 3.083
+        },
+        {
+          "job": "6097f2f5b0ef49d3",
+          "id": "event-002",
+          "visual_check_s": 3.366
+        },
+        {
+          "job": "2f33eb4aae014363",
+          "id": "event-001",
+          "visual_check_s": 3.045
+        },
+        {
+          "job": "2f33eb4aae014363",
+          "id": "event-002",
+          "visual_check_s": 3.061
+        },
+        {
+          "job": "6271fa02b89b49ee",
+          "id": "event-001",
+          "visual_check_s": 3.077
+        },
+        {
+          "job": "d3e04cfff8c64242",
+          "id": "event-001",
+          "visual_check_s": 3.081
+        },
+        {
+          "job": "d6e50020acd24bf0",
+          "id": "event-001",
+          "visual_check_s": 3.38
+        },
+        {
+          "job": "53ec371e5075467a",
+          "id": "event-001",
+          "visual_check_s": 3.045
+        },
+        {
+          "job": "00bc5532ed3e4795",
+          "id": "event-001",
+          "visual_check_s": 3.066
+        },
+        {
+          "job": "8fdcd6c02c6d4f7d",
+          "id": "event-001",
+          "visual_check_s": 3.057
+        },
+        {
+          "job": "1b2403662e7247d4",
+          "id": "event-001",
+          "visual_check_s": 3.008
+        },
+        {
+          "job": "307e326dfe784f79",
+          "id": "event-001",
+          "visual_check_s": 3.369
+        }
+      ]
+    },
+    {
+      "step": "draft",
+      "timings": [
+        {
+          "job": "6291e0a70d864862",
+          "id": "event-001",
+          "draft_s": 24.789
+        },
+        {
+          "job": "6291e0a70d864862",
+          "id": "event-002",
+          "draft_s": 30.135
+        },
+        {
+          "job": "f5273fa1eca3444f",
+          "id": "event-001",
+          "draft_s": 26.969
+        },
+        {
+          "job": "f5273fa1eca3444f",
+          "id": "event-002",
+          "draft_s": 27.122
+        },
+        {
+          "job": "8776160500dc4e0d",
+          "id": "event-001",
+          "draft_s": 33.874
+        },
+        {
+          "job": "8776160500dc4e0d",
+          "id": "event-002",
+          "draft_s": 31.612
+        },
+        {
+          "job": "f121d002efee4207",
+          "id": "event-001",
+          "draft_s": 24.77
+        },
+        {
+          "job": "f121d002efee4207",
+          "id": "event-002",
+          "draft_s": 30.124
+        },
+        {
+          "job": "3fc638ed01c343de",
+          "id": "event-001",
+          "draft_s": 26.696
+        },
+        {
+          "job": "3fc638ed01c343de",
+          "id": "event-002",
+          "draft_s": 27.515
+        },
+        {
+          "job": "e2bdcd8d0d514eed",
+          "id": "event-001",
+          "draft_s": 33.765
+        },
+        {
+          "job": "e2bdcd8d0d514eed",
+          "id": "event-002",
+          "draft_s": 31.65
+        },
+        {
+          "job": "6097f2f5b0ef49d3",
+          "id": "event-001",
+          "draft_s": 24.757
+        },
+        {
+          "job": "6097f2f5b0ef49d3",
+          "id": "event-002",
+          "draft_s": 30.12
+        },
+        {
+          "job": "2f33eb4aae014363",
+          "id": "event-001",
+          "draft_s": 26.673
+        },
+        {
+          "job": "2f33eb4aae014363",
+          "id": "event-002",
+          "draft_s": 27.216
+        },
+        {
+          "job": "6271fa02b89b49ee",
+          "id": "event-001",
+          "draft_s": 34.161
+        },
+        {
+          "job": "d3e04cfff8c64242",
+          "id": "event-001",
+          "draft_s": 24.753
+        },
+        {
+          "job": "d6e50020acd24bf0",
+          "id": "event-001",
+          "draft_s": 26.68
+        },
+        {
+          "job": "53ec371e5075467a",
+          "id": "event-001",
+          "draft_s": 33.78
+        },
+        {
+          "job": "00bc5532ed3e4795",
+          "id": "event-001",
+          "draft_s": 24.819
+        },
+        {
+          "job": "8fdcd6c02c6d4f7d",
+          "id": "event-001",
+          "draft_s": 26.696
+        },
+        {
+          "job": "1b2403662e7247d4",
+          "id": "event-001",
+          "draft_s": 33.814
+        },
+        {
+          "job": "307e326dfe784f79",
+          "id": "event-001",
+          "draft_s": 24.767
+        }
+      ]
+    }
+  ],
+  "review_outcomes": [
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 1.982,
+      "draft_method": "ugen300-qwen2-vl-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 1.978,
+      "draft_method": "ugen300-qwen2-vl-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 1.96,
+      "draft_method": "ugen300-qwen2-vl-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 1.957,
+      "draft_method": "ugen300-qwen2-vl-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 1.955,
+      "draft_method": "ugen300-qwen2-vl-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 1.939,
+      "draft_method": "ugen300-qwen2-vl-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 1.968,
+      "draft_method": "ugen300-qwen2-vl-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 1.963,
+      "draft_method": "ugen300-qwen2-vl-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 1.964,
+      "draft_method": "ugen300-qwen2-vl-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 1.938,
+      "draft_method": "ugen300-qwen2-vl-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 1.939,
+      "draft_method": "ugen300-qwen2-vl-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 1.943,
+      "draft_method": "ugen300-qwen2-vl-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 1.947,
+      "draft_method": "ugen300-qwen2-vl-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 1.962,
+      "draft_method": "ugen300-qwen2-vl-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 1.938,
+      "draft_method": "ugen300-qwen2-vl-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 1.958,
+      "draft_method": "ugen300-qwen2-vl-draft"
+    },
+    {
+      "id": "event-002",
+      "visual_check": "confirmed",
+      "visual_check_s": 1.964,
+      "draft_method": "ugen300-qwen2-vl-draft"
+    },
+    {
+      "id": "event-002",
+      "visual_check": "confirmed",
+      "visual_check_s": 1.936,
+      "draft_method": "ugen300-qwen2-vl-draft"
+    },
+    {
+      "id": "event-002",
+      "visual_check": "confirmed",
+      "visual_check_s": 1.963,
+      "draft_method": "ugen300-qwen2-vl-draft"
+    },
+    {
+      "id": "event-002",
+      "visual_check": "confirmed",
+      "visual_check_s": 1.935,
+      "draft_method": "ugen300-qwen2-vl-draft"
+    },
+    {
+      "id": "event-002",
+      "visual_check": "confirmed",
+      "visual_check_s": 1.957,
+      "draft_method": "ugen300-qwen2-vl-draft"
+    },
+    {
+      "id": "event-002",
+      "visual_check": "confirmed",
+      "visual_check_s": 1.969,
+      "draft_method": "ugen300-qwen2-vl-draft"
+    },
+    {
+      "id": "event-002",
+      "visual_check": "confirmed",
+      "visual_check_s": 1.939,
+      "draft_method": "ugen300-qwen2-vl-draft"
+    },
+    {
+      "id": "event-002",
+      "visual_check": "confirmed",
+      "visual_check_s": 1.948,
+      "draft_method": "ugen300-qwen2-vl-draft"
+    }
+  ]
+}

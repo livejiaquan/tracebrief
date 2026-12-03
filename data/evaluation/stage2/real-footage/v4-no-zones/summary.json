@@ -1,0 +1,174 @@
+{
+ "by_camera": {
+  "CAM01": {
+   "files": 251,
+   "files_done": 251,
+   "states": {
+    "done": 251
+   },
+   "footage_h": 0.5133,
+   "candidates": 17,
+   "events": 17,
+   "files_with_candidates": 17,
+   "candidates_per_cam_h": 33.1,
+   "events_per_cam_h": 33.1,
+   "event_verdicts": {
+    "confirmed": 17,
+    "check-suggested": 0,
+    "unavailable": 0
+   },
+   "candidate_verdicts": {
+    "confirmed": 17,
+    "check-suggested": 0,
+    "unavailable": 0
+   },
+   "events_moving_forklift": 0,
+   "processing_s": 366.6
+  },
+  "CAM02": {
+   "files": 245,
+   "files_done": 245,
+   "states": {
+    "done": 245
+   },
+   "footage_h": 0.6411,
+   "candidates": 22,
+   "events": 21,
+   "files_with_candidates": 20,
+   "candidates_per_cam_h": 34.3,
+   "events_per_cam_h": 32.8,
+   "event_verdicts": {
+    "confirmed": 21,
+    "check-suggested": 0,
+    "unavailable": 0
+   },
+   "candidate_verdicts": {
+    "confirmed": 22,
+    "check-suggested": 0,
+    "unavailable": 0
+   },
+   "events_moving_forklift": 1,
+   "processing_s": 448.5
+  },
+  "CAM03": {
+   "files": 70,
+   "files_done": 70,
+   "states": {
+    "done": 70
+   },
+   "footage_h": 0.1394,
+   "candidates": 0,
+   "events": 0,
+   "files_with_candidates": 0,
+   "candidates_per_cam_h": 0.0,
+   "events_per_cam_h": 0.0,
+   "event_verdicts": {
+    "confirmed": 0,
+    "check-suggested": 0,
+    "unavailable": 0
+   },
+   "candidate_verdicts": {
+    "confirmed": 0,
+    "check-suggested": 0,
+    "unavailable": 0
+   },
+   "events_moving_forklift": 0,
+   "processing_s": 56.6
+  }
+ },
+ "per_class_folder": {
+  "0_safe_walkway_violation": {
+   "clips": 178,
+   "clips_with_candidates": 12,
+   "candidates": 13,
+   "footage_s": 1658.5642320000002
+  },
+  "3_carrying_overload_with_forklift": {
+   "clips": 48,
+   "clips_with_candidates": 0,
+   "candidates": 0,
+   "footage_s": 337.56
+  },
+  "1_unauthorized_intervention": {
+   "clips": 97,
+   "clips_with_candidates": 9,
+   "candidates": 10,
+   "footage_s": 973.748412
+  },
+  "7_safe_carrying": {
+   "clips": 22,
+   "clips_with_candidates": 0,
+   "candidates": 0,
+   "footage_s": 164.45643
+  },
+  "2_opened_panel cover": {
+   "clips": 129,
+   "clips_with_candidates": 12,
+   "candidates": 12,
+   "footage_s": 741.3360189999997
+  },
+  "4_safe_walkway": {
+   "clips": 50,
+   "clips_with_candidates": 1,
+   "candidates": 1,
+   "footage_s": 476.6145050000001
+  },
+  "5_authorized_intervention": {
+   "clips": 23,
+   "clips_with_candidates": 3,
+   "candidates": 3,
+   "footage_s": 212.511931
+  },
+  "6_closed_panel_cover": {
+   "clips": 19,
+   "clips_with_candidates": 0,
+   "candidates": 0,
+   "footage_s": 92.94221099999999
+  }
+ },
+ "night_summary": {
+  "files": 566,
+  "files_done": 566,
+  "files_pending": 0,
+  "files_failed": 0,
+  "cameras_scanned": [
+   "CAM01",
+   "CAM02",
+   "CAM03"
+  ],
+  "cameras": 3,
+  "footage_hours": 1.294,
+  "processing_seconds": 871.7,
+  "counts": {
+   "confirmed": 39,
+   "check-suggested": 0,
+   "unavailable": 0,
+   "total": 39
+  },
+  "events": 38,
+  "dismissed": {
+   "total": 0,
+   "reasons": []
+  }
+ },
+ "schedule": {
+  "mode": "per-file"
+ },
+ "scanned": {
+  "files": 566,
+  "footage_s": 4657.7,
+  "processing_s": 871.7,
+  "candidates": 39,
+  "realtime_factor": 5.34
+ },
+ "queue": {
+  "waiting": 0,
+  "queued": 0,
+  "processing": 0,
+  "done": 566,
+  "failed": 0,
+  "skipped": 0,
+  "missing": 0
+ },
+ "failed": []
+}

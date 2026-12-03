@@ -1,0 +1,170 @@
+{
+  "note": "SHA-256 hashes cover the released copies listed here. Local paths were normalised and unrelated process names were anonymised where present. Original hashes are retained where a published copy was edited.",
+  "files": {
+    "README.md": {
+      "sha256": "dc1fcb87cc591be21f6b91d14567be09000d8bbd3d120e047867319e845ed1fe",
+      "change": "written here",
+      "source_sha256": "5dcd2561d4533d5efb1ed62e1e3572b7022f57aa82cf0a7f7a30609567ccf12b",
+      "public_copy_edited": true
+    },
+    "detector/contention.jsonl": {
+      "sha256": "5323b0755b683b7b217f7104ba14994aa5308751fb7edd9e2599ffdc024b2f36",
+      "copied_from": "<study>/i3-openvino/raw/contention.jsonl",
+      "identical": true
+    },
+    "detector/contention.py": {
+      "sha256": "bd990c3ec1796a84e6e743aa218a04cc496beea59413f9428e0e30d9ed1f4265",
+      "copied_from": "<study>/i3-openvino/contention.py",
+      "identical": false,
+      "source_sha256": "ea87211bf73ab13cae4d7fd82b370bf6b825a6c7079412be4ef40288f0782812",
+      "public_copy_edited": true
+    },
+    "detector/i3bench.py": {
+      "sha256": "735e18cc3e71cc11601e9b5a16c6dd199cbaae70c421c0384ea42b676069a102",
+      "copied_from": "<study>/i3-openvino/i3bench.py",
+      "identical": false,
+      "source_sha256": "67c05a3d811f0441a3a8c52949c3770a707906b50565c8626b1b9514ca9d4867",
+      "public_copy_edited": true
+    },
+    "detector/pip-freeze.txt": {
+      "sha256": "735c5df38f797389f4e9e6e872fc5ead9ba610549d77bc31e83c47d53fcb5d95",
+      "copied_from": "<study>/i3-openvino/raw/pip-freeze.txt",
+      "identical": true
+    },
+    "detector/runs/ort_cpu4-b1.json": {
+      "sha256": "e90151fd11ceb56a7c6ddcb252ba709b8f88c07926faef355fb0ac1426794f00",
+      "copied_from": "<study>/i3-openvino/raw/runs/ort_cpu4-b1.json",
+      "identical": true
+    },
+    "detector/runs/ort_cpu4-b8.json": {
+      "sha256": "13903f01ec3f972a74813ef54f7b67ca0a8212efd780c52aa8972ddf0275cd5e",
+      "copied_from": "<study>/i3-openvino/raw/runs/ort_cpu4-b8.json",
+      "identical": true
+    },
+    "detector/runs/ov_cpu-b1.json": {
+      "sha256": "b02c40c0f8554eb0705d53fb6a4f267e175765d91479d2c91f2ba150a8e5d004",
+      "copied_from": "<study>/i3-openvino/raw/runs/ov_cpu-b1.json",
+      "identical": true
+    },
+    "detector/runs/ov_cpu-b8.json": {
+      "sha256": "a52b24b2536630efbd914229f4fe39022a3754430b9f6cf4ebc5791ede54f71a",
+      "copied_from": "<study>/i3-openvino/raw/runs/ov_cpu-b8.json",
+      "identical": true
+    },
+    "detector/runs/ov_cpu-tput.json": {
+      "sha256": "28dc41461acec617f71bdff049a5faad2eb78cf68b8329a8752b2cfd313113d0",
+      "copied_from": "<study>/i3-openvino/raw/runs/ov_cpu-tput.json",
+      "identical": true
+    },
+    "detector/runs/ov_cpu4-b1.json": {
+      "sha256": "4194ab533e5c45956fea92e75cd99a4e55a8fab5419b706f3da65c37eb33f690",
+      "copied_from": "<study>/i3-openvino/raw/runs/ov_cpu4-b1.json",
+      "identical": true
+    },
+    "detector/runs/ov_cpu_int8-b1.json": {
+      "sha256": "0d8b564e7003d675d7cc5910144b8af988b36d929d2fb94a96155d63f177fde9",
+      "copied_from": "<study>/i3-openvino/raw/runs/ov_cpu_int8-b1.json",
+      "identical": true
+    },
+    "detector/runs/ov_cpu_int8-tput.json": {
+      "sha256": "55a849e5dffc19de80ccb70462302ca27ffc47223fe14a6f209a3bea2f7ef6bb",
+      "copied_from": "<study>/i3-openvino/raw/runs/ov_cpu_int8-tput.json",
+      "identical": true
+    },
+    "detector/runs/ov_gpu_fp16-b1.json": {
+      "sha256": "a0fd2643bcc5c551fbf1d3431ec8e545543a7abaa87f72bf6abd31d742273f5c",
+      "copied_from": "<study>/i3-openvino/raw/runs/ov_gpu_fp16-b1.json",
+      "identical": true
+    },
+    "detector/runs/ov_gpu_fp16-b8.json": {
+      "sha256": "f388caf08a388a3f1ab4e443f1bc5c9d9a426d2501c0c86df8cabeabda640af3",
+      "copied_from": "<study>/i3-openvino/raw/runs/ov_gpu_fp16-b8.json",
+      "identical": true
+    },
+    "detector/runs/ov_gpu_fp16-tput.json": {
+      "sha256": "d35f3dfbb6e9a52fcee226c3aae7f14ca8c904d38ca14ad60d4ea71e51dba6db",
+      "copied_from": "<study>/i3-openvino/raw/runs/ov_gpu_fp16-tput.json",
+      "identical": true
+    },
+    "detector/runs/ov_gpu_int8-b1.json": {
+      "sha256": "b2e52ef741a911cc27b23eb7a9746cd087c53f6c684e9a96578fa4ad4c38abb8",
+      "copied_from": "<study>/i3-openvino/raw/runs/ov_gpu_int8-b1.json",
+      "identical": true
+    },
+    "detector/runs/ov_gpu_int8-b8.json": {
+      "sha256": "63d495f53cd0a14b1598898d4383a0881caa9d9f99a3a38b489fb3ac50f3260b",
+      "copied_from": "<study>/i3-openvino/raw/runs/ov_gpu_int8-b8.json",
+      "identical": true
+    },
+    "detector/runs/ov_gpu_int8-tput.json": {
+      "sha256": "02694ae1db26e4f55a4536f26db855f6e89c28d0f099ee826e013f32c240f968",
+      "copied_from": "<study>/i3-openvino/raw/runs/ov_gpu_int8-tput.json",
+      "identical": true
+    },
+    "detector/summary.json": {
+      "sha256": "2324608ff678a0230c54a8357379d960eec9c7be693e98fd1879283201e27535",
+      "copied_from": "<study>/i3-openvino/raw/summary.json",
+      "identical": true
+    },
+    "vlm/analyze_vlm.py": {
+      "sha256": "c0288fef9dbebff7c9128f48f34934a0194973deaaa5b200e0e7382d024eaa04",
+      "copied_from": "<study>/i3-openvino/vlm/analyze_vlm.py",
+      "identical": false,
+      "source_sha256": "1613a84272bc009d0223284a181614342dccfc8afe600eb40363dcaab54b11d8",
+      "public_copy_edited": true
+    },
+    "vlm/bench_vlm.py": {
+      "sha256": "b5d9c1275294fc359c5e165bfdef44e893e0ba502d47ad3ff5537502a06ddd87",
+      "copied_from": "<study>/i3-openvino/vlm/bench_vlm.py",
+      "identical": false,
+      "source_sha256": "d21edc436866d5cc39410b33be0db4a52ae2944623999715796cd9302c3895fd",
+      "public_copy_edited": true
+    },
+    "vlm/cpu-int4/answers.jsonl": {
+      "sha256": "6cabd6920117847a4e66e02233fc9b1c03c876671ea5ba827f1867b1c11398a0",
+      "copied_from": "<study>/i3-openvino/vlm/raw/cpu-int4/answers.jsonl",
+      "identical": true
+    },
+    "vlm/cpu-int4/meta.json": {
+      "sha256": "cf8a63e5e042f4ce2ce48886d50033543a67374994eb4a011a436c395fb26acc",
+      "copied_from": "<study>/i3-openvino/vlm/raw/cpu-int4/meta.json",
+      "identical": false,
+      "source_sha256": "3f5474639aeaea3c38127da989539e8e83fc64276fe84fa7832e60a594cb4f66",
+      "public_copy_edited": true
+    },
+    "vlm/igpu-int4/answers.jsonl": {
+      "sha256": "fba3ac6f2cfc0bfc7867c61d9a452ec0f1fa5b2df1fa7bc57eead17063892a02",
+      "copied_from": "<study>/i3-openvino/vlm/raw/igpu-int4/answers.jsonl",
+      "identical": true
+    },
+    "vlm/igpu-int4/meta.json": {
+      "sha256": "058700299ea0caf08186fa405c65328c340141ef050cf5790e0bc79f7bdd8bf9",
+      "copied_from": "<study>/i3-openvino/vlm/raw/igpu-int4/meta.json",
+      "identical": false,
+      "source_sha256": "c830dee9376a7c9c8fff4f649301f5a1c93ece4cd32a7e9b5d055898aa778310",
+      "public_copy_edited": true
+    },
+    "vlm/igpu-int8/answers.jsonl": {
+      "sha256": "91281128c356c4d55f5e3fa41094c8a4031900d3eb007ee4de824b77b1873503",
+      "copied_from": "<study>/i3-openvino/vlm/raw/igpu-int8/answers.jsonl",
+      "identical": true
+    },
+    "vlm/igpu-int8/meta.json": {
+      "sha256": "7729084bf469a04697fa0387a5a49f9617f9bce30d3555e6a06ca6c19681792c",
+      "copied_from": "<study>/i3-openvino/vlm/raw/igpu-int8/meta.json",
+      "identical": false,
+      "source_sha256": "eaf02d4238843e66077870fb76b5cbcff54f5c490ef201dbeff2366f8940c03f",
+      "public_copy_edited": true
+    },
+    "vlm/pip-freeze.txt": {
+      "sha256": "6ee710e55e3555c1aadd9eb8e14efbcb161e54f02f9809b0a53fcc3ba8b7ffed",
+      "copied_from": "<study>/i3-openvino/vlm/raw/pip-freeze.txt",
+      "identical": true
+    },
+    "vlm/summary.json": {
+      "sha256": "d14dee0524f6f3741939c29e364cbeef0666ac7e15a7b6907893d1223b184af6",
+      "copied_from": "<study>/i3-openvino/vlm/summary.json",
+      "identical": true
+    }
+  }
+}

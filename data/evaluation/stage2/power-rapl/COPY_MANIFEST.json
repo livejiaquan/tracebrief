@@ -1,0 +1,29 @@
+{
+  "note": "SHA-256 hashes cover the released copies listed here. Local paths were normalised and unrelated process names were anonymised where present. Original hashes are retained where a published copy was edited.",
+  "files": {
+    "cpu-jobs-jobs.json": {
+      "sha256": "065429be96b000161cc4869ce8a4606ce2f98e15b978b0dff98bc0013d20aeb5",
+      "source": "<study>/device-1129/power-1202/cpu-jobs-jobs.json"
+    },
+    "cpu-jobs-samples.csv": {
+      "sha256": "90cbf0614354e58980c324e8987b8e48b5d7c7961a7b782686c5dbf5b7f3a127",
+      "source": "<study>/device-1129/power-1202/cpu-jobs-samples.csv"
+    },
+    "hailo-jobs-jobs.json": {
+      "sha256": "405541a35f8da58eb39ee3e58e9053350f2b26a6a73affd316b7dedb787f5733",
+      "source": "<study>/device-1129/power-1202/hailo-jobs-jobs.json"
+    },
+    "hailo-jobs-samples.csv": {
+      "sha256": "cb8d08069dc63652180e01b2a8ba4692cf2c5bdbaf2374b9bd37046cdc3285d0",
+      "source": "<study>/device-1129/power-1202/hailo-jobs-samples.csv"
+    },
+    "idle-baseline-samples.csv": {
+      "sha256": "853500fe2bd79aa7e356c75f2a935b6e6762fadf9264a5da680c4927fabb0fe0",
+      "source": "<study>/device-1129/power-1202/idle-baseline-samples.csv"
+    },
+    "summary.json": {
+      "sha256": "45f3c15b08a3c84ce2ab0a27278a248f25fefcb5cb29352a534d178392ced8b2",
+      "source": "<study>/device-1129/power-1202/summary.json"
+    }
+  }
+}

@@ -1,0 +1,4826 @@
+{
+ "objects": {
+  "CAM01": [
+   {
+    "label": "Coil feeder",
+    "class": "forklift",
+    "box": [
+     789.3,
+     72.2,
+     983.9,
+     309.1
+    ],
+    "image_size": [
+     1920,
+     1080
+    ],
+    "tolerance": {
+     "min_iou": 0.7
+    },
+    "source": "static-suggestion",
+    "note": "suggestion: the night's one suggestion (v4 night 2026-11-13), accepted as an object"
+   }
+  ],
+  "CAM02": [
+   {
+    "label": "Press, blue/cream (v4 box)",
+    "class": "forklift",
+    "box": [
+     133.3,
+     258.1,
+     704.8,
+     1053.3
+    ],
+    "image_size": [
+     1920,
+     1080
+    ],
+    "tolerance": {
+     "min_iou": 0.7
+    },
+    "source": "detector-box",
+    "note": "operator: v4 stable box 1, presence 20 %"
+   },
+   {
+    "label": "Press, left edge (v4 box a)",
+    "class": "forklift",
+    "box": [
+     22.7,
+     252.7,
+     79.7,
+     409.1
+    ],
+    "image_size": [
+     1920,
+     1080
+    ],
+    "tolerance": {
+     "min_iou": 0.7
+    },
+    "source": "detector-box",
+    "note": "operator: v4 stable box 2, presence 10 %"
+   },
+   {
+    "label": "Press, left edge (v4 box b)",
+    "class": "forklift",
+    "box": [
+     13.1,
+     252.5,
+     95.7,
+     456.3
+    ],
+    "image_size": [
+     1920,
+     1080
+    ],
+    "tolerance": {
+     "min_iou": 0.7
+    },
+    "source": "detector-box",
+    "note": "operator: v4 stable box 3, presence 5 %"
+   },
+   {
+    "label": "Press, blue/cream (v5 box)",
+    "class": "forklift",
+    "box": [
+     106.0,
+     484.1,
+     1007.0,
+     1078.4
+    ],
+    "image_size": [
+     1920,
+     1080
+    ],
+    "tolerance": {
+     "min_iou": 0.7
+    },
+    "source": "detector-box",
+    "note": "operator: v5 stable box 2"
+   },
+   {
+    "label": "Die plates (v5 box)",
+    "class": "forklift",
+    "box": [
+     1277.2,
+     671.7,
+     1578.2,
+     916.0
+    ],
+    "image_size": [
+     1920,
+     1080
+    ],
+    "tolerance": {
+     "min_iou": 0.7
+    },
+    "source": "detector-box",
+    "note": "operator: v5 stable box 1, presence 16 %"
+   }
+  ],
+  "CAM03": [
+   {
+    "label": "Background press, top right (v4 box)",
+    "class": "forklift",
+    "box": [
+     1280.5,
+     17.2,
+     1420.0,
+     235.0
+    ],
+    "image_size": [
+     1920,
+     1080
+    ],
+    "tolerance": {
+     "min_iou": 0.7
+    },
+    "source": "detector-box",
+    "note": "operator: v4 stable box 1, presence 70 %"
+   }
+  ]
+ },
+ "runs": {
+  "v4-night": {
+   "run": "v4-night",
+   "runtime": "<study>/static-mask/zen-runtime",
+   "zones": "<study>/real-density/rerun-20261114/o2smax-ignore/site-ignore.json",
+   "detector": "v4 o2s_max, conf 0.25",
+   "clips": "566 train/val clips",
+   "files": 566,
+   "per_camera": {
+    "CAM01": {
+     "files": 251,
+     "footage_h": 0.5133,
+     "rows_none": 17,
+     "rows_zones": 1,
+     "rows_objects": 1,
+     "cand_none": 17,
+     "cand_zones": 1,
+     "cand_objects": 1,
+     "dropped_zones": {
+      "forklift": 516,
+      "frames": 516
+     },
+     "dropped_objects": {
+      "forklift": 519,
+      "person": 0,
+      "frames": 519
+     },
+     "by_object": {
+      "Coil feeder": 519
+     },
+     "frames": 1896,
+     "frames_forklift_none": 537,
+     "frames_forklift_objects": 32,
+     "rows_files_objects": [
+      {
+       "file": "CAM01/CAM01_20261113_201912.mp4",
+       "rows": 1,
+       "forklift_boxes": [
+        [
+         555.12,
+         509.83,
+         955.75,
+         1054.67
+        ]
+       ]
+      }
+     ]
+    },
+    "CAM02": {
+     "files": 245,
+     "footage_h": 0.6411,
+     "rows_none": 21,
+     "rows_zones": 0,
+     "rows_objects": 0,
+     "cand_none": 22,
+     "cand_zones": 0,
+     "cand_objects": 0,
+     "dropped_zones": {
+      "forklift": 427,
+      "frames": 395
+     },
+     "dropped_objects": {
+      "forklift": 426,
+      "person": 0,
+      "frames": 394
+     },
+     "by_object": {
+      "Press, blue/cream (v4 box)": 238,
+      "Press, left edge (v4 box a)": 131,
+      "Press, left edge (v4 box b)": 57
+     },
+     "frames": 2318,
+     "frames_forklift_none": 402,
+     "frames_forklift_objects": 9,
+     "rows_files_objects": []
+    },
+    "CAM03": {
+     "files": 70,
+     "footage_h": 0.1394,
+     "rows_none": 0,
+     "rows_zones": 0,
+     "rows_objects": 0,
+     "cand_none": 0,
+     "cand_zones": 0,
+     "cand_objects": 0,
+     "dropped_zones": {
+      "forklift": 0,
+      "frames": 0
+     },
+     "dropped_objects": {
+      "forklift": 258,
+      "person": 0,
+      "frames": 258
+     },
+     "by_object": {
+      "Background press, top right (v4 box)": 258
+     },
+     "frames": 514,
+     "frames_forklift_none": 290,
+     "frames_forklift_objects": 62,
+     "rows_files_objects": []
+    }
+   },
+   "totals": {
+    "rows_none": 38,
+    "rows_zones": 1,
+    "rows_objects": 1,
+    "cand_none": 39,
+    "cand_zones": 1,
+    "cand_objects": 1
+   }
+  },
+  "v5-val": {
+   "run": "v5-val",
+   "runtime": "<study>/real-density/rerun-20261114/v5-val-ignore/runtime-copy",
+   "zones": "<study>/real-density/rerun-20261114/v5-val-ignore/site-v5-ignore.json",
+   "detector": "v5 o2s_max, conf 0.40",
+   "clips": "78 clean val clips",
+   "files": 78,
+   "per_camera": {
+    "CAM02": {
+     "files": 30,
+     "footage_h": 0.0799,
+     "rows_none": 3,
+     "rows_zones": 2,
+     "rows_objects": 0,
+     "cand_none": 4,
+     "cand_zones": 2,
+     "cand_objects": 0,
+     "dropped_zones": {
+      "forklift": 17,
+      "frames": 17
+     },
+     "dropped_objects": {
+      "forklift": 59,
+      "person": 0,
+      "frames": 59
+     },
+     "by_object": {
+      "Press, blue/cream (v5 box)": 17,
+      "Die plates (v5 box)": 42
+     },
+     "frames": 289,
+     "frames_forklift_none": 59,
+     "frames_forklift_objects": 0,
+     "rows_files_objects": []
+    },
+    "CAM03": {
+     "files": 10,
+     "footage_h": 0.0206,
+     "rows_none": 0,
+     "rows_zones": 0,
+     "rows_objects": 0,
+     "cand_none": 0,
+     "cand_zones": 0,
+     "cand_objects": 0,
+     "dropped_zones": {
+      "forklift": 0,
+      "frames": 0
+     },
+     "dropped_objects": {
+      "forklift": 0,
+      "person": 0,
+      "frames": 0
+     },
+     "by_object": {},
+     "frames": 74,
+     "frames_forklift_none": 53,
+     "frames_forklift_objects": 53,
+     "rows_files_objects": []
+    },
+    "CAM01": {
+     "files": 38,
+     "footage_h": 0.0782,
+     "rows_none": 0,
+     "rows_zones": 0,
+     "rows_objects": 0,
+     "cand_none": 0,
+     "cand_zones": 0,
+     "cand_objects": 0,
+     "dropped_zones": {
+      "forklift": 0,
+      "frames": 0
+     },
+     "dropped_objects": {
+      "forklift": 0,
+      "person": 0,
+      "frames": 0
+     },
+     "by_object": {},
+     "frames": 289,
+     "frames_forklift_none": 0,
+     "frames_forklift_objects": 0,
+     "rows_files_objects": []
+    }
+   },
+   "totals": {
+    "rows_none": 3,
+    "rows_zones": 2,
+    "rows_objects": 0,
+    "cand_none": 4,
+    "cand_zones": 2,
+    "cand_objects": 0
+   }
+  }
+ },
+ "sensitivity": {
+  "v4-night": {
+   "0.5": 1,
+   "0.6": 1,
+   "0.8": 2,
+   "0.9": 17
+  },
+  "v5-val": {
+   "0.5": 0,
+   "0.6": 0,
+   "0.8": 0,
+   "0.9": 0
+  }
+ },
+ "match_profile": {
+  "v4-night": {
+   "Coil feeder": {
+    "near": 520,
+    ">=0.5": 520,
+    ">=0.6": 520,
+    ">=0.7": 519,
+    ">=0.8": 505,
+    ">=0.9": 320,
+    "iou_p10": 0.854,
+    "iou_median": 0.914,
+    "iou_max": 0.99
+   },
+   "Press, blue/cream (v4 box)": {
+    "near": 238,
+    ">=0.5": 238,
+    ">=0.6": 238,
+    ">=0.7": 238,
+    ">=0.8": 238,
+    ">=0.9": 237,
+    "iou_p10": 0.94,
+    "iou_median": 0.972,
+    "iou_max": 0.995
+   },
+   "Press, left edge (v4 box a)": {
+    "near": 188,
+    ">=0.5": 165,
+    ">=0.6": 148,
+    ">=0.7": 134,
+    ">=0.8": 99,
+    ">=0.9": 39,
+    "iou_p10": 0.493,
+    "iou_median": 0.812,
+    "iou_max": 0.978
+   },
+   "Press, left edge (v4 box b)": {
+    "near": 188,
+    ">=0.5": 145,
+    ">=0.6": 92,
+    ">=0.7": 58,
+    ">=0.8": 34,
+    ">=0.9": 17,
+    "iou_p10": 0.45,
+    "iou_median": 0.591,
+    "iou_max": 0.977
+   },
+   "Press, blue/cream (v5 box)": {
+    "near": 238,
+    ">=0.5": 24,
+    ">=0.6": 0,
+    ">=0.7": 0,
+    ">=0.8": 0,
+    ">=0.9": 0,
+    "iou_p10": 0.477,
+    "iou_median": 0.488,
+    "iou_max": 0.529
+   },
+   "Die plates (v5 box)": {
+    "near": 0
+   },
+   "Background press, top right (v4 box)": {
+    "near": 264,
+    ">=0.5": 264,
+    ">=0.6": 264,
+    ">=0.7": 258,
+    ">=0.8": 214,
+    ">=0.9": 130,
+    "iou_p10": 0.739,
+    "iou_median": 0.899,
+    "iou_max": 0.988
+   }
+  },
+  "v5-val": {
+   "Coil feeder": {
+    "near": 0
+   },
+   "Press, blue/cream (v4 box)": {
+    "near": 17,
+    ">=0.5": 2,
+    ">=0.6": 0,
+    ">=0.7": 0,
+    ">=0.8": 0,
+    ">=0.9": 0,
+    "iou_p10": 0.475,
+    "iou_median": 0.487,
+    "iou_max": 0.504
+   },
+   "Press, left edge (v4 box a)": {
+    "near": 0
+   },
+   "Press, left edge (v4 box b)": {
+    "near": 0
+   },
+   "Press, blue/cream (v5 box)": {
+    "near": 17,
+    ">=0.5": 17,
+    ">=0.6": 17,
+    ">=0.7": 17,
+    ">=0.8": 17,
+    ">=0.9": 17,
+    "iou_p10": 0.952,
+    "iou_median": 0.963,
+    "iou_max": 0.985
+   },
+   "Die plates (v5 box)": {
+    "near": 42,
+    ">=0.5": 42,
+    ">=0.6": 42,
+    ">=0.7": 42,
+    ">=0.8": 42,
+    ">=0.9": 42,
+    "iou_p10": 0.951,
+    "iou_median": 0.967,
+    "iou_max": 0.991
+   },
+   "Background press, top right (v4 box)": {
+    "near": 0
+   }
+  }
+ },
+ "cam03_drops": {
+  "v4-night": [
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200000.mp4",
+    "job": "90da218451de45f1",
+    "time_s": 0.0,
+    "box": [
+     1283.34,
+     19.48,
+     1414.05,
+     222.28
+    ],
+    "confidence": 0.2503,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8725,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200000.mp4",
+    "job": "90da218451de45f1",
+    "time_s": 1.44,
+    "box": [
+     1280.4,
+     16.55,
+     1416.98,
+     228.45
+    ],
+    "confidence": 0.3464,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9455,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200000.mp4",
+    "job": "90da218451de45f1",
+    "time_s": 2.4,
+    "box": [
+     1281.85,
+     10.15,
+     1415.91,
+     220.45
+    ],
+    "confidence": 0.2726,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8697,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200000.mp4",
+    "job": "90da218451de45f1",
+    "time_s": 3.36,
+    "box": [
+     1278.89,
+     20.47,
+     1418.5,
+     227.77
+    ],
+    "confidence": 0.2601,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9313,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200000.mp4",
+    "job": "90da218451de45f1",
+    "time_s": 4.32,
+    "box": [
+     1279.0,
+     15.03,
+     1424.88,
+     236.45
+    ],
+    "confidence": 0.2699,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9406,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200000.mp4",
+    "job": "90da218451de45f1",
+    "time_s": 5.28,
+    "box": [
+     1274.09,
+     17.23,
+     1416.8,
+     224.53
+    ],
+    "confidence": 0.2746,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.891,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200000.mp4",
+    "job": "90da218451de45f1",
+    "time_s": 7.2,
+    "box": [
+     1280.4,
+     18.85,
+     1416.98,
+     226.15
+    ],
+    "confidence": 0.3229,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9306,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200000.mp4",
+    "job": "90da218451de45f1",
+    "time_s": 10.08,
+    "box": [
+     1285.27,
+     20.06,
+     1421.85,
+     218.45
+    ],
+    "confidence": 0.2532,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8692,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200014.mp4",
+    "job": "dfdae42548de4e22",
+    "time_s": 0.0,
+    "box": [
+     1284.96,
+     21.1,
+     1415.67,
+     223.9
+    ],
+    "confidence": 0.3124,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8725,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200014.mp4",
+    "job": "dfdae42548de4e22",
+    "time_s": 1.44,
+    "box": [
+     1278.89,
+     20.47,
+     1418.5,
+     227.77
+    ],
+    "confidence": 0.255,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9313,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200014.mp4",
+    "job": "dfdae42548de4e22",
+    "time_s": 2.4,
+    "box": [
+     1280.4,
+     17.44,
+     1416.98,
+     234.05
+    ],
+    "confidence": 0.2741,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9723,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200014.mp4",
+    "job": "dfdae42548de4e22",
+    "time_s": 4.32,
+    "box": [
+     1278.78,
+     23.84,
+     1415.36,
+     217.92
+    ],
+    "confidence": 0.2569,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8521,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200014.mp4",
+    "job": "dfdae42548de4e22",
+    "time_s": 5.28,
+    "box": [
+     1280.4,
+     18.85,
+     1416.98,
+     226.15
+    ],
+    "confidence": 0.3338,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9306,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200014.mp4",
+    "job": "dfdae42548de4e22",
+    "time_s": 6.24,
+    "box": [
+     1283.51,
+     21.1,
+     1417.12,
+     223.9
+    ],
+    "confidence": 0.2787,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8918,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200014.mp4",
+    "job": "dfdae42548de4e22",
+    "time_s": 9.12,
+    "box": [
+     1285.27,
+     20.47,
+     1421.85,
+     227.77
+    ],
+    "confidence": 0.2652,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9078,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200014.mp4",
+    "job": "dfdae42548de4e22",
+    "time_s": 10.08,
+    "box": [
+     1280.4,
+     15.82,
+     1416.98,
+     232.43
+    ],
+    "confidence": 0.3203,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9602,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200014.mp4",
+    "job": "dfdae42548de4e22",
+    "time_s": 11.04,
+    "box": [
+     1282.02,
+     17.44,
+     1418.6,
+     234.05
+    ],
+    "confidence": 0.3545,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9737,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200027.mp4",
+    "job": "4afdc19ddea042e7",
+    "time_s": 0.0,
+    "box": [
+     1286.89,
+     18.28,
+     1423.47,
+     239.7
+    ],
+    "confidence": 0.2799,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9078,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200027.mp4",
+    "job": "4afdc19ddea042e7",
+    "time_s": 1.44,
+    "box": [
+     1280.51,
+     15.82,
+     1420.12,
+     242.16
+    ],
+    "confidence": 0.3204,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9614,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200027.mp4",
+    "job": "4afdc19ddea042e7",
+    "time_s": 2.4,
+    "box": [
+     1288.0,
+     18.85,
+     1415.87,
+     226.15
+    ],
+    "confidence": 0.2783,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8724,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200027.mp4",
+    "job": "4afdc19ddea042e7",
+    "time_s": 3.36,
+    "box": [
+     1283.65,
+     18.17,
+     1420.23,
+     230.07
+    ],
+    "confidence": 0.3107,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9494,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200027.mp4",
+    "job": "4afdc19ddea042e7",
+    "time_s": 4.32,
+    "box": [
+     1283.51,
+     20.47,
+     1417.12,
+     227.77
+    ],
+    "confidence": 0.2532,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9116,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200027.mp4",
+    "job": "4afdc19ddea042e7",
+    "time_s": 5.28,
+    "box": [
+     1280.09,
+     18.17,
+     1410.8,
+     230.07
+    ],
+    "confidence": 0.3658,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9062,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200027.mp4",
+    "job": "4afdc19ddea042e7",
+    "time_s": 6.24,
+    "box": [
+     1283.51,
+     20.47,
+     1417.12,
+     227.77
+    ],
+    "confidence": 0.2652,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9116,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200027.mp4",
+    "job": "4afdc19ddea042e7",
+    "time_s": 7.2,
+    "box": [
+     1280.58,
+     14.2,
+     1423.29,
+     240.53
+    ],
+    "confidence": 0.344,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9396,
+    "other_forklifts_kept": [
+     [
+      1318.94,
+      0,
+      1571.55,
+      295.77
+     ]
+    ]
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200027.mp4",
+    "job": "4afdc19ddea042e7",
+    "time_s": 8.16,
+    "box": [
+     1286.15,
+     18.17,
+     1411.24,
+     230.07
+    ],
+    "confidence": 0.3564,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8724,
+    "other_forklifts_kept": [
+     [
+      1406.88,
+      9.83,
+      1654.0,
+      324.48
+     ]
+    ]
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200027.mp4",
+    "job": "4afdc19ddea042e7",
+    "time_s": 9.12,
+    "box": [
+     1285.13,
+     20.47,
+     1418.74,
+     227.77
+    ],
+    "confidence": 0.2699,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9116,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200027.mp4",
+    "job": "4afdc19ddea042e7",
+    "time_s": 10.08,
+    "box": [
+     1277.26,
+     16.55,
+     1416.88,
+     228.45
+    ],
+    "confidence": 0.3598,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9246,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200039.mp4",
+    "job": "487b2a38e0eb4468",
+    "time_s": 0.0,
+    "box": [
+     1287.77,
+     15.82,
+     1412.86,
+     232.43
+    ],
+    "confidence": 0.3221,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8811,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200039.mp4",
+    "job": "487b2a38e0eb4468",
+    "time_s": 1.44,
+    "box": [
+     1280.4,
+     19.79,
+     1416.98,
+     231.7
+    ],
+    "confidence": 0.3186,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9512,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200039.mp4",
+    "job": "487b2a38e0eb4468",
+    "time_s": 2.4,
+    "box": [
+     1283.65,
+     20.47,
+     1420.23,
+     227.77
+    ],
+    "confidence": 0.2584,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9288,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200039.mp4",
+    "job": "487b2a38e0eb4468",
+    "time_s": 3.36,
+    "box": [
+     1276.14,
+     11.76,
+     1424.64,
+     240.01
+    ],
+    "confidence": 0.4647,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8964,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200039.mp4",
+    "job": "487b2a38e0eb4468",
+    "time_s": 4.32,
+    "box": [
+     1285.13,
+     20.47,
+     1418.74,
+     227.77
+    ],
+    "confidence": 0.294,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9116,
+    "other_forklifts_kept": [
+     [
+      1404.08,
+      8.21,
+      1640.58,
+      322.85
+     ]
+    ]
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200039.mp4",
+    "job": "487b2a38e0eb4468",
+    "time_s": 5.28,
+    "box": [
+     1275.71,
+     17.44,
+     1418.43,
+     234.05
+    ],
+    "confidence": 0.3545,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9509,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200039.mp4",
+    "job": "487b2a38e0eb4468",
+    "time_s": 7.2,
+    "box": [
+     1275.64,
+     15.82,
+     1415.25,
+     232.43
+    ],
+    "confidence": 0.3525,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9172,
+    "other_forklifts_kept": [
+     [
+      1403.33,
+      3.85,
+      1667.28,
+      325.48
+     ]
+    ]
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200039.mp4",
+    "job": "487b2a38e0eb4468",
+    "time_s": 8.16,
+    "box": [
+     1282.02,
+     19.79,
+     1418.6,
+     231.7
+    ],
+    "confidence": 0.301,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9526,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200051.mp4",
+    "job": "72cc3e6b64e14feb",
+    "time_s": 2.4,
+    "box": [
+     1282.02,
+     22.09,
+     1418.6,
+     229.39
+    ],
+    "confidence": 0.2888,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9319,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200051.mp4",
+    "job": "72cc3e6b64e14feb",
+    "time_s": 4.32,
+    "box": [
+     1286.58,
+     20.47,
+     1417.29,
+     227.77
+    ],
+    "confidence": 0.2602,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8918,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200051.mp4",
+    "job": "72cc3e6b64e14feb",
+    "time_s": 7.2,
+    "box": [
+     1283.65,
+     19.79,
+     1420.23,
+     231.7
+    ],
+    "confidence": 0.2658,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9495,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200051.mp4",
+    "job": "72cc3e6b64e14feb",
+    "time_s": 9.12,
+    "box": [
+     1280.4,
+     21.1,
+     1416.98,
+     223.9
+    ],
+    "confidence": 0.2709,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9104,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200103.mp4",
+    "job": "05634efbd7794d11",
+    "time_s": 2.4,
+    "box": [
+     1286.58,
+     21.1,
+     1417.29,
+     223.9
+    ],
+    "confidence": 0.2558,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8725,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200103.mp4",
+    "job": "05634efbd7794d11",
+    "time_s": 3.36,
+    "box": [
+     1286.58,
+     18.85,
+     1417.29,
+     226.15
+    ],
+    "confidence": 0.3249,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8918,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200103.mp4",
+    "job": "05634efbd7794d11",
+    "time_s": 5.28,
+    "box": [
+     1280.4,
+     19.79,
+     1416.98,
+     231.7
+    ],
+    "confidence": 0.2819,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9512,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200103.mp4",
+    "job": "05634efbd7794d11",
+    "time_s": 10.08,
+    "box": [
+     1285.45,
+     13.22,
+     1437.88,
+     249.72
+    ],
+    "confidence": 0.2617,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7893,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200115.mp4",
+    "job": "2c47908efa824dc6",
+    "time_s": 2.4,
+    "box": [
+     1275.72,
+     10.04,
+     1428.15,
+     262.64
+    ],
+    "confidence": 0.3257,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7891,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200115.mp4",
+    "job": "2c47908efa824dc6",
+    "time_s": 5.28,
+    "box": [
+     1283.51,
+     19.79,
+     1417.12,
+     231.7
+    ],
+    "confidence": 0.2793,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9319,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200115.mp4",
+    "job": "2c47908efa824dc6",
+    "time_s": 9.12,
+    "box": [
+     1283.51,
+     22.09,
+     1417.12,
+     229.39
+    ],
+    "confidence": 0.2878,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9116,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200115.mp4",
+    "job": "2c47908efa824dc6",
+    "time_s": 10.08,
+    "box": [
+     1280.26,
+     18.85,
+     1413.88,
+     226.15
+    ],
+    "confidence": 0.33,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9085,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200127.mp4",
+    "job": "216ca6c035144bff",
+    "time_s": 0.0,
+    "box": [
+     1280.51,
+     19.79,
+     1420.12,
+     231.7
+    ],
+    "confidence": 0.2845,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9721,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200127.mp4",
+    "job": "216ca6c035144bff",
+    "time_s": 1.44,
+    "box": [
+     1280.4,
+     19.06,
+     1416.98,
+     235.67
+    ],
+    "confidence": 0.3168,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9664,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200127.mp4",
+    "job": "216ca6c035144bff",
+    "time_s": 2.4,
+    "box": [
+     1278.64,
+     17.23,
+     1412.25,
+     224.53
+    ],
+    "confidence": 0.3625,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8876,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200127.mp4",
+    "job": "216ca6c035144bff",
+    "time_s": 3.36,
+    "box": [
+     1282.02,
+     19.79,
+     1418.6,
+     231.7
+    ],
+    "confidence": 0.2976,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9526,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200127.mp4",
+    "job": "216ca6c035144bff",
+    "time_s": 4.32,
+    "box": [
+     1280.4,
+     18.17,
+     1416.98,
+     230.07
+    ],
+    "confidence": 0.3071,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9512,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200127.mp4",
+    "job": "216ca6c035144bff",
+    "time_s": 5.28,
+    "box": [
+     1282.21,
+     13.22,
+     1434.64,
+     249.72
+    ],
+    "confidence": 0.2831,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.824,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200127.mp4",
+    "job": "216ca6c035144bff",
+    "time_s": 6.24,
+    "box": [
+     1277.34,
+     18.28,
+     1420.05,
+     239.7
+    ],
+    "confidence": 0.3327,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9522,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200127.mp4",
+    "job": "216ca6c035144bff",
+    "time_s": 7.2,
+    "box": [
+     1280.26,
+     19.79,
+     1413.88,
+     231.7
+    ],
+    "confidence": 0.3353,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9287,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200127.mp4",
+    "job": "216ca6c035144bff",
+    "time_s": 8.16,
+    "box": [
+     1283.51,
+     18.17,
+     1417.12,
+     230.07
+    ],
+    "confidence": 0.2822,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9318,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200139.mp4",
+    "job": "b384039392754cc3",
+    "time_s": 0.0,
+    "box": [
+     1281.89,
+     18.85,
+     1415.5,
+     226.15
+    ],
+    "confidence": 0.3276,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9116,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200139.mp4",
+    "job": "b384039392754cc3",
+    "time_s": 1.44,
+    "box": [
+     1295.33,
+     15.58,
+     1418.85,
+     234.67
+    ],
+    "confidence": 0.4064,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8783,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200139.mp4",
+    "job": "b384039392754cc3",
+    "time_s": 2.4,
+    "box": [
+     1269.26,
+     11.76,
+     1423.97,
+     240.01
+    ],
+    "confidence": 0.4129,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8604,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200139.mp4",
+    "job": "b384039392754cc3",
+    "time_s": 3.36,
+    "box": [
+     1277.38,
+     12.22,
+     1426.5,
+     253.97
+    ],
+    "confidence": 0.2682,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8428,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200139.mp4",
+    "job": "b384039392754cc3",
+    "time_s": 4.32,
+    "box": [
+     1277.16,
+     17.44,
+     1413.74,
+     234.05
+    ],
+    "confidence": 0.3686,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9278,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200139.mp4",
+    "job": "b384039392754cc3",
+    "time_s": 5.28,
+    "box": [
+     1286.58,
+     19.79,
+     1417.29,
+     231.7
+    ],
+    "confidence": 0.3024,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9117,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200139.mp4",
+    "job": "b384039392754cc3",
+    "time_s": 6.24,
+    "box": [
+     1280.26,
+     20.47,
+     1413.88,
+     227.77
+    ],
+    "confidence": 0.2543,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9085,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200139.mp4",
+    "job": "b384039392754cc3",
+    "time_s": 7.2,
+    "box": [
+     1286.88,
+     10.77,
+     1418.22,
+     248.55
+    ],
+    "confidence": 0.3984,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8667,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200139.mp4",
+    "job": "b384039392754cc3",
+    "time_s": 8.16,
+    "box": [
+     1278.64,
+     22.72,
+     1412.25,
+     225.52
+    ],
+    "confidence": 0.261,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8686,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200151.mp4",
+    "job": "4acfad75bcd847a9",
+    "time_s": 0.0,
+    "box": [
+     1278.96,
+     17.44,
+     1421.67,
+     234.05
+    ],
+    "confidence": 0.3185,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9723,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200151.mp4",
+    "job": "4acfad75bcd847a9",
+    "time_s": 1.44,
+    "box": [
+     1277.54,
+     7.27,
+     1417.2,
+     230.89
+    ],
+    "confidence": 0.4444,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9015,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200151.mp4",
+    "job": "4acfad75bcd847a9",
+    "time_s": 5.28,
+    "box": [
+     1279.16,
+     2.78,
+     1424.65,
+     250.5
+    ],
+    "confidence": 0.2582,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.843,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200151.mp4",
+    "job": "4acfad75bcd847a9",
+    "time_s": 6.24,
+    "box": [
+     1274.63,
+     8.54,
+     1423.13,
+     271.94
+    ],
+    "confidence": 0.2631,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7768,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200151.mp4",
+    "job": "4acfad75bcd847a9",
+    "time_s": 9.12,
+    "box": [
+     1286.58,
+     19.79,
+     1417.29,
+     231.7
+    ],
+    "confidence": 0.2835,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9117,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200203.mp4",
+    "job": "5cbc3ce8566c4476",
+    "time_s": 0.0,
+    "box": [
+     1282.02,
+     19.79,
+     1418.6,
+     231.7
+    ],
+    "confidence": 0.2924,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9526,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200203.mp4",
+    "job": "5cbc3ce8566c4476",
+    "time_s": 1.44,
+    "box": [
+     1283.65,
+     15.03,
+     1420.23,
+     236.45
+    ],
+    "confidence": 0.3186,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9602,
+    "other_forklifts_kept": [
+     [
+      1404.08,
+      8.21,
+      1640.58,
+      322.85
+     ]
+    ]
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200203.mp4",
+    "job": "5cbc3ce8566c4476",
+    "time_s": 2.4,
+    "box": [
+     1280.51,
+     18.85,
+     1420.12,
+     226.15
+    ],
+    "confidence": 0.2652,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9509,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200203.mp4",
+    "job": "5cbc3ce8566c4476",
+    "time_s": 3.36,
+    "box": [
+     1281.89,
+     16.65,
+     1415.5,
+     238.08
+    ],
+    "confidence": 0.308,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9427,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200203.mp4",
+    "job": "5cbc3ce8566c4476",
+    "time_s": 4.32,
+    "box": [
+     1278.96,
+     15.82,
+     1421.67,
+     242.16
+    ],
+    "confidence": 0.2873,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9406,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200203.mp4",
+    "job": "5cbc3ce8566c4476",
+    "time_s": 5.28,
+    "box": [
+     1282.13,
+     15.03,
+     1421.74,
+     236.45
+    ],
+    "confidence": 0.2984,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9604,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200203.mp4",
+    "job": "5cbc3ce8566c4476",
+    "time_s": 6.24,
+    "box": [
+     1280.4,
+     18.17,
+     1416.98,
+     230.07
+    ],
+    "confidence": 0.2924,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9512,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200203.mp4",
+    "job": "5cbc3ce8566c4476",
+    "time_s": 7.2,
+    "box": [
+     1288.2,
+     22.72,
+     1418.91,
+     225.52
+    ],
+    "confidence": 0.2783,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8725,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200203.mp4",
+    "job": "5cbc3ce8566c4476",
+    "time_s": 8.16,
+    "box": [
+     1280.4,
+     18.17,
+     1416.98,
+     230.07
+    ],
+    "confidence": 0.3036,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9512,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200203.mp4",
+    "job": "5cbc3ce8566c4476",
+    "time_s": 9.12,
+    "box": [
+     1285.13,
+     19.79,
+     1418.74,
+     231.7
+    ],
+    "confidence": 0.2642,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9319,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200214.mp4",
+    "job": "f1078152dc2e431d",
+    "time_s": 2.4,
+    "box": [
+     1269.31,
+     8.31,
+     1420.89,
+     251.01
+    ],
+    "confidence": 0.4444,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8259,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200214.mp4",
+    "job": "f1078152dc2e431d",
+    "time_s": 3.36,
+    "box": [
+     1274.09,
+     16.55,
+     1416.8,
+     247.91
+    ],
+    "confidence": 0.385,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8805,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200214.mp4",
+    "job": "f1078152dc2e431d",
+    "time_s": 4.32,
+    "box": [
+     1280.26,
+     17.44,
+     1413.88,
+     234.05
+    ],
+    "confidence": 0.3584,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9493,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200214.mp4",
+    "job": "f1078152dc2e431d",
+    "time_s": 5.28,
+    "box": [
+     1271.44,
+     7.89,
+     1429.34,
+     240.85
+    ],
+    "confidence": 0.5696,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.826,
+    "other_forklifts_kept": [
+     [
+      1391.98,
+      8.21,
+      1655.93,
+      322.85
+     ]
+    ]
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200214.mp4",
+    "job": "f1078152dc2e431d",
+    "time_s": 6.24,
+    "box": [
+     1285.65,
+     12.28,
+     1422.48,
+     250.06
+    ],
+    "confidence": 0.5105,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8694,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200214.mp4",
+    "job": "f1078152dc2e431d",
+    "time_s": 7.2,
+    "box": [
+     1288.21,
+     11.76,
+     1416.89,
+     240.01
+    ],
+    "confidence": 0.4997,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8833,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200214.mp4",
+    "job": "f1078152dc2e431d",
+    "time_s": 8.16,
+    "box": [
+     1287.79,
+     17.05,
+     1421.85,
+     245.3
+    ],
+    "confidence": 0.411,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8946,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200214.mp4",
+    "job": "f1078152dc2e431d",
+    "time_s": 9.12,
+    "box": [
+     1281.72,
+     19.06,
+     1412.43,
+     235.67
+    ],
+    "confidence": 0.3133,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9263,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200225.mp4",
+    "job": "f1ccc1c3b4804407",
+    "time_s": 0.0,
+    "box": [
+     1284.96,
+     22.72,
+     1415.67,
+     225.52
+    ],
+    "confidence": 0.2525,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8725,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200225.mp4",
+    "job": "f1ccc1c3b4804407",
+    "time_s": 1.44,
+    "box": [
+     1283.65,
+     17.44,
+     1420.23,
+     234.05
+    ],
+    "confidence": 0.2787,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9705,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200225.mp4",
+    "job": "f1ccc1c3b4804407",
+    "time_s": 3.36,
+    "box": [
+     1283.65,
+     15.82,
+     1420.23,
+     242.16
+    ],
+    "confidence": 0.2772,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9398,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200225.mp4",
+    "job": "f1ccc1c3b4804407",
+    "time_s": 6.24,
+    "box": [
+     1286.38,
+     16.65,
+     1414.25,
+     238.08
+    ],
+    "confidence": 0.3222,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9028,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200225.mp4",
+    "job": "f1ccc1c3b4804407",
+    "time_s": 7.2,
+    "box": [
+     1283.26,
+     18.56,
+     1417.31,
+     246.81
+    ],
+    "confidence": 0.4131,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9076,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200225.mp4",
+    "job": "f1ccc1c3b4804407",
+    "time_s": 8.16,
+    "box": [
+     1285.13,
+     19.06,
+     1418.74,
+     235.67
+    ],
+    "confidence": 0.2967,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9468,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200236.mp4",
+    "job": "065749a721764349",
+    "time_s": 1.44,
+    "box": [
+     1277.26,
+     15.03,
+     1416.88,
+     236.45
+    ],
+    "confidence": 0.3429,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9402,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200236.mp4",
+    "job": "065749a721764349",
+    "time_s": 3.36,
+    "box": [
+     1268.41,
+     7.75,
+     1426.32,
+     245.53
+    ],
+    "confidence": 0.3707,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8092,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200236.mp4",
+    "job": "065749a721764349",
+    "time_s": 5.28,
+    "box": [
+     1282.13,
+     17.44,
+     1421.74,
+     234.05
+    ],
+    "confidence": 0.2829,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9709,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200236.mp4",
+    "job": "065749a721764349",
+    "time_s": 6.24,
+    "box": [
+     1278.89,
+     19.79,
+     1418.5,
+     231.7
+    ],
+    "confidence": 0.3239,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9518,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200236.mp4",
+    "job": "065749a721764349",
+    "time_s": 7.2,
+    "box": [
+     1285.13,
+     18.85,
+     1418.74,
+     226.15
+    ],
+    "confidence": 0.3284,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9116,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200236.mp4",
+    "job": "065749a721764349",
+    "time_s": 8.16,
+    "box": [
+     1286.75,
+     20.47,
+     1420.36,
+     227.77
+    ],
+    "confidence": 0.2767,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9069,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200247.mp4",
+    "job": "59df9addf9b344f7",
+    "time_s": 2.4,
+    "box": [
+     1279.81,
+     2.78,
+     1419.46,
+     250.5
+    ],
+    "confidence": 0.3063,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8719,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200247.mp4",
+    "job": "59df9addf9b344f7",
+    "time_s": 9.12,
+    "box": [
+     1286.38,
+     21.1,
+     1414.25,
+     223.9
+    ],
+    "confidence": 0.2523,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8535,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200258.mp4",
+    "job": "4254f16725894716",
+    "time_s": 0.0,
+    "box": [
+     1280.4,
+     17.44,
+     1416.98,
+     234.05
+    ],
+    "confidence": 0.3293,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9723,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200258.mp4",
+    "job": "4254f16725894716",
+    "time_s": 3.36,
+    "box": [
+     1283.13,
+     18.85,
+     1411.01,
+     226.15
+    ],
+    "confidence": 0.3036,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8725,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200258.mp4",
+    "job": "4254f16725894716",
+    "time_s": 4.32,
+    "box": [
+     1284.96,
+     21.1,
+     1415.67,
+     223.9
+    ],
+    "confidence": 0.2514,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8725,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200258.mp4",
+    "job": "4254f16725894716",
+    "time_s": 7.2,
+    "box": [
+     1281.89,
+     21.1,
+     1415.5,
+     223.9
+    ],
+    "confidence": 0.3036,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8918,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200258.mp4",
+    "job": "4254f16725894716",
+    "time_s": 8.16,
+    "box": [
+     1278.78,
+     18.17,
+     1415.36,
+     230.07
+    ],
+    "confidence": 0.3203,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9294,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200258.mp4",
+    "job": "4254f16725894716",
+    "time_s": 9.12,
+    "box": [
+     1284.96,
+     22.72,
+     1415.67,
+     225.52
+    ],
+    "confidence": 0.2554,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8725,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200309.mp4",
+    "job": "7384b39dbe9f42ee",
+    "time_s": 1.44,
+    "box": [
+     1281.89,
+     21.41,
+     1415.5,
+     233.32
+    ],
+    "confidence": 0.2819,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9319,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200309.mp4",
+    "job": "7384b39dbe9f42ee",
+    "time_s": 2.4,
+    "box": [
+     1286.75,
+     18.17,
+     1420.36,
+     230.07
+    ],
+    "confidence": 0.2777,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.927,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200309.mp4",
+    "job": "7384b39dbe9f42ee",
+    "time_s": 3.36,
+    "box": [
+     1280.51,
+     19.06,
+     1420.12,
+     235.67
+    ],
+    "confidence": 0.3221,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9875,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200309.mp4",
+    "job": "7384b39dbe9f42ee",
+    "time_s": 4.32,
+    "box": [
+     1286.75,
+     19.79,
+     1420.36,
+     231.7
+    ],
+    "confidence": 0.2663,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.927,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200309.mp4",
+    "job": "7384b39dbe9f42ee",
+    "time_s": 5.28,
+    "box": [
+     1281.72,
+     21.1,
+     1412.43,
+     223.9
+    ],
+    "confidence": 0.2855,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8725,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200309.mp4",
+    "job": "7384b39dbe9f42ee",
+    "time_s": 7.2,
+    "box": [
+     1288.37,
+     18.17,
+     1421.99,
+     230.07
+    ],
+    "confidence": 0.2772,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9055,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200320.mp4",
+    "job": "a989bd4c65c34bdf",
+    "time_s": 0.0,
+    "box": [
+     1282.13,
+     17.23,
+     1421.74,
+     224.53
+    ],
+    "confidence": 0.2725,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9296,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200320.mp4",
+    "job": "a989bd4c65c34bdf",
+    "time_s": 2.4,
+    "box": [
+     1278.78,
+     15.03,
+     1415.36,
+     236.45
+    ],
+    "confidence": 0.2904,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9399,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200320.mp4",
+    "job": "a989bd4c65c34bdf",
+    "time_s": 3.36,
+    "box": [
+     1286.38,
+     20.47,
+     1414.25,
+     227.77
+    ],
+    "confidence": 0.2914,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8724,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200320.mp4",
+    "job": "a989bd4c65c34bdf",
+    "time_s": 4.32,
+    "box": [
+     1283.51,
+     21.68,
+     1417.12,
+     220.07
+    ],
+    "confidence": 0.3044,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8724,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200320.mp4",
+    "job": "a989bd4c65c34bdf",
+    "time_s": 5.28,
+    "box": [
+     1286.49,
+     11.81,
+     1412.56,
+     235.43
+    ],
+    "confidence": 0.3422,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8824,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200320.mp4",
+    "job": "a989bd4c65c34bdf",
+    "time_s": 6.24,
+    "box": [
+     1284.96,
+     21.68,
+     1415.67,
+     220.07
+    ],
+    "confidence": 0.3195,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8535,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200320.mp4",
+    "job": "a989bd4c65c34bdf",
+    "time_s": 7.2,
+    "box": [
+     1288.2,
+     21.1,
+     1418.91,
+     223.9
+    ],
+    "confidence": 0.2514,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8725,
+    "other_forklifts_kept": [
+     [
+      662.5,
+      209.33,
+      963.63,
+      627.95
+     ]
+    ]
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200340.mp4",
+    "job": "63e1eae3d61f4268",
+    "time_s": 0.0,
+    "box": [
+     1273.92,
+     15.82,
+     1410.49,
+     232.43
+    ],
+    "confidence": 0.4208,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8746,
+    "other_forklifts_kept": [
+     [
+      1403.08,
+      8.38,
+      1644.83,
+      316.19
+     ]
+    ]
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200340.mp4",
+    "job": "63e1eae3d61f4268",
+    "time_s": 1.44,
+    "box": [
+     1264.3,
+     13.72,
+     1420.11,
+     271.93
+    ],
+    "confidence": 0.2751,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7552,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200340.mp4",
+    "job": "63e1eae3d61f4268",
+    "time_s": 2.4,
+    "box": [
+     1273.92,
+     14.19,
+     1410.49,
+     230.8
+    ],
+    "confidence": 0.3045,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8623,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200340.mp4",
+    "job": "63e1eae3d61f4268",
+    "time_s": 3.36,
+    "box": [
+     1277.16,
+     17.23,
+     1413.74,
+     224.53
+    ],
+    "confidence": 0.3399,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8888,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200350.mp4",
+    "job": "230b9cacccd44c60",
+    "time_s": 2.4,
+    "box": [
+     1297.55,
+     21.35,
+     1409.06,
+     227.39
+    ],
+    "confidence": 0.361,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7562,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200359.mp4",
+    "job": "6704c028d2c94619",
+    "time_s": 1.44,
+    "box": [
+     1280.34,
+     15.54,
+     1414.4,
+     230.19
+    ],
+    "confidence": 0.361,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9308,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200407.mp4",
+    "job": "c60cf4f6a89d4355",
+    "time_s": 2.4,
+    "box": [
+     1285.13,
+     19.79,
+     1418.74,
+     231.7
+    ],
+    "confidence": 0.2825,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9319,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200407.mp4",
+    "job": "c60cf4f6a89d4355",
+    "time_s": 3.36,
+    "box": [
+     1288.0,
+     22.72,
+     1415.87,
+     225.52
+    ],
+    "confidence": 0.2976,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8535,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200407.mp4",
+    "job": "c60cf4f6a89d4355",
+    "time_s": 4.32,
+    "box": [
+     1280.4,
+     18.17,
+     1416.98,
+     230.07
+    ],
+    "confidence": 0.2888,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9512,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200415.mp4",
+    "job": "c41db97d49b0477d",
+    "time_s": 0.0,
+    "box": [
+     1288.37,
+     18.17,
+     1421.99,
+     230.07
+    ],
+    "confidence": 0.2595,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9055,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200415.mp4",
+    "job": "c41db97d49b0477d",
+    "time_s": 1.44,
+    "box": [
+     1272.41,
+     11.16,
+     1428.22,
+     258.28
+    ],
+    "confidence": 0.3213,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7891,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200415.mp4",
+    "job": "c41db97d49b0477d",
+    "time_s": 3.36,
+    "box": [
+     1277.16,
+     19.06,
+     1413.74,
+     235.67
+    ],
+    "confidence": 0.2871,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9223,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200415.mp4",
+    "job": "c41db97d49b0477d",
+    "time_s": 5.28,
+    "box": [
+     1278.89,
+     18.17,
+     1418.5,
+     230.07
+    ],
+    "confidence": 0.2845,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9518,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200422.mp4",
+    "job": "620e8ce03be946d3",
+    "time_s": 0.0,
+    "box": [
+     1280.4,
+     16.65,
+     1416.98,
+     238.08
+    ],
+    "confidence": 0.3365,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.962,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200422.mp4",
+    "job": "620e8ce03be946d3",
+    "time_s": 1.44,
+    "box": [
+     1280.26,
+     21.41,
+     1413.88,
+     233.32
+    ],
+    "confidence": 0.308,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9287,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200422.mp4",
+    "job": "620e8ce03be946d3",
+    "time_s": 3.36,
+    "box": [
+     1278.78,
+     17.23,
+     1415.36,
+     224.53
+    ],
+    "confidence": 0.3418,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9095,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200422.mp4",
+    "job": "620e8ce03be946d3",
+    "time_s": 4.32,
+    "box": [
+     1278.89,
+     20.47,
+     1418.5,
+     227.77
+    ],
+    "confidence": 0.3456,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9313,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200422.mp4",
+    "job": "620e8ce03be946d3",
+    "time_s": 5.28,
+    "box": [
+     1280.4,
+     17.23,
+     1416.98,
+     224.53
+    ],
+    "confidence": 0.3045,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9306,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200429.mp4",
+    "job": "4793abc9ba5a4685",
+    "time_s": 2.4,
+    "box": [
+     1274.02,
+     14.93,
+     1413.63,
+     226.83
+    ],
+    "confidence": 0.2921,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8705,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200429.mp4",
+    "job": "4793abc9ba5a4685",
+    "time_s": 3.36,
+    "box": [
+     1282.9,
+     17.23,
+     1408.0,
+     224.53
+    ],
+    "confidence": 0.2678,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8535,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200429.mp4",
+    "job": "4793abc9ba5a4685",
+    "time_s": 4.32,
+    "box": [
+     1285.88,
+     18.28,
+     1408.26,
+     239.7
+    ],
+    "confidence": 0.2873,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8567,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200429.mp4",
+    "job": "4793abc9ba5a4685",
+    "time_s": 5.28,
+    "box": [
+     1276.85,
+     18.44,
+     1407.56,
+     216.83
+    ],
+    "confidence": 0.2777,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8103,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200436.mp4",
+    "job": "fc9e11524dac44ef",
+    "time_s": 0.0,
+    "box": [
+     1289.82,
+     19.79,
+     1420.53,
+     231.7
+    ],
+    "confidence": 0.2825,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9046,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200436.mp4",
+    "job": "fc9e11524dac44ef",
+    "time_s": 1.44,
+    "box": [
+     1283.34,
+     20.47,
+     1414.05,
+     227.77
+    ],
+    "confidence": 0.301,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8918,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200436.mp4",
+    "job": "fc9e11524dac44ef",
+    "time_s": 2.4,
+    "box": [
+     1281.89,
+     19.48,
+     1415.5,
+     222.28
+    ],
+    "confidence": 0.3036,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8918,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200436.mp4",
+    "job": "fc9e11524dac44ef",
+    "time_s": 3.36,
+    "box": [
+     1285.13,
+     20.47,
+     1418.74,
+     227.77
+    ],
+    "confidence": 0.2601,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9116,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200436.mp4",
+    "job": "fc9e11524dac44ef",
+    "time_s": 4.32,
+    "box": [
+     1281.89,
+     17.44,
+     1415.5,
+     234.05
+    ],
+    "confidence": 0.3883,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9525,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200442.mp4",
+    "job": "0baee810e2bd4b96",
+    "time_s": 0.0,
+    "box": [
+     1282.2,
+     16.65,
+     1424.91,
+     238.08
+    ],
+    "confidence": 0.2991,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9388,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200442.mp4",
+    "job": "0baee810e2bd4b96",
+    "time_s": 1.44,
+    "box": [
+     1284.96,
+     18.17,
+     1415.67,
+     230.07
+    ],
+    "confidence": 0.3357,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9116,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200448.mp4",
+    "job": "ecf5053a622e43fe",
+    "time_s": 0.0,
+    "box": [
+     1280.58,
+     14.2,
+     1423.29,
+     240.53
+    ],
+    "confidence": 0.2984,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9396,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200448.mp4",
+    "job": "ecf5053a622e43fe",
+    "time_s": 1.44,
+    "box": [
+     1278.64,
+     18.85,
+     1412.25,
+     226.15
+    ],
+    "confidence": 0.3284,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8876,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200448.mp4",
+    "job": "ecf5053a622e43fe",
+    "time_s": 2.4,
+    "box": [
+     1275.36,
+     17.85,
+     1426.93,
+     236.94
+    ],
+    "confidence": 0.3607,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9097,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200448.mp4",
+    "job": "ecf5053a622e43fe",
+    "time_s": 3.36,
+    "box": [
+     1282.02,
+     19.06,
+     1418.6,
+     235.67
+    ],
+    "confidence": 0.2815,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9678,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200448.mp4",
+    "job": "ecf5053a622e43fe",
+    "time_s": 4.32,
+    "box": [
+     1283.34,
+     15.82,
+     1414.05,
+     242.16
+    ],
+    "confidence": 0.2947,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9038,
+    "other_forklifts_kept": [
+     [
+      726.64,
+      178.85,
+      1021.23,
+      616.26
+     ]
+    ]
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200454.mp4",
+    "job": "33487827b95f4ae5",
+    "time_s": 0.0,
+    "box": [
+     1288.37,
+     18.28,
+     1421.99,
+     239.7
+    ],
+    "confidence": 0.2684,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9073,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200500.mp4",
+    "job": "324a57bb7b164319",
+    "time_s": 1.44,
+    "box": [
+     1280.4,
+     19.79,
+     1416.98,
+     231.7
+    ],
+    "confidence": 0.3445,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9512,
+    "other_forklifts_kept": [
+     [
+      1411.19,
+      9.83,
+      1652.94,
+      324.48
+     ]
+    ]
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200500.mp4",
+    "job": "324a57bb7b164319",
+    "time_s": 2.4,
+    "box": [
+     1281.72,
+     21.68,
+     1412.43,
+     220.07
+    ],
+    "confidence": 0.2825,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8535,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200500.mp4",
+    "job": "324a57bb7b164319",
+    "time_s": 3.36,
+    "box": [
+     1278.4,
+     11.01,
+     1423.89,
+     239.25
+    ],
+    "confidence": 0.3774,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.915,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200500.mp4",
+    "job": "324a57bb7b164319",
+    "time_s": 4.32,
+    "box": [
+     1281.72,
+     19.48,
+     1412.43,
+     222.28
+    ],
+    "confidence": 0.3391,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8725,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200512.mp4",
+    "job": "45f28f6673f3482c",
+    "time_s": 1.44,
+    "box": [
+     1285.63,
+     22.34,
+     1419.69,
+     236.99
+    ],
+    "confidence": 0.2781,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9302,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200512.mp4",
+    "job": "45f28f6673f3482c",
+    "time_s": 4.32,
+    "box": [
+     1288.21,
+     14.07,
+     1416.89,
+     237.69
+    ],
+    "confidence": 0.2961,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9002,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200518.mp4",
+    "job": "dfd2acd79bd543e1",
+    "time_s": 4.32,
+    "box": [
+     1275.75,
+     17.65,
+     1424.87,
+     264.76
+    ],
+    "confidence": 0.2699,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8214,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200524.mp4",
+    "job": "c61c46b7bd2d4020",
+    "time_s": 0.0,
+    "box": [
+     1282.02,
+     17.44,
+     1418.6,
+     234.05
+    ],
+    "confidence": 0.2931,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9737,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200524.mp4",
+    "job": "c61c46b7bd2d4020",
+    "time_s": 1.44,
+    "box": [
+     1275.64,
+     15.03,
+     1415.25,
+     236.45
+    ],
+    "confidence": 0.3229,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9187,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200530.mp4",
+    "job": "bea4594f71364ea6",
+    "time_s": 0.0,
+    "box": [
+     1282.18,
+     14.03,
+     1427.67,
+     242.27
+    ],
+    "confidence": 0.2827,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8941,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200535.mp4",
+    "job": "fe4ebc12dace430d",
+    "time_s": 0.0,
+    "box": [
+     1289.82,
+     20.47,
+     1420.53,
+     227.77
+    ],
+    "confidence": 0.2595,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.885,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200540.mp4",
+    "job": "6ee79c83db1e4627",
+    "time_s": 2.4,
+    "box": [
+     1260.95,
+     14.4,
+     1420.22,
+     261.52
+    ],
+    "confidence": 0.3186,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.772,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200540.mp4",
+    "job": "6ee79c83db1e4627",
+    "time_s": 3.36,
+    "box": [
+     1283.34,
+     19.79,
+     1414.05,
+     231.7
+    ],
+    "confidence": 0.2991,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9117,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200550.mp4",
+    "job": "ac368fa9765a4d12",
+    "time_s": 0.0,
+    "box": [
+     1281.89,
+     18.17,
+     1415.5,
+     230.07
+    ],
+    "confidence": 0.3051,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9318,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200550.mp4",
+    "job": "ac368fa9765a4d12",
+    "time_s": 1.44,
+    "box": [
+     1278.78,
+     12.57,
+     1415.36,
+     238.91
+    ],
+    "confidence": 0.4173,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9201,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200550.mp4",
+    "job": "ac368fa9765a4d12",
+    "time_s": 2.4,
+    "box": [
+     1287.77,
+     18.85,
+     1412.86,
+     226.15
+    ],
+    "confidence": 0.2888,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8535,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200550.mp4",
+    "job": "ac368fa9765a4d12",
+    "time_s": 3.36,
+    "box": [
+     1289.82,
+     17.44,
+     1420.53,
+     234.05
+    ],
+    "confidence": 0.2725,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9246,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200555.mp4",
+    "job": "4689a04ec04e48be",
+    "time_s": 1.44,
+    "box": [
+     1283.65,
+     15.03,
+     1420.23,
+     236.45
+    ],
+    "confidence": 0.2993,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9602,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200555.mp4",
+    "job": "4689a04ec04e48be",
+    "time_s": 2.4,
+    "box": [
+     1285.27,
+     18.85,
+     1421.85,
+     226.15
+    ],
+    "confidence": 0.2796,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9078,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200600.mp4",
+    "job": "7c63d32aa58849ce",
+    "time_s": 1.44,
+    "box": [
+     1287.5,
+     21.41,
+     1409.88,
+     233.32
+    ],
+    "confidence": 0.261,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8536,
+    "other_forklifts_kept": [
+     [
+      1409.0,
+      11.63,
+      1661.61,
+      319.44
+     ]
+    ]
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200600.mp4",
+    "job": "7c63d32aa58849ce",
+    "time_s": 2.4,
+    "box": [
+     1278.47,
+     16.55,
+     1409.18,
+     228.45
+    ],
+    "confidence": 0.3168,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8798,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200600.mp4",
+    "job": "7c63d32aa58849ce",
+    "time_s": 3.36,
+    "box": [
+     1278.64,
+     18.85,
+     1412.25,
+     226.15
+    ],
+    "confidence": 0.3036,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8876,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200605.mp4",
+    "job": "9c4902156a914c3c",
+    "time_s": 0.0,
+    "box": [
+     1278.64,
+     17.23,
+     1412.25,
+     224.53
+    ],
+    "confidence": 0.2517,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8876,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200610.mp4",
+    "job": "30bbe139b4cc408f",
+    "time_s": 0.0,
+    "box": [
+     1283.65,
+     19.48,
+     1420.23,
+     222.28
+    ],
+    "confidence": 0.2871,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9087,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200610.mp4",
+    "job": "30bbe139b4cc408f",
+    "time_s": 1.44,
+    "box": [
+     1281.72,
+     21.1,
+     1412.43,
+     223.9
+    ],
+    "confidence": 0.3028,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8725,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200614.mp4",
+    "job": "7c4725df797c4995",
+    "time_s": 0.0,
+    "box": [
+     1278.4,
+     11.05,
+     1423.89,
+     230.14
+    ],
+    "confidence": 0.3486,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9125,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200614.mp4",
+    "job": "7c4725df797c4995",
+    "time_s": 1.44,
+    "box": [
+     1284.96,
+     21.1,
+     1415.67,
+     223.9
+    ],
+    "confidence": 0.2715,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8725,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200614.mp4",
+    "job": "7c4725df797c4995",
+    "time_s": 2.4,
+    "box": [
+     1280.58,
+     13.31,
+     1423.29,
+     244.67
+    ],
+    "confidence": 0.3019,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9192,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200630.mp4",
+    "job": "2abff435c1ac4557",
+    "time_s": 0.0,
+    "box": [
+     1262.23,
+     11.66,
+     1428.66,
+     264.26
+    ],
+    "confidence": 0.294,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7227,
+    "other_forklifts_kept": [
+     [
+      1410.13,
+      4.39,
+      1679.94,
+      333.16
+     ]
+    ]
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200630.mp4",
+    "job": "2abff435c1ac4557",
+    "time_s": 5.009,
+    "box": [
+     1277.34,
+     12.36,
+     1420.05,
+     248.86
+    ],
+    "confidence": 0.3706,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9002,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200630.mp4",
+    "job": "2abff435c1ac4557",
+    "time_s": 6.009,
+    "box": [
+     1269.16,
+     10.04,
+     1424.98,
+     262.64
+    ],
+    "confidence": 0.261,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7719,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200630.mp4",
+    "job": "2abff435c1ac4557",
+    "time_s": 7.009,
+    "box": [
+     1275.65,
+     11.66,
+     1431.47,
+     264.26
+    ],
+    "confidence": 0.2625,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7719,
+    "other_forklifts_kept": [
+     [
+      1399.34,
+      7.63,
+      1700.47,
+      336.41
+     ]
+    ]
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200630.mp4",
+    "job": "2abff435c1ac4557",
+    "time_s": 10.009,
+    "box": [
+     1280.51,
+     13.84,
+     1436.33,
+     255.59
+    ],
+    "confidence": 0.2569,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8065,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200642.mp4",
+    "job": "f263685d11ff40fe",
+    "time_s": 3.029,
+    "box": [
+     1283.65,
+     18.28,
+     1420.23,
+     239.7
+    ],
+    "confidence": 0.2841,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9509,
+    "other_forklifts_kept": [
+     [
+      1387.97,
+      6.34,
+      1676.16,
+      327.97
+     ]
+    ]
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200642.mp4",
+    "job": "f263685d11ff40fe",
+    "time_s": 7.029,
+    "box": [
+     1264.04,
+     12.1,
+     1426.85,
+     270.31
+    ],
+    "confidence": 0.2708,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7227,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200642.mp4",
+    "job": "f263685d11ff40fe",
+    "time_s": 9.029,
+    "box": [
+     1275.39,
+     11.66,
+     1438.21,
+     264.26
+    ],
+    "confidence": 0.3061,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7387,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200653.mp4",
+    "job": "42d95563296244f5",
+    "time_s": 2.029,
+    "box": [
+     1282.14,
+     16.02,
+     1437.95,
+     263.14
+    ],
+    "confidence": 0.261,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7726,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200653.mp4",
+    "job": "42d95563296244f5",
+    "time_s": 3.029,
+    "box": [
+     1264.04,
+     11.66,
+     1426.85,
+     264.26
+    ],
+    "confidence": 0.2967,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7388,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200653.mp4",
+    "job": "42d95563296244f5",
+    "time_s": 5.029,
+    "box": [
+     1269.05,
+     11.66,
+     1428.33,
+     264.26
+    ],
+    "confidence": 0.3503,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7552,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200653.mp4",
+    "job": "42d95563296244f5",
+    "time_s": 9.029,
+    "box": [
+     1287.11,
+     12.1,
+     1436.23,
+     270.31
+    ],
+    "confidence": 0.2625,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7246,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200714.mp4",
+    "job": "a30da51578cf4c80",
+    "time_s": 0.0,
+    "box": [
+     1273.59,
+     10.48,
+     1440.01,
+     268.69
+    ],
+    "confidence": 0.3008,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7071,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200714.mp4",
+    "job": "a30da51578cf4c80",
+    "time_s": 1.0,
+    "box": [
+     1278.64,
+     11.16,
+     1441.45,
+     258.28
+    ],
+    "confidence": 0.2878,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7552,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200714.mp4",
+    "job": "a30da51578cf4c80",
+    "time_s": 2.999,
+    "box": [
+     1273.36,
+     11.16,
+     1443.48,
+     258.28
+    ],
+    "confidence": 0.2549,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7227,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200714.mp4",
+    "job": "a30da51578cf4c80",
+    "time_s": 5.999,
+    "box": [
+     1276.83,
+     13.72,
+     1443.26,
+     271.93
+    ],
+    "confidence": 0.2754,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.707,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200723.mp4",
+    "job": "61a55c2d2d704792",
+    "time_s": 0.0,
+    "box": [
+     1282.02,
+     18.17,
+     1418.6,
+     230.07
+    ],
+    "confidence": 0.2868,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9525,
+    "other_forklifts_kept": [
+     [
+      1406.88,
+      2.77,
+      1654.0,
+      331.54
+     ]
+    ]
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200723.mp4",
+    "job": "61a55c2d2d704792",
+    "time_s": 3.0,
+    "box": [
+     1267.54,
+     15.82,
+     1423.36,
+     232.43
+    ],
+    "confidence": 0.294,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8802,
+    "other_forklifts_kept": [
+     [
+      1400.65,
+      3.52,
+      1676.45,
+      332.3
+     ]
+    ]
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200723.mp4",
+    "job": "61a55c2d2d704792",
+    "time_s": 5.03,
+    "box": [
+     1274.13,
+     18.28,
+     1423.25,
+     239.7
+    ],
+    "confidence": 0.2673,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9115,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200723.mp4",
+    "job": "61a55c2d2d704792",
+    "time_s": 6.03,
+    "box": [
+     1270.85,
+     16.65,
+     1423.29,
+     238.08
+    ],
+    "confidence": 0.2862,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9001,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200723.mp4",
+    "job": "61a55c2d2d704792",
+    "time_s": 7.03,
+    "box": [
+     1269.16,
+     19.9,
+     1424.98,
+     241.32
+    ],
+    "confidence": 0.2871,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8603,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200740.mp4",
+    "job": "9c792097d0a847f2",
+    "time_s": 5.002,
+    "box": [
+     1283.65,
+     18.28,
+     1420.23,
+     239.7
+    ],
+    "confidence": 0.2852,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9509,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200748.mp4",
+    "job": "baeda5d36cb34db1",
+    "time_s": 0.0,
+    "box": [
+     1272.51,
+     17.44,
+     1421.63,
+     234.05
+    ],
+    "confidence": 0.301,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9307,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200748.mp4",
+    "job": "baeda5d36cb34db1",
+    "time_s": 4.021,
+    "box": [
+     1275.54,
+     12.22,
+     1434.82,
+     253.97
+    ],
+    "confidence": 0.3051,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.789,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200748.mp4",
+    "job": "baeda5d36cb34db1",
+    "time_s": 5.021,
+    "box": [
+     1268.72,
+     11.66,
+     1435.15,
+     264.26
+    ],
+    "confidence": 0.2788,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7227,
+    "other_forklifts_kept": [
+     [
+      1384.73,
+      3.52,
+      1672.91,
+      332.3
+     ]
+    ]
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200756.mp4",
+    "job": "4f5734dd34a04622",
+    "time_s": 3.016,
+    "box": [
+     1277.16,
+     13.28,
+     1436.44,
+     265.89
+    ],
+    "confidence": 0.254,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7551,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200756.mp4",
+    "job": "4f5734dd34a04622",
+    "time_s": 5.016,
+    "box": [
+     1270.53,
+     13.28,
+     1433.34,
+     265.89
+    ],
+    "confidence": 0.2741,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7388,
+    "other_forklifts_kept": [
+     [
+      1394.85,
+      3.34,
+      1653.06,
+      317.99
+     ]
+    ]
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200803.mp4",
+    "job": "6b084e569a5a44ed",
+    "time_s": 0.0,
+    "box": [
+     1273.92,
+     12.78,
+     1433.2,
+     259.9
+    ],
+    "confidence": 0.2724,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7719,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200803.mp4",
+    "job": "6b084e569a5a44ed",
+    "time_s": 3.015,
+    "box": [
+     1278.23,
+     13.84,
+     1448.35,
+     255.59
+    ],
+    "confidence": 0.3003,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7388,
+    "other_forklifts_kept": [
+     [
+      1324.62,
+      0,
+      1588.57,
+      305.6
+     ]
+    ]
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200803.mp4",
+    "job": "6b084e569a5a44ed",
+    "time_s": 4.015,
+    "box": [
+     1282.21,
+     14.4,
+     1434.64,
+     261.52
+    ],
+    "confidence": 0.2644,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7889,
+    "other_forklifts_kept": [
+     [
+      1406.2,
+      4.39,
+      1664.41,
+      333.16
+     ]
+    ]
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200809.mp4",
+    "job": "887a134d7a4c4881",
+    "time_s": 0.0,
+    "box": [
+     1278.96,
+     11.66,
+     1431.4,
+     264.26
+    ],
+    "confidence": 0.259,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.789,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200826.mp4",
+    "job": "86ac91d8ce9c4c1e",
+    "time_s": 0.0,
+    "box": [
+     1267.1,
+     10.04,
+     1433.53,
+     262.64
+    ],
+    "confidence": 0.3625,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7227,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200830.mp4",
+    "job": "8282ff4bc1a34f36",
+    "time_s": 0.0,
+    "box": [
+     1277.27,
+     12.22,
+     1433.09,
+     253.97
+    ],
+    "confidence": 0.2678,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8066,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200834.mp4",
+    "job": "e52516d22ee24928",
+    "time_s": 0.0,
+    "box": [
+     1285.27,
+     16.65,
+     1421.85,
+     238.08
+    ],
+    "confidence": 0.308,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9381,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200834.mp4",
+    "job": "e52516d22ee24928",
+    "time_s": 1.0,
+    "box": [
+     1270.68,
+     9.54,
+     1429.95,
+     256.66
+    ],
+    "confidence": 0.3294,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.772,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200834.mp4",
+    "job": "e52516d22ee24928",
+    "time_s": 2.004,
+    "box": [
+     1282.24,
+     15.46,
+     1431.36,
+     257.22
+    ],
+    "confidence": 0.2693,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8236,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200834.mp4",
+    "job": "e52516d22ee24928",
+    "time_s": 3.004,
+    "box": [
+     1285.27,
+     16.65,
+     1421.85,
+     238.08
+    ],
+    "confidence": 0.2629,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9381,
+    "other_forklifts_kept": [
+     [
+      1407.38,
+      7.96,
+      1659.99,
+      329.59
+     ]
+    ]
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200834.mp4",
+    "job": "e52516d22ee24928",
+    "time_s": 4.004,
+    "box": [
+     1282.2,
+     16.55,
+     1424.91,
+     247.91
+    ],
+    "confidence": 0.3098,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8989,
+    "other_forklifts_kept": [
+     [
+      1392.72,
+      7.09,
+      1674.65,
+      328.73
+     ]
+    ]
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200834.mp4",
+    "job": "e52516d22ee24928",
+    "time_s": 5.004,
+    "box": [
+     1273.77,
+     9.54,
+     1436.59,
+     256.66
+    ],
+    "confidence": 0.2614,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7551,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200834.mp4",
+    "job": "e52516d22ee24928",
+    "time_s": 7.004,
+    "box": [
+     1283.82,
+     16.65,
+     1426.54,
+     238.08
+    ],
+    "confidence": 0.261,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9175,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200848.mp4",
+    "job": "14fafe19e992487d",
+    "time_s": 8.034,
+    "box": [
+     1283.5,
+     11.66,
+     1446.32,
+     264.26
+    ],
+    "confidence": 0.272,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7115,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200848.mp4",
+    "job": "14fafe19e992487d",
+    "time_s": 10.034,
+    "box": [
+     1288.62,
+     15.82,
+     1428.23,
+     242.16
+    ],
+    "confidence": 0.261,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8575,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200848.mp4",
+    "job": "14fafe19e992487d",
+    "time_s": 12.034,
+    "box": [
+     1290.13,
+     18.28,
+     1426.71,
+     239.7
+    ],
+    "confidence": 0.2573,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8666,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200902.mp4",
+    "job": "81ef837932f04cb7",
+    "time_s": 2.009,
+    "box": [
+     1277.38,
+     13.31,
+     1426.5,
+     244.67
+    ],
+    "confidence": 0.2693,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8807,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200902.mp4",
+    "job": "81ef837932f04cb7",
+    "time_s": 5.009,
+    "box": [
+     1283.82,
+     15.82,
+     1426.54,
+     242.16
+    ],
+    "confidence": 0.2788,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8981,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200902.mp4",
+    "job": "81ef837932f04cb7",
+    "time_s": 6.009,
+    "box": [
+     1273.36,
+     12.78,
+     1443.48,
+     259.9
+    ],
+    "confidence": 0.3041,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7227,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200902.mp4",
+    "job": "81ef837932f04cb7",
+    "time_s": 7.009,
+    "box": [
+     1277.38,
+     15.82,
+     1426.5,
+     242.16
+    ],
+    "confidence": 0.2964,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9002,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200902.mp4",
+    "job": "81ef837932f04cb7",
+    "time_s": 8.009,
+    "box": [
+     1267.29,
+     11.66,
+     1430.1,
+     264.26
+    ],
+    "confidence": 0.3098,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7388,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200915.mp4",
+    "job": "9f9aaba994bb4c4b",
+    "time_s": 1.0,
+    "box": [
+     1279.0,
+     17.44,
+     1424.88,
+     243.78
+    ],
+    "confidence": 0.2588,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9182,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200915.mp4",
+    "job": "9f9aaba994bb4c4b",
+    "time_s": 4.0,
+    "box": [
+     1272.41,
+     17.44,
+     1428.22,
+     243.78
+    ],
+    "confidence": 0.3267,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8598,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200915.mp4",
+    "job": "9f9aaba994bb4c4b",
+    "time_s": 7.0,
+    "box": [
+     1267.1,
+     11.66,
+     1433.53,
+     264.26
+    ],
+    "confidence": 0.3632,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7227,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200915.mp4",
+    "job": "9f9aaba994bb4c4b",
+    "time_s": 8.0,
+    "box": [
+     1273.77,
+     10.04,
+     1436.59,
+     262.64
+    ],
+    "confidence": 0.297,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7387,
+    "other_forklifts_kept": [
+     [
+      1381.19,
+      0.28,
+      1656.99,
+      329.05
+     ]
+    ]
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200915.mp4",
+    "job": "9f9aaba994bb4c4b",
+    "time_s": 9.0,
+    "box": [
+     1272.3,
+     12.22,
+     1431.57,
+     253.97
+    ],
+    "confidence": 0.3294,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7891,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200915.mp4",
+    "job": "9f9aaba994bb4c4b",
+    "time_s": 11.0,
+    "box": [
+     1279.0,
+     14.93,
+     1428.12,
+     246.29
+    ],
+    "confidence": 0.2652,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8807,
+    "other_forklifts_kept": [
+     [
+      1392.29,
+      3.09,
+      1662.1,
+      324.73
+     ]
+    ]
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200928.mp4",
+    "job": "16d3934d16b242ac",
+    "time_s": 0.0,
+    "box": [
+     1282.24,
+     10.6,
+     1431.36,
+     252.35
+    ],
+    "confidence": 0.3124,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8236,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200928.mp4",
+    "job": "16d3934d16b242ac",
+    "time_s": 1.019,
+    "box": [
+     1283.75,
+     16.65,
+     1423.36,
+     238.08
+    ],
+    "confidence": 0.2715,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9384,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200928.mp4",
+    "job": "16d3934d16b242ac",
+    "time_s": 2.019,
+    "box": [
+     1277.38,
+     13.31,
+     1426.5,
+     244.67
+    ],
+    "confidence": 0.2715,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8807,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200928.mp4",
+    "job": "16d3934d16b242ac",
+    "time_s": 3.019,
+    "box": [
+     1265.66,
+     10.04,
+     1428.48,
+     262.64
+    ],
+    "confidence": 0.3177,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7387,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200928.mp4",
+    "job": "16d3934d16b242ac",
+    "time_s": 4.019,
+    "box": [
+     1274.1,
+     12.57,
+     1426.53,
+     238.91
+    ],
+    "confidence": 0.3445,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8806,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200928.mp4",
+    "job": "16d3934d16b242ac",
+    "time_s": 5.019,
+    "box": [
+     1280.62,
+     15.82,
+     1426.5,
+     242.16
+    ],
+    "confidence": 0.2841,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9187,
+    "other_forklifts_kept": [
+     [
+      1383.11,
+      4.97,
+      1671.29,
+      319.61
+     ]
+    ]
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200928.mp4",
+    "job": "16d3934d16b242ac",
+    "time_s": 6.019,
+    "box": [
+     1286.75,
+     15.82,
+     1420.36,
+     242.16
+    ],
+    "confidence": 0.308,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9183,
+    "other_forklifts_kept": [
+     [
+      1400.4,
+      6.59,
+      1670.21,
+      321.23
+     ]
+    ]
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200928.mp4",
+    "job": "16d3934d16b242ac",
+    "time_s": 7.019,
+    "box": [
+     1283.51,
+     17.44,
+     1417.12,
+     234.05
+    ],
+    "confidence": 0.3303,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9525,
+    "other_forklifts_kept": [
+     [
+      1399.71,
+      3.34,
+      1657.93,
+      317.99
+     ]
+    ]
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200928.mp4",
+    "job": "16d3934d16b242ac",
+    "time_s": 8.019,
+    "box": [
+     1272.51,
+     17.44,
+     1418.39,
+     243.78
+    ],
+    "confidence": 0.3413,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8981,
+    "other_forklifts_kept": [
+     [
+      1395.22,
+      3.09,
+      1659.17,
+      324.73
+     ]
+    ]
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200928.mp4",
+    "job": "16d3934d16b242ac",
+    "time_s": 9.019,
+    "box": [
+     1285.37,
+     15.03,
+     1424.99,
+     236.45
+    ],
+    "confidence": 0.2967,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.917,
+    "other_forklifts_kept": [
+     [
+      1387.43,
+      4.97,
+      1657.24,
+      319.61
+     ]
+    ]
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200928.mp4",
+    "job": "16d3934d16b242ac",
+    "time_s": 10.019,
+    "box": [
+     1265.81,
+     12.78,
+     1425.09,
+     259.9
+    ],
+    "confidence": 0.3105,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7719,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200928.mp4",
+    "job": "16d3934d16b242ac",
+    "time_s": 11.019,
+    "box": [
+     1285.27,
+     15.03,
+     1421.85,
+     236.45
+    ],
+    "confidence": 0.3116,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.9381,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200941.mp4",
+    "job": "d7d2f5d05f6a4ea9",
+    "time_s": 0.0,
+    "box": [
+     1270.85,
+     14.93,
+     1423.29,
+     246.29
+    ],
+    "confidence": 0.2588,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8615,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200941.mp4",
+    "job": "d7d2f5d05f6a4ea9",
+    "time_s": 1.0,
+    "box": [
+     1285.27,
+     14.93,
+     1421.85,
+     246.29
+    ],
+    "confidence": 0.2788,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.8991,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200941.mp4",
+    "job": "d7d2f5d05f6a4ea9",
+    "time_s": 2.005,
+    "box": [
+     1272.3,
+     11.66,
+     1431.57,
+     264.26
+    ],
+    "confidence": 0.3258,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7552,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200941.mp4",
+    "job": "d7d2f5d05f6a4ea9",
+    "time_s": 3.005,
+    "box": [
+     1262.23,
+     8.41,
+     1428.66,
+     261.02
+    ],
+    "confidence": 0.3203,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7227,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200941.mp4",
+    "job": "d7d2f5d05f6a4ea9",
+    "time_s": 7.005,
+    "box": [
+     1278.78,
+     10.48,
+     1438.06,
+     268.69
+    ],
+    "confidence": 0.2667,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7388,
+    "other_forklifts_kept": [
+     [
+      1396.85,
+      4.72,
+      1660.79,
+      326.35
+     ]
+    ]
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200941.mp4",
+    "job": "d7d2f5d05f6a4ea9",
+    "time_s": 9.005,
+    "box": [
+     1274.03,
+     10.48,
+     1429.84,
+     268.69
+    ],
+    "confidence": 0.3195,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7552,
+    "other_forklifts_kept": []
+   },
+   {
+    "camera": "CAM03",
+    "file": "CAM03/CAM03_20261113_200941.mp4",
+    "job": "d7d2f5d05f6a4ea9",
+    "time_s": 10.005,
+    "box": [
+     1275.39,
+     10.04,
+     1438.21,
+     262.64
+    ],
+    "confidence": 0.2529,
+    "object": "Background press, top right (v4 box)",
+    "iou": 0.7387,
+    "other_forklifts_kept": []
+   }
+  ],
+  "v5-val": []
+ }
+}

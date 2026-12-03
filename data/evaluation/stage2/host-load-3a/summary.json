@@ -1,0 +1,547 @@
+{
+  "note": "Synthetic footage: the bundled clips looped, about 240 candidates per camera-hour; a real site has far fewer, so the review totals at this density are an upper bound, and per_100_candidates is the rate to scale by a site's own count. UGen300 at 0.9 A (reduced-performance mode).",
+  "runs": {
+    "cpu-g1-16": {
+      "run": "cpu-g1-16",
+      "backend": "cpu",
+      "cameras": 16,
+      "footage_h": 16.0,
+      "decode": [
+        "keyframes / None"
+      ],
+      "candidates": 3845,
+      "candidates_per_camera_hour": 240.3,
+      "phases": {
+        "baseline": {
+          "phase": "baseline",
+          "wall_s": 60.01,
+          "cpu_s": 0.0,
+          "cpu_s_by_kind": {},
+          "avg_cores": 0.0,
+          "peak_cores": 0.0,
+          "rss_peak_mb": 23.8,
+          "rss_peak_mb_by_kind": {
+            "measured": 23.8
+          },
+          "samples": 58,
+          "busy_avg": 0.0203,
+          "free_cpus_avg": 15.68,
+          "free_cpus_min": 14.94,
+          "host_samples": 58,
+          "host_busy_avg": 0.0203,
+          "host_free_cpus_avg": 15.68,
+          "host_free_cpus_min": 14.94
+        },
+        "detection": {
+          "phase": "detection",
+          "wall_s": 11811.63,
+          "cpu_s": 45914.72,
+          "cpu_s_by_kind": {
+            "measured": 380.8,
+            "scan_worker": 43248.55,
+            "ffmpeg": 2283.67,
+            "other": 1.36,
+            "ffprobe": 0.34
+          },
+          "avg_cores": 3.89,
+          "peak_cores": 4.85,
+          "rss_peak_mb": 363.6,
+          "rss_peak_mb_by_kind": {
+            "measured": 47.3,
+            "scan_worker": 166.6,
+            "ffmpeg": 165.2,
+            "other": 18.8,
+            "ffprobe": 18.9
+          },
+          "samples": 11363,
+          "busy_avg": 0.284,
+          "free_cpus_avg": 11.46,
+          "free_cpus_min": 7.79,
+          "host_samples": 11363,
+          "host_busy_avg": 0.284,
+          "host_free_cpus_avg": 11.46,
+          "host_free_cpus_min": 7.79,
+          "files": 16,
+          "exit_code": 0
+        },
+        "load": {
+          "phase": "load",
+          "wall_s": 86.24,
+          "cpu_s": 453.72,
+          "cpu_s_by_kind": {
+            "measured": 35.58,
+            "look_worker": 306.06,
+            "draft_worker": 112.08
+          },
+          "avg_cores": 5.26,
+          "peak_cores": 8.62,
+          "rss_peak_mb": 4681.7,
+          "rss_peak_mb_by_kind": {
+            "measured": 257.0,
+            "look_worker": 2640.0,
+            "draft_worker": 1791.3
+          },
+          "samples": 82,
+          "busy_avg": 0.384,
+          "free_cpus_avg": 9.86,
+          "free_cpus_min": 5.92,
+          "host_samples": 82,
+          "host_busy_avg": 0.384,
+          "host_free_cpus_avg": 9.86,
+          "host_free_cpus_min": 5.92
+        },
+        "visual_check": {
+          "phase": "visual_check",
+          "wall_s": 936.51,
+          "cpu_s": 7566.61,
+          "cpu_s_by_kind": {
+            "measured": 428.08,
+            "look_worker": 7138.05,
+            "draft_worker": 0.48
+          },
+          "avg_cores": 8.08,
+          "peak_cores": 9.04,
+          "rss_peak_mb": 4649.8,
+          "rss_peak_mb_by_kind": {
+            "measured": 263.5,
+            "look_worker": 2652.9,
+            "draft_worker": 1734.7
+          },
+          "samples": 888,
+          "busy_avg": 0.5528,
+          "free_cpus_avg": 7.15,
+          "free_cpus_min": 3.9,
+          "host_samples": 888,
+          "host_busy_avg": 0.5528,
+          "host_free_cpus_avg": 7.15,
+          "host_free_cpus_min": 3.9,
+          "candidates": 24
+        },
+        "draft": {
+          "phase": "draft",
+          "wall_s": 645.37,
+          "cpu_s": 2676.16,
+          "cpu_s_by_kind": {
+            "measured": 274.7,
+            "look_worker": 3.66,
+            "draft_worker": 2397.8
+          },
+          "avg_cores": 4.15,
+          "peak_cores": 4.94,
+          "rss_peak_mb": 4699.4,
+          "rss_peak_mb_by_kind": {
+            "measured": 265.2,
+            "look_worker": 2648.8,
+            "draft_worker": 1796.1
+          },
+          "samples": 617,
+          "busy_avg": 0.3099,
+          "free_cpus_avg": 11.04,
+          "free_cpus_min": 6.45,
+          "host_samples": 617,
+          "host_busy_avg": 0.3099,
+          "host_free_cpus_avg": 11.04,
+          "host_free_cpus_min": 6.45,
+          "candidates": 24
+        }
+      },
+      "detection_split": {
+        "decode_cpu_s": 2284.0,
+        "detect_cpu_s": 43630.7
+      },
+      "per_camera_hour": {
+        "detection_wall_s": 738.2,
+        "detection_cpu_s": 2869.7,
+        "decode_cpu_s": 142.8,
+        "detect_cpu_s": 2726.9
+      },
+      "first_8_cameras": {
+        "wall_s": 5855.11,
+        "cpu_s": 22881.36,
+        "avg_cores": 3.91,
+        "peak_cores": 4.85,
+        "rss_peak_mb": 363.4,
+        "host_free_cpus_avg": 11.44,
+        "host_free_cpus_min": 7.79,
+        "decode_cpu_s": 1139.6,
+        "detect_cpu_s": 21741.7,
+        "candidates": 1922
+      },
+      "per_candidate_visual_check": {
+        "wall_s": 39.02,
+        "cpu_s": 315.28,
+        "measured_candidates": 24
+      },
+      "per_candidate_draft": {
+        "wall_s": 26.89,
+        "cpu_s": 111.51,
+        "measured_candidates": 24
+      }
+    },
+    "hailo-g1-16": {
+      "run": "hailo-g1-16",
+      "backend": "hailo",
+      "cameras": 16,
+      "footage_h": 16.0,
+      "decode": [
+        "keyframes / d3d11va"
+      ],
+      "candidates": 3845,
+      "candidates_per_camera_hour": 240.3,
+      "phases": {
+        "baseline": {
+          "phase": "baseline",
+          "wall_s": 60.01,
+          "cpu_s": 0.0,
+          "cpu_s_by_kind": {},
+          "avg_cores": 0.0,
+          "peak_cores": 0.0,
+          "rss_peak_mb": 23.9,
+          "rss_peak_mb_by_kind": {
+            "measured": 23.9
+          },
+          "samples": 57,
+          "busy_avg": 0.0344,
+          "free_cpus_avg": 15.45,
+          "free_cpus_min": 13.86,
+          "host_samples": 57,
+          "host_busy_avg": 0.0344,
+          "host_free_cpus_avg": 15.45,
+          "host_free_cpus_min": 13.86
+        },
+        "load": {
+          "phase": "load",
+          "wall_s": 17.87,
+          "cpu_s": 12.59,
+          "cpu_s_by_kind": {
+            "measured": 12.59
+          },
+          "avg_cores": 0.7,
+          "peak_cores": 1.02,
+          "rss_peak_mb": 189.3,
+          "rss_peak_mb_by_kind": {
+            "measured": 189.3
+          },
+          "samples": 18,
+          "busy_avg": 0.0999,
+          "free_cpus_avg": 14.4,
+          "free_cpus_min": 12.6,
+          "host_samples": 18,
+          "host_busy_avg": 0.0999,
+          "host_free_cpus_avg": 14.4,
+          "host_free_cpus_min": 12.6,
+          "load_seconds": {
+            "detector": 0.297,
+            "vlm": 10.455
+          }
+        },
+        "detection": {
+          "phase": "detection",
+          "wall_s": 3412.18,
+          "cpu_s": 4476.58,
+          "cpu_s_by_kind": {
+            "measured": 1684.09,
+            "ffprobe": 0.23,
+            "ffmpeg": 2789.98,
+            "other": 2.27
+          },
+          "avg_cores": 1.31,
+          "peak_cores": 3.02,
+          "rss_peak_mb": 534.9,
+          "rss_peak_mb_by_kind": {
+            "measured": 229.4,
+            "ffprobe": 20.4,
+            "ffmpeg": 310.6,
+            "other": 19.2
+          },
+          "samples": 3259,
+          "busy_avg": 0.1852,
+          "free_cpus_avg": 13.04,
+          "free_cpus_min": 6.11,
+          "host_samples": 3259,
+          "host_busy_avg": 0.1852,
+          "host_free_cpus_avg": 13.04,
+          "host_free_cpus_min": 6.11,
+          "files": 16,
+          "exit_code": 0
+        },
+        "visual_check": {
+          "phase": "visual_check",
+          "wall_s": 75.12,
+          "cpu_s": 27.05,
+          "cpu_s_by_kind": {
+            "measured": 27.05
+          },
+          "avg_cores": 0.36,
+          "peak_cores": 0.98,
+          "rss_peak_mb": 318.8,
+          "rss_peak_mb_by_kind": {
+            "measured": 318.8
+          },
+          "samples": 72,
+          "busy_avg": 0.0477,
+          "free_cpus_avg": 15.24,
+          "free_cpus_min": 14.19,
+          "host_samples": 72,
+          "host_busy_avg": 0.0477,
+          "host_free_cpus_avg": 15.24,
+          "host_free_cpus_min": 14.19,
+          "candidates": 24
+        },
+        "draft": {
+          "phase": "draft",
+          "wall_s": 687.27,
+          "cpu_s": 65.16,
+          "cpu_s_by_kind": {
+            "measured": 65.16
+          },
+          "avg_cores": 0.09,
+          "peak_cores": 0.92,
+          "rss_peak_mb": 326.5,
+          "rss_peak_mb_by_kind": {
+            "measured": 326.5
+          },
+          "samples": 664,
+          "busy_avg": 0.0262,
+          "free_cpus_avg": 15.58,
+          "free_cpus_min": 13.43,
+          "host_samples": 664,
+          "host_busy_avg": 0.0262,
+          "host_free_cpus_avg": 15.58,
+          "host_free_cpus_min": 13.43,
+          "candidates": 24
+        }
+      },
+      "detection_split": {
+        "decode_cpu_s": 2790.2,
+        "detect_cpu_s": 1686.4
+      },
+      "per_camera_hour": {
+        "detection_wall_s": 213.3,
+        "detection_cpu_s": 279.8,
+        "decode_cpu_s": 174.4,
+        "detect_cpu_s": 105.4
+      },
+      "first_8_cameras": {
+        "wall_s": 1453.66,
+        "cpu_s": 2103.05,
+        "avg_cores": 1.45,
+        "peak_cores": 3.02,
+        "rss_peak_mb": 534.9,
+        "host_free_cpus_avg": 12.82,
+        "host_free_cpus_min": 9.91,
+        "decode_cpu_s": 1397.2,
+        "detect_cpu_s": 705.8,
+        "candidates": 1922
+      },
+      "per_candidate_visual_check": {
+        "wall_s": 3.13,
+        "cpu_s": 1.13,
+        "measured_candidates": 24
+      },
+      "per_candidate_draft": {
+        "wall_s": 28.64,
+        "cpu_s": 2.71,
+        "measured_candidates": 24
+      }
+    }
+  },
+  "nights": {
+    "cpu-g1-16": [
+      {
+        "cameras": 8,
+        "hours_per_camera": 1,
+        "detection": {
+          "wall_s": 5855,
+          "cpu_s": 22881,
+          "basis": "measured"
+        },
+        "candidates": 1922,
+        "candidates_basis": "measured (synthetic footage)",
+        "visual_check": {
+          "wall_s": 74996,
+          "cpu_s": 605968
+        },
+        "draft": {
+          "wall_s": 51683,
+          "cpu_s": 214322
+        },
+        "review_basis": "extrapolated from 24 measured candidates",
+        "per_100_candidates": {
+          "wall_s": 6591,
+          "cpu_s": 42679
+        }
+      },
+      {
+        "cameras": 8,
+        "hours_per_camera": 12,
+        "detection": {
+          "wall_s": 70867,
+          "cpu_s": 275491,
+          "basis": "extrapolated from measured per-hour rates"
+        },
+        "candidates": 23069,
+        "candidates_basis": "extrapolated from the measured candidates per camera-hour (synthetic footage)",
+        "visual_check": {
+          "wall_s": 900145,
+          "cpu_s": 7273131
+        },
+        "draft": {
+          "wall_s": 620320,
+          "cpu_s": 2572402
+        },
+        "review_basis": "extrapolated from 24 measured candidates",
+        "per_100_candidates": {
+          "wall_s": 6591,
+          "cpu_s": 42679
+        }
+      },
+      {
+        "cameras": 16,
+        "hours_per_camera": 1,
+        "detection": {
+          "wall_s": 11812,
+          "cpu_s": 45915,
+          "basis": "measured"
+        },
+        "candidates": 3845,
+        "candidates_basis": "measured (synthetic footage)",
+        "visual_check": {
+          "wall_s": 150032,
+          "cpu_s": 1212252
+        },
+        "draft": {
+          "wall_s": 103392,
+          "cpu_s": 428756
+        },
+        "review_basis": "extrapolated from 24 measured candidates",
+        "per_100_candidates": {
+          "wall_s": 6591,
+          "cpu_s": 42679
+        }
+      },
+      {
+        "cameras": 16,
+        "hours_per_camera": 12,
+        "detection": {
+          "wall_s": 141734,
+          "cpu_s": 550982,
+          "basis": "extrapolated from measured per-hour rates"
+        },
+        "candidates": 46138,
+        "candidates_basis": "extrapolated from the measured candidates per camera-hour (synthetic footage)",
+        "visual_check": {
+          "wall_s": 1800289,
+          "cpu_s": 14546263
+        },
+        "draft": {
+          "wall_s": 1240640,
+          "cpu_s": 5144804
+        },
+        "review_basis": "extrapolated from 24 measured candidates",
+        "per_100_candidates": {
+          "wall_s": 6591,
+          "cpu_s": 42679
+        }
+      }
+    ],
+    "hailo-g1-16": [
+      {
+        "cameras": 8,
+        "hours_per_camera": 1,
+        "detection": {
+          "wall_s": 1454,
+          "cpu_s": 2103,
+          "basis": "measured"
+        },
+        "candidates": 1922,
+        "candidates_basis": "measured (synthetic footage)",
+        "visual_check": {
+          "wall_s": 6016,
+          "cpu_s": 2172
+        },
+        "draft": {
+          "wall_s": 55046,
+          "cpu_s": 5209
+        },
+        "review_basis": "extrapolated from 24 measured candidates",
+        "per_100_candidates": {
+          "wall_s": 3177,
+          "cpu_s": 384
+        }
+      },
+      {
+        "cameras": 8,
+        "hours_per_camera": 12,
+        "detection": {
+          "wall_s": 20477,
+          "cpu_s": 26861,
+          "basis": "extrapolated from measured per-hour rates"
+        },
+        "candidates": 23069,
+        "candidates_basis": "extrapolated from the measured candidates per camera-hour (synthetic footage)",
+        "visual_check": {
+          "wall_s": 72205,
+          "cpu_s": 26068
+        },
+        "draft": {
+          "wall_s": 660690,
+          "cpu_s": 62516
+        },
+        "review_basis": "extrapolated from 24 measured candidates",
+        "per_100_candidates": {
+          "wall_s": 3177,
+          "cpu_s": 384
+        }
+      },
+      {
+        "cameras": 16,
+        "hours_per_camera": 1,
+        "detection": {
+          "wall_s": 3412,
+          "cpu_s": 4477,
+          "basis": "measured"
+        },
+        "candidates": 3845,
+        "candidates_basis": "measured (synthetic footage)",
+        "visual_check": {
+          "wall_s": 12035,
+          "cpu_s": 4345
+        },
+        "draft": {
+          "wall_s": 110121,
+          "cpu_s": 10420
+        },
+        "review_basis": "extrapolated from 24 measured candidates",
+        "per_100_candidates": {
+          "wall_s": 3177,
+          "cpu_s": 384
+        }
+      },
+      {
+        "cameras": 16,
+        "hours_per_camera": 12,
+        "detection": {
+          "wall_s": 40954,
+          "cpu_s": 53722,
+          "basis": "extrapolated from measured per-hour rates"
+        },
+        "candidates": 46138,
+        "candidates_basis": "extrapolated from the measured candidates per camera-hour (synthetic footage)",
+        "visual_check": {
+          "wall_s": 144411,
+          "cpu_s": 52135
+        },
+        "draft": {
+          "wall_s": 1321381,
+          "cpu_s": 125033
+        },
+        "review_basis": "extrapolated from 24 measured candidates",
+        "per_100_candidates": {
+          "wall_s": 3177,
+          "cpu_s": 384
+        }
+      }
+    ]
+  }
+}

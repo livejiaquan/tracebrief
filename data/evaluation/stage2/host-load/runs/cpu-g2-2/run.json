@@ -1,0 +1,149 @@
+{
+  "backend": "cpu",
+  "started_at": "2026-11-06T04:55:09.172212+00:00",
+  "site": "host-load-g2",
+  "cameras": 2,
+  "hwaccel_requested": "auto",
+  "review_requested": 0,
+  "host": {
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "python": "3.13.5",
+    "logical_cpus": 16
+  },
+  "settings": {
+    "sample_fps": 1.0,
+    "decode": "auto",
+    "decode_threads": 2,
+    "drafts": "overnight",
+    "search_profile": "fast"
+  },
+  "env": {
+    "TRACEBRIEF_VLM_THREADS": null,
+    "TRACEBRIEF_CPU_WORKERS": null,
+    "TRACEBRIEF_VLM_MODEL": "<study>/vlm-spike/models/Qwen2-VL-2B-Instruct-Q4_K_M.gguf",
+    "TRACEBRIEF_VLM_PROJECTOR": "<study>/vlm-spike/models/mmproj-Qwen2-VL-2B-Instruct-Q8_0.gguf",
+    "TRACEBRIEF_LLM_MODEL": "<study>/clean-install/tracebrief/models/qwen/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "TRACEBRIEF_FFMPEG": null
+  },
+  "phases": [
+    {
+      "phase": "baseline",
+      "start": 1793940909.333,
+      "end": 1793940939.329
+    },
+    {
+      "phase": "detection",
+      "start": 1793940939.35,
+      "end": 1793942009.719,
+      "files": 2,
+      "exit_code": 0
+    },
+    {
+      "phase": "visual_check",
+      "start": 1793942009.783,
+      "end": 1793942009.783,
+      "candidates": 0
+    },
+    {
+      "phase": "draft",
+      "start": 1793942009.783,
+      "end": 1793942009.783,
+      "candidates": 0
+    }
+  ],
+  "files": [
+    {
+      "file": "CAM01_20261104_220000.mp4",
+      "start": 1793940942.16,
+      "end": 1793941473.633,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 529.674,
+        "sampled_frames": 3600,
+        "model_load_s": 0.713915,
+        "wall_without_model_load_s": 528.959654,
+        "inference_s": 128.787042,
+        "inference_ms_per_frame": 35.774,
+        "decode_wait_s": 296.511,
+        "decode_cpu_s": 869.496,
+        "detector_s": 134.811,
+        "evidence_s": 79.21,
+        "hash_s": 11.658,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "all",
+        "reason": "keyframes up to 2 s apart, more than the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "software decoding; vaapi: Error opening output files: Generic error in an external library; qsv: Error opening output files: Generic error in an external library",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 2.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM02_20261104_220000.mp4",
+      "start": 1793941474.205,
+      "end": 1793942009.132,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 534.115,
+        "sampled_frames": 3600,
+        "model_load_s": 0.289808,
+        "wall_without_model_load_s": 533.825263,
+        "inference_s": 129.526688,
+        "inference_ms_per_frame": 35.98,
+        "decode_wait_s": 304.723,
+        "decode_cpu_s": 876.731,
+        "detector_s": 135.436,
+        "evidence_s": 79.098,
+        "hash_s": 11.637,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "all",
+        "reason": "keyframes up to 2 s apart, more than the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "software decoding; vaapi: Error opening output files: Generic error in an external library; qsv: Error opening output files: Generic error in an external library",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 2.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    }
+  ],
+  "candidates_detected": 480,
+  "files_done": 2,
+  "footage_s": 7200.0,
+  "candidate_timings": [
+    {
+      "step": "visual_check",
+      "timings": []
+    },
+    {
+      "step": "draft",
+      "timings": []
+    }
+  ],
+  "review_outcomes": []
+}

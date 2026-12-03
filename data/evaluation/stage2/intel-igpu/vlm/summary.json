@@ -1,0 +1,258 @@
+{
+ "igpu-int4": {
+  "label": "igpu-int4",
+  "device": "Intel(R) Iris(R) Xe Graphics (iGPU)",
+  "load_s": 48.168,
+  "load_host_cpu_s": 151.703,
+  "rss_after_load_gb": 2.72,
+  "peak_rss_gb": 3.79,
+  "warmup_s": 8.487,
+  "n": 216,
+  "false_rejected": "43/112 (38.4%)",
+  "real_kept": "26/104 (25.0%)",
+  "unavailable": 88,
+  "same_verdict_as_device": "51/216",
+  "same_verdict_on_readable": "51/128",
+  "s_per_crop_median": 2.793,
+  "s_per_crop_p95": 3.636,
+  "s_per_crop_mean": 2.889,
+  "ttft_median": 2.72,
+  "pm_prompt_tokens": 229,
+  "decode_tok_s_median(pm)": 15.34,
+  "tpot_ms_median": 65.2,
+  "host_cpu_s_per_crop_median": 2.797,
+  "host_cpu_s_per_crop_mean": 3.0,
+  "run_wall_s": 648.228,
+  "run_host_cpu_s": 672.453,
+  "describe_median_s": 3.44,
+  "describe_tok_s_median": 20.86,
+  "descriptions": [
+   [
+    "te0529",
+    "A person in a green jacket is standing next to a robot, while another robot is positioned between two people."
+   ],
+   [
+    "te0562",
+    "A person is walking towards a forklift in a warehouse setting."
+   ],
+   [
+    "te0624",
+    "A person is standing near the forklift, possibly preparing to load or unload items."
+   ],
+   [
+    "te0645",
+    "The person is standing in a warehouse, wearing a pink jumpsuit and white shoes."
+   ],
+   [
+    "te0659",
+    "A person is standing near the forklift, which is parked in the middle of a warehouse, surrounded by boxes."
+   ],
+   [
+    "te0684",
+    "The person is standing near the forklift, which is positioned between two rows of shelves filled with boxes."
+   ]
+  ],
+  "top_texts": [
+   [
+    "Yes, a forklift",
+    70
+   ],
+   [
+    "Yes, no",
+    44
+   ],
+   [
+    "Yes, Yes",
+    40
+   ],
+   [
+    "No, no",
+    18
+   ],
+   [
+    "No",
+    18
+   ],
+   [
+    "Yes, No",
+    8
+   ],
+   [
+    "Yes, yes",
+    7
+   ],
+   [
+    "yes, no",
+    5
+   ]
+  ]
+ },
+ "igpu-int8": {
+  "label": "igpu-int8",
+  "device": "Intel(R) Iris(R) Xe Graphics (iGPU)",
+  "load_s": 42.977,
+  "load_host_cpu_s": 112.141,
+  "rss_after_load_gb": 3.21,
+  "peak_rss_gb": 4.99,
+  "warmup_s": 9.092,
+  "n": 216,
+  "false_rejected": "35/112 (31.2%)",
+  "real_kept": "98/104 (94.2%)",
+  "unavailable": 0,
+  "same_verdict_as_device": "188/216",
+  "same_verdict_on_readable": "188/216",
+  "s_per_crop_median": 3.324,
+  "s_per_crop_p95": 3.821,
+  "s_per_crop_mean": 3.353,
+  "ttft_median": 3.257,
+  "pm_prompt_tokens": 229,
+  "decode_tok_s_median(pm)": 12.1,
+  "tpot_ms_median": 82.6,
+  "host_cpu_s_per_crop_median": 3.344,
+  "host_cpu_s_per_crop_mean": 3.695,
+  "run_wall_s": 754.149,
+  "run_host_cpu_s": 844.469,
+  "describe_median_s": 4.19,
+  "describe_tok_s_median": 13.49,
+  "descriptions": [
+   [
+    "te0529",
+    "A person in a warehouse is standing next to a forklift, observing the robots."
+   ],
+   [
+    "te0562",
+    "A person is walking towards a forklift, while another person is standing near a robot."
+   ],
+   [
+    "te0624",
+    "A person is standing near a forklift, which is parked in a warehouse with shelves filled with boxes and crates."
+   ],
+   [
+    "te0645",
+    "The person is standing in a warehouse, wearing a pink jumpsuit and headphones, between two large wooden crates."
+   ],
+   [
+    "te0659",
+    "A person is standing near the forklift, which is parked in a warehouse, surrounded by boxes."
+   ],
+   [
+    "te0684",
+    "A person is standing near a forklift, which is parked in a warehouse with boxes stacked on shelves."
+   ]
+  ],
+  "top_texts": [
+   [
+    "yes, yes",
+    116
+   ],
+   [
+    "Yes, Yes",
+    59
+   ],
+   [
+    "yes, no",
+    21
+   ],
+   [
+    "No, No",
+    17
+   ],
+   [
+    "no, no",
+    2
+   ],
+   [
+    "No, no",
+    1
+   ]
+  ]
+ },
+ "cpu-int4": {
+  "label": "cpu-int4",
+  "device": "12th Gen Intel(R) Core(TM) i7-1260P",
+  "load_s": 6.704,
+  "load_host_cpu_s": 7.125,
+  "rss_after_load_gb": 0.38,
+  "peak_rss_gb": 3.68,
+  "warmup_s": 11.494,
+  "n": 216,
+  "false_rejected": "74/112 (66.1%)",
+  "real_kept": "63/104 (60.6%)",
+  "unavailable": 3,
+  "same_verdict_as_device": "113/216",
+  "same_verdict_on_readable": "113/213",
+  "s_per_crop_median": 6.131,
+  "s_per_crop_p95": 9.908,
+  "s_per_crop_mean": 6.778,
+  "ttft_median": 6.072,
+  "pm_prompt_tokens": 229,
+  "decode_tok_s_median(pm)": 17.79,
+  "tpot_ms_median": 56.2,
+  "host_cpu_s_per_crop_median": 22.266,
+  "host_cpu_s_per_crop_mean": 24.08,
+  "run_wall_s": 1511.273,
+  "run_host_cpu_s": 5361.484,
+  "describe_median_s": 7.31,
+  "describe_tok_s_median": 15.52,
+  "descriptions": [
+   [
+    "te0529",
+    "A person in a green jacket is standing next to a robot, while another robot is positioned between two people."
+   ],
+   [
+    "te0562",
+    "A person is walking towards a forklift, while another person is standing next to a robot."
+   ],
+   [
+    "te0624",
+    "A person is standing near the forklift, which is parked in the middle of the warehouse."
+   ],
+   [
+    "te0645",
+    "The person is standing in a warehouse, wearing a pink jumpsuit and white shoes."
+   ],
+   [
+    "te0659",
+    "A person is standing near the forklift, which is parked in a warehouse."
+   ],
+   [
+    "te0684",
+    "A person is standing next to a forklift, which is positioned between two rows of shelves filled with boxes."
+   ]
+  ],
+  "top_texts": [
+   [
+    "Yes, Yes",
+    90
+   ],
+   [
+    "Yes, no",
+    51
+   ],
+   [
+    "No, No",
+    36
+   ],
+   [
+    "Yes, No",
+    23
+   ],
+   [
+    "Yes, yes",
+    8
+   ],
+   [
+    "No, no",
+    3
+   ],
+   [
+    "No",
+    3
+   ],
+   [
+    "yes, no",
+    2
+   ]
+  ]
+ }
+}

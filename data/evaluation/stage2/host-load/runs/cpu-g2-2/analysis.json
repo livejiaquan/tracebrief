@@ -1,0 +1,137 @@
+{
+  "backend": "cpu",
+  "site": "host-load-g2",
+  "cameras": 2,
+  "hwaccel_requested": "auto",
+  "footage_s": 7200.0,
+  "files_done": 2,
+  "candidates_detected": 480,
+  "logical_cpus": 16,
+  "physical_cores": 8,
+  "sampler_os": "linux",
+  "cpu_double_counts_removed": [
+    {
+      "t": 1793941383.54,
+      "kind": "ffmpeg",
+      "step_s": 739.66,
+      "kept_s": 1.67
+    },
+    {
+      "t": 1793941383.54,
+      "kind": "scan_worker",
+      "step_s": 651.33,
+      "kept_s": 1.34
+    },
+    {
+      "t": 1793941414.445,
+      "kind": "ffmpeg",
+      "step_s": 53.68,
+      "kept_s": 1.76
+    },
+    {
+      "t": 1793941414.445,
+      "kind": "scan_worker",
+      "step_s": 47.27,
+      "kept_s": 1.53
+    }
+  ],
+  "host_sampler": "host-samples.ndjson",
+  "phases": [
+    {
+      "phase": "baseline",
+      "wall_s": 30.0,
+      "cpu_s": 0.0,
+      "cpu_s_by_kind": {},
+      "avg_cores": 0.0,
+      "peak_cores": 0.0,
+      "rss_peak_mb": 25.1,
+      "rss_peak_mb_by_kind": {
+        "measured": 25.1
+      },
+      "samples": 29,
+      "busy_avg": 0.012,
+      "free_cpus_avg": 15.81,
+      "free_cpus_min": 15.29,
+      "host_samples": 29,
+      "host_busy_avg": 0.0872,
+      "host_free_cpus_avg": 14.6,
+      "host_free_cpus_min": 13.4,
+      "top_outside_avg_cores": {
+        "iCloudDrive.exe": 0.45,
+        "vmmemWSL": 0.23,
+        "com.docker.backend.exe": 0.08,
+        "chrome.exe": 0.07,
+        "svchost.exe": 0.04
+      }
+    },
+    {
+      "phase": "detection",
+      "wall_s": 1070.37,
+      "cpu_s": 3304.96,
+      "cpu_s_by_kind": {
+        "measured": 1.77,
+        "ffprobe": 0.08,
+        "ffmpeg": 1748.3,
+        "scan_worker": 1554.7,
+        "other": 0.11
+      },
+      "avg_cores": 3.09,
+      "peak_cores": 4.56,
+      "rss_peak_mb": 502.8,
+      "rss_peak_mb_by_kind": {
+        "measured": 37.3,
+        "ffprobe": 47.3,
+        "ffmpeg": 256.2,
+        "scan_worker": 218.2,
+        "other": 0
+      },
+      "samples": 1058,
+      "busy_avg": 0.2141,
+      "free_cpus_avg": 12.57,
+      "free_cpus_min": 10.91,
+      "host_samples": 1053,
+      "host_busy_avg": 0.285,
+      "host_free_cpus_avg": 11.44,
+      "host_free_cpus_min": 7.1,
+      "top_outside_avg_cores": {
+        "vmmemWSL": 3.45,
+        "iCloudDrive.exe": 0.5,
+        "svchost.exe": 0.08,
+        "com.docker.backend.exe": 0.07,
+        "chrome.exe": 0.05
+      },
+      "files": 2,
+      "exit_code": 0
+    },
+    {
+      "phase": "visual_check",
+      "wall_s": 0.0,
+      "cpu_s": 0.0,
+      "cpu_s_by_kind": {},
+      "avg_cores": null,
+      "peak_cores": 0.0,
+      "rss_peak_mb": 37.3,
+      "rss_peak_mb_by_kind": {},
+      "candidates": 0
+    },
+    {
+      "phase": "draft",
+      "wall_s": 0.0,
+      "cpu_s": 0.0,
+      "cpu_s_by_kind": {},
+      "avg_cores": null,
+      "peak_cores": 0.0,
+      "rss_peak_mb": 37.3,
+      "rss_peak_mb_by_kind": {},
+      "candidates": 0
+    }
+  ],
+  "decode": [
+    "all / None"
+  ],
+  "candidate_steps": {
+    "visual_check": [],
+    "draft": []
+  },
+  "review_outcomes": []
+}

@@ -1,0 +1,84 @@
+{
+  "id": "host-load-g1",
+  "name": "Host-load night (16 cameras, synthetic sample footage, keyframes 1 s)",
+  "watch": "nvr-export",
+  "utc_offset": "+08:00",
+  "cameras": {
+    "CAM01": {
+      "name": "Camera 01",
+      "zone": "Synthetic"
+    },
+    "CAM02": {
+      "name": "Camera 02",
+      "zone": "Synthetic"
+    },
+    "CAM03": {
+      "name": "Camera 03",
+      "zone": "Synthetic"
+    },
+    "CAM04": {
+      "name": "Camera 04",
+      "zone": "Synthetic"
+    },
+    "CAM05": {
+      "name": "Camera 05",
+      "zone": "Synthetic"
+    },
+    "CAM06": {
+      "name": "Camera 06",
+      "zone": "Synthetic"
+    },
+    "CAM07": {
+      "name": "Camera 07",
+      "zone": "Synthetic"
+    },
+    "CAM08": {
+      "name": "Camera 08",
+      "zone": "Synthetic"
+    },
+    "CAM09": {
+      "name": "Camera 09",
+      "zone": "Synthetic"
+    },
+    "CAM10": {
+      "name": "Camera 10",
+      "zone": "Synthetic"
+    },
+    "CAM11": {
+      "name": "Camera 11",
+      "zone": "Synthetic"
+    },
+    "CAM12": {
+      "name": "Camera 12",
+      "zone": "Synthetic"
+    },
+    "CAM13": {
+      "name": "Camera 13",
+      "zone": "Synthetic"
+    },
+    "CAM14": {
+      "name": "Camera 14",
+      "zone": "Synthetic"
+    },
+    "CAM15": {
+      "name": "Camera 15",
+      "zone": "Synthetic"
+    },
+    "CAM16": {
+      "name": "Camera 16",
+      "zone": "Synthetic"
+    }
+  },
+  "window": {
+    "start": "18:00",
+    "end": "07:00"
+  },
+  "sample_fps": 1.0,
+  "search_profile": "fast",
+  "drafts": "overnight",
+  "stable_seconds": 2,
+  "poll_seconds": 2,
+  "decode": "auto",
+  "hwaccel": "auto",
+  "decode_threads": 2
+}

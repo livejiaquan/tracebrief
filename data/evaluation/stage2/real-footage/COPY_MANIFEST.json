@@ -1,0 +1,92 @@
+{
+  "note": "SHA-256 hashes cover the released copies listed here. Local paths were normalised and unrelated process names were anonymised where present. Original hashes are retained where a published copy was edited.",
+  "files": {
+    "README.md": {
+      "sha256": "0356dd6093965ba5584bb1dc191d63c441fccdaaf3db2ea57a8e0c7fc01b95f5",
+      "change": "written here"
+    },
+    "objects/replay.json": {
+      "sha256": "d0d2b2c15014085f6a533dc73bd317b4a026b3cf7d452a79b3560ba06fc5ca39",
+      "copied_from": "<study>/static-mask/objects/replay.json",
+      "identical": false,
+      "source_sha256": "fc7d8215e37e0c420d3a37afae65c2d521429bd08493e2b41d8d9e781b974b74",
+      "public_copy_edited": true
+    },
+    "objects/replay_objects.py": {
+      "sha256": "ee1fa980f6b255947d39fb20f8a86483c99ebdd5db6a3d5ce06cdb14e5fbcbe8",
+      "copied_from": "<study>/static-mask/code/replay_objects.py",
+      "identical": true
+    },
+    "objects/replay_objects_lib.py": {
+      "sha256": "54b82af14e1fe60fd4cd50ae37cee01391b87ed7609ca908ca27bdc1fc03ba33",
+      "copied_from": "<study>/static-mask/code/replay_objects_lib.py",
+      "identical": true
+    },
+    "objects/synthetic_crossing.json": {
+      "sha256": "153a458a37faa9f77f4bfe70ddb35b44cd23ea783f2767a9e04eea85bab35d8c",
+      "copied_from": "<study>/static-mask/objects/synthetic_crossing.json",
+      "identical": true
+    },
+    "v4-no-zones/events.json": {
+      "sha256": "0a345a5bee3cdd7c08897c233d5dc31fd7bd9ae062b8dceef31c97c1190b7504",
+      "copied_from": "<study>/real-density/raw/events.json",
+      "identical": true
+    },
+    "v4-no-zones/site.json": {
+      "sha256": "32bbf9e251082ac85482420b3eb011ebbbd0081392f5c163042241506b623b54",
+      "copied_from": "<study>/real-density/raw/site.json",
+      "identical": false,
+      "source_sha256": "5289bfeae3571353af17497f858d19c44283a0286b8cb8aa558d40e6f5f02d16",
+      "public_copy_edited": true
+    },
+    "v4-no-zones/summary.json": {
+      "sha256": "90e67f85c6b1a0b4b4e5128a1c00c476b6165741422e3b0ccb90004e83768879",
+      "copied_from": "<study>/real-density/raw/summary.json",
+      "identical": true
+    },
+    "v4-zones/events.json": {
+      "sha256": "f71c1464f1029f10cad1b9fd369fa697c3f3d2f1b771a3e45ea5bb8d753e3fff",
+      "copied_from": "<study>/real-density/rerun-20261114/o2smax-ignore/events.json",
+      "identical": true
+    },
+    "v4-zones/site-ignore.json": {
+      "sha256": "b0808fbe82c12c77d9f9a64424030ed147ef5d6fb47562da0ba82318e33be22f",
+      "copied_from": "<study>/real-density/rerun-20261114/o2smax-ignore/site-ignore.json",
+      "identical": false,
+      "source_sha256": "3d4187300c019e0924071c3b9043fb92181885d197d22abd5e61ea810db01828",
+      "public_copy_edited": true
+    },
+    "v4-zones/summary.json": {
+      "sha256": "d2d998f61a5c74b838d30ef4693e2c303c6210e12d6e70a054acdb74328443aa",
+      "copied_from": "<study>/real-density/rerun-20261114/o2smax-ignore/summary.json",
+      "identical": true
+    },
+    "v5-val-no-zones/events.json": {
+      "sha256": "a5717938a60c5a52419062b3271f2030485593e56107eb16204f8f5c2f0886cb",
+      "copied_from": "<study>/real-density/rerun-20261114/v5-val-noignore/events.json",
+      "identical": true
+    },
+    "v5-val-no-zones/summary.json": {
+      "sha256": "816a051f255968d85d0a0d4c4486481a61fd2ec45331245b15d49a9c1c2de80b",
+      "copied_from": "<study>/real-density/rerun-20261114/v5-val-noignore/summary.json",
+      "identical": true
+    },
+    "v5-val-zones/events.json": {
+      "sha256": "40434a7c8dc51f9b46f9772af7e3d92281fc83726f5867a32befdf4771be0132",
+      "copied_from": "<study>/real-density/rerun-20261114/v5-val-ignore/events.json",
+      "identical": true
+    },
+    "v5-val-zones/site-v5-ignore.json": {
+      "sha256": "5aaf38eafca6ae7b2e6565da625027b9e96a44b876cc096786f07b8bbcda5311",
+      "copied_from": "<study>/real-density/rerun-20261114/v5-val-ignore/site-v5-ignore.json",
+      "identical": false,
+      "source_sha256": "15ca2b96607e3da13d7befe69f5b48ad2cb370cb20828474f978980258a89e48",
+      "public_copy_edited": true
+    },
+    "v5-val-zones/summary.json": {
+      "sha256": "e92376d4d0715c59d11b0b26f7994302f10c494900fc1d5cf0ac769779517194",
+      "copied_from": "<study>/real-density/rerun-20261114/v5-val-ignore/summary.json",
+      "identical": true
+    }
+  }
+}

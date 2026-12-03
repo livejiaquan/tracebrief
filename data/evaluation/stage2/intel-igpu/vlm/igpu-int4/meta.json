@@ -1,0 +1,43 @@
+{
+ "started_utc": "2026-11-14T03:56:27Z",
+ "label": "igpu-int4",
+ "model": "tracebrief\\lab\\i3-openvino\\models\\qwen2-vl-2b-int4-ov",
+ "device": "GPU.0",
+ "openvino": "2026.4.1-22982-e213a147257-releases/2026/4",
+ "openvino_genai": "2026.4.1.0-3408-ab01d1771e4",
+ "device_name": "Intel(R) Iris(R) Xe Graphics (iGPU)",
+ "prompts": {
+  "verdict": {
+   "version": "look-v2-fast",
+   "sha256": "e572f20325bd3eefe5a191d9380630b0bff6e6c6283ea777a0a31b86f3dc7e1c"
+  },
+  "describe": {
+   "version": "look-v2-describe",
+   "sha256": "d4859887a41f8d704f2aa9e4ac430f9f3d4eeb71054e8eec700e885b659593c0"
+  },
+  "system": "You are a helpful assistant that can see images.",
+  "decoding": "greedy"
+ },
+ "items": 216,
+ "load_s": 48.168,
+ "load_host_cpu_s": 151.703,
+ "rss_after_load_gb": 2.72,
+ "warmup": {
+  "text": "No",
+  "pieces": 1,
+  "tokens": 2,
+  "seconds": 8.487,
+  "ttft_s": 8.486,
+  "tokens_per_s": null,
+  "pm_ttft_ms": 8386.4,
+  "pm_tpot_ms": 95.1,
+  "pm_throughput_tok_s": 10.519,
+  "pm_prompt_tokens": 229,
+  "host_cpu_s": 20.828,
+  "stopped_at_end": false
+ },
+ "run_wall_s": 648.228,
+ "run_host_cpu_s": 672.453,
+ "peak_rss_gb": 3.79,
+ "ended_utc": "2026-11-14T04:08:15Z"
+}

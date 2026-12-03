@@ -1,0 +1,174 @@
+{
+  "backend": "hailo",
+  "started_at": "2026-11-06T05:35:48.317049+00:00",
+  "site": "host-load-g1",
+  "cameras": 2,
+  "hwaccel_requested": "off",
+  "review_requested": 0,
+  "host": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 165 Stepping 5, GenuineIntel",
+    "python": "3.10.22",
+    "logical_cpus": 16
+  },
+  "settings": {
+    "sample_fps": 1.0,
+    "decode": "auto",
+    "decode_threads": 2,
+    "drafts": "overnight",
+    "search_profile": "fast"
+  },
+  "env": {
+    "TRACEBRIEF_VLM_THREADS": null,
+    "TRACEBRIEF_CPU_WORKERS": null,
+    "TRACEBRIEF_VLM_MODEL": null,
+    "TRACEBRIEF_VLM_PROJECTOR": null,
+    "TRACEBRIEF_LLM_MODEL": null,
+    "TRACEBRIEF_FFMPEG": "ffmpeg.exe"
+  },
+  "phases": [
+    {
+      "phase": "baseline",
+      "start": 1793943348.674,
+      "end": 1793943378.683
+    },
+    {
+      "phase": "load",
+      "start": 1793943378.683,
+      "end": 1793943397.1,
+      "load_seconds": {
+        "detector": 0.234,
+        "vlm": 10.44
+      }
+    },
+    {
+      "phase": "detection",
+      "start": 1793943397.113,
+      "end": 1793943650.31,
+      "files": 2,
+      "exit_code": 0
+    },
+    {
+      "phase": "visual_check",
+      "start": 1793943650.44,
+      "end": 1793943650.44,
+      "candidates": 0
+    },
+    {
+      "phase": "draft",
+      "start": 1793943650.44,
+      "end": 1793943650.44,
+      "candidates": 0
+    }
+  ],
+  "device": {
+    "hardware": "HAILO10H \u00b7 device usb/001:032 \u00b7 firmware 5.3.2 (release,app) \u00b7 HailoRT 5.3.2",
+    "hailort": "5.3.2",
+    "hefs": {
+      "detector": {
+        "file": "yolox_s_warehouse_v4_o2s.hef",
+        "sha256": "87597f869386091b5bcdeddf0b2cb43e32ae3914be07969b3b8e96c72128053e",
+        "source": "scripts/hailo/compile_yolox_hef.py --optimization-level 2 (defaults: calibration seed 20261105, DFC calibset 64, QFT 1,024 frames x 4 epochs) with Dataflow Compiler 5.3.0 from weights/yolox-s-warehouse-v4.onnx (calibration: see hef-o2s/calibration_frames.json)"
+      },
+      "vlm": {
+        "file": "Qwen2-VL-2B-Instruct.hef",
+        "sha256": "7b2a8ee15269172a6b5e63690ac88d3e59ff9eeaacb3d99d6e1049bc59fbc407",
+        "source": "https://dev-public.hailo.ai/v5.3.0/blob/Qwen2-VL-2B-Instruct.hef"
+      }
+    }
+  },
+  "files": [
+    {
+      "file": "CAM01_20261104_220000.mp4",
+      "start": 1793943399.379,
+      "end": 1793943519.426,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 119.265,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 119.265,
+        "inference_s": 23.428,
+        "inference_ms_per_frame": 6.508,
+        "decode_wait_s": 17.86,
+        "decode_cpu_s": null,
+        "detector_s": 25.429,
+        "evidence_s": 57.819,
+        "hash_s": 12.25,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "hardware decoding is off in the site file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM02_20261104_220000.mp4",
+      "start": 1793943523.9,
+      "end": 1793943643.719,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 118.968,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 118.968,
+        "inference_s": 23.252,
+        "inference_ms_per_frame": 6.459,
+        "decode_wait_s": 18.19,
+        "decode_cpu_s": null,
+        "detector_s": 25.043,
+        "evidence_s": 57.748,
+        "hash_s": 12.156,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "hardware decoding is off in the site file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    }
+  ],
+  "candidates_detected": 480,
+  "files_done": 2,
+  "footage_s": 7200.0,
+  "candidate_timings": [
+    {
+      "step": "visual_check",
+      "timings": []
+    },
+    {
+      "step": "draft",
+      "timings": []
+    }
+  ],
+  "review_outcomes": []
+}

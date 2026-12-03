@@ -1,0 +1,2 @@
+{"run": "runs/cpu-g1-16", "detection_phase_wall_s": 11811.6, "file_windows_wall_s": 11198.0, "file_windows_cpu_s": 45634.6, "by_kind": {"measured": 100.7, "scan_worker": 43248.6, "ffmpeg": 2283.7, "other": 1.4, "ffprobe": 0.3}}
+{"run": "runs/hailo-g1-16", "detection_phase_wall_s": 3412.2, "file_windows_wall_s": 2758.9, "file_windows_cpu_s": 4154.6, "by_kind": {"measured": 1362.2, "ffprobe": 0.2, "ffmpeg": 2790.0, "other": 2.2}}

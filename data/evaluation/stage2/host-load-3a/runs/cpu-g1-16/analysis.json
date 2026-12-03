@@ -1,0 +1,351 @@
+{
+  "backend": "cpu",
+  "site": "host-load-g1",
+  "cameras": 16,
+  "hwaccel_requested": "off",
+  "footage_s": 57600.0,
+  "files_done": 16,
+  "candidates_detected": 3845,
+  "logical_cpus": 16,
+  "physical_cores": 12,
+  "sampler_os": "win32",
+  "cpu_double_counts_removed": [],
+  "host_sampler": null,
+  "phases": [
+    {
+      "phase": "baseline",
+      "wall_s": 60.01,
+      "cpu_s": 0.0,
+      "cpu_s_by_kind": {},
+      "avg_cores": 0.0,
+      "peak_cores": 0.0,
+      "rss_peak_mb": 23.8,
+      "rss_peak_mb_by_kind": {
+        "measured": 23.8
+      },
+      "samples": 58,
+      "busy_avg": 0.0203,
+      "free_cpus_avg": 15.68,
+      "free_cpus_min": 14.94,
+      "host_samples": 58,
+      "host_busy_avg": 0.0203,
+      "host_free_cpus_avg": 15.68,
+      "host_free_cpus_min": 14.94
+    },
+    {
+      "phase": "detection",
+      "wall_s": 11811.63,
+      "cpu_s": 45914.72,
+      "cpu_s_by_kind": {
+        "measured": 380.8,
+        "scan_worker": 43248.55,
+        "ffmpeg": 2283.67,
+        "other": 1.36,
+        "ffprobe": 0.34
+      },
+      "avg_cores": 3.89,
+      "peak_cores": 4.85,
+      "rss_peak_mb": 363.6,
+      "rss_peak_mb_by_kind": {
+        "measured": 47.3,
+        "scan_worker": 166.6,
+        "ffmpeg": 165.2,
+        "other": 18.8,
+        "ffprobe": 18.9
+      },
+      "samples": 11363,
+      "busy_avg": 0.284,
+      "free_cpus_avg": 11.46,
+      "free_cpus_min": 7.79,
+      "host_samples": 11363,
+      "host_busy_avg": 0.284,
+      "host_free_cpus_avg": 11.46,
+      "host_free_cpus_min": 7.79,
+      "files": 16,
+      "exit_code": 0
+    },
+    {
+      "phase": "load",
+      "wall_s": 86.24,
+      "cpu_s": 453.72,
+      "cpu_s_by_kind": {
+        "measured": 35.58,
+        "look_worker": 306.06,
+        "draft_worker": 112.08
+      },
+      "avg_cores": 5.26,
+      "peak_cores": 8.62,
+      "rss_peak_mb": 4681.7,
+      "rss_peak_mb_by_kind": {
+        "measured": 257.0,
+        "look_worker": 2640.0,
+        "draft_worker": 1791.3
+      },
+      "samples": 82,
+      "busy_avg": 0.384,
+      "free_cpus_avg": 9.86,
+      "free_cpus_min": 5.92,
+      "host_samples": 82,
+      "host_busy_avg": 0.384,
+      "host_free_cpus_avg": 9.86,
+      "host_free_cpus_min": 5.92
+    },
+    {
+      "phase": "visual_check",
+      "wall_s": 936.51,
+      "cpu_s": 7566.61,
+      "cpu_s_by_kind": {
+        "measured": 428.08,
+        "look_worker": 7138.05,
+        "draft_worker": 0.48
+      },
+      "avg_cores": 8.08,
+      "peak_cores": 9.04,
+      "rss_peak_mb": 4649.8,
+      "rss_peak_mb_by_kind": {
+        "measured": 263.5,
+        "look_worker": 2652.9,
+        "draft_worker": 1734.7
+      },
+      "samples": 888,
+      "busy_avg": 0.5528,
+      "free_cpus_avg": 7.15,
+      "free_cpus_min": 3.9,
+      "host_samples": 888,
+      "host_busy_avg": 0.5528,
+      "host_free_cpus_avg": 7.15,
+      "host_free_cpus_min": 3.9,
+      "candidates": 24
+    },
+    {
+      "phase": "draft",
+      "wall_s": 645.37,
+      "cpu_s": 2676.16,
+      "cpu_s_by_kind": {
+        "measured": 274.7,
+        "look_worker": 3.66,
+        "draft_worker": 2397.8
+      },
+      "avg_cores": 4.15,
+      "peak_cores": 4.94,
+      "rss_peak_mb": 4699.4,
+      "rss_peak_mb_by_kind": {
+        "measured": 265.2,
+        "look_worker": 2648.8,
+        "draft_worker": 1796.1
+      },
+      "samples": 617,
+      "busy_avg": 0.3099,
+      "free_cpus_avg": 11.04,
+      "free_cpus_min": 6.45,
+      "host_samples": 617,
+      "host_busy_avg": 0.3099,
+      "host_free_cpus_avg": 11.04,
+      "host_free_cpus_min": 6.45,
+      "candidates": 24
+    }
+  ],
+  "decode": [
+    "keyframes / None"
+  ],
+  "candidate_steps": {
+    "visual_check": [
+      36.969,
+      41.734,
+      33.391,
+      41.922,
+      43.609,
+      39.844,
+      37.578,
+      42.953,
+      31.594,
+      40.437,
+      41.391,
+      38.203,
+      38.844,
+      45.515,
+      33.657,
+      43.625,
+      41.875,
+      35.75,
+      31.188,
+      42.719,
+      37.421,
+      33.547,
+      43.563,
+      39.156
+    ],
+    "draft": [
+      29.063,
+      25.546,
+      25.454,
+      21.468,
+      27.438,
+      26.484,
+      29.281,
+      25.875,
+      27.079,
+      22.64,
+      27.203,
+      29.688,
+      27.531,
+      25.297,
+      25.984,
+      23.891,
+      30.703,
+      28.391,
+      27.125,
+      28.125,
+      28.906,
+      26.609,
+      28.313,
+      27.281
+    ]
+  },
+  "review_outcomes": [
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 35.485,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 32.016,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 42.937,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 36.922,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 30.578,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 40.578,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 38.219,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 32.61,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 41.172,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 35.0,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 30.5,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 41.61,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 36.421,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 32.704,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 42.812,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-002",
+      "visual_check": "confirmed",
+      "visual_check_s": 38.188,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-002",
+      "visual_check": "confirmed",
+      "visual_check_s": 41.125,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-002",
+      "visual_check": "confirmed",
+      "visual_check_s": 41.203,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-002",
+      "visual_check": "confirmed",
+      "visual_check_s": 38.828,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-002",
+      "visual_check": "confirmed",
+      "visual_check_s": 42.203,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-002",
+      "visual_check": "confirmed",
+      "visual_check_s": 39.782,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-002",
+      "visual_check": "confirmed",
+      "visual_check_s": 37.516,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-002",
+      "visual_check": "confirmed",
+      "visual_check_s": 44.406,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-002",
+      "visual_check": "confirmed",
+      "visual_check_s": 43.016,
+      "draft_method": "local-qwen-draft"
+    }
+  ]
+}

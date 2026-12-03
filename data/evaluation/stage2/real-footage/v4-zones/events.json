@@ -1,0 +1,59 @@
+[
+ {
+  "id": "db219af688914a2c/incident-001",
+  "job": "db219af688914a2c",
+  "camera": "CAM01",
+  "camera_name": "Walkway and vehicle road, view A",
+  "zone": "Production floor",
+  "time": "2026-11-13T20:19:14+08:00",
+  "file": "CAM01/CAM01_20261113_201912.mp4",
+  "time_source": "filename",
+  "candidate_count": 1,
+  "candidates_total": 1,
+  "grouped": true,
+  "joined_by": [],
+  "best": "event-001",
+  "url": "/?review=db219af688914a2c&candidate=event-001",
+  "thumbnail": "/media/jobs/db219af688914a2c/frames/event-001-look.jpg",
+  "frame": "/media/jobs/db219af688914a2c/frames/event-001-1-predicted.jpg",
+  "description": null,
+  "verdict": "confirmed",
+  "verdicts": {
+   "confirmed": 1,
+   "check-suggested": 0,
+   "unavailable": 0
+  },
+  "reviewed": 0,
+  "severity": "unknown",
+  "forklift_moving": false,
+  "detector_confidence": 0.1941,
+  "calibrated": false,
+  "candidates": [
+   {
+    "job": "db219af688914a2c",
+    "event": "event-001",
+    "camera": "CAM01",
+    "camera_name": "Walkway and vehicle road, view A",
+    "zone": "Production floor",
+    "time": "2026-11-13T20:19:14+08:00",
+    "offset_s": 2.034,
+    "file": "CAM01/CAM01_20261113_201912.mp4",
+    "time_source": "filename",
+    "verdict": "confirmed",
+    "description": null,
+    "title": "Interaction awaiting review",
+    "review_status": "draft",
+    "dismiss_reason": null,
+    "thumbnail": "/media/jobs/db219af688914a2c/frames/event-001-look.jpg",
+    "frame": "/media/jobs/db219af688914a2c/frames/event-001-1-predicted.jpg",
+    "drafted": false,
+    "detector_confidence": 0.1941,
+    "url": "/?review=db219af688914a2c&candidate=event-001",
+    "incident": "db219af688914a2c/incident-001",
+    "severity": "unknown",
+    "forklift_moving": false,
+    "calibrated": false
+   }
+  ]
+ }
+]

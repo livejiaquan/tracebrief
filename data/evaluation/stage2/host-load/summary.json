@@ -1,0 +1,1150 @@
+{
+  "note": "Synthetic footage: the bundled clips looped, about 240 candidates per camera-hour; a real site has far fewer, so the review totals at this density are an upper bound, and per_100_candidates is the rate to scale by a site's own count. UGen300 at 0.9 A (reduced-performance mode).",
+  "runs": {
+    "cpu-g1-16": {
+      "run": "cpu-g1-16",
+      "backend": "cpu",
+      "cameras": 16,
+      "footage_h": 16.0,
+      "decode": [
+        "keyframes / None"
+      ],
+      "candidates": 3845,
+      "candidates_per_camera_hour": 240.3,
+      "phases": {
+        "baseline": {
+          "phase": "baseline",
+          "wall_s": 60.0,
+          "cpu_s": 0.0,
+          "cpu_s_by_kind": {},
+          "avg_cores": 0.0,
+          "peak_cores": 0.0,
+          "rss_peak_mb": 25.6,
+          "rss_peak_mb_by_kind": {
+            "measured": 25.6
+          },
+          "samples": 59,
+          "busy_avg": 0.0263,
+          "free_cpus_avg": 15.58,
+          "free_cpus_min": 13.5,
+          "host_samples": 58,
+          "host_busy_avg": 0.1009,
+          "host_free_cpus_avg": 14.38,
+          "host_free_cpus_min": 11.16,
+          "top_outside_avg_cores": {
+            "iCloudDrive.exe": 0.45,
+            "vmmemWSL": 0.35,
+            "svchost.exe": 0.09,
+            "com.docker.backend.exe": 0.07,
+            "chrome.exe": 0.05
+          }
+        },
+        "detection": {
+          "phase": "detection",
+          "wall_s": 4387.81,
+          "cpu_s": 13033.28,
+          "cpu_s_by_kind": {
+            "measured": 17.49,
+            "ffprobe": 5.54,
+            "scan_worker": 11365.64,
+            "ffmpeg": 1644.43,
+            "other": 0.18
+          },
+          "avg_cores": 2.97,
+          "peak_cores": 4.78,
+          "rss_peak_mb": 512.1,
+          "rss_peak_mb_by_kind": {
+            "measured": 39.7,
+            "ffprobe": 55.7,
+            "scan_worker": 224.1,
+            "ffmpeg": 258.2,
+            "other": 0
+          },
+          "samples": 4336,
+          "busy_avg": 0.2203,
+          "free_cpus_avg": 12.48,
+          "free_cpus_min": 10.05,
+          "host_samples": 4315,
+          "host_busy_avg": 0.2933,
+          "host_free_cpus_avg": 11.31,
+          "host_free_cpus_min": 6.77,
+          "top_outside_avg_cores": {
+            "vmmemWSL": 3.52,
+            "iCloudDrive.exe": 0.49,
+            "com.docker.backend.exe": 0.07,
+            "svchost.exe": 0.07,
+            "System": 0.06
+          },
+          "files": 16,
+          "exit_code": 0
+        },
+        "load": {
+          "phase": "load",
+          "wall_s": 40.04,
+          "cpu_s": 140.3,
+          "cpu_s_by_kind": {
+            "measured": 3.05,
+            "look_worker": 92.37,
+            "draft_worker": 44.88
+          },
+          "avg_cores": 3.5,
+          "peak_cores": 8.02,
+          "rss_peak_mb": 4814.5,
+          "rss_peak_mb_by_kind": {
+            "measured": 223.8,
+            "look_worker": 2649.5,
+            "draft_worker": 1945.1
+          },
+          "samples": 40,
+          "busy_avg": 0.2341,
+          "free_cpus_avg": 12.25,
+          "free_cpus_min": 7.7,
+          "host_samples": 39,
+          "host_busy_avg": 0.3161,
+          "host_free_cpus_avg": 10.94,
+          "host_free_cpus_min": 6.72,
+          "top_outside_avg_cores": {
+            "vmmemWSL": 3.74,
+            "iCloudDrive.exe": 0.48,
+            "System": 0.15,
+            "com.docker.backend.exe": 0.09,
+            "chrome.exe": 0.08
+          }
+        },
+        "visual_check": {
+          "phase": "visual_check",
+          "wall_s": 278.74,
+          "cpu_s": 2046.38,
+          "cpu_s_by_kind": {
+            "measured": 23.22,
+            "look_worker": 2022.96,
+            "draft_worker": 0.2
+          },
+          "avg_cores": 7.34,
+          "peak_cores": 8.15,
+          "rss_peak_mb": 4843.3,
+          "rss_peak_mb_by_kind": {
+            "measured": 229.3,
+            "look_worker": 2668.9,
+            "draft_worker": 1945.1
+          },
+          "samples": 274,
+          "busy_avg": 0.4736,
+          "free_cpus_avg": 8.42,
+          "free_cpus_min": 7.42,
+          "host_samples": 274,
+          "host_busy_avg": 0.5499,
+          "host_free_cpus_avg": 7.2,
+          "host_free_cpus_min": 2.43,
+          "top_outside_avg_cores": {
+            "vmmemWSL": 7.5,
+            "iCloudDrive.exe": 0.56,
+            "svchost.exe": 0.09,
+            "com.docker.backend.exe": 0.07,
+            "chrome.exe": 0.06
+          },
+          "candidates": 24
+        },
+        "draft": {
+          "phase": "draft",
+          "wall_s": 282.16,
+          "cpu_s": 912.43,
+          "cpu_s_by_kind": {
+            "measured": 19.11,
+            "look_worker": 5.35,
+            "draft_worker": 887.97
+          },
+          "avg_cores": 3.23,
+          "peak_cores": 6.2,
+          "rss_peak_mb": 4887.0,
+          "rss_peak_mb_by_kind": {
+            "measured": 231.8,
+            "look_worker": 2668.9,
+            "draft_worker": 1993.5
+          },
+          "samples": 279,
+          "busy_avg": 0.2113,
+          "free_cpus_avg": 12.62,
+          "free_cpus_min": 9.54,
+          "host_samples": 277,
+          "host_busy_avg": 0.277,
+          "host_free_cpus_avg": 11.57,
+          "host_free_cpus_min": 8.92,
+          "top_outside_avg_cores": {
+            "vmmemWSL": 3.38,
+            "iCloudDrive.exe": 0.53,
+            "svchost.exe": 0.08,
+            "com.docker.backend.exe": 0.07,
+            "chrome.exe": 0.05
+          },
+          "candidates": 24
+        }
+      },
+      "detection_split": {
+        "decode_cpu_s": 1650.0,
+        "detect_cpu_s": 11383.3
+      },
+      "per_camera_hour": {
+        "detection_wall_s": 274.2,
+        "detection_cpu_s": 814.6,
+        "decode_cpu_s": 103.1,
+        "detect_cpu_s": 711.5
+      },
+      "first_8_cameras": {
+        "wall_s": 2223.92,
+        "cpu_s": 6519.05,
+        "avg_cores": 2.93,
+        "peak_cores": 4.78,
+        "rss_peak_mb": 512.1,
+        "host_free_cpus_avg": 11.33,
+        "host_free_cpus_min": 6.77,
+        "decode_cpu_s": 836.7,
+        "detect_cpu_s": 5682.3,
+        "candidates": 1922
+      },
+      "per_candidate_visual_check": {
+        "wall_s": 11.61,
+        "cpu_s": 85.27,
+        "measured_candidates": 24
+      },
+      "per_candidate_draft": {
+        "wall_s": 11.76,
+        "cpu_s": 38.02,
+        "measured_candidates": 24
+      }
+    },
+    "cpu-g2-2": {
+      "run": "cpu-g2-2",
+      "backend": "cpu",
+      "cameras": 2,
+      "footage_h": 2.0,
+      "decode": [
+        "all / None"
+      ],
+      "candidates": 480,
+      "candidates_per_camera_hour": 240.0,
+      "phases": {
+        "baseline": {
+          "phase": "baseline",
+          "wall_s": 30.0,
+          "cpu_s": 0.0,
+          "cpu_s_by_kind": {},
+          "avg_cores": 0.0,
+          "peak_cores": 0.0,
+          "rss_peak_mb": 25.1,
+          "rss_peak_mb_by_kind": {
+            "measured": 25.1
+          },
+          "samples": 29,
+          "busy_avg": 0.012,
+          "free_cpus_avg": 15.81,
+          "free_cpus_min": 15.29,
+          "host_samples": 29,
+          "host_busy_avg": 0.0872,
+          "host_free_cpus_avg": 14.6,
+          "host_free_cpus_min": 13.4,
+          "top_outside_avg_cores": {
+            "iCloudDrive.exe": 0.45,
+            "vmmemWSL": 0.23,
+            "com.docker.backend.exe": 0.08,
+            "chrome.exe": 0.07,
+            "svchost.exe": 0.04
+          }
+        },
+        "detection": {
+          "phase": "detection",
+          "wall_s": 1070.37,
+          "cpu_s": 3304.96,
+          "cpu_s_by_kind": {
+            "measured": 1.77,
+            "ffprobe": 0.08,
+            "ffmpeg": 1748.3,
+            "scan_worker": 1554.7,
+            "other": 0.11
+          },
+          "avg_cores": 3.09,
+          "peak_cores": 4.56,
+          "rss_peak_mb": 502.8,
+          "rss_peak_mb_by_kind": {
+            "measured": 37.3,
+            "ffprobe": 47.3,
+            "ffmpeg": 256.2,
+            "scan_worker": 218.2,
+            "other": 0
+          },
+          "samples": 1058,
+          "busy_avg": 0.2141,
+          "free_cpus_avg": 12.57,
+          "free_cpus_min": 10.91,
+          "host_samples": 1053,
+          "host_busy_avg": 0.285,
+          "host_free_cpus_avg": 11.44,
+          "host_free_cpus_min": 7.1,
+          "top_outside_avg_cores": {
+            "vmmemWSL": 3.45,
+            "iCloudDrive.exe": 0.5,
+            "svchost.exe": 0.08,
+            "com.docker.backend.exe": 0.07,
+            "chrome.exe": 0.05
+          },
+          "files": 2,
+          "exit_code": 0
+        },
+        "visual_check": {
+          "phase": "visual_check",
+          "wall_s": 0.0,
+          "cpu_s": 0.0,
+          "cpu_s_by_kind": {},
+          "avg_cores": null,
+          "peak_cores": 0.0,
+          "rss_peak_mb": 37.3,
+          "rss_peak_mb_by_kind": {},
+          "candidates": 0
+        },
+        "draft": {
+          "phase": "draft",
+          "wall_s": 0.0,
+          "cpu_s": 0.0,
+          "cpu_s_by_kind": {},
+          "avg_cores": null,
+          "peak_cores": 0.0,
+          "rss_peak_mb": 37.3,
+          "rss_peak_mb_by_kind": {},
+          "candidates": 0
+        }
+      },
+      "detection_split": {
+        "decode_cpu_s": 1748.4,
+        "detect_cpu_s": 1556.6
+      },
+      "per_camera_hour": {
+        "detection_wall_s": 535.2,
+        "detection_cpu_s": 1652.5,
+        "decode_cpu_s": 874.2,
+        "detect_cpu_s": 778.3
+      }
+    },
+    "hailo-g1-16": {
+      "run": "hailo-g1-16",
+      "backend": "hailo",
+      "cameras": 16,
+      "footage_h": 16.0,
+      "decode": [
+        "keyframes / d3d11va"
+      ],
+      "candidates": 3845,
+      "candidates_per_camera_hour": 240.3,
+      "phases": {
+        "baseline": {
+          "phase": "baseline",
+          "wall_s": 60.0,
+          "cpu_s": 0.0,
+          "cpu_s_by_kind": {},
+          "avg_cores": 0.0,
+          "peak_cores": 0.0,
+          "rss_peak_mb": 24.5,
+          "rss_peak_mb_by_kind": {
+            "measured": 24.5
+          },
+          "samples": 58,
+          "busy_avg": 0.0786,
+          "free_cpus_avg": 14.74,
+          "free_cpus_min": 11.75,
+          "host_samples": 58,
+          "host_busy_avg": 0.0786,
+          "host_free_cpus_avg": 14.74,
+          "host_free_cpus_min": 11.75,
+          "top_outside_avg_cores": {
+            "iCloudDrive.exe": 0.48,
+            "vmmemWSL": 0.28,
+            "svchost.exe": 0.07,
+            "com.docker.backend.exe": 0.06,
+            "WmiPrvSE.exe": 0.02
+          }
+        },
+        "load": {
+          "phase": "load",
+          "wall_s": 21.6,
+          "cpu_s": 9.92,
+          "cpu_s_by_kind": {
+            "measured": 9.92
+          },
+          "avg_cores": 0.46,
+          "peak_cores": 0.97,
+          "rss_peak_mb": 188.5,
+          "rss_peak_mb_by_kind": {
+            "measured": 188.5
+          },
+          "samples": 21,
+          "busy_avg": 0.1108,
+          "free_cpus_avg": 14.23,
+          "free_cpus_min": 13.55,
+          "host_samples": 21,
+          "host_busy_avg": 0.1108,
+          "host_free_cpus_avg": 14.23,
+          "host_free_cpus_min": 13.55,
+          "top_outside_avg_cores": {
+            "iCloudDrive.exe": 0.41,
+            "System": 0.17,
+            "vmmemWSL": 0.16,
+            "MemCompression": 0.08,
+            "svchost.exe": 0.05
+          },
+          "load_seconds": {
+            "detector": 0.3,
+            "vlm": 13.312
+          }
+        },
+        "detection": {
+          "phase": "detection",
+          "wall_s": 2387.25,
+          "cpu_s": 1804.8,
+          "cpu_s_by_kind": {
+            "measured": 693.34,
+            "ffprobe": 0.91,
+            "ffmpeg": 1109.83,
+            "other": 0.72
+          },
+          "avg_cores": 0.76,
+          "peak_cores": 3.21,
+          "rss_peak_mb": 484.3,
+          "rss_peak_mb_by_kind": {
+            "measured": 227.6,
+            "ffprobe": 22.5,
+            "ffmpeg": 259.0,
+            "other": 16.3
+          },
+          "samples": 2315,
+          "busy_avg": 0.1915,
+          "free_cpus_avg": 12.94,
+          "free_cpus_min": 8.56,
+          "host_samples": 2315,
+          "host_busy_avg": 0.1915,
+          "host_free_cpus_avg": 12.94,
+          "host_free_cpus_min": 8.56,
+          "top_outside_avg_cores": {
+            "iCloudDrive.exe": 0.49,
+            "MsMpEng.exe": 0.34,
+            "vmmemWSL": 0.14,
+            "System": 0.11,
+            "SearchProtocolHost.exe": 0.09
+          },
+          "files": 16,
+          "exit_code": 0
+        },
+        "visual_check": {
+          "phase": "visual_check",
+          "wall_s": 368.18,
+          "cpu_s": 22.7,
+          "cpu_s_by_kind": {
+            "measured": 22.7
+          },
+          "avg_cores": 0.06,
+          "peak_cores": 0.66,
+          "rss_peak_mb": 328.5,
+          "rss_peak_mb_by_kind": {
+            "measured": 328.5
+          },
+          "samples": 356,
+          "busy_avg": 0.0803,
+          "free_cpus_avg": 14.71,
+          "free_cpus_min": 12.1,
+          "host_samples": 356,
+          "host_busy_avg": 0.0803,
+          "host_free_cpus_avg": 14.71,
+          "host_free_cpus_min": 12.1,
+          "top_outside_avg_cores": {
+            "iCloudDrive.exe": 0.48,
+            "vmmemWSL": 0.2,
+            "svchost.exe": 0.07,
+            "com.docker.backend.exe": 0.06,
+            "chrome.exe": 0.05
+          },
+          "candidates": 24
+        },
+        "draft": {
+          "phase": "draft",
+          "wall_s": 938.03,
+          "cpu_s": 46.5,
+          "cpu_s_by_kind": {
+            "measured": 46.5
+          },
+          "avg_cores": 0.05,
+          "peak_cores": 0.68,
+          "rss_peak_mb": 331.5,
+          "rss_peak_mb_by_kind": {
+            "measured": 331.5
+          },
+          "samples": 906,
+          "busy_avg": 0.0827,
+          "free_cpus_avg": 14.68,
+          "free_cpus_min": 8.16,
+          "host_samples": 906,
+          "host_busy_avg": 0.0827,
+          "host_free_cpus_avg": 14.68,
+          "host_free_cpus_min": 8.16,
+          "top_outside_avg_cores": {
+            "iCloudDrive.exe": 0.48,
+            "vmmemWSL": 0.21,
+            "svchost.exe": 0.07,
+            "com.docker.backend.exe": 0.06,
+            "chrome.exe": 0.05
+          },
+          "candidates": 24
+        }
+      },
+      "detection_split": {
+        "decode_cpu_s": 1110.7,
+        "detect_cpu_s": 694.1
+      },
+      "per_camera_hour": {
+        "detection_wall_s": 149.2,
+        "detection_cpu_s": 112.8,
+        "decode_cpu_s": 69.4,
+        "detect_cpu_s": 43.4
+      },
+      "first_8_cameras": {
+        "wall_s": 1187.98,
+        "cpu_s": 910.7,
+        "avg_cores": 0.77,
+        "peak_cores": 2.93,
+        "rss_peak_mb": 484.3,
+        "host_free_cpus_avg": 12.9,
+        "host_free_cpus_min": 8.89,
+        "decode_cpu_s": 569.0,
+        "detect_cpu_s": 341.7,
+        "candidates": 1922
+      },
+      "per_candidate_visual_check": {
+        "wall_s": 15.34,
+        "cpu_s": 0.95,
+        "measured_candidates": 24
+      },
+      "per_candidate_draft": {
+        "wall_s": 39.08,
+        "cpu_s": 1.94,
+        "measured_candidates": 24
+      }
+    },
+    "hailo-g1-2-sw": {
+      "run": "hailo-g1-2-sw",
+      "backend": "hailo",
+      "cameras": 2,
+      "footage_h": 2.0,
+      "decode": [
+        "keyframes / None"
+      ],
+      "candidates": 480,
+      "candidates_per_camera_hour": 240.0,
+      "phases": {
+        "baseline": {
+          "phase": "baseline",
+          "wall_s": 30.01,
+          "cpu_s": 0.0,
+          "cpu_s_by_kind": {},
+          "avg_cores": 0.0,
+          "peak_cores": 0.0,
+          "rss_peak_mb": 23.6,
+          "rss_peak_mb_by_kind": {
+            "measured": 23.6
+          },
+          "samples": 29,
+          "busy_avg": 0.0805,
+          "free_cpus_avg": 14.71,
+          "free_cpus_min": 13.31,
+          "host_samples": 29,
+          "host_busy_avg": 0.0805,
+          "host_free_cpus_avg": 14.71,
+          "host_free_cpus_min": 13.31,
+          "top_outside_avg_cores": {
+            "iCloudDrive.exe": 0.46,
+            "vmmemWSL": 0.16,
+            "chrome.exe": 0.07,
+            "svchost.exe": 0.06,
+            "SearchProtocolHost.exe": 0.04
+          }
+        },
+        "load": {
+          "phase": "load",
+          "wall_s": 18.42,
+          "cpu_s": 10.25,
+          "cpu_s_by_kind": {
+            "measured": 10.25
+          },
+          "avg_cores": 0.56,
+          "peak_cores": 0.99,
+          "rss_peak_mb": 187.9,
+          "rss_peak_mb_by_kind": {
+            "measured": 187.9
+          },
+          "samples": 18,
+          "busy_avg": 0.0975,
+          "free_cpus_avg": 14.44,
+          "free_cpus_min": 13.83,
+          "host_samples": 18,
+          "host_busy_avg": 0.0975,
+          "host_free_cpus_avg": 14.44,
+          "host_free_cpus_min": 13.83,
+          "top_outside_avg_cores": {
+            "iCloudDrive.exe": 0.46,
+            "vmmemWSL": 0.13,
+            "System": 0.08,
+            "svchost.exe": 0.06,
+            "WmiPrvSE.exe": 0.02
+          },
+          "load_seconds": {
+            "detector": 0.234,
+            "vlm": 10.44
+          }
+        },
+        "detection": {
+          "phase": "detection",
+          "wall_s": 253.2,
+          "cpu_s": 247.44,
+          "cpu_s_by_kind": {
+            "measured": 85.39,
+            "ffmpeg": 161.78,
+            "other": 0.27
+          },
+          "avg_cores": 0.98,
+          "peak_cores": 1.63,
+          "rss_peak_mb": 361.5,
+          "rss_peak_mb_by_kind": {
+            "measured": 225.6,
+            "ffmpeg": 142.1,
+            "other": 9.6
+          },
+          "samples": 245,
+          "busy_avg": 0.2162,
+          "free_cpus_avg": 12.54,
+          "free_cpus_min": 9.32,
+          "host_samples": 245,
+          "host_busy_avg": 0.2162,
+          "host_free_cpus_avg": 12.54,
+          "host_free_cpus_min": 9.32,
+          "top_outside_avg_cores": {
+            "iCloudDrive.exe": 0.49,
+            "MsMpEng.exe": 0.39,
+            "vmmemWSL": 0.19,
+            "System": 0.13,
+            "SearchProtocolHost.exe": 0.09
+          },
+          "files": 2,
+          "exit_code": 0
+        },
+        "visual_check": {
+          "phase": "visual_check",
+          "wall_s": 0.0,
+          "cpu_s": 0.0,
+          "cpu_s_by_kind": {},
+          "avg_cores": null,
+          "peak_cores": 0.0,
+          "rss_peak_mb": 106.8,
+          "rss_peak_mb_by_kind": {},
+          "candidates": 0
+        },
+        "draft": {
+          "phase": "draft",
+          "wall_s": 0.0,
+          "cpu_s": 0.0,
+          "cpu_s_by_kind": {},
+          "avg_cores": null,
+          "peak_cores": 0.0,
+          "rss_peak_mb": 106.8,
+          "rss_peak_mb_by_kind": {},
+          "candidates": 0
+        }
+      },
+      "detection_split": {
+        "decode_cpu_s": 161.8,
+        "detect_cpu_s": 85.7
+      },
+      "per_camera_hour": {
+        "detection_wall_s": 126.6,
+        "detection_cpu_s": 123.7,
+        "decode_cpu_s": 80.9,
+        "detect_cpu_s": 42.9
+      }
+    },
+    "hailo-g2-2": {
+      "run": "hailo-g2-2",
+      "backend": "hailo",
+      "cameras": 2,
+      "footage_h": 2.0,
+      "decode": [
+        "all / d3d11va"
+      ],
+      "candidates": 480,
+      "candidates_per_camera_hour": 240.0,
+      "phases": {
+        "baseline": {
+          "phase": "baseline",
+          "wall_s": 30.01,
+          "cpu_s": 0.0,
+          "cpu_s_by_kind": {},
+          "avg_cores": 0.0,
+          "peak_cores": 0.0,
+          "rss_peak_mb": 23.6,
+          "rss_peak_mb_by_kind": {
+            "measured": 23.6
+          },
+          "samples": 29,
+          "busy_avg": 0.0668,
+          "free_cpus_avg": 14.93,
+          "free_cpus_min": 14.57,
+          "host_samples": 29,
+          "host_busy_avg": 0.0668,
+          "host_free_cpus_avg": 14.93,
+          "host_free_cpus_min": 14.57,
+          "top_outside_avg_cores": {
+            "iCloudDrive.exe": 0.48,
+            "vmmemWSL": 0.16,
+            "svchost.exe": 0.05,
+            "System": 0.02,
+            "WmiPrvSE.exe": 0.02
+          }
+        },
+        "load": {
+          "phase": "load",
+          "wall_s": 21.67,
+          "cpu_s": 9.73,
+          "cpu_s_by_kind": {
+            "measured": 9.73
+          },
+          "avg_cores": 0.45,
+          "peak_cores": 0.99,
+          "rss_peak_mb": 188.1,
+          "rss_peak_mb_by_kind": {
+            "measured": 188.1
+          },
+          "samples": 21,
+          "busy_avg": 0.0992,
+          "free_cpus_avg": 14.41,
+          "free_cpus_min": 13.49,
+          "host_samples": 21,
+          "host_busy_avg": 0.0992,
+          "host_free_cpus_avg": 14.41,
+          "host_free_cpus_min": 13.49,
+          "top_outside_avg_cores": {
+            "iCloudDrive.exe": 0.46,
+            "System": 0.14,
+            "vmmemWSL": 0.11,
+            "com.docker.backend.exe": 0.06,
+            "svchost.exe": 0.05
+          },
+          "load_seconds": {
+            "detector": 0.268,
+            "vlm": 12.789
+          }
+        },
+        "detection": {
+          "phase": "detection",
+          "wall_s": 1276.66,
+          "cpu_s": 366.67,
+          "cpu_s_by_kind": {
+            "measured": 91.17,
+            "ffprobe": 0.2,
+            "ffmpeg": 275.3
+          },
+          "avg_cores": 0.29,
+          "peak_cores": 1.01,
+          "rss_peak_mb": 454.0,
+          "rss_peak_mb_by_kind": {
+            "measured": 226.0,
+            "ffprobe": 18.4,
+            "ffmpeg": 238.8
+          },
+          "samples": 1239,
+          "busy_avg": 0.1046,
+          "free_cpus_avg": 14.33,
+          "free_cpus_min": 10.0,
+          "host_samples": 1239,
+          "host_busy_avg": 0.1046,
+          "host_free_cpus_avg": 14.33,
+          "host_free_cpus_min": 10.0,
+          "top_outside_avg_cores": {
+            "iCloudDrive.exe": 0.49,
+            "vmmemWSL": 0.14,
+            "MsMpEng.exe": 0.09,
+            "com.docker.backend.exe": 0.06,
+            "svchost.exe": 0.05
+          },
+          "files": 2,
+          "exit_code": 0
+        },
+        "visual_check": {
+          "phase": "visual_check",
+          "wall_s": 0.0,
+          "cpu_s": 0.0,
+          "cpu_s_by_kind": {},
+          "avg_cores": null,
+          "peak_cores": 0.0,
+          "rss_peak_mb": 119.7,
+          "rss_peak_mb_by_kind": {},
+          "candidates": 0
+        },
+        "draft": {
+          "phase": "draft",
+          "wall_s": 0.0,
+          "cpu_s": 0.0,
+          "cpu_s_by_kind": {},
+          "avg_cores": null,
+          "peak_cores": 0.0,
+          "rss_peak_mb": 119.7,
+          "rss_peak_mb_by_kind": {},
+          "candidates": 0
+        }
+      },
+      "detection_split": {
+        "decode_cpu_s": 275.5,
+        "detect_cpu_s": 91.2
+      },
+      "per_camera_hour": {
+        "detection_wall_s": 638.3,
+        "detection_cpu_s": 183.3,
+        "decode_cpu_s": 137.8,
+        "detect_cpu_s": 45.6
+      }
+    },
+    "hailo-g2-2-sw": {
+      "run": "hailo-g2-2-sw",
+      "backend": "hailo",
+      "cameras": 2,
+      "footage_h": 2.0,
+      "decode": [
+        "all / None"
+      ],
+      "candidates": 480,
+      "candidates_per_camera_hour": 240.0,
+      "phases": {
+        "baseline": {
+          "phase": "baseline",
+          "wall_s": 30.01,
+          "cpu_s": 0.0,
+          "cpu_s_by_kind": {},
+          "avg_cores": 0.0,
+          "peak_cores": 0.0,
+          "rss_peak_mb": 23.5,
+          "rss_peak_mb_by_kind": {
+            "measured": 23.5
+          },
+          "samples": 29,
+          "busy_avg": 0.0763,
+          "free_cpus_avg": 14.78,
+          "free_cpus_min": 13.54,
+          "host_samples": 29,
+          "host_busy_avg": 0.0763,
+          "host_free_cpus_avg": 14.78,
+          "host_free_cpus_min": 13.54,
+          "top_outside_avg_cores": {
+            "iCloudDrive.exe": 0.48,
+            "vmmemWSL": 0.24,
+            "chrome.exe": 0.08,
+            "svchost.exe": 0.07,
+            "WmiPrvSE.exe": 0.02
+          }
+        },
+        "load": {
+          "phase": "load",
+          "wall_s": 18.37,
+          "cpu_s": 10.11,
+          "cpu_s_by_kind": {
+            "measured": 10.11
+          },
+          "avg_cores": 0.55,
+          "peak_cores": 1.0,
+          "rss_peak_mb": 188.5,
+          "rss_peak_mb_by_kind": {
+            "measured": 188.5
+          },
+          "samples": 18,
+          "busy_avg": 0.1109,
+          "free_cpus_avg": 14.23,
+          "free_cpus_min": 13.57,
+          "host_samples": 18,
+          "host_busy_avg": 0.1109,
+          "host_free_cpus_avg": 14.23,
+          "host_free_cpus_min": 13.57,
+          "top_outside_avg_cores": {
+            "iCloudDrive.exe": 0.46,
+            "vmmemWSL": 0.16,
+            "com.docker.backend.exe": 0.14,
+            "System": 0.1,
+            "svchost.exe": 0.06
+          },
+          "load_seconds": {
+            "detector": 0.244,
+            "vlm": 10.463
+          }
+        },
+        "detection": {
+          "phase": "detection",
+          "wall_s": 893.19,
+          "cpu_s": 1568.06,
+          "cpu_s_by_kind": {
+            "measured": 87.06,
+            "ffmpeg": 1480.75,
+            "other": 0.11,
+            "ffprobe": 0.14
+          },
+          "avg_cores": 1.76,
+          "peak_cores": 2.36,
+          "rss_peak_mb": 337.8,
+          "rss_peak_mb_by_kind": {
+            "measured": 225.4,
+            "ffmpeg": 136.1,
+            "other": 12.9,
+            "ffprobe": 18.2
+          },
+          "samples": 867,
+          "busy_avg": 0.2015,
+          "free_cpus_avg": 12.78,
+          "free_cpus_min": 10.03,
+          "host_samples": 867,
+          "host_busy_avg": 0.2015,
+          "host_free_cpus_avg": 12.78,
+          "host_free_cpus_min": 10.03,
+          "top_outside_avg_cores": {
+            "iCloudDrive.exe": 0.48,
+            "vmmemWSL": 0.14,
+            "MsMpEng.exe": 0.12,
+            "com.docker.backend.exe": 0.06,
+            "svchost.exe": 0.04
+          },
+          "files": 2,
+          "exit_code": 0
+        },
+        "visual_check": {
+          "phase": "visual_check",
+          "wall_s": 0.0,
+          "cpu_s": 0.0,
+          "cpu_s_by_kind": {},
+          "avg_cores": null,
+          "peak_cores": 0.0,
+          "rss_peak_mb": 108.8,
+          "rss_peak_mb_by_kind": {},
+          "candidates": 0
+        },
+        "draft": {
+          "phase": "draft",
+          "wall_s": 0.0,
+          "cpu_s": 0.0,
+          "cpu_s_by_kind": {},
+          "avg_cores": null,
+          "peak_cores": 0.0,
+          "rss_peak_mb": 108.8,
+          "rss_peak_mb_by_kind": {},
+          "candidates": 0
+        }
+      },
+      "detection_split": {
+        "decode_cpu_s": 1480.9,
+        "detect_cpu_s": 87.2
+      },
+      "per_camera_hour": {
+        "detection_wall_s": 446.6,
+        "detection_cpu_s": 784.0,
+        "decode_cpu_s": 740.5,
+        "detect_cpu_s": 43.6
+      }
+    }
+  },
+  "nights": {
+    "cpu-g1-16": [
+      {
+        "cameras": 8,
+        "hours_per_camera": 1,
+        "detection": {
+          "wall_s": 2224,
+          "cpu_s": 6519,
+          "basis": "measured"
+        },
+        "candidates": 1922,
+        "candidates_basis": "measured (synthetic footage)",
+        "visual_check": {
+          "wall_s": 22314,
+          "cpu_s": 163889
+        },
+        "draft": {
+          "wall_s": 22603,
+          "cpu_s": 73074
+        },
+        "review_basis": "extrapolated from 24 measured candidates",
+        "per_100_candidates": {
+          "wall_s": 2337,
+          "cpu_s": 12329
+        }
+      },
+      {
+        "cameras": 8,
+        "hours_per_camera": 12,
+        "detection": {
+          "wall_s": 26323,
+          "cpu_s": 78202,
+          "basis": "extrapolated from measured per-hour rates"
+        },
+        "candidates": 23069,
+        "candidates_basis": "extrapolated from the measured candidates per camera-hour (synthetic footage)",
+        "visual_check": {
+          "wall_s": 267829,
+          "cpu_s": 1967077
+        },
+        "draft": {
+          "wall_s": 271289,
+          "cpu_s": 877076
+        },
+        "review_basis": "extrapolated from 24 measured candidates",
+        "per_100_candidates": {
+          "wall_s": 2337,
+          "cpu_s": 12329
+        }
+      },
+      {
+        "cameras": 16,
+        "hours_per_camera": 1,
+        "detection": {
+          "wall_s": 4388,
+          "cpu_s": 13033,
+          "basis": "measured"
+        },
+        "candidates": 3845,
+        "candidates_basis": "measured (synthetic footage)",
+        "visual_check": {
+          "wall_s": 44640,
+          "cpu_s": 327863
+        },
+        "draft": {
+          "wall_s": 45217,
+          "cpu_s": 146187
+        },
+        "review_basis": "extrapolated from 24 measured candidates",
+        "per_100_candidates": {
+          "wall_s": 2337,
+          "cpu_s": 12329
+        }
+      },
+      {
+        "cameras": 16,
+        "hours_per_camera": 12,
+        "detection": {
+          "wall_s": 52646,
+          "cpu_s": 156403,
+          "basis": "extrapolated from measured per-hour rates"
+        },
+        "candidates": 46138,
+        "candidates_basis": "extrapolated from the measured candidates per camera-hour (synthetic footage)",
+        "visual_check": {
+          "wall_s": 535658,
+          "cpu_s": 3934153
+        },
+        "draft": {
+          "wall_s": 542578,
+          "cpu_s": 1754152
+        },
+        "review_basis": "extrapolated from 24 measured candidates",
+        "per_100_candidates": {
+          "wall_s": 2337,
+          "cpu_s": 12329
+        }
+      }
+    ],
+    "hailo-g1-16": [
+      {
+        "cameras": 8,
+        "hours_per_camera": 1,
+        "detection": {
+          "wall_s": 1188,
+          "cpu_s": 911,
+          "basis": "measured"
+        },
+        "candidates": 1922,
+        "candidates_basis": "measured (synthetic footage)",
+        "visual_check": {
+          "wall_s": 29483,
+          "cpu_s": 1826
+        },
+        "draft": {
+          "wall_s": 75112,
+          "cpu_s": 3729
+        },
+        "review_basis": "extrapolated from 24 measured candidates",
+        "per_100_candidates": {
+          "wall_s": 5442,
+          "cpu_s": 289
+        }
+      },
+      {
+        "cameras": 8,
+        "hours_per_camera": 12,
+        "detection": {
+          "wall_s": 14323,
+          "cpu_s": 10829,
+          "basis": "extrapolated from measured per-hour rates"
+        },
+        "candidates": 23069,
+        "candidates_basis": "extrapolated from the measured candidates per camera-hour (synthetic footage)",
+        "visual_check": {
+          "wall_s": 353875,
+          "cpu_s": 21915
+        },
+        "draft": {
+          "wall_s": 901529,
+          "cpu_s": 44753
+        },
+        "review_basis": "extrapolated from 24 measured candidates",
+        "per_100_candidates": {
+          "wall_s": 5442,
+          "cpu_s": 289
+        }
+      },
+      {
+        "cameras": 16,
+        "hours_per_camera": 1,
+        "detection": {
+          "wall_s": 2387,
+          "cpu_s": 1805,
+          "basis": "measured"
+        },
+        "candidates": 3845,
+        "candidates_basis": "measured (synthetic footage)",
+        "visual_check": {
+          "wall_s": 58982,
+          "cpu_s": 3653
+        },
+        "draft": {
+          "wall_s": 150263,
+          "cpu_s": 7459
+        },
+        "review_basis": "extrapolated from 24 measured candidates",
+        "per_100_candidates": {
+          "wall_s": 5442,
+          "cpu_s": 289
+        }
+      },
+      {
+        "cameras": 16,
+        "hours_per_camera": 12,
+        "detection": {
+          "wall_s": 28646,
+          "cpu_s": 21658,
+          "basis": "extrapolated from measured per-hour rates"
+        },
+        "candidates": 46138,
+        "candidates_basis": "extrapolated from the measured candidates per camera-hour (synthetic footage)",
+        "visual_check": {
+          "wall_s": 707751,
+          "cpu_s": 43831
+        },
+        "draft": {
+          "wall_s": 1803057,
+          "cpu_s": 89507
+        },
+        "review_basis": "extrapolated from 24 measured candidates",
+        "per_100_candidates": {
+          "wall_s": 5442,
+          "cpu_s": 289
+        }
+      }
+    ]
+  }
+}

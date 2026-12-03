@@ -1,0 +1,402 @@
+[
+ {
+  "forklift_box": "same as plates (310x248)",
+  "speed_px_s": 30.0,
+  "floor_offset_px": 0.0,
+  "frames_per_pass": 74.0,
+  "object_dropped_max": 4,
+  "object_dropped_mean": 3.55,
+  "zone_dropped_max": 12,
+  "zone_dropped_mean": 11.05
+ },
+ {
+  "forklift_box": "same as plates (310x248)",
+  "speed_px_s": 30.0,
+  "floor_offset_px": 25.0,
+  "frames_per_pass": 74.0,
+  "object_dropped_max": 2,
+  "object_dropped_mean": 1.65,
+  "zone_dropped_max": 0,
+  "zone_dropped_mean": 0.0
+ },
+ {
+  "forklift_box": "same as plates (310x248)",
+  "speed_px_s": 70.0,
+  "floor_offset_px": 0.0,
+  "frames_per_pass": 31.8,
+  "object_dropped_max": 2,
+  "object_dropped_mean": 1.55,
+  "zone_dropped_max": 5,
+  "zone_dropped_mean": 4.75
+ },
+ {
+  "forklift_box": "same as plates (310x248)",
+  "speed_px_s": 70.0,
+  "floor_offset_px": 25.0,
+  "frames_per_pass": 31.8,
+  "object_dropped_max": 1,
+  "object_dropped_mean": 0.75,
+  "zone_dropped_max": 0,
+  "zone_dropped_mean": 0.0
+ },
+ {
+  "forklift_box": "same as plates (310x248)",
+  "speed_px_s": 140.0,
+  "floor_offset_px": 0.0,
+  "frames_per_pass": 15.9,
+  "object_dropped_max": 1,
+  "object_dropped_mean": 0.8,
+  "zone_dropped_max": 3,
+  "zone_dropped_mean": 2.4
+ },
+ {
+  "forklift_box": "same as plates (310x248)",
+  "speed_px_s": 140.0,
+  "floor_offset_px": 25.0,
+  "frames_per_pass": 15.9,
+  "object_dropped_max": 1,
+  "object_dropped_mean": 0.4,
+  "zone_dropped_max": 0,
+  "zone_dropped_mean": 0.0
+ },
+ {
+  "forklift_box": "same as plates (310x248)",
+  "speed_px_s": 280.0,
+  "floor_offset_px": 0.0,
+  "frames_per_pass": 8.0,
+  "object_dropped_max": 1,
+  "object_dropped_mean": 0.4,
+  "zone_dropped_max": 2,
+  "zone_dropped_mean": 1.2
+ },
+ {
+  "forklift_box": "same as plates (310x248)",
+  "speed_px_s": 280.0,
+  "floor_offset_px": 25.0,
+  "frames_per_pass": 8.0,
+  "object_dropped_max": 1,
+  "object_dropped_mean": 0.2,
+  "zone_dropped_max": 0,
+  "zone_dropped_mean": 0.0
+ },
+ {
+  "forklift_box": "1.1x",
+  "speed_px_s": 30.0,
+  "floor_offset_px": 0.0,
+  "frames_per_pass": 75.0,
+  "object_dropped_max": 3,
+  "object_dropped_mean": 2.8,
+  "zone_dropped_max": 11,
+  "zone_dropped_mean": 10.5
+ },
+ {
+  "forklift_box": "1.1x",
+  "speed_px_s": 30.0,
+  "floor_offset_px": 25.0,
+  "frames_per_pass": 75.0,
+  "object_dropped_max": 3,
+  "object_dropped_mean": 2.75,
+  "zone_dropped_max": 0,
+  "zone_dropped_mean": 0.0
+ },
+ {
+  "forklift_box": "1.1x",
+  "speed_px_s": 70.0,
+  "floor_offset_px": 0.0,
+  "frames_per_pass": 32.2,
+  "object_dropped_max": 2,
+  "object_dropped_mean": 1.2,
+  "zone_dropped_max": 5,
+  "zone_dropped_mean": 4.5
+ },
+ {
+  "forklift_box": "1.1x",
+  "speed_px_s": 70.0,
+  "floor_offset_px": 25.0,
+  "frames_per_pass": 32.2,
+  "object_dropped_max": 2,
+  "object_dropped_mean": 1.2,
+  "zone_dropped_max": 0,
+  "zone_dropped_mean": 0.0
+ },
+ {
+  "forklift_box": "1.1x",
+  "speed_px_s": 140.0,
+  "floor_offset_px": 0.0,
+  "frames_per_pass": 16.1,
+  "object_dropped_max": 1,
+  "object_dropped_mean": 0.6,
+  "zone_dropped_max": 3,
+  "zone_dropped_mean": 2.25
+ },
+ {
+  "forklift_box": "1.1x",
+  "speed_px_s": 140.0,
+  "floor_offset_px": 25.0,
+  "frames_per_pass": 16.1,
+  "object_dropped_max": 1,
+  "object_dropped_mean": 0.6,
+  "zone_dropped_max": 0,
+  "zone_dropped_mean": 0.0
+ },
+ {
+  "forklift_box": "1.1x",
+  "speed_px_s": 280.0,
+  "floor_offset_px": 0.0,
+  "frames_per_pass": 8.1,
+  "object_dropped_max": 1,
+  "object_dropped_mean": 0.3,
+  "zone_dropped_max": 2,
+  "zone_dropped_mean": 1.15
+ },
+ {
+  "forklift_box": "1.1x",
+  "speed_px_s": 280.0,
+  "floor_offset_px": 25.0,
+  "frames_per_pass": 8.1,
+  "object_dropped_max": 1,
+  "object_dropped_mean": 0.3,
+  "zone_dropped_max": 0,
+  "zone_dropped_mean": 0.0
+ },
+ {
+  "forklift_box": "1.2x",
+  "speed_px_s": 30.0,
+  "floor_offset_px": 0.0,
+  "frames_per_pass": 76.0,
+  "object_dropped_max": 0,
+  "object_dropped_mean": 0.0,
+  "zone_dropped_max": 10,
+  "zone_dropped_mean": 9.3
+ },
+ {
+  "forklift_box": "1.2x",
+  "speed_px_s": 30.0,
+  "floor_offset_px": 25.0,
+  "frames_per_pass": 76.0,
+  "object_dropped_max": 0,
+  "object_dropped_mean": 0.0,
+  "zone_dropped_max": 0,
+  "zone_dropped_mean": 0.0
+ },
+ {
+  "forklift_box": "1.2x",
+  "speed_px_s": 70.0,
+  "floor_offset_px": 0.0,
+  "frames_per_pass": 32.6,
+  "object_dropped_max": 0,
+  "object_dropped_mean": 0.0,
+  "zone_dropped_max": 4,
+  "zone_dropped_mean": 4.0
+ },
+ {
+  "forklift_box": "1.2x",
+  "speed_px_s": 70.0,
+  "floor_offset_px": 25.0,
+  "frames_per_pass": 32.6,
+  "object_dropped_max": 0,
+  "object_dropped_mean": 0.0,
+  "zone_dropped_max": 0,
+  "zone_dropped_mean": 0.0
+ },
+ {
+  "forklift_box": "1.2x",
+  "speed_px_s": 140.0,
+  "floor_offset_px": 0.0,
+  "frames_per_pass": 16.3,
+  "object_dropped_max": 0,
+  "object_dropped_mean": 0.0,
+  "zone_dropped_max": 2,
+  "zone_dropped_mean": 2.0
+ },
+ {
+  "forklift_box": "1.2x",
+  "speed_px_s": 140.0,
+  "floor_offset_px": 25.0,
+  "frames_per_pass": 16.3,
+  "object_dropped_max": 0,
+  "object_dropped_mean": 0.0,
+  "zone_dropped_max": 0,
+  "zone_dropped_mean": 0.0
+ },
+ {
+  "forklift_box": "1.2x",
+  "speed_px_s": 280.0,
+  "floor_offset_px": 0.0,
+  "frames_per_pass": 8.2,
+  "object_dropped_max": 0,
+  "object_dropped_mean": 0.0,
+  "zone_dropped_max": 1,
+  "zone_dropped_mean": 1.0
+ },
+ {
+  "forklift_box": "1.2x",
+  "speed_px_s": 280.0,
+  "floor_offset_px": 25.0,
+  "frames_per_pass": 8.2,
+  "object_dropped_max": 0,
+  "object_dropped_mean": 0.0,
+  "zone_dropped_max": 0,
+  "zone_dropped_mean": 0.0
+ },
+ {
+  "forklift_box": "forklift 420x330",
+  "speed_px_s": 30.0,
+  "floor_offset_px": 0.0,
+  "frames_per_pass": 78.0,
+  "object_dropped_max": 0,
+  "object_dropped_mean": 0.0,
+  "zone_dropped_max": 8,
+  "zone_dropped_mean": 7.05
+ },
+ {
+  "forklift_box": "forklift 420x330",
+  "speed_px_s": 30.0,
+  "floor_offset_px": 25.0,
+  "frames_per_pass": 78.0,
+  "object_dropped_max": 0,
+  "object_dropped_mean": 0.0,
+  "zone_dropped_max": 0,
+  "zone_dropped_mean": 0.0
+ },
+ {
+  "forklift_box": "forklift 420x330",
+  "speed_px_s": 70.0,
+  "floor_offset_px": 0.0,
+  "frames_per_pass": 33.5,
+  "object_dropped_max": 0,
+  "object_dropped_mean": 0.0,
+  "zone_dropped_max": 4,
+  "zone_dropped_mean": 3.05
+ },
+ {
+  "forklift_box": "forklift 420x330",
+  "speed_px_s": 70.0,
+  "floor_offset_px": 25.0,
+  "frames_per_pass": 33.5,
+  "object_dropped_max": 0,
+  "object_dropped_mean": 0.0,
+  "zone_dropped_max": 0,
+  "zone_dropped_mean": 0.0
+ },
+ {
+  "forklift_box": "forklift 420x330",
+  "speed_px_s": 140.0,
+  "floor_offset_px": 0.0,
+  "frames_per_pass": 16.8,
+  "object_dropped_max": 0,
+  "object_dropped_mean": 0.0,
+  "zone_dropped_max": 2,
+  "zone_dropped_mean": 1.55
+ },
+ {
+  "forklift_box": "forklift 420x330",
+  "speed_px_s": 140.0,
+  "floor_offset_px": 25.0,
+  "frames_per_pass": 16.8,
+  "object_dropped_max": 0,
+  "object_dropped_mean": 0.0,
+  "zone_dropped_max": 0,
+  "zone_dropped_mean": 0.0
+ },
+ {
+  "forklift_box": "forklift 420x330",
+  "speed_px_s": 280.0,
+  "floor_offset_px": 0.0,
+  "frames_per_pass": 8.4,
+  "object_dropped_max": 0,
+  "object_dropped_mean": 0.0,
+  "zone_dropped_max": 1,
+  "zone_dropped_mean": 0.75
+ },
+ {
+  "forklift_box": "forklift 420x330",
+  "speed_px_s": 280.0,
+  "floor_offset_px": 25.0,
+  "frames_per_pass": 8.4,
+  "object_dropped_max": 0,
+  "object_dropped_mean": 0.0,
+  "zone_dropped_max": 0,
+  "zone_dropped_mean": 0.0
+ },
+ {
+  "forklift_box": "forklift 0.9x plates",
+  "speed_px_s": 30.0,
+  "floor_offset_px": 0.0,
+  "frames_per_pass": 73.0,
+  "object_dropped_max": 3,
+  "object_dropped_mean": 2.45,
+  "zone_dropped_max": 12,
+  "zone_dropped_mean": 11.05
+ },
+ {
+  "forklift_box": "forklift 0.9x plates",
+  "speed_px_s": 30.0,
+  "floor_offset_px": 25.0,
+  "frames_per_pass": 73.0,
+  "object_dropped_max": 0,
+  "object_dropped_mean": 0.0,
+  "zone_dropped_max": 0,
+  "zone_dropped_mean": 0.0
+ },
+ {
+  "forklift_box": "forklift 0.9x plates",
+  "speed_px_s": 70.0,
+  "floor_offset_px": 0.0,
+  "frames_per_pass": 31.3,
+  "object_dropped_max": 2,
+  "object_dropped_mean": 1.05,
+  "zone_dropped_max": 5,
+  "zone_dropped_mean": 4.7
+ },
+ {
+  "forklift_box": "forklift 0.9x plates",
+  "speed_px_s": 70.0,
+  "floor_offset_px": 25.0,
+  "frames_per_pass": 31.3,
+  "object_dropped_max": 0,
+  "object_dropped_mean": 0.0,
+  "zone_dropped_max": 0,
+  "zone_dropped_mean": 0.0
+ },
+ {
+  "forklift_box": "forklift 0.9x plates",
+  "speed_px_s": 140.0,
+  "floor_offset_px": 0.0,
+  "frames_per_pass": 15.7,
+  "object_dropped_max": 1,
+  "object_dropped_mean": 0.5,
+  "zone_dropped_max": 3,
+  "zone_dropped_mean": 2.35
+ },
+ {
+  "forklift_box": "forklift 0.9x plates",
+  "speed_px_s": 140.0,
+  "floor_offset_px": 25.0,
+  "frames_per_pass": 15.7,
+  "object_dropped_max": 0,
+  "object_dropped_mean": 0.0,
+  "zone_dropped_max": 0,
+  "zone_dropped_mean": 0.0
+ },
+ {
+  "forklift_box": "forklift 0.9x plates",
+  "speed_px_s": 280.0,
+  "floor_offset_px": 0.0,
+  "frames_per_pass": 7.8,
+  "object_dropped_max": 1,
+  "object_dropped_mean": 0.25,
+  "zone_dropped_max": 2,
+  "zone_dropped_mean": 1.2
+ },
+ {
+  "forklift_box": "forklift 0.9x plates",
+  "speed_px_s": 280.0,
+  "floor_offset_px": 25.0,
+  "frames_per_pass": 7.8,
+  "object_dropped_max": 0,
+  "object_dropped_mean": 0.0,
+  "zone_dropped_max": 0,
+  "zone_dropped_mean": 0.0
+ }
+]

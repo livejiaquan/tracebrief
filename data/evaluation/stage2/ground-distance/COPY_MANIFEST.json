@@ -1,0 +1,11 @@
+{
+  "note": "SHA-256 hashes cover the released copies listed here. Local paths were normalised and unrelated process names were anonymised where present. Original hashes are retained where a published copy was edited.",
+  "files": {
+    "distance_eval.json": {
+      "sha256": "232bf09eb53e5459c5ae0595c0dc3314eb9f5b88cd0dd3ada415a48cbaf968b0",
+      "source": "<study>/ground-distance/out/distance_eval.json",
+      "source_sha256": "1f3cdee123d3abac94b3ba7187a93527fbc519485b1aae23d9b49b5e3044a446",
+      "public_copy_edited": true
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+ "by_camera": {
+  "CAM02": {
+   "files": 30,
+   "files_done": 30,
+   "footage_h": 0.0799,
+   "frames": 289,
+   "frames_forklift_kept": 59,
+   "frames_person_kept": 268,
+   "forklift_kept": 59,
+   "person_kept": 611,
+   "ignored": {
+    "forklift": 0,
+    "person": 0,
+    "frames": 0
+   },
+   "ignored_by_zone": {},
+   "files_with_drop": 0,
+   "candidates": 4,
+   "events": 3,
+   "candidates_per_cam_h": 50.1,
+   "events_per_cam_h": 37.5,
+   "event_verdicts": {
+    "confirmed": 3,
+    "check-suggested": 0,
+    "unavailable": 0
+   },
+   "events_moving_forklift": 0
+  },
+  "CAM03": {
+   "files": 10,
+   "files_done": 10,
+   "footage_h": 0.0206,
+   "frames": 74,
+   "frames_forklift_kept": 53,
+   "frames_person_kept": 63,
+   "forklift_kept": 53,
+   "person_kept": 87,
+   "ignored": {
+    "forklift": 0,
+    "person": 0,
+    "frames": 0
+   },
+   "ignored_by_zone": {},
+   "files_with_drop": 0,
+   "candidates": 0,
+   "events": 0,
+   "candidates_per_cam_h": 0.0,
+   "events_per_cam_h": 0.0,
+   "event_verdicts": {
+    "confirmed": 0,
+    "check-suggested": 0,
+    "unavailable": 0
+   },
+   "events_moving_forklift": 0
+  },
+  "CAM01": {
+   "files": 38,
+   "files_done": 38,
+   "footage_h": 0.0782,
+   "frames": 289,
+   "frames_forklift_kept": 0,
+   "frames_person_kept": 289,
+   "forklift_kept": 0,
+   "person_kept": 850,
+   "ignored": {
+    "forklift": 0,
+    "person": 0,
+    "frames": 0
+   },
+   "ignored_by_zone": {},
+   "files_with_drop": 0,
+   "candidates": 0,
+   "events": 0,
+   "candidates_per_cam_h": 0.0,
+   "events_per_cam_h": 0.0,
+   "event_verdicts": {
+    "confirmed": 0,
+    "check-suggested": 0,
+    "unavailable": 0
+   },
+   "events_moving_forklift": 0
+  }
+ },
+ "night_summary": {
+  "files": 78,
+  "files_done": 78,
+  "files_pending": 0,
+  "files_failed": 0,
+  "cameras_scanned": [
+   "CAM01",
+   "CAM02",
+   "CAM03"
+  ],
+  "cameras": 3,
+  "footage_hours": 0.179,
+  "processing_seconds": 114.4,
+  "counts": {
+   "confirmed": 3,
+   "check-suggested": 1,
+   "unavailable": 0,
+   "total": 4
+  },
+  "events": 3,
+  "ignored": {},
+  "dismissed": {
+   "total": 0,
+   "reasons": []
+  }
+ },
+ "scanned": {
+  "files": 78,
+  "footage_s": 643.2,
+  "processing_s": 114.4,
+  "candidates": 4,
+  "realtime_factor": 5.62
+ },
+ "failed": [],
+ "ignore_status": null
+}

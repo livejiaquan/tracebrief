@@ -1,0 +1,38 @@
+{
+  "id": "mendeley-real",
+  "name": "Mendeley factory CCTV (train/val clips, CC BY 4.0)",
+  "watch": "tracebrief/lab/realdensity/nvr-export",
+  "utc_offset": "+08:00",
+  "cameras": {
+    "CAM01": {
+      "name": "Walkway and vehicle road, view A",
+      "zone": "Production floor"
+    },
+    "CAM02": {
+      "name": "Walkway and vehicle road, view B",
+      "zone": "Production floor"
+    },
+    "CAM03": {
+      "name": "Forklift carrying area",
+      "zone": "Forklift area"
+    }
+  },
+  "rules": [
+    {
+      "name": "camera_date_time",
+      "pattern": "(?:^|/)(?P<camera>[^/]+?)[_-](?P<date>\\d{8})[_-]?(?P<time>\\d{6})[^/]*$"
+    }
+  ],
+  "window": {
+    "start": "18:00",
+    "end": "07:00"
+  },
+  "sample_fps": 1.0,
+  "search_profile": "fast",
+  "drafts": "on-open",
+  "stable_seconds": 30,
+  "poll_seconds": 30,
+  "decode": "auto",
+  "hwaccel": "auto",
+  "decode_threads": 2
+}

@@ -1,0 +1,67 @@
+{
+  "note": "SHA-256 hashes cover the released copies listed here. Local paths were normalised and unrelated process names were anonymised where present. Original hashes are retained where a published copy was edited.",
+  "files": {
+    "README.md": {
+      "sha256": "297d58e74cf119fda91e49ec764ccf94e5244e09a2b5e5e103a2728da69cfbf9",
+      "change": "written here"
+    },
+    "file_windows.json": {
+      "sha256": "3f3f47626ab8df8ffc44ddacbe8e81107a2924b23e4b91c66c537e6a958a0a80",
+      "change": "recomputed here from the files above"
+    },
+    "file_windows.py": {
+      "sha256": "6daaa1ecc0596c425bd49df67664893db074858c02d074706100f9afa329bc1c",
+      "change": "written here"
+    },
+    "generation_stats.json": {
+      "sha256": "7c897e58e4a302a78292f0be2c5513935415dde4fa9939864dc9ade4e7022a76",
+      "copied_from": "tracebrief\\logs\\20261112\\hostload3a\\generation_stats.json",
+      "identical": true
+    },
+    "runs/cpu-g1-16/analysis.json": {
+      "sha256": "5988c48588649fa7d6a7e9dd5ec062853c0bf313663f66e3bad4c98ea6da3917",
+      "change": "recomputed here from the files above"
+    },
+    "runs/cpu-g1-16/run.json": {
+      "sha256": "82272316b5b90e304e54bc7edb1c63b17d4358101baf41451793a075b5f21e03",
+      "copied_from": "tracebrief\\logs\\20261112\\hostload3a\\cpu-g1-16\\run.json",
+      "identical": false,
+      "source_sha256": "70fe15377e783d97cf6d2f024af633b031edb7b572db2db9b831d6bad5f52f32",
+      "public_copy_edited": true
+    },
+    "runs/cpu-g1-16/samples.ndjson": {
+      "sha256": "5f02ef36668d14fed18dfce437a5fc0ccaea6c84fb79c2825876d39b03379b59",
+      "derived_from": "tracebrief\\logs\\20261112\\hostload3a\\cpu-g1-16\\samples.ndjson",
+      "original_sha256": "f95f4318d544ca1c9247ef46b1b49c1e7ffa63d044033cedfa76040247c517b4",
+      "change": "top_cores removed from every line"
+    },
+    "runs/hailo-g1-16/analysis.json": {
+      "sha256": "eb2f230de2ef4f555f6bcea02f1f0bf2d728dc223447a39deb3850d017c8cce0",
+      "change": "recomputed here from the files above"
+    },
+    "runs/hailo-g1-16/run.json": {
+      "sha256": "07ea900e1832e85cc1484fd81691a102e00f421c6388031b19b5d3de629900a3",
+      "copied_from": "tracebrief\\logs\\20261112\\hostload3a\\hailo-g1-16\\run.json",
+      "identical": false,
+      "source_sha256": "eb71099cf232c5e69768c80527c5d7b0fd31b34f1a8273b148a73a1370a62090",
+      "public_copy_edited": true
+    },
+    "runs/hailo-g1-16/samples.ndjson": {
+      "sha256": "d0b1d688207b917941852105a66ea4f3fff7d5f4361ca677a0efc522ddfd3912",
+      "derived_from": "tracebrief\\logs\\20261112\\hostload3a\\hailo-g1-16\\samples.ndjson",
+      "original_sha256": "72980aa5047967e2398363d6ade14efaeab6d4f801bbe3b373145e096b23dbea",
+      "change": "top_cores removed from every line"
+    },
+    "site.json": {
+      "sha256": "d5e49bf7b31f168beca24f2894a444ffbae0378b478e9a198f73741729fef7e7",
+      "copied_from": "tracebrief\\lab\\hostload3a\\footage\\g1\\site.json",
+      "identical": false,
+      "source_sha256": "7b058ae89af0122c11d57693e7dab432e9a5ad4ee8210720525f6b745eaf9b1e",
+      "public_copy_edited": true
+    },
+    "summary.json": {
+      "sha256": "c9bf1eac50686ffe90a216b2957535cfaf19ad4a1029276856eb7cffa741dc82",
+      "change": "recomputed here from the files above"
+    }
+  }
+}

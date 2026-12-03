@@ -1,0 +1,32 @@
+[
+    {
+        "run":  1,
+        "id":  "67557e5040d043dd",
+        "status":  "completed",
+        "wall_s":  35.26,
+        "energy_start":  1063677460043888,
+        "energy_end":  1063710822689166,
+        "t_start":  6.4,
+        "t_end":  42.7
+    },
+    {
+        "run":  2,
+        "id":  "d8c367bed58443dc",
+        "status":  "completed",
+        "wall_s":  34.25,
+        "energy_start":  1063715338129444,
+        "energy_end":  1063740990798333,
+        "t_start":  53.92,
+        "t_end":  89.21
+    },
+    {
+        "run":  3,
+        "id":  "16d6495a81a842c9",
+        "status":  "completed",
+        "wall_s":  35.3,
+        "energy_start":  1.063754933975E+15,
+        "energy_end":  1063783981226111,
+        "t_start":  100.38,
+        "t_end":  136.69
+    }
+]

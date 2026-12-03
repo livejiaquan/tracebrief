@@ -1,0 +1,29 @@
+{
+  "note": "SHA-256 hashes cover the released copies listed here. Local paths were normalised and unrelated process names were anonymised where present. Original hashes are retained where a published copy was edited.",
+  "files": {
+    "README.md": {
+      "sha256": "96886192a0a9d5f94f1a662ece52a4f899f0766968940016d5701a29c62745ff",
+      "change": "written here"
+    },
+    "code/concurrency_lab.py": {
+      "sha256": "d110ab8b10b21a4f9b5f3032899c25676aeb7bfc0b1c9fa8afa6cbbb27ca3269",
+      "copied_from": "<study>/lab/hailo-explore/device-out3/code/concurrency_lab.py",
+      "identical": true
+    },
+    "conc/conc_base.jsonl": {
+      "sha256": "79cefd3ca4f3680138b01511658ff8ab7918c2b048239bad920863d95eea46a6",
+      "copied_from": "<study>/lab/hailo-explore/device-out3/conc/conc_base.jsonl",
+      "identical": true
+    },
+    "conc/conc_four.jsonl": {
+      "sha256": "d16f0fd7818c3fe608291caf810ed95b42bcd219da02fda6c6b0dbd7c02527d1",
+      "copied_from": "<study>/lab/hailo-explore/device-out3/conc/conc_four.jsonl",
+      "identical": true
+    },
+    "conc/conc_main.jsonl": {
+      "sha256": "0df1c01ba8c12faf2da437c22e41a0c456c0b2873c47171474d12d558175d6ea",
+      "copied_from": "<study>/lab/hailo-explore/device-out3/conc/conc_main.jsonl",
+      "identical": true
+    }
+  }
+}

@@ -1,0 +1,1099 @@
+{
+  "backend": "cpu",
+  "started_at": "2026-11-06T02:26:54.874482+00:00",
+  "site": "host-load-g1",
+  "cameras": 16,
+  "hwaccel_requested": "auto",
+  "review_requested": 24,
+  "host": {
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "python": "3.13.5",
+    "logical_cpus": 16
+  },
+  "settings": {
+    "sample_fps": 1.0,
+    "decode": "auto",
+    "decode_threads": 2,
+    "drafts": "overnight",
+    "search_profile": "fast"
+  },
+  "env": {
+    "TRACEBRIEF_VLM_THREADS": null,
+    "TRACEBRIEF_CPU_WORKERS": null,
+    "TRACEBRIEF_VLM_MODEL": "<study>/vlm-spike/models/Qwen2-VL-2B-Instruct-Q4_K_M.gguf",
+    "TRACEBRIEF_VLM_PROJECTOR": "<study>/vlm-spike/models/mmproj-Qwen2-VL-2B-Instruct-Q8_0.gguf",
+    "TRACEBRIEF_LLM_MODEL": "<study>/clean-install/tracebrief/models/qwen/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "TRACEBRIEF_FFMPEG": null
+  },
+  "phases": [
+    {
+      "phase": "baseline",
+      "start": 1793932014.921,
+      "end": 1793932074.921
+    },
+    {
+      "phase": "detection",
+      "start": 1793932075.05,
+      "end": 1793936462.856,
+      "files": 16,
+      "exit_code": 0
+    },
+    {
+      "phase": "load",
+      "start": 1793936463.839,
+      "end": 1793936503.877,
+      "warm_up_candidate": [
+        {
+          "job": "2b122e34b28e47c9",
+          "id": "event-001",
+          "visual_check_s": 20.171
+        },
+        {
+          "job": "2b122e34b28e47c9",
+          "id": "event-001",
+          "draft_s": 19.867
+        }
+      ]
+    },
+    {
+      "phase": "visual_check",
+      "start": 1793936503.879,
+      "end": 1793936782.615,
+      "candidates": 24
+    },
+    {
+      "phase": "draft",
+      "start": 1793936782.615,
+      "end": 1793937064.771,
+      "candidates": 24
+    }
+  ],
+  "files": [
+    {
+      "file": "CAM01_20261104_220000.mp4",
+      "start": 1793932079.012,
+      "end": 1793932336.473,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 255.186,
+        "sampled_frames": 3600,
+        "model_load_s": 0.282431,
+        "wall_without_model_load_s": 254.903973,
+        "inference_s": 145.67099,
+        "inference_ms_per_frame": 40.464,
+        "decode_wait_s": 11.327,
+        "decode_cpu_s": 96.576,
+        "detector_s": 151.999,
+        "evidence_s": 77.258,
+        "hash_s": 11.028,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "software decoding; vaapi: Error opening output files: Generic error in an external library; qsv: Error opening output files: Generic error in an external library",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM02_20261104_220000.mp4",
+      "start": 1793932337.408,
+      "end": 1793932598.332,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 259.147,
+        "sampled_frames": 3600,
+        "model_load_s": 0.322646,
+        "wall_without_model_load_s": 258.824633,
+        "inference_s": 147.897479,
+        "inference_ms_per_frame": 41.083,
+        "decode_wait_s": 11.462,
+        "decode_cpu_s": 98.387,
+        "detector_s": 154.213,
+        "evidence_s": 78.313,
+        "hash_s": 11.453,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "software decoding; vaapi: Error opening output files: Generic error in an external library; qsv: Error opening output files: Generic error in an external library",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM03_20261104_220000.mp4",
+      "start": 1793932599.031,
+      "end": 1793932888.732,
+      "candidates": 241,
+      "timing": {
+        "wall_s": 287.844,
+        "sampled_frames": 3600,
+        "model_load_s": 0.791015,
+        "wall_without_model_load_s": 287.053046,
+        "inference_s": 145.848176,
+        "inference_ms_per_frame": 40.513,
+        "decode_wait_s": 11.596,
+        "decode_cpu_s": 100.175,
+        "detector_s": 151.947,
+        "evidence_s": 105.502,
+        "hash_s": 14.664,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "software decoding; vaapi: Error opening output files: Generic error in an external library; qsv: Error opening output files: Generic error in an external library",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM04_20261104_220000.mp4",
+      "start": 1793932890.242,
+      "end": 1793933177.71,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 285.665,
+        "sampled_frames": 3600,
+        "model_load_s": 0.518936,
+        "wall_without_model_load_s": 285.146549,
+        "inference_s": 148.410204,
+        "inference_ms_per_frame": 41.225,
+        "decode_wait_s": 11.483,
+        "decode_cpu_s": 102.923,
+        "detector_s": 154.841,
+        "evidence_s": 101.208,
+        "hash_s": 14.266,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "software decoding; vaapi: Error opening output files: Generic error in an external library; qsv: Error opening output files: Generic error in an external library",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM05_20261104_220000.mp4",
+      "start": 1793933179.039,
+      "end": 1793933466.148,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 285.468,
+        "sampled_frames": 3600,
+        "model_load_s": 1.021915,
+        "wall_without_model_load_s": 284.445939,
+        "inference_s": 147.879399,
+        "inference_ms_per_frame": 41.078,
+        "decode_wait_s": 11.774,
+        "decode_cpu_s": 102.608,
+        "detector_s": 154.288,
+        "evidence_s": 94.741,
+        "hash_s": 20.065,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "software decoding; vaapi: Error opening output files: Generic error in an external library; qsv: Error opening output files: Generic error in an external library",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM06_20261104_220000.mp4",
+      "start": 1793933468.419,
+      "end": 1793933765.295,
+      "candidates": 241,
+      "timing": {
+        "wall_s": 294.973,
+        "sampled_frames": 3600,
+        "model_load_s": 1.015556,
+        "wall_without_model_load_s": 293.957254,
+        "inference_s": 150.35585,
+        "inference_ms_per_frame": 41.766,
+        "decode_wait_s": 11.533,
+        "decode_cpu_s": 102.977,
+        "detector_s": 156.929,
+        "evidence_s": 106.558,
+        "hash_s": 15.62,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "software decoding; vaapi: Error opening output files: Generic error in an external library; qsv: Error opening output files: Generic error in an external library",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM07_20261104_220000.mp4",
+      "start": 1793933766.421,
+      "end": 1793934043.456,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 274.873,
+        "sampled_frames": 3600,
+        "model_load_s": 0.718615,
+        "wall_without_model_load_s": 274.15465,
+        "inference_s": 147.7841,
+        "inference_ms_per_frame": 41.051,
+        "decode_wait_s": 11.838,
+        "decode_cpu_s": 99.427,
+        "detector_s": 154.047,
+        "evidence_s": 90.358,
+        "hash_s": 15.159,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "software decoding; vaapi: Error opening output files: Generic error in an external library; qsv: Error opening output files: Generic error in an external library",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM08_20261104_220000.mp4",
+      "start": 1793934044.901,
+      "end": 1793934298.971,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 252.59,
+        "sampled_frames": 3600,
+        "model_load_s": 0.349025,
+        "wall_without_model_load_s": 252.241133,
+        "inference_s": 145.384842,
+        "inference_ms_per_frame": 40.385,
+        "decode_wait_s": 11.663,
+        "decode_cpu_s": 96.128,
+        "detector_s": 151.622,
+        "evidence_s": 74.612,
+        "hash_s": 11.732,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "software decoding; vaapi: Error opening output files: Generic error in an external library; qsv: Error opening output files: Generic error in an external library",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM09_20261104_220000.mp4",
+      "start": 1793934299.669,
+      "end": 1793934560.63,
+      "candidates": 241,
+      "timing": {
+        "wall_s": 260.103,
+        "sampled_frames": 3600,
+        "model_load_s": 0.293753,
+        "wall_without_model_load_s": 259.809091,
+        "inference_s": 148.035024,
+        "inference_ms_per_frame": 41.121,
+        "decode_wait_s": 11.566,
+        "decode_cpu_s": 96.722,
+        "detector_s": 154.367,
+        "evidence_s": 74.752,
+        "hash_s": 16.553,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "software decoding; vaapi: Error opening output files: Generic error in an external library; qsv: Error opening output files: Generic error in an external library",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM10_20261104_220000.mp4",
+      "start": 1793934562.402,
+      "end": 1793934822.821,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 258.762,
+        "sampled_frames": 3600,
+        "model_load_s": 0.412418,
+        "wall_without_model_load_s": 258.349464,
+        "inference_s": 147.784175,
+        "inference_ms_per_frame": 41.051,
+        "decode_wait_s": 11.634,
+        "decode_cpu_s": 97.098,
+        "detector_s": 154.156,
+        "evidence_s": 77.21,
+        "hash_s": 12.693,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "software decoding; vaapi: Error opening output files: Generic error in an external library; qsv: Error opening output files: Generic error in an external library",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM11_20261104_220000.mp4",
+      "start": 1793934823.374,
+      "end": 1793935080.327,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 255.913,
+        "sampled_frames": 3600,
+        "model_load_s": 0.328523,
+        "wall_without_model_load_s": 255.584686,
+        "inference_s": 146.968908,
+        "inference_ms_per_frame": 40.825,
+        "decode_wait_s": 11.49,
+        "decode_cpu_s": 96.25,
+        "detector_s": 153.342,
+        "evidence_s": 74.229,
+        "hash_s": 13.926,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "software decoding; vaapi: Error opening output files: Generic error in an external library; qsv: Error opening output files: Generic error in an external library",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM12_20261104_220000.mp4",
+      "start": 1793935081.826,
+      "end": 1793935369.992,
+      "candidates": 241,
+      "timing": {
+        "wall_s": 286.516,
+        "sampled_frames": 3600,
+        "model_load_s": 0.278806,
+        "wall_without_model_load_s": 286.237534,
+        "inference_s": 150.463747,
+        "inference_ms_per_frame": 41.795,
+        "decode_wait_s": 11.373,
+        "decode_cpu_s": 99.821,
+        "detector_s": 157.004,
+        "evidence_s": 88.202,
+        "hash_s": 26.991,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "software decoding; vaapi: Error opening output files: Generic error in an external library; qsv: Error opening output files: Generic error in an external library",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM13_20261104_220000.mp4",
+      "start": 1793935371.51,
+      "end": 1793935659.968,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 287.24,
+        "sampled_frames": 3600,
+        "model_load_s": 1.021619,
+        "wall_without_model_load_s": 286.218867,
+        "inference_s": 150.204985,
+        "inference_ms_per_frame": 41.724,
+        "decode_wait_s": 11.654,
+        "decode_cpu_s": 100.271,
+        "detector_s": 156.725,
+        "evidence_s": 90.3,
+        "hash_s": 24.659,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "software decoding; vaapi: Error opening output files: Generic error in an external library; qsv: Error opening output files: Generic error in an external library",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM14_20261104_220000.mp4",
+      "start": 1793935662.416,
+      "end": 1793935944.549,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 279.246,
+        "sampled_frames": 3600,
+        "model_load_s": 1.045873,
+        "wall_without_model_load_s": 278.200117,
+        "inference_s": 147.034089,
+        "inference_ms_per_frame": 40.843,
+        "decode_wait_s": 11.629,
+        "decode_cpu_s": 101.603,
+        "detector_s": 153.541,
+        "evidence_s": 96.074,
+        "hash_s": 14.118,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "software decoding; vaapi: Error opening output files: Generic error in an external library; qsv: Error opening output files: Generic error in an external library",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM15_20261104_220000.mp4",
+      "start": 1793935945.252,
+      "end": 1793936207.23,
+      "candidates": 241,
+      "timing": {
+        "wall_s": 260.929,
+        "sampled_frames": 3600,
+        "model_load_s": 0.488652,
+        "wall_without_model_load_s": 260.439972,
+        "inference_s": 145.160473,
+        "inference_ms_per_frame": 40.322,
+        "decode_wait_s": 11.694,
+        "decode_cpu_s": 98.574,
+        "detector_s": 151.505,
+        "evidence_s": 81.523,
+        "hash_s": 13.143,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "software decoding; vaapi: Error opening output files: Generic error in an external library; qsv: Error opening output files: Generic error in an external library",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM16_20261104_220000.mp4",
+      "start": 1793936208.529,
+      "end": 1793936462.324,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 252.138,
+        "sampled_frames": 3600,
+        "model_load_s": 0.265253,
+        "wall_without_model_load_s": 251.872284,
+        "inference_s": 146.341889,
+        "inference_ms_per_frame": 40.651,
+        "decode_wait_s": 11.797,
+        "decode_cpu_s": 97.339,
+        "detector_s": 152.758,
+        "evidence_s": 73.479,
+        "hash_s": 11.168,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "software decoding; vaapi: Error opening output files: Generic error in an external library; qsv: Error opening output files: Generic error in an external library",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    }
+  ],
+  "candidates_detected": 3845,
+  "files_done": 16,
+  "footage_s": 57600.0,
+  "candidate_timings": [
+    {
+      "step": "visual_check",
+      "timings": [
+        {
+          "job": "0443e49e10734a8d",
+          "id": "event-001",
+          "visual_check_s": 11.482
+        },
+        {
+          "job": "0443e49e10734a8d",
+          "id": "event-002",
+          "visual_check_s": 12.417
+        },
+        {
+          "job": "be5609a51c8c46e2",
+          "id": "event-001",
+          "visual_check_s": 9.903
+        },
+        {
+          "job": "be5609a51c8c46e2",
+          "id": "event-002",
+          "visual_check_s": 12.589
+        },
+        {
+          "job": "43bcd9e3fbcf4780",
+          "id": "event-001",
+          "visual_check_s": 12.826
+        },
+        {
+          "job": "43bcd9e3fbcf4780",
+          "id": "event-002",
+          "visual_check_s": 11.049
+        },
+        {
+          "job": "d2360ef9b41c4b70",
+          "id": "event-001",
+          "visual_check_s": 11.024
+        },
+        {
+          "job": "d2360ef9b41c4b70",
+          "id": "event-002",
+          "visual_check_s": 12.511
+        },
+        {
+          "job": "b9cd3dba4ed54775",
+          "id": "event-001",
+          "visual_check_s": 9.671
+        },
+        {
+          "job": "b9cd3dba4ed54775",
+          "id": "event-002",
+          "visual_check_s": 12.837
+        },
+        {
+          "job": "d449f0089e65417c",
+          "id": "event-001",
+          "visual_check_s": 12.602
+        },
+        {
+          "job": "d449f0089e65417c",
+          "id": "event-002",
+          "visual_check_s": 11.056
+        },
+        {
+          "job": "7f3892ff48414922",
+          "id": "event-001",
+          "visual_check_s": 11.424
+        },
+        {
+          "job": "7f3892ff48414922",
+          "id": "event-002",
+          "visual_check_s": 12.528
+        },
+        {
+          "job": "a77b5201ef0e4b1c",
+          "id": "event-001",
+          "visual_check_s": 9.833
+        },
+        {
+          "job": "a77b5201ef0e4b1c",
+          "id": "event-002",
+          "visual_check_s": 12.911
+        },
+        {
+          "job": "39148b5f86b74204",
+          "id": "event-001",
+          "visual_check_s": 12.493
+        },
+        {
+          "job": "b4e337be1f444ca3",
+          "id": "event-001",
+          "visual_check_s": 11.078
+        },
+        {
+          "job": "16c743bb2353467e",
+          "id": "event-001",
+          "visual_check_s": 9.746
+        },
+        {
+          "job": "813b2b0e93d241ab",
+          "id": "event-001",
+          "visual_check_s": 12.99
+        },
+        {
+          "job": "68c94b348e69471b",
+          "id": "event-001",
+          "visual_check_s": 11.199
+        },
+        {
+          "job": "3bd907fb35b94511",
+          "id": "event-001",
+          "visual_check_s": 10.149
+        },
+        {
+          "job": "546a86a20aac42da",
+          "id": "event-001",
+          "visual_check_s": 13.345
+        },
+        {
+          "job": "2b122e34b28e47c9",
+          "id": "event-002",
+          "visual_check_s": 11.093
+        }
+      ]
+    },
+    {
+      "step": "draft",
+      "timings": [
+        {
+          "job": "0443e49e10734a8d",
+          "id": "event-001",
+          "draft_s": 10.761
+        },
+        {
+          "job": "0443e49e10734a8d",
+          "id": "event-002",
+          "draft_s": 10.464
+        },
+        {
+          "job": "be5609a51c8c46e2",
+          "id": "event-001",
+          "draft_s": 12.523
+        },
+        {
+          "job": "be5609a51c8c46e2",
+          "id": "event-002",
+          "draft_s": 10.25
+        },
+        {
+          "job": "43bcd9e3fbcf4780",
+          "id": "event-001",
+          "draft_s": 12.624
+        },
+        {
+          "job": "43bcd9e3fbcf4780",
+          "id": "event-002",
+          "draft_s": 11.008
+        },
+        {
+          "job": "d2360ef9b41c4b70",
+          "id": "event-001",
+          "draft_s": 10.68
+        },
+        {
+          "job": "d2360ef9b41c4b70",
+          "id": "event-002",
+          "draft_s": 10.349
+        },
+        {
+          "job": "b9cd3dba4ed54775",
+          "id": "event-001",
+          "draft_s": 12.603
+        },
+        {
+          "job": "b9cd3dba4ed54775",
+          "id": "event-002",
+          "draft_s": 10.948
+        },
+        {
+          "job": "d449f0089e65417c",
+          "id": "event-001",
+          "draft_s": 12.508
+        },
+        {
+          "job": "d449f0089e65417c",
+          "id": "event-002",
+          "draft_s": 11.396
+        },
+        {
+          "job": "7f3892ff48414922",
+          "id": "event-001",
+          "draft_s": 10.835
+        },
+        {
+          "job": "7f3892ff48414922",
+          "id": "event-002",
+          "draft_s": 10.375
+        },
+        {
+          "job": "a77b5201ef0e4b1c",
+          "id": "event-001",
+          "draft_s": 12.954
+        },
+        {
+          "job": "a77b5201ef0e4b1c",
+          "id": "event-002",
+          "draft_s": 10.762
+        },
+        {
+          "job": "39148b5f86b74204",
+          "id": "event-001",
+          "draft_s": 13.006
+        },
+        {
+          "job": "b4e337be1f444ca3",
+          "id": "event-001",
+          "draft_s": 11.506
+        },
+        {
+          "job": "16c743bb2353467e",
+          "id": "event-001",
+          "draft_s": 12.728
+        },
+        {
+          "job": "813b2b0e93d241ab",
+          "id": "event-001",
+          "draft_s": 14.258
+        },
+        {
+          "job": "68c94b348e69471b",
+          "id": "event-001",
+          "draft_s": 11.425
+        },
+        {
+          "job": "3bd907fb35b94511",
+          "id": "event-001",
+          "draft_s": 13.109
+        },
+        {
+          "job": "546a86a20aac42da",
+          "id": "event-001",
+          "draft_s": 13.497
+        },
+        {
+          "job": "2b122e34b28e47c9",
+          "id": "event-002",
+          "draft_s": 11.588
+        }
+      ]
+    }
+  ],
+  "review_outcomes": [
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 11.405,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 9.798,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 12.743,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 10.927,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 9.582,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 12.508,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 11.339,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 9.751,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 12.409,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 10.978,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 9.666,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 12.91,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 11.117,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 10.023,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-001",
+      "visual_check": "confirmed",
+      "visual_check_s": 13.243,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-002",
+      "visual_check": "confirmed",
+      "visual_check_s": 10.964,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-002",
+      "visual_check": "confirmed",
+      "visual_check_s": 12.344,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-002",
+      "visual_check": "confirmed",
+      "visual_check_s": 12.521,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-002",
+      "visual_check": "confirmed",
+      "visual_check_s": 10.979,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-002",
+      "visual_check": "confirmed",
+      "visual_check_s": 12.442,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-002",
+      "visual_check": "confirmed",
+      "visual_check_s": 12.765,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-002",
+      "visual_check": "confirmed",
+      "visual_check_s": 10.987,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-002",
+      "visual_check": "confirmed",
+      "visual_check_s": 12.447,
+      "draft_method": "local-qwen-draft"
+    },
+    {
+      "id": "event-002",
+      "visual_check": "confirmed",
+      "visual_check_s": 12.838,
+      "draft_method": "local-qwen-draft"
+    }
+  ]
+}

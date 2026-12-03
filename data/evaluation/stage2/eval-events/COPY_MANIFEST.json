@@ -1,0 +1,13 @@
+{
+  "note": "SHA-256 hashes cover the released copies listed here. Local paths were normalised and unrelated process names were anonymised where present. Original hashes are retained where a published copy was edited.",
+  "files": {
+    "results.json": {
+      "sha256": "7841a050dbad8cda2308f9364df6822015e1b7a090cca0d78c6498ecb8200574",
+      "source": "<study>/eval-events/results.json"
+    },
+    "results_amendment1.json": {
+      "sha256": "9b24834750ff66e3e60d5125003623953f975c0033c51c8a00d8c64704fa19f1",
+      "source": "<study>/eval-events/results_amendment1.json"
+    }
+  }
+}
