@@ -2157,8 +2157,8 @@
     },
     {
       "path": "src/tracebrief/scan.py",
-      "bytes": 87440,
-      "sha256": "67d6ab0050080d2986b539bdbae464d5ab1e606b3d85d2355c163ec0cde6573b"
+      "bytes": 87662,
+      "sha256": "e52a801f68bbc854827380a6184b4bd41d700c56186da6c89c2777ab414fbd9a"
     },
     {
       "path": "src/tracebrief/scan_detect.py",
@@ -2362,8 +2362,8 @@
     },
     {
       "path": "tests/test_scan.py",
-      "bytes": 71955,
-      "sha256": "9f6ba264e9f1270e5aae48fbd8a24cad61d38d9ecfbee500c68c686acf2016e3"
+      "bytes": 72685,
+      "sha256": "0bcaf92120251052f277f5f1cd0799dc9c26865a32c39f9c741791ef3032906c"
     },
     {
       "path": "tests/test_scan_detect.py",

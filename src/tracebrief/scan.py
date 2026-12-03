@@ -1292,9 +1292,12 @@ class Scanner:
         """A completed job record, re-read only when its file changed (a night is read on every list request)."""
         path = server.job_path(job_id)
         try:
-            stamp = path.stat().st_mtime_ns
+            st = path.stat()
         except OSError:
             return None
+        # An atomic save replaces the file, which can keep the same modification time on a coarse clock;
+        # the file identity and size catch the replacement.
+        stamp = (st.st_mtime_ns, st.st_size, st.st_ino, st.st_ctime_ns)
         with self.lock:
             cached = self.cache.get(job_id)
             if cached and cached[0] == stamp:

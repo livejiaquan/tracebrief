@@ -884,6 +884,21 @@ def test_the_morning_list_counts_why_candidates_were_dismissed(night):
     assert sorted(str(c["dismiss_reason"]) for c in data["candidates"]) == ["None", "None", "shelf-rack"]
 
 
+def test_a_replaced_job_file_with_the_same_modification_time_is_read_again(night):
+    """An atomic save on a coarse clock can keep the old modification time; the cached record must not survive it."""
+    import os
+    row = night.rows("night = '2026-11-04'")[0]
+    path = server.job_path(row["job_id"])
+    assert night.job(row["job_id"])["result"]["events"][0].get("status") != "dismissed"
+    before = path.stat().st_mtime_ns
+    job = server.read_job(row["job_id"])
+    job["result"]["events"][0]["status"] = "dismissed"
+    server.write_json(path, job)
+    os.utime(path, ns=(before, before))
+    assert path.stat().st_mtime_ns == before
+    assert night.job(row["job_id"])["result"]["events"][0]["status"] == "dismissed"
+
+
 def test_the_morning_list_filters_by_night_camera_and_verdict_and_sorts(night):
     assert [c["camera"] for c in night.candidates(camera="CAM02")["candidates"]] == ["CAM02"]
     assert [c["verdict"] for c in night.candidates(verdict_filter="check-suggested")["candidates"]] == ["check-suggested"]
