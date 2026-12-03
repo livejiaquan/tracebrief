@@ -1,0 +1,21 @@
+run 1 exit 0 start 2026-11-15T21:43:29 seconds 316 wall_s  candidates  events  verified /
+run 2 exit 0 start 2026-11-15T21:48:46 seconds 313 wall_s  candidates  events  verified /
+run 3 exit 0 start 2026-11-15T21:53:59 seconds 300 wall_s  candidates  events  verified /
+run 4 exit 0 start 2026-11-15T21:58:59 seconds 313 wall_s  candidates  events  verified /
+run 5 exit 0 start 2026-11-15T22:04:12 seconds 301 wall_s  candidates  events  verified /
+run 6 exit 0 start 2026-11-15T22:09:13 seconds 314 wall_s  candidates  events  verified /
+run 7 exit 0 start 2026-11-15T22:14:27 seconds 314 wall_s  candidates  events  verified /
+run 8 exit 0 start 2026-11-15T22:19:41 seconds 314 wall_s  candidates  events  verified /
+run 9 exit 0 start 2026-11-15T22:24:55 seconds 313 wall_s  candidates  events  verified /
+run 10 exit 0 start 2026-11-15T22:30:09 seconds 300 wall_s  candidates  events  verified /
+run 11 exit 0 start 2026-11-15T22:35:09 seconds 300 wall_s  candidates  events  verified /
+run 12 exit 0 start 2026-11-15T22:40:09 seconds 299 wall_s  candidates  events  verified /
+run 13 exit 0 start 2026-11-15T22:45:08 seconds 299 wall_s  candidates  events  verified /
+run 14 exit 0 start 2026-11-15T22:50:08 seconds 300 wall_s  candidates  events  verified /
+run 15 exit 0 start 2026-11-15T22:55:08 seconds 318 wall_s  candidates  events  verified /
+run 16 exit 0 start 2026-11-15T23:00:26 seconds 316 wall_s  candidates  events  verified /
+run 17 exit 0 start 2026-11-15T23:05:42 seconds 301 wall_s  candidates  events  verified /
+run 18 exit 0 start 2026-11-15T23:10:43 seconds 299 wall_s  candidates  events  verified /
+run 19 exit 0 start 2026-11-15T23:15:42 seconds 300 wall_s  candidates  events  verified /
+run 20 exit 0 start 2026-11-15T23:20:42 seconds 314 wall_s  candidates  events  verified /
+DONE 2026-11-15T23:25:55

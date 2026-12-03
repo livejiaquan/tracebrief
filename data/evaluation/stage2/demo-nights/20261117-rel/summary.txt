@@ -1,0 +1,11 @@
+run 1 exit 0 start 2026-11-17T21:49:49 seconds 309 wall_s 286.628 candidates 9 verify_candidates 9 events 8 verified 8/8
+run 2 exit 0 start 2026-11-17T21:54:59 seconds 308 wall_s 285.921 candidates 9 verify_candidates 9 events 8 verified 8/8
+run 3 exit 0 start 2026-11-17T22:00:06 seconds 307 wall_s 284.717 candidates 9 verify_candidates 9 events 8 verified 8/8
+run 4 exit 0 start 2026-11-17T22:05:13 seconds 296 wall_s 273.926 candidates 9 verify_candidates 9 events 8 verified 8/8
+run 5 exit 0 start 2026-11-17T22:10:09 seconds 307 wall_s 284.69 candidates 9 verify_candidates 9 events 8 verified 8/8
+run 6 exit 0 start 2026-11-17T22:15:16 seconds 308 wall_s 285.06 candidates 9 verify_candidates 9 events 8 verified 8/8
+run 7 exit 0 start 2026-11-17T22:20:24 seconds 307 wall_s 284.835 candidates 9 verify_candidates 9 events 8 verified 8/8
+run 8 exit 0 start 2026-11-17T22:25:31 seconds 307 wall_s 285.345 candidates 9 verify_candidates 9 events 8 verified 8/8
+run 9 exit 0 start 2026-11-17T22:30:38 seconds 306 wall_s 284.461 candidates 9 verify_candidates 9 events 8 verified 8/8
+run 10 exit 0 start 2026-11-17T22:35:44 seconds 296 wall_s 273.674 candidates 9 verify_candidates 9 events 8 verified 8/8
+DONE 2026-11-17T22:40:41

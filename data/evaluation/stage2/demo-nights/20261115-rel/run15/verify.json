@@ -1,0 +1,245 @@
+{
+  "totals": {
+    "records": 8,
+    "verified_ok": 8,
+    "candidates": 9,
+    "events": 8,
+    "ranked": 9,
+    "layer_problems": 0
+  },
+  "records": [
+    {
+      "job": "23a2ed9d8938481f",
+      "source": "Aisle 3 crossing · 2026-11-05 04:30",
+      "ok": true,
+      "entries": 1,
+      "broken": null,
+      "video_checked": true,
+      "problems": [],
+      "layer_version": "incidents-v1",
+      "calibrated": false,
+      "tracked": "sampled-frames",
+      "counts": {
+        "candidates": 1,
+        "events": 1
+      },
+      "layer_problems": [],
+      "rankings": [
+        {
+          "id": "event-001",
+          "severity": "unknown",
+          "forklift_moving": true,
+          "distance_m": null,
+          "distance_uncertain": null,
+          "closing_mps": null,
+          "ttc_s": null
+        }
+      ]
+    },
+    {
+      "job": "833845b689e04fa2",
+      "source": "Yard gate · 2026-11-05 00:20",
+      "ok": true,
+      "entries": 1,
+      "broken": null,
+      "video_checked": true,
+      "problems": [],
+      "layer_version": "incidents-v1",
+      "calibrated": false,
+      "tracked": "sampled-frames",
+      "counts": {
+        "candidates": 1,
+        "events": 1
+      },
+      "layer_problems": [],
+      "rankings": [
+        {
+          "id": "event-001",
+          "severity": "unknown",
+          "forklift_moving": true,
+          "distance_m": null,
+          "distance_uncertain": null,
+          "closing_mps": null,
+          "ttc_s": null
+        }
+      ]
+    },
+    {
+      "job": "a14c5833f69e4be4",
+      "source": "Dock 1 east · 2026-11-05 02:15",
+      "ok": true,
+      "entries": 1,
+      "broken": null,
+      "video_checked": true,
+      "problems": [],
+      "layer_version": "incidents-v1",
+      "calibrated": false,
+      "tracked": "sampled-frames",
+      "counts": {
+        "candidates": 1,
+        "events": 1
+      },
+      "layer_problems": [],
+      "rankings": [
+        {
+          "id": "event-001",
+          "severity": "unknown",
+          "forklift_moving": true,
+          "distance_m": null,
+          "distance_uncertain": null,
+          "closing_mps": null,
+          "ttc_s": null
+        }
+      ]
+    },
+    {
+      "job": "a90be408eba1434f",
+      "source": "Dock 1 east · 2026-11-04 19:40",
+      "ok": true,
+      "entries": 1,
+      "broken": null,
+      "video_checked": true,
+      "problems": [],
+      "layer_version": "incidents-v1",
+      "calibrated": false,
+      "tracked": "sampled-frames",
+      "counts": {
+        "candidates": 2,
+        "events": 1
+      },
+      "layer_problems": [],
+      "rankings": [
+        {
+          "id": "event-001",
+          "severity": "unknown",
+          "forklift_moving": true,
+          "distance_m": null,
+          "distance_uncertain": null,
+          "closing_mps": null,
+          "ttc_s": null
+        },
+        {
+          "id": "event-002",
+          "severity": "unknown",
+          "forklift_moving": true,
+          "distance_m": null,
+          "distance_uncertain": null,
+          "closing_mps": null,
+          "ttc_s": null
+        }
+      ]
+    },
+    {
+      "job": "b98b0101a2e64fa0",
+      "source": "Racking north · 2026-11-05 05:10",
+      "ok": true,
+      "entries": 1,
+      "broken": null,
+      "video_checked": true,
+      "problems": [],
+      "layer_version": "incidents-v1",
+      "calibrated": false,
+      "tracked": "sampled-frames",
+      "counts": {
+        "candidates": 1,
+        "events": 1
+      },
+      "layer_problems": [],
+      "rankings": [
+        {
+          "id": "event-001",
+          "severity": "unknown",
+          "forklift_moving": true,
+          "distance_m": null,
+          "distance_uncertain": null,
+          "closing_mps": null,
+          "ttc_s": null
+        }
+      ]
+    },
+    {
+      "job": "dc797661b3824ffa",
+      "source": "Yard gate · 2026-11-05 06:30",
+      "ok": true,
+      "entries": 1,
+      "broken": null,
+      "video_checked": true,
+      "problems": [],
+      "layer_version": "incidents-v1",
+      "calibrated": false,
+      "tracked": "sampled-frames",
+      "counts": {
+        "candidates": 1,
+        "events": 1
+      },
+      "layer_problems": [],
+      "rankings": [
+        {
+          "id": "event-001",
+          "severity": "unknown",
+          "forklift_moving": true,
+          "distance_m": null,
+          "distance_uncertain": null,
+          "closing_mps": null,
+          "ttc_s": null
+        }
+      ]
+    },
+    {
+      "job": "df99a4cb9ab941ef",
+      "source": "Racking north · 2026-11-04 23:15",
+      "ok": true,
+      "entries": 1,
+      "broken": null,
+      "video_checked": true,
+      "problems": [],
+      "layer_version": "incidents-v1",
+      "calibrated": false,
+      "tracked": "sampled-frames",
+      "counts": {
+        "candidates": 1,
+        "events": 1
+      },
+      "layer_problems": [],
+      "rankings": [
+        {
+          "id": "event-001",
+          "severity": "unknown",
+          "forklift_moving": true,
+          "distance_m": null,
+          "distance_uncertain": null,
+          "closing_mps": null,
+          "ttc_s": null
+        }
+      ]
+    },
+    {
+      "job": "ee2d745dbf314f34",
+      "source": "Aisle 3 crossing · 2026-11-04 22:10",
+      "ok": true,
+      "entries": 1,
+      "broken": null,
+      "video_checked": true,
+      "problems": [],
+      "layer_version": "incidents-v1",
+      "calibrated": false,
+      "tracked": "sampled-frames",
+      "counts": {
+        "candidates": 1,
+        "events": 1
+      },
+      "layer_problems": [],
+      "rankings": [
+        {
+          "id": "event-001",
+          "severity": "unknown",
+          "forklift_moving": true,
+          "distance_m": null,
+          "distance_uncertain": null,
+          "closing_mps": null,
+          "ttc_s": null
+        }
+      ]
+    }
+  ]
+}

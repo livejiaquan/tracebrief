@@ -1,0 +1,394 @@
+{
+  "conditions": "UGen300 on Thunderbolt 4 USB-C of an ASUS Zenbook 14X (i7-1260P, AC power), no reduced-performance warning (3 A)",
+  "started_at": "2026-11-12T17:58:42.696808+00:00",
+  "site": "demo-warehouse",
+  "drafts": "overnight",
+  "exit_code": 0,
+  "device_load": {
+    "warm_up_s": 13.449,
+    "detector": 0.257,
+    "vlm": 10.396
+  },
+  "hardware": "HAILO10H · device usb/001:002 · firmware 5.3.2 (release,app) · HailoRT 5.3.2",
+  "files_done": 8,
+  "files": 9,
+  "wall_s": 276.887,
+  "model_switches": 1,
+  "phases_never_interleaved": true,
+  "phase_totals": {
+    "detection": {
+      "steps": 8,
+      "seconds": 8.034,
+      "first_start_s": 2.475,
+      "last_end_s": 10.662
+    },
+    "visual_check": {
+      "steps": 8,
+      "seconds": 18.819,
+      "first_start_s": 10.674,
+      "last_end_s": 29.72
+    },
+    "draft": {
+      "steps": 8,
+      "seconds": 246.871,
+      "first_start_s": 29.754,
+      "last_end_s": 276.853
+    }
+  },
+  "steps": [
+    {
+      "phase": "detection",
+      "file": "CAM01_20261104_194000.mp4",
+      "job": "7858ad290b7c435f",
+      "start_s": 2.475,
+      "end_s": 4.053,
+      "next": "visual_check"
+    },
+    {
+      "phase": "detection",
+      "file": "CAM02_20261104_221000.mp4",
+      "job": "d8fe92615579488c",
+      "start_s": 4.091,
+      "end_s": 4.747,
+      "next": "visual_check"
+    },
+    {
+      "phase": "detection",
+      "file": "CAM03/20261104/231500.mp4",
+      "job": "f89a8cb2a9a149e8",
+      "start_s": 4.757,
+      "end_s": 5.509,
+      "next": "visual_check"
+    },
+    {
+      "phase": "detection",
+      "file": "CAM04/export-0001.mp4",
+      "job": "3234332feb2d4818",
+      "start_s": 5.52,
+      "end_s": 6.258,
+      "next": "visual_check"
+    },
+    {
+      "phase": "detection",
+      "file": "CAM01_20261105_021500.mp4",
+      "job": "76e2fd904f884f9e",
+      "start_s": 6.293,
+      "end_s": 6.993,
+      "next": "visual_check"
+    },
+    {
+      "phase": "detection",
+      "file": "CAM02_20261105_043000.mp4",
+      "job": "f48d0a9b0fb44edc",
+      "start_s": 7.003,
+      "end_s": 9.255,
+      "next": "visual_check"
+    },
+    {
+      "phase": "detection",
+      "file": "CAM03/20261105/051000.mp4",
+      "job": "34f496215d464648",
+      "start_s": 9.266,
+      "end_s": 9.94,
+      "next": "visual_check"
+    },
+    {
+      "phase": "detection",
+      "file": "CAM04/export-0002.mp4",
+      "job": "39754d264afe4f36",
+      "start_s": 9.978,
+      "end_s": 10.662,
+      "next": "visual_check"
+    },
+    {
+      "phase": "visual_check",
+      "file": "CAM01_20261104_194000.mp4",
+      "job": "7858ad290b7c435f",
+      "start_s": 10.674,
+      "end_s": 14.709,
+      "next": "draft"
+    },
+    {
+      "phase": "visual_check",
+      "file": "CAM02_20261104_221000.mp4",
+      "job": "d8fe92615579488c",
+      "start_s": 14.742,
+      "end_s": 16.855,
+      "next": "draft"
+    },
+    {
+      "phase": "visual_check",
+      "file": "CAM03/20261104/231500.mp4",
+      "job": "f89a8cb2a9a149e8",
+      "start_s": 16.887,
+      "end_s": 19.004,
+      "next": "draft"
+    },
+    {
+      "phase": "visual_check",
+      "file": "CAM04/export-0001.mp4",
+      "job": "3234332feb2d4818",
+      "start_s": 19.038,
+      "end_s": 21.149,
+      "next": "draft"
+    },
+    {
+      "phase": "visual_check",
+      "file": "CAM01_20261105_021500.mp4",
+      "job": "76e2fd904f884f9e",
+      "start_s": 21.182,
+      "end_s": 23.275,
+      "next": "draft"
+    },
+    {
+      "phase": "visual_check",
+      "file": "CAM02_20261105_043000.mp4",
+      "job": "f48d0a9b0fb44edc",
+      "start_s": 23.305,
+      "end_s": 25.414,
+      "next": "draft"
+    },
+    {
+      "phase": "visual_check",
+      "file": "CAM03/20261105/051000.mp4",
+      "job": "34f496215d464648",
+      "start_s": 25.447,
+      "end_s": 27.566,
+      "next": "draft"
+    },
+    {
+      "phase": "visual_check",
+      "file": "CAM04/export-0002.mp4",
+      "job": "39754d264afe4f36",
+      "start_s": 27.598,
+      "end_s": 29.72,
+      "next": "draft"
+    },
+    {
+      "phase": "draft",
+      "file": "CAM01_20261104_194000.mp4",
+      "job": "7858ad290b7c435f",
+      "start_s": 29.754,
+      "end_s": 92.315,
+      "next": "done"
+    },
+    {
+      "phase": "draft",
+      "file": "CAM02_20261104_221000.mp4",
+      "job": "d8fe92615579488c",
+      "start_s": 92.347,
+      "end_s": 115.965,
+      "next": "done"
+    },
+    {
+      "phase": "draft",
+      "file": "CAM03/20261104/231500.mp4",
+      "job": "f89a8cb2a9a149e8",
+      "start_s": 115.997,
+      "end_s": 141.697,
+      "next": "done"
+    },
+    {
+      "phase": "draft",
+      "file": "CAM04/export-0001.mp4",
+      "job": "3234332feb2d4818",
+      "start_s": 141.73,
+      "end_s": 174.233,
+      "next": "done"
+    },
+    {
+      "phase": "draft",
+      "file": "CAM01_20261105_021500.mp4",
+      "job": "76e2fd904f884f9e",
+      "start_s": 174.265,
+      "end_s": 196.159,
+      "next": "done"
+    },
+    {
+      "phase": "draft",
+      "file": "CAM02_20261105_043000.mp4",
+      "job": "f48d0a9b0fb44edc",
+      "start_s": 196.192,
+      "end_s": 224.895,
+      "next": "done"
+    },
+    {
+      "phase": "draft",
+      "file": "CAM03/20261105/051000.mp4",
+      "job": "34f496215d464648",
+      "start_s": 224.928,
+      "end_s": 254.933,
+      "next": "done"
+    },
+    {
+      "phase": "draft",
+      "file": "CAM04/export-0002.mp4",
+      "job": "39754d264afe4f36",
+      "start_s": 254.966,
+      "end_s": 276.853,
+      "next": "done"
+    }
+  ],
+  "schedule": {
+    "mode": "phased",
+    "order": [
+      "detection",
+      "visual_check",
+      "draft"
+    ],
+    "phase": null,
+    "running": false,
+    "waiting_files": {
+      "detection": 0,
+      "visual_check": 0,
+      "draft": 0
+    },
+    "session": {
+      "detection": {
+        "files": 8,
+        "seconds": 8.039
+      },
+      "visual_check": {
+        "files": 8,
+        "seconds": 18.825
+      },
+      "draft": {
+        "files": 8,
+        "seconds": 246.876
+      }
+    },
+    "scanned": {
+      "detection": {
+        "files": 8,
+        "seconds": 7.513,
+        "candidates": 9
+      },
+      "visual_check": {
+        "files": 8,
+        "seconds": 17.925,
+        "candidates": 9
+      },
+      "draft": {
+        "files": 8,
+        "seconds": 245.058,
+        "candidates": 9
+      }
+    }
+  },
+  "footage_s": 99.9,
+  "candidates": 9,
+  "verdicts": {
+    "confirmed": 9,
+    "check-suggested": 0,
+    "unavailable": 0
+  },
+  "draft_methods": [
+    "ugen300-qwen2-vl-draft"
+  ],
+  "scan_report": {
+    "hailo": {
+      "measured": {
+        "hardware": [
+          "HAILO10H · device usb/001:002 · firmware 5.3.2 (release,app) · HailoRT 5.3.2"
+        ],
+        "files": 8,
+        "footage_s": 99.9,
+        "sampled_frames": 100,
+        "candidates": 9,
+        "verdicts": {
+          "confirmed": 9,
+          "check-suggested": 0,
+          "unavailable": 0
+        },
+        "processing_s": 270.7,
+        "realtime_factor": 0.37,
+        "candidates_per_footage_hour": 324.3,
+        "sampling_modes": {
+          "keyframes": 7,
+          "all": 1
+        },
+        "decoders": {
+          "d3d11va": 8
+        },
+        "stages_s": {
+          "detection": 7.5,
+          "detection.decode_wait": 3.0,
+          "detection.detector": 0.5,
+          "detection.evidence": 2.0,
+          "detection.hash": 0.2,
+          "detection.model_load": 0.0,
+          "detection.other (worker start, probing, records)": 1.8,
+          "of which model inference": 0.5,
+          "visual_check": 17.867,
+          "draft": 244.999
+        },
+        "decoder_cpu_s": 0.0,
+        "per_candidate_s": {
+          "visual_check_median": 1.985,
+          "draft_median": 28.509,
+          "drafts_overnight": 9,
+          "drafts_on_open": 0
+        },
+        "detection_s_per_footage_hour": 270.7,
+        "per_file_overhead_s_median": 0.173,
+        "scaling_s_per_footage_hour": 132.3,
+        "evidence_s_per_candidate": 0.224
+      },
+      "extrapolation": {
+        "label": "EXTRAPOLATION, not a measurement: 16 cameras x 12 h (192 camera-hours) in 192 files of 60 min, one file at a time on the same host",
+        "camera_hours": 192.0,
+        "files": 192,
+        "per_file_overhead_s": 0.173,
+        "detection_s_per_footage_hour": 132.3,
+        "detection_rate_from": "the scanned files themselves",
+        "per_candidate_s": {
+          "evidence": 0.224,
+          "visual_check": 1.985,
+          "draft": 28.509
+        },
+        "cases": [
+          {
+            "case": "at the demo's candidate rate (synthetic clips, dense)",
+            "candidates_per_camera_hour": 324.3,
+            "candidates": 62266,
+            "detection_h": 10.94,
+            "visual_check_h": 34.33,
+            "draft_overnight_h": 493.09,
+            "total_with_drafts_h": 538.36,
+            "total_drafts_on_open_h": 45.27
+          },
+          {
+            "case": "at 1 candidate per camera-hour",
+            "candidates_per_camera_hour": 1.0,
+            "candidates": 192,
+            "detection_h": 7.08,
+            "visual_check_h": 0.11,
+            "draft_overnight_h": 1.52,
+            "total_with_drafts_h": 8.7,
+            "total_drafts_on_open_h": 7.18
+          },
+          {
+            "case": "at 5 candidates per camera-hour",
+            "candidates_per_camera_hour": 5.0,
+            "candidates": 960,
+            "detection_h": 7.12,
+            "visual_check_h": 0.53,
+            "draft_overnight_h": 7.6,
+            "total_with_drafts_h": 15.26,
+            "total_drafts_on_open_h": 7.65
+          },
+          {
+            "case": "at 20 candidates per camera-hour",
+            "candidates_per_camera_hour": 20.0,
+            "candidates": 3840,
+            "detection_h": 7.3,
+            "visual_check_h": 2.12,
+            "draft_overnight_h": 30.41,
+            "total_with_drafts_h": 39.83,
+            "total_drafts_on_open_h": 9.42
+          }
+        ]
+      }
+    }
+  }
+}

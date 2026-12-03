@@ -1,0 +1,11 @@
+ref-20261115-run20: candidates 9 events 8 verified 8/8 layer_problems 0 wall_s 291.667 same_as_ref True
+run1/out: candidates 9 events 8 verified 8/8 layer_problems 0 wall_s 286.628 same_as_ref True
+run2/out: candidates 9 events 8 verified 8/8 layer_problems 0 wall_s 285.921 same_as_ref True
+run3/out: candidates 9 events 8 verified 8/8 layer_problems 0 wall_s 284.717 same_as_ref True
+run4/out: candidates 9 events 8 verified 8/8 layer_problems 0 wall_s 273.926 same_as_ref True
+run5/out: candidates 9 events 8 verified 8/8 layer_problems 0 wall_s 284.69 same_as_ref True
+run6/out: candidates 9 events 8 verified 8/8 layer_problems 0 wall_s 285.06 same_as_ref True
+run7/out: candidates 9 events 8 verified 8/8 layer_problems 0 wall_s 284.835 same_as_ref True
+run8/out: candidates 9 events 8 verified 8/8 layer_problems 0 wall_s 285.345 same_as_ref True
+run9/out: candidates 9 events 8 verified 8/8 layer_problems 0 wall_s 284.461 same_as_ref True
+run10/out: candidates 9 events 8 verified 8/8 layer_problems 0 wall_s 273.674 same_as_ref True

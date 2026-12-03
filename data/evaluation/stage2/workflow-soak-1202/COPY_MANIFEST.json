@@ -1,0 +1,22 @@
+{
+  "note": "SHA-256 hashes cover the released copies listed here. Local paths were normalised and unrelated process names were anonymised where present. Original hashes are retained where a published copy was edited.",
+  "files": {
+    "events.ndjson": {
+      "sha256": "b2be159b05e1377d67067f87cac5671e0526a69f2ba107455f1bded46e86551b",
+      "source": "<study>/workflow-soak/run-1202/raw/events.ndjson",
+      "local_paths_shortened": true,
+      "source_sha256": "03a3f04400c1822ca9b2796ec30b6d03e407b7fc772cfb075acac670fc31d8b2",
+      "public_copy_edited": true
+    },
+    "nights.ndjson": {
+      "sha256": "cd18b5ab9fc9ee3cadd5da1defbca9c9bea09587b03511ef59053e773da09ad9",
+      "source": "<study>/workflow-soak/run-1202/raw/nights.ndjson",
+      "source_sha256": "db028b9aad820858cad17698766059ca6d27265e89b3de709053e685b7b78de4",
+      "public_copy_edited": true
+    },
+    "temps.ndjson": {
+      "sha256": "e777be5cde65cc6503fc890709cbfab270b2a59c5afac6a0e3e2e81a710e1cff",
+      "source": "<study>/workflow-soak/run-1202/raw/temps.ndjson"
+    }
+  }
+}

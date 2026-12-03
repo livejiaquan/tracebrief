@@ -1,0 +1,16 @@
+﻿{"time":"2026-11-28T17:01:18","label":"before","exit":0,"reading":{"time":"2026-11-28T17:01:18","sample_count":1,"ts0_temperature":47.02799987792969,"ts1_temperature":46.624000549316406}}
+{"time":"2026-11-28T17:35:13","label":"after n006","exit":0,"reading":{"time":"2026-11-28T17:35:12","sample_count":1,"ts0_temperature":51.47999954223633,"ts1_temperature":50.821998596191406}}
+{"time":"2026-11-28T18:08:16","label":"after n012","exit":0,"reading":{"time":"2026-11-28T18:08:16","sample_count":1,"ts0_temperature":53.402000427246094,"ts1_temperature":52.694000244140625}}
+{"time":"2026-11-28T18:42:00","label":"after n018","exit":0,"reading":{"time":"2026-11-28T18:42:00","sample_count":1,"ts0_temperature":53.80699920654297,"ts1_temperature":53.402000427246094}}
+{"time":"2026-11-28T19:10:38","label":"after n024","exit":0,"reading":{"time":"2026-11-28T19:10:38","sample_count":1,"ts0_temperature":52.54199981689453,"ts1_temperature":51.986000061035156}}
+{"time":"2026-11-28T19:44:12","label":"after n030","exit":0,"reading":{"time":"2026-11-28T19:44:12","sample_count":1,"ts0_temperature":52.137001037597656,"ts1_temperature":51.68199920654297}}
+{"time":"2026-11-28T20:17:45","label":"after n036","exit":0,"reading":{"time":"2026-11-28T20:17:45","sample_count":1,"ts0_temperature":52.08700180053711,"ts1_temperature":51.529998779296875}}
+{"time":"2026-11-28T20:51:49","label":"after n042","exit":0,"reading":{"time":"2026-11-28T20:51:49","sample_count":1,"ts0_temperature":51.63199996948242,"ts1_temperature":51.277000427246094}}
+{"time":"2026-11-28T21:25:34","label":"after n048","exit":0,"reading":{"time":"2026-11-28T21:25:34","sample_count":1,"ts0_temperature":51.68199920654297,"ts1_temperature":51.22700119018555}}
+{"time":"2026-11-28T21:59:38","label":"after n054","exit":0,"reading":{"time":"2026-11-28T21:59:38","sample_count":1,"ts0_temperature":51.63199996948242,"ts1_temperature":50.9739990234375}}
+{"time":"2026-11-28T22:33:01","label":"after n060","exit":0,"reading":{"time":"2026-11-28T22:33:01","sample_count":1,"ts0_temperature":51.733001708984375,"ts1_temperature":51.17599868774414}}
+{"time":"2026-11-28T23:06:24","label":"after n066","exit":0,"reading":{"time":"2026-11-28T23:06:24","sample_count":1,"ts0_temperature":51.68199920654297,"ts1_temperature":51.125999450683594}}
+{"time":"2026-11-28T23:40:28","label":"after n072","exit":0,"reading":{"time":"2026-11-28T23:40:28","sample_count":1,"ts0_temperature":51.529998779296875,"ts1_temperature":50.92300033569336}}
+{"time":"2026-11-29T00:13:52","label":"after n078","exit":0,"reading":{"time":"2026-11-29T00:13:52","sample_count":1,"ts0_temperature":51.47999954223633,"ts1_temperature":51.025001525878906}}
+{"time":"2026-11-29T00:47:15","label":"after n084","exit":0,"reading":{"time":"2026-11-29T00:47:15","sample_count":1,"ts0_temperature":51.68199920654297,"ts1_temperature":51.327999114990234}}
+{"time":"2026-11-29T00:58:43","label":"end","exit":0,"reading":{"time":"2026-11-29T00:58:43","sample_count":1,"ts0_temperature":51.58100128173828,"ts1_temperature":51.025001525878906}}

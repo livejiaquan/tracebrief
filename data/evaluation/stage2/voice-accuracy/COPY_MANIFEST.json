@@ -1,0 +1,25 @@
+{
+  "note": "SHA-256 hashes cover the released copies listed here. Local paths were normalised and unrelated process names were anonymised where present. Original hashes are retained where a published copy was edited.",
+  "files": {
+    "PROTOCOL.md": {
+      "sha256": "6049d7bf54b66b362081aa980cf80b64901e57af6d3f83222c2776f8a29a8ed3",
+      "source": "<study>/voice-note/accuracy-1202/PROTOCOL.md"
+    },
+    "clips.jsonl": {
+      "sha256": "a33d6f5aa9b3089bc09658a286ec0b1f2a522a966f47d1667cbbe1a013a6851e",
+      "source": "<study>/voice-note/accuracy-1202/clips.jsonl"
+    },
+    "results.jsonl": {
+      "sha256": "36dc2f78e43d33815aebe94f0d65375c93ff3e95604ad87aa798bb63e5aaaaae",
+      "source": "<study>/voice-note/accuracy-1202/results.jsonl"
+    },
+    "sentences.jsonl": {
+      "sha256": "a918ae19b367f56f9a37d5e00e470ff04ed661f6b298cd4440293dbb654de14b",
+      "source": "<study>/voice-note/accuracy-1202/sentences.jsonl"
+    },
+    "summary.json": {
+      "sha256": "3c9bf986a676e4fc00bafd92690069b6a6505d64577cd8c4e411017427ea3102",
+      "source": "<study>/voice-note/accuracy-1202/summary.json"
+    }
+  }
+}
