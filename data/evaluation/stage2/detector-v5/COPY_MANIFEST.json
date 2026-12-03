@@ -1,0 +1,47 @@
+{
+  "note": "SHA-256 hashes cover the released copies listed here. Local paths were normalised and unrelated process names were anonymised where present. Original hashes are retained where a published copy was edited. The CCTV records contain both the primary 29-clip result and the 32-clip result that includes three byte-identical training clips. Label records use shortened filenames and identify the reviewer as the project owner. The two score summaries identify the reviewer as the project owner and point to the adjacent label files.",
+  "files": {
+    "out/summary.json": {
+      "sha256": "8569ec3b8f19bf602886676fa4fed38b6ccb8fa1211e1d5b19b8e10691e27cfb",
+      "source": "<study>/detector-v5/out/summary.json"
+    },
+    "PREREG.json": {
+      "sha256": "b0c103003162c4a9ee847d67ef367e14225c400f7b5359b9782cf211b1dc9909",
+      "source": "<study>/detector-v5/PREREG.json",
+      "source_sha256": "e2545ad0705c4601af3bab2c170970cc246d98305f664e540c6f4dd4bea6b360",
+      "public_copy_edited": true
+    },
+    "mendeley-test/results_clean29.json": {
+      "sha256": "4a70b9cd3ba17c6d357a5118891863cb27d3b54771106168155a5188f34351f0",
+      "source": "<study>/detector-v5/out/mendeley_test_results_clean29.json",
+      "source_sha256": "7cb5a074a2a6174294fa071e390645f624c0ca041e141eab99f254aa1588fd8b",
+      "public_copy_edited": true
+    },
+    "mendeley-test/results_all32.json": {
+      "sha256": "0fd82da9023702c4c408d2487799b17cc577779dcb5229c470809633a5623417",
+      "source": "<study>/detector-v5/out/mendeley_test_results_all32.json",
+      "source_sha256": "52fdcd11943f81f3ea6f472b85df8a5e7706d5ec54eebc22d21675f8a724233c",
+      "public_copy_edited": true
+    },
+    "mendeley-test/labels_final.json": {
+      "sha256": "4359c4c8dc009eff09d3f3d9a9453c507f92f08c7e8149be7ce7d79816282bb5",
+      "source": "<study>/detector-v5/label-test/returned/mendeley_test_labels_dev3_20261203-055728-920918.json"
+    },
+    "mendeley-test/labels_clean29.json": {
+      "sha256": "7aefab7293a98282847cee2837d1170944bf401784b4b2f24654d58affd931c7",
+      "source": "<study>/detector-v5/label-test/returned/mendeley_test_labels_dev3_clean29.json"
+    },
+    "mendeley-test/label_report.json": {
+      "sha256": "f89987cf0202f5fd6051b036348fa7b0b8e9c7fb5c25cf9df5683f86e0f38112",
+      "source": "<study>/detector-v5/adjudication/dev3/merge_report_1203.json"
+    },
+    "meta/mendeley_roles.json": {
+      "sha256": "17ca63fb830c9e9720214ac5000bc2b59301184f149b1fdeae80a288d7f26714",
+      "source": "<study>/detector-v5/meta/mendeley_roles.json"
+    },
+    "PROTOCOL_SUMMARY.md": {
+      "sha256": "e9f304bae0564de52580412cf4570dc79921178bbf34d88f3ebea5fccc20f477",
+      "change": "written for this release"
+    }
+  }
+}

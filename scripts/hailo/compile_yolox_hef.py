@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Compile our two-class YOLOX ONNX to a Hailo-10H HEF with the Hailo Dataflow Compiler.
 
-The default is the Fast search detector, detector v4 (YOLOX-s, weights/yolox-s-warehouse-v4.onnx, NMS
-config nms_yolox_warehouse.json at its frozen confidence 0.25). The Stage I YOLOX-tiny stays available
+The default is the Fast search detector, detector v5 (YOLOX-s, weights/yolox-s-warehouse-v5.onnx), with the NMS
+config nms_yolox_warehouse.json, written for detector v4's frozen confidence 0.25: the app sets the search's own
+confidence (v5: 0.40) on the HEF at run time, so v5's HEF was built from the same file. Detector v4 (Fast search
+until 2026-11-27): --onnx weights/yolox-s-warehouse-v4.onnx --name yolox_s_warehouse_v4. The Stage I YOLOX-tiny stays available
 for reference: --onnx weights/yolox-tiny-warehouse.onnx --nms-config scripts/hailo/nms_yolox_tiny_stage1.json
 --name yolox_tiny_warehouse. Both have the same graph apart from channel width, so they share END_NODES.
 
@@ -16,7 +18,8 @@ one the DFC picks level 0 when no level is given, and an explicit level runs on 
 
 CALIB/ holds at least 1,024 JPEG frames sampled only from the training data of the model being
 compiled, never from a test set (detector v4: the S9 and S21 training runs, LOCO and
-keremberke training splits in data/evaluation/stage2/detector-v4/PROTOCOL.md; Stage I: the 51
+keremberke training splits in data/evaluation/stage2/detector-v4/PROTOCOL.md; detector v5: the same pools in its
+training mix plus Mendeley train-role clips only; Stage I: the 51
 training runs); HELDOUT/ holds frames the calibration never saw, for the acceptance check. Frames
 are letterboxed exactly as src/tracebrief/compact_vision.py does for the ONNX model: BGR, 0-255,
 top-left on a 416x416 canvas filled with 114, no mean/std normalization.
@@ -223,10 +226,10 @@ def frames_in(directory: Path, minimum: int, label: str, seed: int | None = None
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--onnx", type=Path, default=ROOT / "weights/yolox-s-warehouse-v4.onnx")
+    parser.add_argument("--onnx", type=Path, default=ROOT / "weights/yolox-s-warehouse-v5.onnx")
     parser.add_argument("--nms-config", type=Path, default=NMS_CONFIG,
                         help="HailoRT NMS config; nms_scores_th is the profile's frozen confidence")
-    parser.add_argument("--name", default="yolox_s_warehouse_v4", help="network name, also used for the HAR and HEF files")
+    parser.add_argument("--name", default="yolox_s_warehouse_v5", help="network name, also used for the HAR and HEF files")
     parser.add_argument("--calibration-dir", type=Path)
     parser.add_argument("--eval-dir", type=Path, help="held-out frames for the FP vs INT8 acceptance check")
     parser.add_argument("--output", type=Path, default=ROOT / "build/hailo")

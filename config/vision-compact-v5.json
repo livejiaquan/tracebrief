@@ -1,0 +1,15 @@
+{
+  "backend": "compact-onnx",
+  "model_path": "weights/yolox-s-warehouse-v5.onnx",
+  "model_sha256": "35981c6de5815c824c328b397d368b0d84633fa34599ba271ef4b945d56b2f07",
+  "model_id": "YOLOX-s-warehouse-person-forklift-v5",
+  "model_revision": "7c74e3c3e1f8a5e97f9c4fede822bafdcf0dd9e8ce476e09206cb6b067c52f1f",
+  "input_size": 416,
+  "sample_fps": 1.0,
+  "confidence": 0.4,
+  "nms_iou": 0.45,
+  "gap_ratio": 0.3,
+  "min_samples": 2,
+  "merge_gap_s": 2.1,
+  "threads": 4
+}

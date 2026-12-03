@@ -1,0 +1,172 @@
+{
+ "written_utc": "2026-11-06T08:39:57Z",
+ "status": "Written before any v5 training step and before any test-set inference by v5. No Mendeley test frame has been passed to any model; the test frames exist only as JPEGs for the blind labelling page.",
+ "protocol": "PROTOCOL.md",
+ "models": {
+  "v4-S": {
+   "onnx": "<study>/detector-v4/freeze/v4-S/yolox-s-warehouse-v4-S.onnx",
+   "onnx_sha256": "fdcc92d11740c6a33125ef7c6d1412a7e55785a096c72a5fa899288571f05be2",
+   "checkpoint": "<study>/detector-v4/runs/S/best.pth",
+   "checkpoint_sha256": "75d7feefe1c3eabbaefee6eb5eca7cf7c2b1e7cab90f7ce394a4c4fc24ded0c0",
+   "confidence": 0.25
+  },
+  "v5": {
+   "architecture": "YOLOX-s (depth 0.33, width 0.50), 416x416, 2 classes",
+   "init": "v4-S checkpoint (strict load)",
+   "confidence": "chosen on validation"
+  }
+ },
+ "data": {
+  "v4_pools": "detector-v4/data (unchanged; same per-epoch mix and seeds)",
+  "mendeley": {
+   "doi": "10.17632/xjmtb22pff.1",
+   "licence": "CC BY 4.0",
+   "clips": 691,
+   "roles": "meta/mendeley_roles.json",
+   "test_clips": [
+    "0_te1.mp4",
+    "0_te11.mp4",
+    "0_te13.mp4",
+    "0_te20.mp4",
+    "0_te3.mp4",
+    "0_te4.mp4",
+    "0_te5.mp4",
+    "0_te8.mp4",
+    "3_te1.mp4",
+    "3_te2.mp4",
+    "3_te3.mp4",
+    "3_te4.mp4",
+    "3_te5.mp4",
+    "3_te6.mp4",
+    "3_te7.mp4",
+    "3_te8.mp4",
+    "4_te1.mp4",
+    "4_te21.mp4",
+    "4_te22.mp4",
+    "4_te23.mp4",
+    "4_te25.mp4",
+    "4_te4.mp4",
+    "4_te7.mp4",
+    "4_te9.mp4",
+    "7_te1.mp4",
+    "7_te2.mp4",
+    "7_te3.mp4",
+    "7_te4.mp4",
+    "7_te5.mp4",
+    "7_te6.mp4",
+    "7_te7.mp4",
+    "7_te8.mp4"
+   ],
+   "train_frames": 1203,
+   "val_frames": 209,
+   "train_stats": {
+    "forklift_static_hard_negative": 1640,
+    "frames": 1203,
+    "person": 2264,
+    "person_ignore": 874,
+    "forklift_ignore": 454,
+    "ignore_not_painted": 118,
+    "forklift": 299
+   },
+   "val_stats": {
+    "person": 365,
+    "person_ignore": 153,
+    "forklift_static_hard_negative": 279,
+    "frames": 209,
+    "forklift": 53,
+    "forklift_ignore": 71
+   },
+   "rules": {
+    "person_pos": 0.6,
+    "person_ignore": 0.25,
+    "forklift_pos": 0.4,
+    "forklift_ignore": 0.25
+   },
+   "camera_views": "C0, C1, C2 all in train and test; no camera-held-out analysis possible"
+  }
+ },
+ "training": {
+  "lr": 0.00025,
+  "warmup_epochs": 1,
+  "cosine_to": 0.1,
+  "max_epochs": 8,
+  "min_epochs": 4,
+  "patience": 3,
+  "budget_hours": 5.0,
+  "batch": 8,
+  "threads": 12,
+  "l1_from_epoch": 1,
+  "per_epoch": "6,130 v4 mix + all Mendeley train frames"
+ },
+ "selection": {
+  "cells": "v4 seven + mend_person + mend_forklift (pseudo)",
+  "floors": "v4 five + mend_forklift_precision >= 0.50; each precision floor needs >= 10 detections",
+  "confidences": "0.25..0.80 step 0.05",
+  "epoch0": "v4-S reference, not selectable"
+ },
+ "criteria": {
+  "N1a": "SDG Stage I pair precision >= 0.934 and recall >= 0.868",
+  "N1b": "SDG events strict >= 25/33",
+  "N2a": "LOCO subset 3 forklift AP50 >= 0.287 and recall at frozen conf >= 0.290 and precision >= 0.50",
+  "N2b": "keremberke test forklift AP50 >= 0.844 and person AP50 >= 0.461 and pair recall >= 0.60",
+  "N3": "LOCO subset 3 false-forklift rate on pallet trucks <= 0.03 and on stillages <= 0.03",
+  "Export": "opset 11, images 1x3x416x416 -> raw_predictions 1x3549x7, parity 1e-3, Hailo check_onnx_end_nodes no problem",
+  "MT1": "Mendeley test (human labels) forklift AP50(v5) >= AP50(v4-S) + 0.10",
+  "MT2": "forklift recall(v5) >= recall(v4-S) + 0.10 and forklift precision(v5) >= 0.50",
+  "MT3": "person AP50(v5) >= person AP50(v4-S) - 0.02",
+  "MT4": "fixed false forklift boxes per minute(v5) <= 0.5 x v4-S (<= 0.5/min if v4-S has none)",
+  "MT5": "clip-level event recall: detected clips(v5) >= detected clips(v4-S) - 1"
+ },
+ "decision_rule": [
+  "N1a, N1b, N2a, N2b, N3 and Export all pass -> provisionally non-inferior; any failure -> not adopted.",
+  "Recommended to replace v4-S only if additionally MT1-MT5 pass on the owner's labels.",
+  "Until MT is scored, or if MT fails: keep v4-S."
+ ],
+ "code_sha256": {
+  "bench_gdino.py": "27226d0db7a2f5a40ba2f6b4cdf8a71149d30c19769beb34b0fd5b68e62032ed",
+  "build_label_set.py": "579b5d1d3023efdabca48b36302462f287311fbafa4c84a202e07388f564c62f",
+  "download_mendeley.py": "38213ffd66763d113a7cb3571d8411324fcb7577cc21f6518bdc4fd1fe9d9fa4",
+  "eval_v5.sh": "d289e1436408a961af7e76d0f9d23e09d39188148e14a22dd324f200ccd33e18",
+  "extract_frames.py": "2356f98749c12b9e6d43b42b8b1b907e4f987d0607c1011162432473ab51ac21",
+  "freeze_export.py": "68844c0d7097c68609dc74e5dfca9fcec2629a6a7bcb1532c1f063e3d0715540",
+  "inventory.py": "83f129a4f9e74bd661503d9383b5753e3eb4f3352505db560bde6b23f3237946",
+  "make_prereg.py": "f39aff6ab749bad479fcd71aa73cd51db66f8f08b8b25d5c50aaf6c2df70b9ba",
+  "prep_mendeley.py": "2058770f955d546f75979102ff57bcfe9bd391c1355b28cece62e4fb7dd6f189",
+  "real_clips.py": "c7a6a12d0e2f246a6f30a80dd3fa100036ff860eae0e1cde02dcf32a8b38e94a",
+  "render_pseudo_audit.py": "33cbc2ae26a168c1826dfa66bdc91fc3bff837027c0dabff80e0cf6a4b651909",
+  "run_app_eval.py": "be86b8d5632dd84ec82fe1fb9cac4b3bad43385969003567907e2cd82ca123c4",
+  "run_frames.py": "32db5ecea5121cf0bae000f4672453f9e65684488f081b3f3eb63171ff9f3e43",
+  "run_images.py": "58b5d76ce9f137d9887097c1db10004c96c6b112865998e1ecb976cc04616bd4",
+  "score_images.py": "7058ed395c5586e780d08113f66ef8863e1e3807c6c0554942f67900a68990cb",
+  "score_mendeley_test.py": "a67cfa92d246c600e033423c576fe83757485d0a113c9b7c2415cecddad1cf3b",
+  "splits.py": "31977e0cc9504b2e44acb26f8fc223db1216be051b60f0c029da170aae9c942a",
+  "splits_mendeley.py": "2e8d762ecb80eabb6f64701c7956bd23d241f477b467fa199070fc4dfa86a529",
+  "teacher_check.py": "63d92946767481fd11563573f8884f2e158f761185c12a84cd9258cd6692f7b1",
+  "teacher_check_items.py": "acc1c0c9bb65ff4bd74df0aa37a6a027c592846576b67fc43c342998e8c69862",
+  "teacher_gdino.py": "9e011adae86cfbba54ca14d0470cf6f7c614ca37541d18cbb23e1cad4343133b",
+  "teacher_persons.py": "43465c26508817c8999a764576fec6c4dcec8cf8a71a6d871eb360ecfdf35083",
+  "train_v5.py": "6fa5bfd643c8bf6ef8c25579d83f73e961090cb65b4ca2fd0e0d471a3834a98d"
+ },
+ "external_code_sha256": {
+  "tracebrief/src/tracebrief/compact_vision.py": "8c7a540237082d0f7bd42c9ca0d85b59a9ca8fc8c5590c3f6af1bc7205fc1a4e",
+  "tracebrief/src/tracebrief/server.py": "3bdaf5722dbbacee743463b9bb1b56dbbb12c9b40367cab5f6b0ae6e0dea989e",
+  "tracebrief/scripts/vision_worker.py": "89b97f7aa159c22d0ec855d48abcad77c383b2c4523f57545d583f93750d51cc",
+  "tracebrief/scripts/vision_evaluate.py": "c16c536a6481895140bda273b5c29e8f95d1ffedaa6fdfefabbaec30507d4692",
+  "tracebrief/scripts/hailo/compile_yolox_hef.py": "433d219e9a5a0a5fda7827f1b023db7d760fb264336492e43332bad3a20e17c7",
+  "<study>/detector-v4/code/train_v4.py": "28ed4aa3da4bea3eff8f5b27e8b79ebdded4c9c8ee72dfae6754ff045dbce4e9",
+  "<study>/eval-events/scripts/score_a1.py": "98820ac77e3c06b648730f7d8cf01665fa429e90657bd1294480856213a2b275"
+ },
+ "inputs_sha256": {
+  "PROTOCOL.md": "8ac381c8cc56ab947ea233a693a82c57b81e967f45a98e25d84a0aa8f75161bd",
+  "DATA_LICENSES.md": "50c02e5e0a299c78eb48ccabcaf3ea2bfc2d32fd8db541672cdc32c8575f5f1b",
+  "meta/mendeley_roles.json": "17ca63fb830c9e9720214ac5000bc2b59301184f149b1fdeae80a288d7f26714",
+  "meta/clip_inventory.json": "bb0443961440f1b7f9d8b9ae386d0d6e0751bb2cced9b45ae2134555d1dc4d5d",
+  "meta/static_audit.json": "8030195d4858d69d59015f0a1e76df00fc4635a4f494c3b2720d1ee8edfb0927",
+  "data/mendeley/pools/mend_train.json": "11c02124e801fd5d50998cd7bb6643a1586e03b2dd4c2c39f6ecd9b51668db1c",
+  "data/mendeley/pools/mend_val.json": "9b337414eceee48dff77e45b5920555cdf829072ece9da1234d31fbc58c4ce38",
+  "label-test/manifest.js": "096dc00eb0581f0edc745ced352d6ae3c754068ea1df66657cedf86e7fc77953",
+  "out/teacher_check_gdino.json": "e9a3dbdae2acb0d585275923fc550038c9ff021ac8f51dd5bf62c42456637cdb",
+  "out/static_mining.json": "5a1fb3bccd45b84d2b269ac00940fce831cd25c7caaf6d71367a7c4ea40a4cd0",
+  "out/pseudo_audit_result.json": "3a259a2c50e4e1cbf8ce047cf1dfc0d791c41e2824ffce50b0b04a2cb040ef33"
+ }
+}

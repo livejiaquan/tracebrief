@@ -37,7 +37,7 @@ def grouped(end_nodes):
     return [end_nodes[i:i + 3] for i in (0, 3, 6)]
 
 
-@pytest.mark.parametrize("weights", ["yolox-s-warehouse-v4.onnx", "yolox-tiny-warehouse.onnx"])
+@pytest.mark.parametrize("weights", ["yolox-s-warehouse-v5.onnx", "yolox-s-warehouse-v4.onnx", "yolox-tiny-warehouse.onnx"])
 def test_onnx_end_nodes_are_the_decode_head_outputs(compile_script, weights):
     pytest.importorskip("onnx")
     shapes = compile_script.onnx_shapes(ROOT / "weights" / weights)
@@ -46,9 +46,15 @@ def test_onnx_end_nodes_are_the_decode_head_outputs(compile_script, weights):
 
 
 def test_nms_configs_use_each_profiles_frozen_thresholds():
-    """The default NMS config is for Fast search (detector v4); the Stage I one is kept for reference."""
+    """The default NMS config is detector v4's (0.25); the Stage I one is kept for reference.
+
+    The detector v5 HEF was compiled with the same file: HailoDetector sets the search's confidence (v5: 0.40) on the
+    infer model at run time, so the compiled score threshold only has to be at or below it, with the same NMS IoU.
+    """
     profiles = {p["id"]: p for p in json.loads((ROOT / "config" / "search_profiles.json").read_text(encoding="utf-8"))["profiles"]}
-    for profile_id, name in (("fast", "nms_yolox_warehouse.json"), ("stage1", "nms_yolox_tiny_stage1.json")):
+    fast = json.loads((ROOT / "config" / profiles["fast"]["settings_file"]).read_text(encoding="utf-8"))
+    assert NMS["nms_scores_th"] <= fast["confidence"] and NMS["nms_iou_th"] == fast["nms_iou"]
+    for profile_id, name in (("fast-v4", "nms_yolox_warehouse.json"), ("stage1", "nms_yolox_tiny_stage1.json")):
         settings = json.loads((ROOT / "config" / profiles[profile_id]["settings_file"]).read_text(encoding="utf-8"))
         config = json.loads((ROOT / "scripts" / "hailo" / name).read_text(encoding="utf-8"))
         assert (config["nms_scores_th"], config["nms_iou_th"]) == (settings["confidence"], settings["nms_iou"])

@@ -19,11 +19,11 @@ Both arms keep the two-class head (COCO person row → person, COCO truck row �
 
 ## 3. Data
 
-### 3.1 a public synthetic warehouse dataset (S9)
+### 3.1 Public synthetic warehouse dataset (S9)
 
 Unchanged from v3: the v2 COCO frames, read from `detector-v3/data/sdg_coco/` (JSON sha256 identical to `<study>/compact-detector/v2/coco/`). 34 train runs / 2,040 frames (1,910 person, 1,970 forklift boxes); 8 val runs / 480 frames (437 person, 465 forklift boxes); `ceiling_00` + eye views, 640×360. The overlap audit is re-run (`code/audit_overlap.py` → `out/overlap_audit.json`) against every held-out, test, routine and development list (`tracebrief/data/evaluation/{sources,freeze,gold}.json`, `phase2/{sources,gold,coverage_exclusions}.json`, `eval-events/inputs/{heldout_runs,dev_runs,inventory}.json` incl. all non-training inventory roles). Training requires overlap 0 and train ∩ val = ∅.
 
-### 3.2 a public synthetic multi-camera dataset (S21) (`MTMC_Tracking_2026`)
+### 3.2 Public synthetic multi-camera dataset (S21)
 
 Frames are the v3 frames (`detector-v3/data/ss_frames/`, 640×360, same label rule: GT Person → person, GT Forklift → forklift, every other type unlabelled; boxes < 24 px high or < 8 px wide at 1080p ignored and grey-filled). Building families are from v3's metadata check (`detector-v3/out/scene_similarity.json`: map, map transform, camera poses).
 
@@ -63,7 +63,7 @@ Pre-registration note: a first teacher run built YOLOX-L with PyTorch's default 
 
 ### 3.5 Licences
 
-See `DATA_LICENSES.md` (SDG OpenMDW-1.1, a public synthetic multi-camera dataset (S21) CC BY 4.0, LOCO CC0-1.0, keremberke/Roboflow CC BY 4.0 with attribution, YOLOX code and checkpoints Apache-2.0).
+See `DATA_LICENSES.md` and [third-party notices](../../../../docs/THIRD_PARTY_NOTICES.md).
 
 ## 4. Training (both arms identical except architecture, initialisation and threads)
 

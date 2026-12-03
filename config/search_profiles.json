@@ -10,14 +10,20 @@
     {
       "id": "fast",
       "label": "Fast search",
-      "description": "Purpose-trained compact detector (YOLOX-s, detector v4, trained on synthetic and real warehouse images). About a second per clip on CPU, but at an unseen real site it found only about a third of the forklifts; review the original footage.",
-      "settings_file": "vision-compact-v4.json"
+      "description": "Purpose-trained compact detector (YOLOX-s, detector v5: v4 fine-tuned with real factory CCTV). About a second per clip on CPU. Its score on human-labelled real CCTV is still pending, and at an unseen real site v4 found only about a third of the forklifts; review the original footage.",
+      "settings_file": "vision-compact-v5.json"
     },
     {
       "id": "stricter",
       "label": "Stricter search",
       "description": "Filter out lower-confidence detections. This can miss visible interactions; review the original footage.",
       "settings_file": "vision-stricter.json"
+    },
+    {
+      "id": "fast-v4",
+      "label": "Fast search (detector v4)",
+      "description": "Detector v4 (YOLOX-s), the Fast search detector until 2026-11-27. Kept so the published v4 results can be reproduced; on the UGen300 it needs the v4 HEF (TRACEBRIEF_HAILO_DETECTOR=detector_v4).",
+      "settings_file": "vision-compact-v4.json"
     },
     {
       "id": "stage1",

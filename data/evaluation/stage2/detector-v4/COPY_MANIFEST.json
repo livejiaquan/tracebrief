@@ -6,7 +6,7 @@
     {
       "path": "PROTOCOL.md",
       "source_sha256": "dc662d0261586e019c8bd4dfe0f84d778d00abb28f48caa198a70ec3d3f55ca6",
-      "sha256": "fd59d66b5ac842411c7e8f4ceb904414f91650d73cc1807d3fb23bf8743a58bf",
+      "sha256": "fd5ca3cd977f307b6a569bc9919d50e25f72e494fa3b1d25dbec720c2233f496",
       "local_paths_shortened": false,
       "public_copy_edited": true
     },
@@ -20,14 +20,14 @@
     {
       "path": "DATA_LICENSES.md",
       "source_sha256": "28ec24e92c37364c59a26e8fdf86dcc40250ff0d5fa4b37f5e35150848af60fa",
-      "sha256": "fa06eb93af3489f7f8bcff8431c644ab28829ded9601705fcfab9b6356ebeca8",
+      "sha256": "998aba55e300b539fd9dee8384cf1c2a225fb11f2a56c110157eaf32573d37f4",
       "local_paths_shortened": false,
       "public_copy_edited": true
     },
     {
       "path": "RESULTS.md",
       "source_sha256": "c85388f9ddbd2874bddf017ac82e491c421cf138425e57b64dc6552dfbfa8448",
-      "sha256": "1df1f931584ff5741357014a8a07c193f6240a525f1234c13607762227ef4efe",
+      "sha256": "4c83bdb43122ed891ed66d77290843c6575bbbe07d0d6494b5966a904905c4ed",
       "local_paths_shortened": false,
       "public_copy_edited": true
     },

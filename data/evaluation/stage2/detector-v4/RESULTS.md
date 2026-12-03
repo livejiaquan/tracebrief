@@ -43,7 +43,7 @@ What is still weak:
 
 | Source (licence) | Training | Selection (validation) | Test |
 |---|---|---|---|
-| a public synthetic warehouse dataset (S9) v2 frames (OpenMDW-1.1) | 34 runs, 2,040 frames, 1,910 person / 1,970 forklift boxes | 8 runs, 480 frames, 437 / 465 | Stage I frame set (9 runs / 90 frames) and 33 event runs (unchanged held-out sets) |
+| a public synthetic warehouse dataset (S9) v2 frames | 34 runs, 2,040 frames, 1,910 person / 1,970 forklift boxes | 8 runs, 480 frames, 437 / 465 | Stage I frame set (9 runs / 90 frames) and 33 event runs (unchanged held-out sets) |
 | a public synthetic multi-camera dataset (S21) MTMC 2026 (CC BY 4.0) | building A (000/002/004/006) + building B (008/009): 6,300 frames, 27,786 person / 3,642 forklift boxes | building D (012–016): 1,000 frames, 6,406 / 160 boxes | 010/018/019/022, 63,360 frames (re-used test, 3rd use) |
 | LOCO (CC0-1.0) | subsets 1, 2, 4, 5 except three sessions: 3,646 images, 330 forklifts (in 228 images), 976 teacher persons, 517 ignore regions | sessions 2019-11-25_0, 2020-01-16_16, 2020-03-05_1: 578 images, 80 forklifts, 157 teacher persons, 90 ignore regions | **subset 3 (held-out site)**: 873 images, 188 forklifts, 308 pallet trucks, 402 stillages |
 | keremberke/forklift-object-detection (Roboflow forklift-dsitv, CC BY 4.0) | train: 295 images, 319 forklift / 296 person boxes, 67 teacher-only person ignore regions | valid: 84 images, 96 / 75 boxes, 19 ignore regions | **test**: 42 images, 43 / 44 boxes, 25 images with both classes |

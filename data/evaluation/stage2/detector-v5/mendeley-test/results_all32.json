@@ -1,0 +1,96 @@
+{
+ "labels": "labels_final.json",
+ "labeller": "Deviation 3 (project owner)",
+ "models": {
+  "v4-S": {
+   "confidence": 0.25,
+   "metrics": {
+    "frames_scored": 285,
+    "minutes": 4.75,
+    "person": {
+     "gt": 585,
+     "ap50": 0.41033563916432564,
+     "tp": 229,
+     "fp": 162,
+     "precision": 0.5856777493606138,
+     "recall": 0.39145299145299145,
+     "fixed_fp": 56,
+     "fixed_fp_per_min": 11.789473684210526
+    },
+    "forklift": {
+     "gt": 81,
+     "ap50": 0.0006968340301673634,
+     "tp": 1,
+     "fp": 155,
+     "precision": 0.00641025641025641,
+     "recall": 0.012345679012345678,
+     "fixed_fp": 97,
+     "fixed_fp_per_min": 20.42105263157895
+    },
+    "event_clips": 15,
+    "event_recall": 0.0,
+    "events_detected": 0,
+    "negative_clips": 16,
+    "negative_false_forklift_frames_per_min": 29.440993788819878
+   }
+  },
+  "v5": {
+   "confidence": 0.4,
+   "metrics": {
+    "frames_scored": 285,
+    "minutes": 4.75,
+    "person": {
+     "gt": 585,
+     "ap50": 0.928845274094637,
+     "tp": 513,
+     "fp": 14,
+     "precision": 0.9734345351043643,
+     "recall": 0.8769230769230769,
+     "fixed_fp": 0,
+     "fixed_fp_per_min": 0.0
+    },
+    "forklift": {
+     "gt": 81,
+     "ap50": 0.6991264241841051,
+     "tp": 68,
+     "fp": 23,
+     "precision": 0.7472527472527473,
+     "recall": 0.8395061728395061,
+     "fixed_fp": 10,
+     "fixed_fp_per_min": 2.1052631578947367
+    },
+    "event_clips": 15,
+    "event_recall": 0.8666666666666667,
+    "events_detected": 13,
+    "negative_clips": 16,
+    "negative_false_forklift_frames_per_min": 2.608695652173913
+   }
+  }
+ },
+ "bootstrap_v5_minus_v4S_95ci": {
+  "forklift_ap50": [
+   0.5042901871206028,
+   0.8784113250867226
+  ],
+  "forklift_recall": [
+   0.6444444444444445,
+   0.959349593495935
+  ],
+  "person_ap50": [
+   0.43455547062241384,
+   0.6229587497872269
+  ],
+  "person_recall": [
+   0.4028571428571428,
+   0.5856832971800434
+  ]
+ },
+ "criteria": {
+  "MT1_forklift_ap50_gain_ge_0.10": true,
+  "MT2_forklift_recall_gain_ge_0.10_and_precision_ge_0.50": true,
+  "MT3_person_ap50_not_below_v4S_minus_0.02": true,
+  "MT4_fixed_forklift_fp_per_min_halved": true,
+  "MT5_event_recall_not_below_v4S_minus_one_clip": true
+ },
+ "mendeley_test_pass": true
+}

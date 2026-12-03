@@ -2,15 +2,31 @@
   "hailort": "5.3",
   "models": {
     "detector": {
+      "file": "models/hailo/yolox_s_warehouse_v5.hef",
+      "sha256": null,
+      "source": "scripts/hailo/compile_yolox_hef.py with Dataflow Compiler 5.3.0 from weights/yolox-s-warehouse-v5.onnx (Fast search, detector v5)",
+      "onnx_sha256": "35981c6de5815c824c328b397d368b0d84633fa34599ba271ef4b945d56b2f07"
+    },
+    "detector_v4": {
       "file": "models/hailo/yolox_s_warehouse_v4.hef",
       "sha256": null,
-      "source": "scripts/hailo/compile_yolox_hef.py with Dataflow Compiler 5.3.0 from weights/yolox-s-warehouse-v4.onnx (Fast search, detector v4)",
+      "source": "Optional; loaded only with TRACEBRIEF_HAILO_DETECTOR=detector_v4. scripts/hailo/compile_yolox_hef.py with Dataflow Compiler 5.3.0 from weights/yolox-s-warehouse-v4.onnx (Fast search (detector v4), the default until 2026-11-27)",
       "onnx_sha256": "fdcc92d11740c6a33125ef7c6d1412a7e55785a096c72a5fa899288571f05be2"
     },
     "vlm": {
       "file": "models/hailo/Qwen2-VL-2B-Instruct.hef",
       "sha256": "7b2a8ee15269172a6b5e63690ac88d3e59ff9eeaacb3d99d6e1049bc59fbc407",
       "source": "https://dev-public.hailo.ai/v5.3.0/blob/Qwen2-VL-2B-Instruct.hef"
+    },
+    "whisper_small": {
+      "file": "models/hailo/Whisper-Small.hef",
+      "sha256": "48161d62f788329a200eb6a94f6a241623f49267f20d749f5c3495949a8b4470",
+      "source": "https://dev-public.hailo.ai/v5.3.0/blob/Whisper-Small.hef (Hailo GenAI Model Zoo v5.3.0; Whisper weights Apache-2.0)"
+    },
+    "whisper_base": {
+      "file": "models/hailo/Whisper-Base.hef",
+      "sha256": "d85e0ba12eb8c46d6f6a7dd49125ef8497f5959289a5d1e23cba88e1d9ace372",
+      "source": "https://dev-public.hailo.ai/v5.3.0/blob/Whisper-Base.hef (Hailo GenAI Model Zoo v5.3.0; Whisper weights Apache-2.0)"
     }
   }
 }

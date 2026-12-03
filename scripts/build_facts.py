@@ -19,6 +19,7 @@ Standard library only; the test count comes from `python -m pytest --collect-onl
 
 import argparse
 import ast
+import csv
 from dataclasses import dataclass, field
 from datetime import datetime
 from decimal import ROUND_HALF_UP, Decimal
@@ -288,7 +289,7 @@ def detector_v4(root: Path, configs: dict) -> list:
              f"{show(kb(old)['forklift']['ap50'], 3)} / {show(kb(old)['person']['ap50'], 3)} / {show(kb(old)['pair']['recall'], 2)} "
              f"forklift AP50 / person AP50 / pair recall of the Stage I model on the same images", source, old_setting),
     ]
-    ss_note = "a public synthetic multi-camera dataset (S21) Warehouse_010/018/019/022: a re-used test (3rd use), not fresh evidence."
+    ss_note = "Cameras Warehouse_010/018/019/022 from a public synthetic multi-camera dataset (S21). This was the third use of the test."
     for prefix, model, label, model_setting in (("v4.", small, "v4-S", setting), ("v4.old_", old, "the Stage I model", old_setting),
                                                 ("v4.v3_", v3, "v3, not shipped", "v3 YOLOX-tiny (detector-v3 study), confidence 0.35")):
         ss = model["ss"]
@@ -302,7 +303,7 @@ def detector_v4(root: Path, configs: dict) -> list:
                  source, model_setting),
             Fact(f"{prefix}ss_alerts", [Decimal(ss["alerts"]["strict"]), Decimal(ss["alerts"]["false_alerts"])],
                  f"{ss['alerts']['strict']} / {ss['alerts']['false_alerts']} strict / false alerts, {label} "
-                 f"(of {ss['alerts']['events']} annotated events; a public synthetic multi-camera dataset (S21), re-used test, 3rd use)", source, model_setting),
+                 f"(of {ss['alerts']['events']} annotated events; S21, re-used test, 3rd use)", source, model_setting),
             Fact(f"{prefix}ss_humanoid_fp", [Decimal(humanoids)], f"{humanoids} false person boxes on humanoid robots, {label} "
                  "(S21, re-used test, 3rd use)", source, model_setting, "FourierGR1T2 and AgilityDigit robots; secondary measure."),
         ]
@@ -459,12 +460,12 @@ def baseline(root: Path) -> list:
 
 
 def device(root: Path, configs: dict) -> list:
-    """The UGen300 records: benchmark, HEF accuracy, phase timings of a clip, the second-process guard."""
+    """The UGen300 records: benchmark, HEF accuracy, phase timings of a clip and a demo night, the second-process guard."""
     base = f"{EVAL}/stage2/device"
     label = "UGen300 over USB at 0.9 A (reduced-performance mode)"
     bench = {name: load(root, f"{base}/bench/bench-{name}.json") for name in ("o0", "o2s", "o2s-phases")}
-    clip, held = (load(root, f"{base}/{name}") for name in ("clip/clip-summary.json", "held-guard.json"))
-    for name, record in (("clip", clip), ("held-guard", held)):
+    clip, night, held = (load(root, f"{base}/{name}") for name in ("clip/clip-summary.json", "night/night-summary.json", "held-guard.json"))
+    for name, record in (("clip", clip), ("night", night), ("held-guard", held)):
         if record.get("conditions") != label:
             raise FactError(f"{base}: the {name} record is not labelled {label!r}")
     if any(b["hailort_version"] != "5.3.2" for b in bench.values()):
@@ -493,8 +494,18 @@ def device(root: Path, configs: dict) -> list:
     phases = clip["schedule"]["phases"]
     clip_values = [dec(phases[name]["seconds"]) for name in ("detection", "visual_check", "draft")] + [dec(clip["schedule"]["total_s"])]
     waits = [dec(v["max_s"]) for k, v in clip["poll_latency"].items() if k in ("visual_check", "draft")]
+    totals = night["phase_totals"]
+    if not night["phases_never_interleaved"] or night["exit_code"] != 0:
+        raise FactError(f"{base}/night/night-summary.json: the night did not finish in phases")
+    night_values = [Decimal(night["files_done"]), dec(night["footage_s"]), Decimal(night["candidates"])]
+    night_phases = [dec(totals[name]["seconds"]) for name in ("detection", "visual_check", "draft")] + [dec(night["wall_s"])]
+    events = [event for path in sorted((root / base / "night" / "jobs").glob("*.json"))
+              for event in load(root, path.relative_to(root).as_posix())["result"]["events"]]
+    if len(events) != night["candidates"]:
+        raise FactError(f"{base}/night/jobs: {len(events)} candidates, but the night summary has {night['candidates']}")
+    accepted = sum(event.get("generation_method") == "ugen300-qwen2-vl-draft" for event in events)
     second = held["second_process"]
-    clip_source = f"`{base}/clip/clip-summary.json`"
+    clip_source, night_source = f"`{base}/clip/clip-summary.json`", f"`{base}/night/night-summary.json`"
     facts = [
         Fact("device.detector_fps_b1", fps(1), f"{show(fps(1)[0], 1)}–{show(fps(1)[1], 1)} FPS at batch 1 through TraceBrief's detector "
              "(letterboxed frames in, source-pixel boxes out, HailoRT's host NMS included)", bench_source, bench_setting,
@@ -522,11 +533,157 @@ def device(root: Path, configs: dict) -> list:
              f"{clip['model_switches_in_job']} switch between the detector and the VLM in that job", clip_source, setting),
         Fact("device.poll_wait_s", [max(waits)], f"{show(max(waits), 1)} s longest wait for a job-status answer while the VLM generated "
              "(server in the same process)", clip_source, setting, "Answers took a few milliseconds during detection."),
+        Fact("device.night", night_values, f"{night['files_done']} recordings, {show(night['footage_s'], 0)} s of footage and "
+             f"{night['candidates']} candidates in the demo night", night_source,
+             f"{label}; `scripts/make_demo_site.py`, drafts {night['drafts']}"),
+        Fact("device.night_phases", night_phases, f"{show(night_phases[0], 1)} s detection, {show(night_phases[1], 1)} s visual checks, "
+             f"{show(night_phases[2], 1)} s drafts; {show(night_phases[3], 1)} s from start to finish", night_source,
+             f"{label}; `scripts/make_demo_site.py`, drafts {night['drafts']}",
+             "Every file was detected before the first visual check; the device switched model "
+             f"{'once' if night['model_switches'] == 1 else str(night['model_switches']) + ' times'}."),
+        Fact("device.night_drafts", [Decimal(accepted), Decimal(len(events))], f"{accepted} of {len(events)} device drafts passed the "
+             f"source checks; {len(events) - accepted} replaced by the labeled template", f"`{base}/night/jobs/`", f"{label}; draft-v2 prompt, greedy decoding",
+             "No grammar-constrained decoding on the device; the drafts were not audited by hand."),
         Fact("device.held_s", [dec(second["runtime"]["seconds"])], f"{show(second['runtime']['seconds'], 2)} s for a second process to "
              "be refused the device, with the reason", f"`{base}/held-guard.json`", label,
              "HailoRT answers HAILO_LIBUSB_FAILURE (LIBUSB_ERROR_ACCESS) on a Windows host; no HEF is hashed first."),
     ]
     return facts
+
+
+def host_load(root: Path) -> list:
+    """Host load of a 16-camera synthetic night, CPU only against the UGen300 (data/evaluation/stage2/host-load)."""
+    base = f"{EVAL}/stage2/host-load"
+    cpu, dev = (load(root, f"{base}/runs/{name}/analysis.json") for name in ("cpu-g1-16", "hailo-g1-16"))
+    for name, record, backend in (("cpu-g1-16", cpu, "cpu"), ("hailo-g1-16", dev, "hailo")):
+        if record["backend"] != backend or record["cameras"] != 16 or record["footage_s"] != 57600:
+            raise FactError(f"{base}/runs/{name}: not 16 one-hour recordings on the {backend} backend")
+    if cpu["candidates_detected"] != dev["candidates_detected"]:
+        raise FactError(f"{base}/runs: the two backends found different numbers of candidates")
+    phase = lambda record, name: next(p for p in record["phases"] if p["phase"] == name)
+    per = lambda record, name: dec(phase(record, name)["cpu_s"]) / Decimal(phase(record, name)["candidates"])
+    wall = lambda record, name: dec(phase(record, name)["wall_s"]) / Decimal(phase(record, name)["candidates"])
+    for record in (cpu, dev):
+        if any(phase(record, name)["candidates"] != 24 for name in ("visual_check", "draft")):
+            raise FactError(f"{base}/runs: the review phases did not measure 24 candidates")
+    detection = [dec(phase(cpu, "detection")["wall_s"]), dec(phase(cpu, "detection")["cpu_s"]),
+                 dec(phase(dev, "detection")["wall_s"]), dec(phase(dev, "detection")["cpu_s"])]
+    review = [per(cpu, "visual_check"), per(dev, "visual_check"), per(cpu, "draft"), per(dev, "draft")]
+    walls = [wall(cpu, "visual_check"), wall(cpu, "draft"), wall(dev, "visual_check"), wall(dev, "draft")]
+    free = [dec(phase(cpu, "visual_check")["host_free_cpus_avg"]), dec(phase(dev, "visual_check")["host_free_cpus_avg"]),
+            dec(phase(cpu, "detection")["host_free_cpus_avg"]), dec(phase(dev, "detection")["host_free_cpus_avg"])]
+    nights = load(root, f"{base}/summary.json")["nights"]
+    sixteen = lambda run: next(n for n in nights[run] if n["cameras"] == 16 and n["hours_per_camera"] == 1)
+    night = [sum(dec(sixteen(run)[step]["wall_s"]) for step in ("detection", "visual_check", "draft")) / 3600
+             for run in ("cpu-g1-16", "hailo-g1-16")]
+    source = f"`{base}/runs/cpu-g1-16/analysis.json`, `{base}/runs/hailo-g1-16/analysis.json`"
+    setting = ("16 one-hour 1080p H.264 recordings looped from the bundled synthetic clips (13 Mbit/s, keyframes 1 s apart), "
+               "Fast search at 1 frame/s, drafts overnight; host Intel Core i7-10700 (16 logical CPUs); CPU only in WSL with "
+               "software decoding, UGen300 over USB at 0.9 A (reduced-performance mode) from Windows with d3d11va decoding")
+    return [
+        Fact("hostload.candidates", [Decimal(cpu["candidates_detected"])], f"{cpu['candidates_detected']} candidates in the 16 "
+             "camera-hours of synthetic footage, the same on both backends", source, setting,
+             "The looped clips hold a candidate pair most of the time; a real site has far fewer."),
+        Fact("hostload.detection", detection, f"{show(detection[0], 0)} s and {show(detection[1], 0)} host CPU-seconds on the CPU, "
+             f"{show(detection[2], 0)} s and {show(detection[3], 0)} CPU-seconds with the UGen300, to detect all 16 recordings",
+             source, setting, "Decoding stays on the host in both; the UGen300 run decoded on the Intel iGPU (d3d11va)."),
+        Fact("hostload.review_cpu_s", review, f"{show(review[0], 1)} host CPU-seconds per visual check on the CPU against "
+             f"{show(review[1], 2)} with the UGen300; {show(review[2], 1)} against {show(review[3], 2)} per draft",
+             source, setting, "24 candidates measured on each backend; the device drafts with the resident VLM."),
+        Fact("hostload.review_wall_s", walls, f"{show(walls[0], 1)} s per visual check and {show(walls[1], 1)} s per draft on the "
+             f"CPU; {show(walls[2], 1)} s and {show(walls[3], 1)} s on the UGen300", source, setting,
+             "At 0.9 A the device is slower per candidate than the CPU."),
+        Fact("hostload.free_cpus", free, f"{show(free[0], 1)} logical CPUs idle on average during the CPU visual checks, "
+             f"{show(free[1], 1)} during the UGen300's; {show(free[2], 1)} and {show(free[3], 1)} during detection (of 16)",
+             source, setting, "Whole Windows host, every process counted (the WSL virtual machine included)."),
+        Fact("hostload.night16_h", night, f"{show(night[0], 1)} h on the CPU against {show(night[1], 1)} h with the UGen300 for "
+             "16 camera-hours, detection measured and review extrapolated", f"`{base}/summary.json`", setting,
+             "At the synthetic density (about 240 candidates per camera-hour) the review phases dominate, and at 0.9 A the device "
+             "is slower per candidate; a real site has far fewer candidates."),
+    ]
+
+
+def host_load_3a(root: Path) -> list:
+    """The host-load night again at 3 A, both backends on one laptop (data/evaluation/stage2/host-load-3a)."""
+    base = f"{EVAL}/stage2/host-load-3a"
+    cpu, dev = (load(root, f"{base}/runs/{name}/analysis.json") for name in ("cpu-g1-16", "hailo-g1-16"))
+    runs = {name: load(root, f"{base}/runs/{name}/run.json") for name in ("cpu-g1-16", "hailo-g1-16")}
+    for name, record, backend in (("cpu-g1-16", cpu, "cpu"), ("hailo-g1-16", dev, "hailo")):
+        if record["backend"] != backend or record["cameras"] != 16 or record["footage_s"] != 57600:
+            raise FactError(f"{base}/runs/{name}: not 16 one-hour recordings on the {backend} backend")
+    if cpu["candidates_detected"] != dev["candidates_detected"]:
+        raise FactError(f"{base}/runs: the two backends found different numbers of candidates")
+    if runs["cpu-g1-16"]["hwaccel_requested"] != "off" or \
+            not runs["hailo-g1-16"]["device"]["hefs"]["detector"]["sha256"].startswith("7d2b22325a0a"):
+        raise FactError(f"{base}/runs: not software decoding on the CPU run and detector o2s_max on the device run")
+    if {r["host"]["platform"].split("-")[0] for r in runs.values()} != {"Windows"}:
+        raise FactError(f"{base}/runs: the two runs were not both made on the Windows host")
+    phase = lambda record, name: next(p for p in record["phases"] if p["phase"] == name)
+    for record in (cpu, dev):
+        if any(phase(record, name)["candidates"] != 24 for name in ("visual_check", "draft")):
+            raise FactError(f"{base}/runs: the review phases did not measure 24 candidates")
+    per = lambda record, name, key: dec(phase(record, name)[key]) / Decimal(phase(record, name)["candidates"])
+    detection = [dec(phase(cpu, "detection")["wall_s"]), dec(phase(cpu, "detection")["cpu_s"]),
+                 dec(phase(dev, "detection")["wall_s"]), dec(phase(dev, "detection")["cpu_s"])]
+    ratios = [detection[1] / detection[3], detection[0] / detection[2]]
+    walls = [per(cpu, "visual_check", "wall_s"), per(cpu, "draft", "wall_s"), per(dev, "visual_check", "wall_s"), per(dev, "draft", "wall_s")]
+    review = [per(cpu, "visual_check", "cpu_s"), per(dev, "visual_check", "cpu_s"), per(cpu, "draft", "cpu_s"), per(dev, "draft", "cpu_s")]
+    both = [walls[0] + walls[1], walls[2] + walls[3], review[0] + review[2], review[1] + review[3]]
+    both.append(both[0] / both[1])
+    free = [dec(phase(cpu, "visual_check")["host_free_cpus_avg"]), dec(phase(dev, "visual_check")["host_free_cpus_avg"]),
+            dec(phase(cpu, "draft")["host_free_cpus_avg"]), dec(phase(dev, "draft")["host_free_cpus_avg"]),
+            dec(phase(cpu, "detection")["host_free_cpus_avg"]), dec(phase(dev, "detection")["host_free_cpus_avg"])]
+    generations = load(root, f"{base}/generation_stats.json")
+    drafted = {name: {(t["job"], t["id"]) for step in runs[name]["candidate_timings"] if step["step"] == "draft" for t in step["timings"]}
+               for name in runs}
+    measured = {backend: [g for g in generations if g["backend"] == backend and (g["job"], g["event"]) in drafted[f"{backend}-g1-16"]]
+                for backend in ("cpu", "hailo")}
+    if any(len(rows) != 24 for rows in measured.values()):
+        raise FactError(f"{base}/generation_stats.json: not one generation record for each of the 24 measured drafts")
+    mean = lambda rows, key: sum(dec(r[key]) for r in rows) / Decimal(len(rows))
+    generation = [mean(measured["hailo"], "generation_seconds"), mean(measured["cpu"], "generation_seconds"),
+                  mean(measured["hailo"], "tokens"), mean(measured["cpu"], "completion_tokens")]
+    nights = load(root, f"{base}/summary.json")["nights"]
+    sixteen = lambda run: next(n for n in nights[run] if n["cameras"] == 16 and n["hours_per_camera"] == 1)
+    night = [sum(dec(sixteen(run)[step]["wall_s"]) for step in ("detection", "visual_check", "draft")) / 3600
+             for run in ("cpu-g1-16", "hailo-g1-16")]
+    source = f"`{base}/runs/cpu-g1-16/analysis.json`, `{base}/runs/hailo-g1-16/analysis.json`"
+    setting = ("The same 16 one-hour synthetic recordings (13 Mbit/s, keyframes 1 s apart), Fast search at 1 frame/s, drafts "
+               "overnight, as `hostload.*`; both backends on one ASUS Zenbook 14X (Intel Core i7-1260P, 16 logical CPUs), Windows; "
+               "CPU only with software decoding; UGen300 on the Thunderbolt 4 USB-C port at 3 A (no reduced-performance warning), "
+               "detector o2s_max, d3d11va decoding")
+    return [
+        Fact("hostload3a.candidates", [Decimal(cpu["candidates_detected"])], f"{cpu['candidates_detected']} candidates in the 16 "
+             "camera-hours, the same on both backends and as on the desktop", source, setting,
+             "The looped clips hold a candidate pair most of the time; a real site has far fewer."),
+        Fact("hostload3a.detection", detection + ratios, f"{show(detection[0], 0)} s and {show(detection[1], 0)} host CPU-seconds "
+             f"on the CPU, {show(detection[2], 0)} s and {show(detection[3], 0)} CPU-seconds with the UGen300, to detect every "
+             f"recording on the same laptop: {show(ratios[0], 1)} times fewer CPU-seconds, {show(ratios[1], 1)} times faster",
+             source, setting, "The phase includes the scan's re-hash of each recording after its detection (both backends) and the "
+             "device scan's per-file completion; README gives the split."),
+        Fact("hostload3a.review_wall_s", walls, f"{show(walls[0], 1)} s per visual check and {show(walls[1], 1)} s per draft on the "
+             f"laptop CPU; {show(walls[2], 1)} s and {show(walls[3], 1)} s on the UGen300", source, setting,
+             "24 candidates each. The device checks with look-v2-fast and writes the description in the draft step; the CPU "
+             "checks with look-v2, description included."),
+        Fact("hostload3a.review_cpu_s", review, f"{show(review[0], 1)} host CPU-seconds per visual check on the laptop CPU against "
+             f"{show(review[1], 2)} with the UGen300; {show(review[2], 1)} against {show(review[3], 2)} per draft", source, setting),
+        Fact("hostload3a.per_candidate", both, f"{show(both[0], 1)} s per candidate (visual check and draft) on the laptop CPU, "
+             f"{show(both[1], 1)} s on the UGen300; {show(both[2], 0)} against {show(both[3], 1)} host CPU-seconds; the UGen300 "
+             f"{show(both[4], 1)} times faster", source, setting,
+             "Same laptop only: the desktop CPU took 23.4 s per candidate at 0.9 A (`hostload.review_wall_s`)."),
+        Fact("hostload3a.draft_generation", generation, f"{show(generation[0], 1)} s to generate a draft on the UGen300 against "
+             f"{show(generation[1], 1)} s on the laptop CPU; {show(generation[2], 0)} and {show(generation[3], 0)} tokens",
+             f"`{base}/generation_stats.json`", setting, "Means over the 24 measured drafts; generation only, without prompt "
+             "preparation or the description. The UGen300 drafts with the Qwen2-VL-2B HEF in text mode, the CPU with "
+             "Qwen2.5-1.5B Q4_K_M."),
+        Fact("hostload3a.free_cpus", free, f"{show(free[0], 1)} logical CPUs idle on average during the CPU visual checks, "
+             f"{show(free[1], 1)} during the UGen300's; {show(free[2], 1)} and {show(free[3], 1)} during the drafts; "
+             f"{show(free[4], 1)} and {show(free[5], 1)} during detection (of 16)", source, setting,
+             "Whole laptop, every process counted."),
+        Fact("hostload3a.night16_h", night, f"{show(night[0], 1)} h on the laptop CPU against {show(night[1], 1)} h with the "
+             "UGen300 for 16 camera-hours, detection measured and review extrapolated", f"`{base}/summary.json`", setting,
+             "At the synthetic density (about 240 candidates per camera-hour); a real site has far fewer candidates."),
+    ]
 
 
 def quantile(values, q) -> Decimal:
@@ -613,7 +770,7 @@ def device_look(root: Path) -> list:
 
 
 def device_llm(root: Path) -> list:
-    """Drafting with the Qwen2.5-1.5B-Instruct HEF instead of the VLM in text-only mode (pre-registered)."""
+    """Drafting with the Qwen2.5-1.5B-Instruct HEF instead of the VLM in text-only mode (pre-registered), and the demo night again."""
     base = f"{EVAL}/stage2/device/draft-llm"
     label = "UGen300 over USB at 0.9 A (reduced-performance mode)"
     prereg = load(root, f"{base}/PREREG.json")
@@ -645,6 +802,11 @@ def device_llm(root: Path) -> list:
     setting = (f"{label}; HailoRT 5.3.2; Qwen2.5-1.5B-Instruct HEF `{prereg['model']['sha256'][:12]}`, draft-v2-device, greedy, seed 19, "
                "frequency_penalty 1.0, 320 tokens")
     source = f"`{base}/llm_drafts.json`"
+    night = load(root, f"{base}/night/night-summary.json")
+    if night["conditions"] != label or not night["phases_never_interleaved"] or night["exit_code"] != 0:
+        raise FactError(f"{base}/night/night-summary.json: the night did not finish in phases at {label!r}")
+    totals = night["phase_totals"]
+    night_values = [dec(totals[name]["seconds"]) for name in ("detection", "visual_check", "draft")] + [dec(night["wall_s"])]
     return [
         Fact("device.llm_draft_accepted", [Decimal(len(passed)), Decimal(len(events)), Decimal(held), Decimal(sum(v == "held-out" for v in split.values()))],
              f"{len(passed)} of {len(events)} drafts passed the source checks ({held} of {sum(v == 'held-out' for v in split.values())} "
@@ -658,6 +820,623 @@ def device_llm(root: Path) -> list:
              f"of {len(back)} swaps back", f"`{base}/llm_*.json`, `{base}/swapback_*.json`", setting,
              "Each failure: HAILO_COMMUNICATION_CLOSED while the VLM HEF was sent, then LIBUSB_ERROR_IO, and the device re-enumerated; "
              "with or without the detector, a draft or a 10 s pause. Released and loaded again with no LLM between, the VLM loaded."),
+        Fact("device.night_rerun_phases", night_values, f"{show(night_values[0], 1)} s detection, {show(night_values[1], 1)} s visual "
+             f"checks, {show(night_values[2], 1)} s drafts; {show(night_values[3], 1)} s from start to finish",
+             f"`{base}/night/night-summary.json`", f"{label}; `scripts/make_demo_site.py`, drafts {night['drafts']}; VLM drafts (kept)",
+             "The demo night again on 2026-11-06 with the configuration the rule kept; the same nine recordings byte for byte."),
+    ]
+
+
+def device_look_fast(root: Path) -> list:
+    """look-v2-fast on the device (pre-registered): a two-word verdict first, the description only when needed."""
+    base = f"{EVAL}/stage2/device/look-fast"
+    label = "UGen300 over USB at 0.9 A (reduced-performance mode)"
+    meta = load(root, f"{base}/test/meta.json")
+    if meta["conditions"] != label or meta["hailort_version"] != "5.3.2" or meta["split"] != "test":
+        raise FactError(f"{base}/test/meta.json: not the test run at {label!r} on HailoRT 5.3.2")
+    rows = [json.loads(line) for line in (root / base / "test" / "answers.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+    fast = {r["id"]: r for r in rows if r["mode"] == "look-v2-fast"}
+    described = {r["id"]: r for r in rows if r["mode"] == "describe"}
+    reference = {r["id"]: r for r in (json.loads(line) for line in (root / f"{EVAL}/stage2/device/look-agreement/device_answers_fixed.jsonl")
+                                     .read_text(encoding="utf-8").splitlines() if line.strip())}
+    labels = load(root, f"{EVAL}/look/test_labels.json")["labels"]
+    if set(fast) != set(reference) or set(described) != set(reference) or set(labels) != set(reference) \
+            or any(fast[k]["crop_sha256"] != reference[k]["crop_sha256"] for k in reference):
+        raise FactError(f"{base}/test/answers.jsonl does not answer each Stage I test crop once in each mode")
+    same = sum(fast[k]["verdict"] == reference[k]["verdict"] for k in reference)
+    both = lambda row, k: "answer" in row and all(row["answer"][f] == labels[k][f] for f in ("forklift", "person"))
+    agree, agree_v2 = sum(both(fast[k], k) for k in reference), sum(both(reference[k], k) for k in reference)
+    seconds = [fast[k]["seconds"] for k in reference]
+    describe_s = [described[k]["seconds"] for k in reference]
+    v2_s = median([reference[k]["seconds"] for k in reference])
+    prereg = load(root, f"{base}/PREREG.json")
+    setting = (f"{label}; HailoRT 5.3.2; Qwen2-VL-2B HEF `{meta['hefs']['vlm']['sha256'][:12]}`, look-v2-fast "
+               f"`{meta['prompts']['look-v2-fast']['sha256'][:12]}` ({meta['prompts']['look-v2-fast']['max_generated_tokens']} tokens), greedy, seed {meta['seed']}")
+    source = f"`{base}/test/answers.jsonl` against `{EVAL}/stage2/device/look-agreement/device_answers_fixed.jsonl`"
+    night = load(root, f"{base}/night/night-summary.json")
+    if night["conditions"] != label or not night["phases_never_interleaved"] or night["exit_code"] != 0:
+        raise FactError(f"{base}/night/night-summary.json: the night did not finish in phases at {label!r}")
+    totals = night["phase_totals"]
+    night_values = [dec(totals[name]["seconds"]) for name in ("detection", "visual_check", "draft")] + [dec(night["wall_s"])]
+    return [
+        Fact("device.fast_same_verdict", [Decimal(same), Decimal(len(reference))],
+             f"{same} of {len(reference)} Stage I test crops given the same verdict by look-v2-fast as by look-v2 on the device",
+             source, setting, f"Adoption rule fixed in `PREREG.json` before any fast answer: {'; '.join(prereg['test']['adopt_if_all'])}. "
+             "The prompt was chosen among five variants on 30 dev crops of the look benchmark."),
+        Fact("device.fast_agreement_both", [Decimal(agree), Decimal(len(reference)), Decimal(agree_v2)],
+             f"{agree} of {len(reference)} crops agree with the visual labels on both fields with look-v2-fast ({agree_v2} with look-v2)",
+             f"{source}, `{EVAL}/look/test_labels.json`", setting),
+        Fact("device.fast_seconds", [median(seconds), quantile(seconds, "0.95"), v2_s],
+             f"{show(median(seconds), 1)} s per crop (median) and {show(quantile(seconds, '0.95'), 1)} s at the 95th percentile for the "
+             f"look-v2-fast verdict, against {show(v2_s, 1)} s for look-v2", source, setting,
+             "Generation only, the VLM resident; about 2.5 s of it is the time to first token (image and prompt prefill)."),
+        Fact("device.describe_seconds", [median(describe_s), quantile(describe_s, "0.95")],
+             f"{show(median(describe_s), 1)} s (median) and {show(quantile(describe_s, '0.95'), 1)} s at the 95th percentile to write a "
+             "description afterwards, with look-v2's description request alone", f"`{base}/test/answers.jsonl`",
+             f"{label}; `{meta['prompts']['describe']['sha256'][:12]}`, {meta['prompts']['describe']['max_generated_tokens']} tokens, "
+             "reading stopped at the end of the first sentence", "Paid only for a candidate that is drafted or opened."),
+        Fact("device.fast_night_phases", night_values, f"{show(night_values[0], 1)} s detection, {show(night_values[1], 1)} s visual "
+             f"checks, {show(night_values[2], 1)} s drafts with their descriptions; {show(night_values[3], 1)} s from start to finish",
+             f"`{base}/night/night-summary.json`", f"{label}; `scripts/make_demo_site.py`, drafts {night['drafts']}; look-v2-fast",
+             "The demo night again with look-v2-fast; the same nine recordings."),
+    ]
+
+
+def device_zenbook(root: Path) -> list:
+    """The same device records on a 3 A USB-C port (Zenbook 14X, Thunderbolt 4), next to the 0.9 A ones above."""
+    base = f"{EVAL}/stage2/device/zenbook-3a"
+    label = "UGen300 on the Thunderbolt 4 USB-C port of an ASUS Zenbook 14X (i7-1260P), AC power; no reduced-performance warning (3 A)"
+    bench = load(root, f"{base}/bench.json")
+    if bench["hailort_version"] != "5.3.2" or not bench["hefs"]["detector"]["sha256"].startswith("87597f869386") \
+            or not bench["hefs"]["vlm"]["sha256"].startswith("7b2a8ee15269"):
+        raise FactError(f"{base}/bench.json: not HEF o2s and the Qwen2-VL-2B HEF on HailoRT 5.3.2")
+    b1, b8 = (next(d for d in bench["detector"] if d["batch_size"] == size) for size in (1, 8))
+    check, draft = bench["vlm"]["visual_check"], bench["vlm"]["draft"]
+    look = load(root, f"{base}/look_fast_results.json")
+    if look["conditions"] != label:
+        raise FactError(f"{base}/look_fast_results.json: not recorded at {label!r}")
+    fast, described = look["vs_device_look_v2_0p9A"], look["describe"]
+    night = load(root, f"{base}/night/night-summary.json")
+    if "Zenbook 14X" not in night["conditions"] or not night["phases_never_interleaved"] or night["exit_code"] != 0:
+        raise FactError(f"{base}/night/night-summary.json: the night did not finish in phases on the Zenbook")
+    totals = night["phase_totals"]
+    night_values = [dec(totals[name]["seconds"]) for name in ("detection", "visual_check", "draft")] + [dec(night["wall_s"])]
+    setting = f"{label}; HailoRT 5.3.2, firmware 5.3.2; HEFs `87597f869386` (detector o2s) and `7b2a8ee15269` (Qwen2-VL-2B)"
+    return [
+        Fact("device3a.detector_fps", [dec(b1["fps"]), dec(b8["fps"]), Decimal(b8["detections"])],
+             f"{show(dec(b1['fps']), 1)} FPS one frame at a time and {show(dec(b8['fps']), 1)} FPS in batches of eight through "
+             f"`HailoDetector`, host NMS included, with {b8['detections']} detections on the same frames as at 0.9 A",
+             f"`{base}/bench.json`", setting, f"{b8['frames']} letterboxed frames of `warehouse-1`."),
+        Fact("device3a.vlm_speed", [dec(check["ttft_s"]), dec(check["tokens_per_s"]), dec(draft["tokens_per_s"]), dec(bench["load_s"]["vlm"])],
+             f"{show(dec(check['ttft_s']), 2)} s to first token and {show(dec(check['tokens_per_s']), 2)} tokens/s for a look-v2 check, "
+             f"{show(dec(draft['tokens_per_s']), 2)} tokens/s for a draft; {show(dec(bench['load_s']['vlm']), 1)} s to load the VLM",
+             f"`{base}/bench.json`", setting, "Hailo publishes 1.02 s and 7.04 tokens/s for this HEF."),
+        Fact("device3a.fast_same_verdict", [Decimal(fast["verdict_agreement"]), Decimal(fast["items"]), Decimal(look["identical_raw_text_to_0p9A"])],
+             f"{fast['verdict_agreement']} of {fast['items']} Stage I test crops given the same look-v2-fast verdict as device look-v2; "
+             f"{look['identical_raw_text_to_0p9A']} answers byte-identical to the 0.9 A run",
+             f"`{base}/look_fast_answers.jsonl`, `{base}/look_fast_results.json`", setting),
+        Fact("device3a.fast_seconds", [dec(fast["seconds_median"]), dec(fast["seconds_p95"]), dec(fast["ttft_median"]), dec(described["seconds_median"])],
+             f"{show(dec(fast['seconds_median']), 2)} s per crop (median), {show(dec(fast['seconds_p95']), 2)} s at the 95th percentile, "
+             f"{show(dec(fast['ttft_median']), 2)} s of it to the first token; {show(dec(described['seconds_median']), 2)} s (median) "
+             "for a description", f"`{base}/look_fast_results.json`", setting, "Generation only, the VLM resident."),
+        Fact("device3a.night_phases", night_values, f"{show(night_values[0], 1)} s detection, {show(night_values[1], 1)} s visual "
+             f"checks, {show(night_values[2], 1)} s drafts with their descriptions; {show(night_values[3], 1)} s from start to finish",
+             f"`{base}/night/night-summary.json`", f"{label}; `scripts/make_demo_site.py`, drafts {night['drafts']}; look-v2-fast; "
+             "four CPUs", "The same nine recordings as the 0.9 A nights."),
+    ]
+
+
+def device_o2s_max(root: Path) -> list:
+    """Detector build o2s_max (the o2s weights compiled at optimization level max) against o2s at 3 A, and device
+    look-v2-fast on the look benchmark's natural test candidates."""
+    base = f"{EVAL}/stage2/device/o2s-max"
+    label = "UGen300 on the Thunderbolt 4 USB-C port of an ASUS Zenbook 14X (i7-1260P), AC power; no reduced-performance warning (3 A)"
+    o2s_sha, max_sha = "87597f869386091b5bcdeddf0b2cb43e32ae3914be07969b3b8e96c72128053e", \
+        "7d2b22325a0aee2f12c5bd03958bf208177fd0f38fa67375fc068c840a4832e3"
+    compiled = load(root, f"{base}/compile/o2s_max_compile_record.json")
+    if compiled["sha256"] != max_sha or compiled["extra_script"] != ["performance_param(compiler_optimization_level=max)"]:
+        raise FactError(f"{base}/compile/o2s_max_compile_record.json: not HEF {max_sha[:12]} compiled at level max")
+    profiles = {name: load(root, f"{base}/compile/{name}_profile_summary.json") for name in ("o2s_recompile", "o2s_max")}
+    layers = {name: sum(c["layers"] for c in p["per_context"]) for name, p in profiles.items()}
+    if layers["o2s_recompile"] != layers["o2s_max"] or any(p["contexts"] != len(p["per_context"]) for p in profiles.values()):
+        raise FactError(f"{base}/compile/*_profile_summary.json: the two builds do not partition the same layers")
+    lcu = {name: [dec(c["lcu_util"]) * 100 for c in p["per_context"]] for name, p in profiles.items()}
+    benches = {name: load(root, f"{base}/bench/bench_{name}.json") for name in ("o2s", "o2s_max")}
+    for name, sha in (("o2s", o2s_sha), ("o2s_max", max_sha)):
+        if benches[name]["hefs"]["detector"]["sha256"] != sha or benches[name]["hailort_version"] != "5.3.2":
+            raise FactError(f"{base}/bench/bench_{name}.json: not detector HEF {sha[:12]} on HailoRT 5.3.2")
+    rate = {name: {d["batch_size"]: d for d in b["detector"]} for name, b in benches.items()}
+    detections = {d["detections"] for r in rate.values() for d in r.values()}
+    if len(detections) != 1:
+        raise FactError(f"{base}/bench/bench_*.json: the two HEFs or batch sizes returned different detection counts")
+    runs = {name: load(root, f"{base}/detect/{name}/device_run.json") for name in ("o2s", "o2s_max")}
+    if runs["o2s"]["hef_sha256"] != o2s_sha or runs["o2s_max"]["hef_sha256"] != max_sha \
+            or runs["o2s"]["sets"].keys() != runs["o2s_max"]["sets"].keys():
+        raise FactError(f"{base}/detect/*/device_run.json: not o2s and o2s_max on the same frame sets")
+    frames = identical = boxes = 0
+    for name in runs["o2s"]["sets"]:
+        a, b = (load(root, f"{base}/detect/{hef}/{name}_device_detections.json") for hef in ("o2s", "o2s_max"))
+        if len(a) != len(b) or len(a) != runs["o2s"]["sets"][name]["frames"]:
+            raise FactError(f"{base}/detect/*/{name}_device_detections.json: frame counts differ")
+        frames += len(a)
+        identical += sum(x == y for x, y in zip(a, b))
+        boxes += sum(len(x) for x in b)
+    setting = f"{label}; HailoRT 5.3.2, firmware 5.3.2; detector HEFs `{o2s_sha[:12]}` (o2s) and `{max_sha[:12]}` (o2s_max)"
+
+    # hailortcli run2: two alternating rounds per HEF and batch size; the summary FPS each run wrote, averaged over the rounds.
+    run2_hefs = {"o2s": "yolox_s_warehouse_v4_o2s", "o2s_max": "yolox_s_warehouse_v4_o2s_max", "tiny": "yolox_tiny_warehouse_o0"}
+    run2 = {}
+    for name, stem in run2_hefs.items():
+        for batch in (1, 8):
+            fps = []
+            for round_ in (1, 2):
+                record = load(root, f"{base}/run2/{stem}-b{batch}-r{round_}.json")
+                group = record["network_groups"]
+                if len(group) != 1 or not group[0]["full_hef_path"].endswith(f"\\{stem}.hef") \
+                        or record["inference_mode"] != "full_async" or record["time_to_run"] != "20.00 seconds":
+                    raise FactError(f"{base}/run2/{stem}-b{batch}-r{round_}.json: not a 20 s full_async run of {stem}.hef")
+                fps.append(dec(group[0]["FPS"]))
+            run2[name, batch] = sum(fps) / len(fps)
+    run2_values = [run2[n, b] for n in ("o2s_max", "o2s", "tiny") for b in (1, 8)]
+
+    night = load(root, f"{base}/night/night-summary.json")
+    before = load(root, f"{EVAL}/stage2/device/zenbook-3a/night/night-summary.json")
+    for record, sha, folder in ((night, max_sha, f"{base}/night"), (before, o2s_sha, f"{EVAL}/stage2/device/zenbook-3a/night")):
+        jobs = sorted((root / folder / "jobs").glob("*.json"))
+        if "Zenbook 14X" not in record["conditions"] or not record["phases_never_interleaved"] or record["exit_code"] != 0 or not jobs \
+                or any(load(root, p.relative_to(root).as_posix())["result"]["device"]["hefs"]["detector"]["sha256"] != sha for p in jobs):
+            raise FactError(f"{folder}: not a finished phased night on the Zenbook with every job on detector HEF {sha[:12]}")
+    if (night["files_done"], night["candidates"], night["verdicts"]) != (before["files_done"], before["candidates"], before["verdicts"]):
+        raise FactError(f"{base}/night/night-summary.json: not the same files, candidates and verdicts as the o2s night")
+    night_values = [dec(r[key]) if key == "wall_s" else dec(r["phase_totals"]["detection"]["seconds"])
+                    for r in (night, before) for key in ("detection", "wall_s")]
+
+    bench = f"{EVAL}/stage2/device/look-fast-bench-3a"
+    meta = load(root, f"{bench}/meta.json")
+    reference = load(root, f"{EVAL}/stage2/device/zenbook-3a/look_fast_meta.json")
+    if meta["hailort_version"] != "5.3.2" or meta["prompts"]["verdict"]["sha256"] != reference["prompts"]["look-v2-fast"]["sha256"] \
+            or meta["identity"]["devices"] != benches["o2s"]["device"]["devices"] or meta["preproc"] != "pad_aspect":
+        raise FactError(f"{bench}/meta.json: not look-v2-fast on the Zenbook's UGen300 on HailoRT 5.3.2")
+    items = {i["item_id"]: i for i in load(root, f"{bench}/items_test.json")["items"]}
+    rows = [json.loads(line) for line in (root / bench / "answers.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+    verdicts = {r["id"]: r for r in rows if r["mode"] == "verdict"}
+    if len(verdicts) != sum(r["mode"] == "verdict" for r in rows) or set(verdicts) != set(items) or len(items) != meta["items"]:
+        raise FactError(f"{bench}/answers.jsonl does not answer each look benchmark test crop once")
+    natural = [k for k, i in items.items() if i["group"] in ("natural_true", "natural_false")]
+    real = [k for k in natural if items[k]["label"] == 1]
+    false = [k for k in natural if items[k]["label"] == 0]
+    if any(verdicts[k]["verdict"] not in ("confirmed", "check-suggested") for k in natural):
+        raise FactError(f"{bench}/answers.jsonl: an unreadable answer among the natural candidates")
+    rejected = sum(verdicts[k]["verdict"] == "check-suggested" for k in false)
+    kept = sum(verdicts[k]["verdict"] == "confirmed" for k in real)
+    seconds = median([verdicts[k]["seconds"] for k in natural])
+    return [
+        Fact("device3a.max_contexts", [Decimal(profiles["o2s_max"]["contexts"]), Decimal(profiles["o2s_recompile"]["contexts"]),
+                                       Decimal(layers["o2s_max"]), min(lcu["o2s_max"]), max(lcu["o2s_max"]), min(lcu["o2s_recompile"]),
+                                       max(lcu["o2s_recompile"])],
+             f"{profiles['o2s_max']['contexts']} contexts for o2s_max against {profiles['o2s_recompile']['contexts']} for o2s, the same "
+             f"{layers['o2s_max']} layers; {show(min(lcu['o2s_max']), 0)}–{show(max(lcu['o2s_max']), 0)}% of each context's layer "
+             f"control units in use, against {show(min(lcu['o2s_recompile']), 0)}–{show(max(lcu['o2s_recompile']), 0)}% under the "
+             "default 60% ceiling",
+             f"`{base}/compile/o2s_max_profile_summary.json`, `{base}/compile/o2s_recompile_profile_summary.json`",
+             f"Dataflow Compiler 5.3.0, hailo10h; the o2s optimized HAR compiled again with "
+             f"`{compiled['extra_script'][0]}` (HEF `{max_sha[:12]}`)",
+             "The o2s profile is of a recompile of the same HAR (same 5 contexts and 13.4 MB, other bytes). 109 layers need 109 layer "
+             "control units and the chip has 80, so one context never fits. At level max the partitioner found valid 2-context partitions "
+             "and chose 3 as faster by its estimate, as it did for compression-1 and 320-input builds (`compile/`)."),
+        Fact("device3a.max_path_fps", [dec(rate["o2s_max"][1]["fps"]), dec(rate["o2s_max"][8]["fps"]), dec(rate["o2s"][1]["fps"]),
+                                       dec(rate["o2s"][8]["fps"]), Decimal(detections.pop())],
+             f"{show(dec(rate['o2s_max'][1]['fps']), 1)} FPS one frame at a time and {show(dec(rate['o2s_max'][8]['fps']), 1)} FPS in "
+             f"batches of eight through `HailoDetector` with o2s_max, against {show(dec(rate['o2s'][1]['fps']), 2)} and "
+             f"{show(dec(rate['o2s'][8]['fps']), 2)} with o2s in the same session; {rate['o2s'][8]['detections']} detections with both",
+             f"`{base}/bench/bench_o2s_max.json`, `{base}/bench/bench_o2s.json`", setting,
+             f"Host NMS included; {rate['o2s'][8]['frames']} letterboxed frames of `warehouse-1`."),
+        Fact("device3a.max_identical", [Decimal(identical), Decimal(frames), Decimal(boxes)],
+             f"{identical} of {frames} frames with exactly the same detections from o2s_max as from o2s ({boxes} boxes)",
+             f"`{base}/detect/o2s_max/*_device_detections.json` against `{base}/detect/o2s/`", f"{setting}; confidence 0.05, NMS IoU 0.45",
+             "The 64 acceptance, 100 Stage I, 42 keremberke and 873 LOCO test frames, letterboxed once and fed to both HEFs."),
+        Fact("device3a.max_run2_fps", run2_values,
+             f"{show(run2_values[0], 1)} FPS one frame at a time and {show(run2_values[1], 1)} FPS in batches of eight on the device alone with o2s_max, "
+             f"against {show(run2_values[2], 1)} and {show(run2_values[3], 1)} with o2s ({show(run2_values[4], 1)} and "
+             f"{show(run2_values[5], 1)} with the Stage I YOLOX-tiny build, also 3 contexts)",
+             f"`{base}/run2/*.json`", f"{label}; HailoRT 5.3.2, firmware 5.3.2; `hailortcli run2 -t 20 set-net <hef> --batch-size N`, "
+             "full_async, no host pre- or post-processing",
+             "Mean of two rounds run alternately o2s, o2s_max, YOLOX-tiny, using the summary FPS each run wrote; the rounds agree "
+             "within 1% (0.9% for YOLOX-tiny at batch 8; the others within 0.2%). The run files name the HEF by path, not by hash."),
+        Fact("device3a.max_night_seconds", night_values,
+             f"{show(night_values[0], 1)} s detection and {show(night_values[1], 1)} s from start to finish with o2s_max, against "
+             f"{show(night_values[2], 1)} s and {show(night_values[3], 1)} s with o2s",
+             f"`{base}/night/night-summary.json` against `{EVAL}/stage2/device/zenbook-3a/night/night-summary.json`",
+             f"{label}; `scripts/make_demo_site.py`, drafts {night['drafts']}; look-v2-fast; four CPUs; every job record names "
+             "its detector HEF",
+             f"The same nine recordings, {night['files_done']} files detected, {night['candidates']} candidates, the same verdicts. "
+             f"Visual checks {show(dec(night['phase_totals']['visual_check']['seconds']), 1)} s and drafts "
+             f"{show(dec(night['phase_totals']['draft']['seconds']), 1)} s with o2s_max; the drafts are most of the night."),
+        Fact("device3a.fast_bench", [Decimal(rejected), Decimal(len(false)), pct(rejected, len(false)), Decimal(kept), Decimal(len(real)),
+                                     pct(kept, len(real)), seconds],
+             f"{rejected} of {len(false)} false candidates rejected ({pct(rejected, len(false)).quantize(Decimal('0.1'), ROUND_HALF_UP)}%) and {kept} of {len(real)} real "
+             f"pairs kept ({pct(kept, len(real)).quantize(Decimal('0.1'), ROUND_HALF_UP)}%) by device look-v2-fast; {show(seconds, 2)} s per crop (median)",
+             f"`{bench}/answers.jsonl`, `{bench}/items_test.json`",
+             f"{label}; HailoRT 5.3.2; Qwen2-VL-2B HEF, look-v2-fast `{meta['prompts']['verdict']['sha256'][:12]}` "
+             f"({meta['prompts']['verdict']['max_tokens']} tokens), greedy, seed {meta['prompts']['seed']}",
+             f"The {len(natural)} natural detector v4 candidates of the look benchmark's test split (held-out scenes; labels from "
+             "annotation IoU); a hard-negative set, not the Stage I crops. Generation only, the VLM resident."),
+    ]
+
+
+ZENBOOK_3A = "UGen300 on the Thunderbolt 4 USB-C port of an ASUS Zenbook 14X (i7-1260P), AC power; no reduced-performance warning (3 A)"
+O2S_MAX_SHA = "7d2b22325a0aee2f12c5bd03958bf208177fd0f38fa67375fc068c840a4832e3"
+
+
+def read_text(path: Path) -> str:
+    """A text file written by Windows PowerShell (UTF-16 with a byte-order mark) or by anything else (UTF-8)."""
+    data = path.read_bytes()
+    return data.decode("utf-16") if data[:2] in (b"\xff\xfe", b"\xfe\xff") else data.decode("utf-8-sig")
+
+
+def jsonl(root: Path, relative: str) -> list:
+    return [json.loads(line) for line in read_text(root / relative).splitlines() if line.strip()]
+
+
+def soak(root: Path) -> list:
+    """Twelve-hour soak of detector o2s_max at 3 A: 72 rounds of hailortcli run2 (data/evaluation/stage2/soak-3a)."""
+    base = f"{EVAL}/stage2/soak-3a"
+    setup = load(root, f"{base}/settings.json")
+    if (setup["command"], setup["seconds_per_round"], setup["batch_size"], setup["detector_hef"], setup["rounds"]) != (
+            "hailortcli run2", 540, 8, "yolox_s_warehouse_v4_o2s_max.hef", 72):
+        raise FactError(f"{base}/settings.json: not 72 rounds of 540 s run2 of o2s_max at batch 8")
+    lines = [line.strip() for line in read_text(root / base / "temps.txt").splitlines() if line.strip()]
+    idle, done = re.fullmatch(r"idle (\{.*\})", lines[0]), re.fullmatch(r"DONE (\S+)", lines[-1])
+    rounds = [re.fullmatch(r"round (\d+) exit (-?\d+) start (\S+) (\{.*\})", line) for line in lines[1:-1]]
+    if not idle or not done or not all(rounds) or [int(m[1]) for m in rounds] != list(range(1, 73)):
+        raise FactError(f"{base}/temps.txt: not an idle reading, rounds 1 to 72 and DONE")
+    fps = []
+    for m in rounds:
+        record = load(root, f"{base}/rounds/round-{m[1]}.json")
+        group = record["network_groups"]
+        if len(group) != 1 or not group[0]["full_hef_path"].endswith("\\yolox_s_warehouse_v4_o2s_max.hef") \
+                or record["inference_mode"] != "full_async" or record["time_to_run"] != "540.00 seconds":
+            raise FactError(f"{base}/rounds/round-{m[1]}.json: not a 540 s full_async run of o2s_max")
+        fps.append(dec(group[0]["FPS"]))
+    finished = sum(int(m[2]) == 0 for m in rounds)
+    hours = Decimal((datetime.fromisoformat(done[1]) - datetime.fromisoformat(rounds[0][3])).total_seconds()) / 3600
+    step = next((i for i in range(1, len(fps)) if fps[i] < median(fps[:i]) * Decimal("0.98")), None)
+    if step is None or any(f < median(fps[step + 1:]) * Decimal("0.98") for f in fps[step + 1:]):
+        raise FactError(f"{base}/rounds: not one step down in FPS")
+    before, after = median(fps[:step]), median(fps[step + 1:])
+    temps = [dec(json.loads(m[4])["ts0_temperature"]) for m in rounds]
+    idle_t = dec(json.loads(idle[1])["ts0_temperature"])
+    setting = (f"{ZENBOOK_3A}; HailoRT 5.3.2, firmware 5.3.2; `hailortcli run2 -t 540 set-net yolox_s_warehouse_v4_o2s_max.hef "
+               "--batch-size 8`, 72 rounds back to back (`settings.json`); chip temperature read after each round (`temp_read.py`)")
+    step_start, step_end = rounds[step][3][11:16], load(root, f"{base}/rounds/round-{step + 1}.json")["time"][11:16]
+    return [
+        Fact("soak.rounds", [Decimal(finished), Decimal(len(rounds)), hours],
+             f"{finished} of {len(rounds)} rounds finished, {show(hours, 1)} h of continuous detector load from the first start to the "
+             "end; every round exited with code 0", f"`{base}/settings.json`, `{base}/temps.txt`, `{base}/rounds/*.json`", setting,
+             "One soak, 2026-11-11 to 11-12. The device alone (no host pre- or post-processing, no video, no VLM); not a TraceBrief night."),
+        Fact("soak.fps", [before, after, (1 - after / before) * 100],
+             f"{show(before, 1)} FPS (median of the rounds before the step), then {show(after, 1)} FPS (median of the rounds after it), "
+             f"{show((1 - after / before) * 100, 1)}% lower; one step during round {step + 1} ({step_start}–{step_end}), flat before "
+             "and after", f"`{base}/rounds/*.json`", setting,
+             f"Rounds 1–{step}: {show(min(fps[:step]), 1)}–{show(max(fps[:step]), 1)} FPS; rounds {step + 2}–72: "
+             f"{show(min(fps[step + 1:]), 1)}–{show(max(fps[step + 1:]), 1)} FPS. Cause not known: HailoRT 5.3.2 exposes no clock "
+             "reading on this host."),
+        Fact("soak.temperature", [max(temps), idle_t, temps[step - 1]],
+             f"{show(max(temps), 1)} °C highest chip temperature (sensor ts0, read after each round), from {show(idle_t, 1)} °C idle; "
+             f"{show(temps[step - 1], 1)} °C after the last round before the step",
+             f"`{base}/temps.txt`", setting,
+             "Read through `Device.control.get_chip_temperature()` between rounds, not during them; the second sensor agrees within 0.4 °C."),
+    ]
+
+
+def demo_nights(root: Path) -> list:
+    """Back-to-back demo nights on the UGen300 at 3 A, as the batch drivers recorded them (data/evaluation/stage2/demo-nights)."""
+    base = f"{EVAL}/stage2/demo-nights"
+    batches = {"20261113-demo-rel": 30, "20261113-rel-events": 10, "20261115-rel": 20, "20261117-rel": 10}
+    nights = []  # (batch, ok, verified or None, wall_s)
+    for batch, count in batches.items():
+        lines = [line for line in read_text(root / base / batch / "summary.txt").splitlines() if line.startswith("run ")]
+        exits = {int(m[1]): int(m[2]) for m in (re.match(r"run (\d+) exit (-?\d+) ", line) for line in lines)}
+        if sorted(exits) != list(range(1, count + 1)) or not read_text(root / base / batch / "summary.txt").rstrip().splitlines()[-1].startswith("DONE"):
+            raise FactError(f"{base}/{batch}/summary.txt: not runs 1 to {count} and DONE")
+        for i in range(1, count + 1):
+            night = load(root, f"{base}/{batch}/run{i}/night-summary.json")
+            ok = exits[i] == 0 and night["exit_code"] == 0 and night["candidates"] == 9 and night["files_done"] == 8 \
+                and night["phases_never_interleaved"] and "Zenbook 14X" in night["conditions"] and "(3 A)" in night["conditions"]
+            verified = None
+            if batch != "20261113-demo-rel":
+                totals = load(root, f"{base}/{batch}/run{i}/verify.json")["totals"]
+                verified = totals["records"] == totals["verified_ok"] == 8 and totals["events"] == 8 and totals["candidates"] == 9 \
+                    and totals["layer_problems"] == 0
+            nights.append((batch, ok, verified, dec(night["wall_s"])))
+    checked = [n for n in nights if n[2] is not None]
+    verified_ok = sum(n[1] and n[2] for n in checked)
+    all_ok = sum(n[1] for n in nights)
+    unverified = len(nights) - len(checked)
+    walls = [n[3] for n in nights]
+    source = f"`{base}/*/summary.txt`, `{base}/*/run*/night-summary.json`, `{base}/*/run*/verify.json`"
+    setting = (f"{ZENBOOK_3A}; detector o2s_max and Qwen2-VL-2B HEF, HailoRT 5.3.2; `scripts/make_demo_site.py` (nine synthetic "
+               "recordings, one outside the scan window), drafts overnight, run in phases; each batch driven by one script, a night "
+               "after the previous one ended")
+    return [
+        Fact("demo.verified_nights", [Decimal(verified_ok), Decimal(len(checked))],
+             f"{verified_ok} of {len(checked)} demo nights ended with exit 0, 9 candidates, 8 events and 8 of 8 event records "
+             "verified; three batches back to back (10, 20 and 10 nights)", source, setting,
+             "Batches on 2026-11-13 (22:00–22:51), 11-15 (21:43–23:25) and 11-17 (21:49–22:40), each on the build of that day. "
+             "Every run the drivers recorded is counted; there were no other runs in these batches. The 11-15 driver's own summary "
+             "lines lack the counts (a path bug, fixed on 11-17); they are read from each run's `verify.json`."),
+        Fact("demo.all_nights", [Decimal(all_ok), Decimal(len(nights)), Decimal(unverified)],
+             f"{all_ok} of {len(nights)} recorded demo nights finished, {unverified} of them (the first batch) on the build before "
+             "event records and their verification existed; every one with exit 0 and the same 9 candidates", source, setting,
+             "First batch 2026-11-13 00:05–02:39. Four batches, one demo footage set: this is repeatability of one demo, not "
+             "accuracy on new footage."),
+        Fact("demo.wall_s", [min(walls), max(walls), median(walls)],
+             f"{show(min(walls), 1)}–{show(max(walls), 1)} s per night from start to finish, median {show(median(walls), 1)} s",
+             f"`{base}/*/run*/night-summary.json`", setting, "Mostly drafts: about 258 s of each night."),
+    ]
+
+
+def intel_igpu(root: Path) -> list:
+    """TraceBrief's detector and visual check on the Zenbook's own Intel CPU and Iris Xe iGPU (OpenVINO), against the UGen300."""
+    base = f"{EVAL}/stage2/intel-igpu"
+    summary = {r["run"]: r for r in load(root, f"{base}/detector/summary.json")}
+    runs = {name: load(root, f"{base}/detector/runs/{name}.json") for name in summary}
+    for name, record in runs.items():
+        if dec(record["fps"]) != dec(summary[name]["fps"]) or record["logical_cpus"] != 16:
+            raise FactError(f"{base}/detector/runs/{name}.json: differs from summary.json or not the Zenbook")
+    if runs["ov_gpu_int8-b8"]["device"] != "GPU.0" or runs["ov_gpu_int8-b8"]["batch"] != 8 or runs["ort_cpu4-b1"]["batch"] != 1:
+        raise FactError(f"{base}/detector/runs: not the iGPU (GPU.0) at batch 8 and the CPU at batch 1")
+    fps = [dec(runs[n]["fps"]) for n in ("ort_cpu4-b1", "ov_cpu_int8-b1", "ov_gpu_int8-b8", "ov_gpu_fp16-b8")]
+    agree = summary["ov_gpu_int8-b8"]["agreement"]
+    contention = jsonl(root, f"{base}/detector/contention.jsonl")
+    ratio = lambda r: dec(r["decode_with_infer_wall_s"]) / dec(r["decode_alone_wall_s"])
+    unpaced = [ratio(r) for r in contention if r.get("infer_pace_fps") is None]
+    paced = [ratio(r) for r in contention if r.get("infer_pace_fps") == 25.0]
+    if len(unpaced) != 4 or len(paced) != 4:
+        raise FactError(f"{base}/detector/contention.jsonl: not four clips unpaced and four paced")
+
+    bench = f"{EVAL}/stage2/device/look-fast-bench-3a"
+    items = {i["item_id"]: i for i in load(root, f"{bench}/items_test.json")["items"]}
+    natural = [k for k, i in items.items() if i["group"] in ("natural_true", "natural_false")]
+    device = {r["id"]: r for r in jsonl(root, f"{bench}/answers.jsonl") if r["mode"] == "verdict"}
+    device_prompt = load(root, f"{bench}/meta.json")["prompts"]["verdict"]["sha256"]
+    arms = {}
+    for arm in ("igpu-int8", "igpu-int4", "cpu-int4"):
+        meta = load(root, f"{base}/vlm/{arm}/meta.json")
+        rows = {r["id"]: r for r in jsonl(root, f"{base}/vlm/{arm}/answers.jsonl") if r["mode"] == "verdict"}
+        if meta["prompts"]["verdict"]["sha256"] != device_prompt or set(rows) != set(natural) or meta["items"] != len(natural):
+            raise FactError(f"{base}/vlm/{arm}: not look-v2-fast on the look benchmark's natural test candidates")
+        arms[arm] = (meta, rows)
+    if "Iris" not in arms["igpu-int8"][0]["device_name"] or arms["cpu-int4"][0]["device"] != "CPU":
+        raise FactError(f"{base}/vlm/*/meta.json: not the Iris Xe iGPU and the CPU")
+    rows8 = arms["igpu-int8"][1]
+    same = sum(rows8[k]["verdict"] == device[k]["verdict"] for k in natural)
+    real = [k for k in natural if items[k]["label"] == 1]
+    false = [k for k in natural if items[k]["label"] == 0]
+    kept = sum(rows8[k]["verdict"] == "confirmed" for k in real)
+    rejected = sum(rows8[k]["verdict"] == "check-suggested" for k in false)
+    seconds = {arm: median(r["seconds"] for r in rows.values()) for arm, (_, rows) in arms.items()}
+    ttft8 = median(r["ttft_s"] for r in rows8.values())
+    cpu_s = {arm: median(r["host_cpu_s"] for r in rows.values()) for arm, (_, rows) in arms.items()}
+    unreadable4 = sum(r["verdict"] not in ("confirmed", "check-suggested") for r in arms["igpu-int4"][1].values())
+    det_setting = ("ASUS Zenbook 14X (i7-1260P, Iris Xe, 16 logical CPUs), AC power, Windows 11; detector v4-S (the ONNX model "
+                   "the app runs; OpenVINO 2026.4.1 IR, INT8 by NNCF calibrated on warehouse-2/3), 256 pre-letterboxed frames of "
+                   "warehouse-1, host NMS included; `detector/i3bench.py`")
+    vlm_setting = ("Same Zenbook; Qwen2-VL-2B-Instruct exported by optimum-cli (`--weight-format int8` / `int4`), OpenVINO GenAI "
+                   f"2026.4.1, look-v2-fast `{device_prompt[:12]}`, greedy, frame padded and resized to 336 as on the device; "
+                   "UGen300 answers from `device/look-fast-bench-3a` (2026-11-10)")
+    return [
+        Fact("intel.detector_fps", fps,
+             f"{show(fps[0], 2)} FPS on the CPU with ONNX Runtime (as the app runs it today), {show(fps[1], 1)} FPS with OpenVINO INT8 "
+             f"on the CPU, {show(fps[2], 1)} FPS with OpenVINO INT8 on the Iris Xe iGPU in batches of eight ({show(fps[3], 1)} FP16)",
+             f"`{base}/detector/runs/*.json`", det_setting,
+             "One run each, 2026-11-14. ONNX Runtime 4 threads, one frame at a time; OpenVINO CPU INT8 one frame at a time. The "
+             "UGen300 on the same laptop: `device3a.max_path_fps`. The i7-1260P has no NPU."),
+        Fact("intel.int8_boxes", [Decimal(agree["ref_boxes_matched_iou50"]), Decimal(agree["ref_boxes"]), dec(agree["mean_iou_matched"])],
+             f"{agree['ref_boxes_matched_iou50']} of {agree['ref_boxes']} ONNX boxes found again by the iGPU INT8 model, mean IoU "
+             f"{show(dec(agree['mean_iou_matched']), 3)} (a match needs IoU ≥ 0.5)", f"`{base}/detector/summary.json`", det_setting,
+             "Same 256 frames; the reference is the FP32 ONNX model through ONNX Runtime."),
+        Fact("intel.decode_contention", [min(unpaced), max(unpaced), min(paced), max(paced)],
+             f"{show(min(unpaced), 1)}–{show(max(unpaced), 1)} times longer to decode a recording with d3d11va while the iGPU runs "
+             f"the detector unpaced, {show(min(paced), 2)}–{show(max(paced), 2)} times with the detector paced to 25 frames/s",
+             f"`{base}/detector/contention.jsonl`", f"{det_setting}; ffmpeg d3d11va on the same iGPU, `detector/contention.py`",
+             "Four synthetic ten-minute recordings (H.264 and H.265, keyframes 1 s and 2 s), one run each."),
+        Fact("intel.vlm_seconds", [seconds["igpu-int8"], ttft8, seconds["cpu-int4"]],
+             f"{show(seconds['igpu-int8'], 2)} s per crop (median) for Qwen2-VL-2B INT8 on the Iris Xe iGPU, {show(ttft8, 2)} s of it "
+             f"to the first token; {show(seconds['cpu-int4'], 2)} s with INT4 on the CPU",
+             f"`{base}/vlm/*/answers.jsonl`", vlm_setting,
+             "The UGen300 took 1.99 s per crop on the same crops (`device3a.fast_bench`, another session). Generation only, the "
+             "model loaded; one run per arm."),
+        Fact("intel.vlm_host_cpu", [cpu_s["igpu-int8"], cpu_s["cpu-int4"]],
+             f"{show(cpu_s['igpu-int8'], 1)} host CPU-seconds per crop (median) on the iGPU, {show(cpu_s['cpu-int4'], 1)} on the CPU",
+             f"`{base}/vlm/*/answers.jsonl`", vlm_setting, "Process user + system time across each call (psutil)."),
+        Fact("intel.vlm_agreement", [Decimal(same), Decimal(len(natural)), Decimal(kept), Decimal(len(real)), Decimal(rejected), Decimal(len(false))],
+             f"{same} of {len(natural)} crops given the same verdict by iGPU INT8 as by the UGen300; {kept} of {len(real)} real "
+             f"pairs kept and {rejected} of {len(false)} false candidates rejected",
+             f"`{base}/vlm/igpu-int8/answers.jsonl` against `{bench}/answers.jsonl`", vlm_setting,
+             "Different quantizations of one model; neither is a reference. The prompt was tuned on the device's answers."),
+        Fact("intel.vlm_int4", [Decimal(unreadable4), Decimal(len(natural))],
+             f"{unreadable4} of {len(natural)} answers unreadable with INT4 weights on the iGPU", f"`{base}/vlm/igpu-int4/answers.jsonl`",
+             vlm_setting, "INT4 on the CPU (same files) gave 3 unreadable answers."),
+    ]
+
+
+def scan_rate(root: Path, folder: str) -> dict:
+    """Detection-phase rate of one host_load_m1.py run: camera-hours of footage per wall hour, with each file's hashes."""
+    record, extract = load(root, f"{folder}/run.json"), load(root, f"{folder}/extract.json")
+    if record["backend"] != "hailo" or record["review_requested"] != 0 or record["device"]["hefs"]["detector"]["sha256"] != O2S_MAX_SHA \
+            or "Windows" not in record["host"]["platform"]:
+        raise FactError(f"{folder}/run.json: not a detection-only run of detector o2s_max on the Zenbook")
+    phase = next(p for p in record["phases"] if p["phase"] == "detection")
+    files = extract["files"]
+    if phase["exit_code"] != 0 or any(f["state"] != "done" for f in files):
+        raise FactError(f"{folder}: a file did not finish")
+    wall = dec(phase["end"]) - dec(phase["start"])
+    footage = sum(Decimal(f["timing"]["sampled_frames"]) for f in files) / 3600  # 1 frame/s
+    mean = lambda key: sum(dec(f["timing"][key]) for f in files) / len(files)
+    return {"rate": footage / (wall / 3600), "wall": wall, "footage": footage, "workers": record["settings"]["decode_workers"],
+            "candidates": sum(f["events"] for f in files), "frames": sum(f["observations"] for f in files),
+            "hashes": {f["path"]: (f["events_sha256"], f["observations_gz_sha256"]) for f in files},
+            "file_wall": mean("wall_s"), "hash": mean("hash_s"), "evidence": mean("evidence_s")}
+
+
+def capacity(root: Path) -> list:
+    """Scan throughput with parallel decode workers (M1) and after the throughput fix (data/evaluation/stage2/capacity)."""
+    base = f"{EVAL}/stage2/capacity"
+    m1 = {p.name: scan_rate(root, f"{base}/m1/{p.name}") for p in sorted((root / base / "m1").iterdir()) if (p / "run.json").is_file()}
+    tp = {p.name: scan_rate(root, f"{base}/tp/{p.name}") for p in sorted((root / base / "tp").iterdir()) if (p / "run.json").is_file()}
+    for runs in (m1, tp):
+        for name, r in runs.items():
+            if f"-k{r['workers']}" != name[name.index("-k"):]:
+                raise FactError(f"{base}: run {name} recorded {r['workers']} decode workers")
+    identical = [n for n in m1 if not n.endswith("-k1") and m1[n]["hashes"] == m1[n.split("-k")[0] + "-k1"]["hashes"]]
+    larger = [n for n in m1 if not n.endswith("-k1")]
+    tp_same = [n for n in tp if tp[n]["hashes"] == m1[n]["hashes"]]
+    rate = lambda runs, name: runs[name]["rate"]
+    chip = max(r["frames"] / r["wall"] for r in m1.values())
+    g1 = m1["g1-k1"]
+    setting = (f"{ZENBOOK_3A}; detector o2s_max, HailoRT 5.3.2; detection phase only, 1 frame/s, Fast search; harness "
+               "`m1/zenbook-helpers/host_load_m1.py`")
+    footage = ("Synthetic 1080p H.264: g1 = 16 one-hour recordings, keyframes 1 s apart, software decode of keyframes only "
+               "(about 240 candidates per camera-hour); g1z = the same with a whole-frame forklift ignore zone (no candidates); "
+               "g2 = 8 one-hour recordings, keyframes 2 s apart, d3d11va on the Iris Xe")
+    note = ("One run per cell. 3 (g1) and 2 (g2) distinct files behind hard links, so concurrent readers may share the page cache.")
+    return [
+        Fact("capacity.m1_dense", [rate(m1, "g1-k1"), rate(m1, "g1-k4"), rate(m1, "g1-k8")],
+             f"{show(rate(m1, 'g1-k1'), 1)} camera-hours of footage per hour of detection with one decode worker, "
+             f"{show(rate(m1, 'g1-k4'), 1)} with four and {show(rate(m1, 'g1-k8'), 1)} with eight (g1, synthetic density)",
+             f"`{base}/m1/g1-k*/run.json`, `extract.json`", f"{setting}; {footage}; before the throughput fix (2026-11-16/17)", note),
+        Fact("capacity.m1_sparse", [rate(m1, "g1z-k1"), rate(m1, "g1z-k4"), rate(m1, "g1z-k8"), chip],
+             f"{show(rate(m1, 'g1z-k1'), 1)}, {show(rate(m1, 'g1z-k4'), 1)} and {show(rate(m1, 'g1z-k8'), 1)} camera-hours per "
+             f"hour with one, four and eight workers when no candidate forms (g1z); at most {show(chip, 1)} frames/s reached the chip",
+             f"`{base}/m1/g1z-k*/`", f"{setting}; {footage}; before the throughput fix",
+             f"{note} The chip's own rate in the soak was about 450–480 frames/s (`soak.fps`)."),
+        Fact("capacity.m1_long_gop", [rate(m1, "g2-k1"), rate(m1, "g2-k2"), rate(m1, "g2-k8")],
+             f"{show(rate(m1, 'g2-k1'), 1)} camera-hours per hour with one worker, {show(rate(m1, 'g2-k2'), 1)} with two and "
+             f"{show(rate(m1, 'g2-k8'), 1)} with eight on 2 s-keyframe footage (g2, decoding every frame, download before select)",
+             f"`{base}/m1/g2-k*/`", f"{setting}; {footage}; before the throughput fix", note),
+        Fact("capacity.m1_identical", [Decimal(len(identical)), Decimal(len(larger))],
+             f"{len(identical)} of {len(larger)} runs with more than one decode worker gave every file the same candidates and "
+             "observations as one worker", f"`{base}/m1/*/extract.json`", setting,
+             "SHA-256 per file of the candidate list (times and pairs) and of the decompressed observations."),
+        Fact("capacity.time_split", [g1["hash"], g1["hash"] / g1["file_wall"] * 100, g1["evidence"], g1["evidence"] / g1["file_wall"] * 100, g1["file_wall"]],
+             f"{show(g1['hash'], 1)} s per recording re-hashing ({show(g1['hash'] / g1['file_wall'] * 100, 1)}%) against "
+             f"{show(g1['evidence'], 1)} s waiting for evidence images ({show(g1['evidence'] / g1['file_wall'] * 100, 1)}%), of "
+             f"{show(g1['file_wall'], 1)} s per recording (means, one decode worker, synthetic density)",
+             f"`{base}/m1/g1-k1/extract.json`", f"{setting}; g1 before the throughput fix",
+             "Each evidence image was its own ffmpeg run, waited for in line; the re-hash was not the bottleneck."),
+        Fact("capacity.after_fix", [rate(tp, "g1-k1"), rate(tp, "g1-k8"), rate(tp, "g2-k1"), rate(tp, "g2-k8"), rate(tp, "g1z-k1"), rate(tp, "g1z-k8")],
+             f"{show(rate(tp, 'g1-k1'), 1)} and {show(rate(tp, 'g1-k8'), 1)} camera-hours per hour with one and eight decode workers "
+             f"on g1, {show(rate(tp, 'g2-k1'), 1)} and {show(rate(tp, 'g2-k8'), 1)} on g2 (longer keyframe interval), "
+             f"{show(rate(tp, 'g1z-k1'), 1)} and {show(rate(tp, 'g1z-k8'), 1)} on g1z (no candidates)",
+             f"`{base}/tp/*/run.json`, `extract.json`",
+             f"{setting}; {footage}; after the fix (2026-11-17): hash in the first read, evidence images off the scan path, decoder "
+             "chosen per file (g2: d3d11va with select before download)",
+             "Against before: g1 1.24× and g2 2.56× with one worker, g2 1.83× with eight; g1 and g1z with eight workers unchanged "
+             f"(the host CPU is the limit). {note}"),
+        Fact("capacity.after_identical", [Decimal(len(tp_same)), Decimal(len(tp))],
+             f"{len(tp_same)} of {len(tp)} runs after the fix gave every file the same candidates and observations as before it",
+             f"`{base}/tp/*/extract.json` against `{base}/m1/*/extract.json`", setting),
+    ]
+
+
+def concurrency(root: Path) -> list:
+    """Three and four models resident on one UGen300, each driven by its own thread with no turn lock (stage2/concurrency)."""
+    base = f"{EVAL}/stage2/concurrency"
+    main, four = (jsonl(root, f"{base}/conc/conc_{name}.jsonl") for name in ("main", "four"))
+    scenarios = {r["name"]: r for r in main + four if r["step"] == "scenario"}
+    if four[-1]["step"] != "done" or any(r["hung"] for r in scenarios.values()):
+        raise FactError(f"{base}/conc/conc_four.jsonl: the run did not finish or a worker hung")
+    loads = {r["model"]: dec(r["s"]) for r in four if r["step"] == "load"}
+    det = lambda name, key: dec(scenarios[name]["det"][key])
+    genai = ["det_rate+vlm", "det_max+vlm", "det_rate+wsp", "det_max+wsp", "det_rate+vlm+wsp", "det_max+vlm+wsp",
+             "det_rate+vlm+wsp_base_four_resident"]
+    fps_during = [det(n, "fps") for n in genai]
+    cpu = max(dec(scenarios[n]["proc_cpu_pct_of_one_core"]) for n in genai)
+    vlm = lambda name, key: dec(scenarios[name]["vlm"][key])
+    verdicts = [r for r in four if r["step"] == "verdict"]
+    setting = (f"{ZENBOOK_3A}; HailoRT 5.3.2 Python API; one process, one VDevice (ROUND_ROBIN scheduler, group SHARED, as "
+               "TraceBrief opens it); detector o2s_max in batches of eight, Qwen2-VL-2B HEF (look-v2-fast verdicts), Whisper-Small "
+               "(and Whisper-Base as a fourth model), each driven by its own thread with no turn lock; `code/concurrency_lab.py`")
+    note = "One run per scenario (60 s; 30 s for the detector alone), 2026-11-17. TraceBrief itself runs one model at a time in phases."
+    return [
+        Fact("conc.detector_resident", [det("det_max_truly_alone", "fps"), det("det_max_resident_idle", "fps"), det("det_max_four_resident_idle", "fps")],
+             f"{show(det('det_max_truly_alone', 'fps'), 1)} FPS for the detector driven back to back with nothing else loaded, "
+             f"{show(det('det_max_resident_idle', 'fps'), 1)} with the VLM and Whisper-Small resident and idle, "
+             f"{show(det('det_max_four_resident_idle', 'fps'), 1)} with Whisper-Base resident as well",
+             f"`{base}/conc/conc_main.jsonl`, `{base}/conc/conc_four.jsonl`", setting,
+             f"Through the Python API, host NMS included; paced at the scan's 17 frames/s the detector kept 17.1 FPS in all three. {note}"),
+        Fact("conc.genai_blocks_detector", [max(fps_during), min(fps_during), det("det_rate+vlm", "batch_ms_p50") / 1000, cpu],
+             f"{show(max(fps_during), 1)} FPS at most, down to {show(min(fps_during), 1)}, for the detector thread while a GenAI "
+             f"call (VLM verdict or Whisper transcription) ran in the same process; a batch waited {show(det('det_rate+vlm', 'batch_ms_p50') / 1000, 1)} s "
+             f"(median) beside the VLM, with the process at no more than {show(cpu, 1)}% of one CPU core",
+             f"`{base}/conc/conc_four.jsonl`", setting,
+             "In HailoRT 5.3.2 a GenAI call blocks the detector thread of the same process; the idle CPU shows it is not host "
+             f"compute (the 5.3.2 GenAI binding holds the Python GIL while it reads). {note}"),
+        Fact("conc.vlm_with_whisper", [vlm("vlm_alone", "s_per_verdict_p50"), vlm("vlm+wsp", "s_per_verdict_p50"), vlm("vlm+wsp", "ttft_s_p50")],
+             f"{show(vlm('vlm_alone', 's_per_verdict_p50'), 2)} s per verdict with the other models resident and idle, "
+             f"{show(vlm('vlm+wsp', 's_per_verdict_p50'), 2)} s while Whisper-Small transcribed in another thread "
+             f"({show(vlm('vlm+wsp', 'ttft_s_p50'), 2)} s to the first token)", f"`{base}/conc/conc_four.jsonl`", setting,
+             f"The two take turns; Whisper's real-time factor moved only from 0.31 to 0.36. {note}"),
+        Fact("conc.loads", [loads["detector"], loads["qwen2vl"], loads["whisper_small"], loads["whisper_base"]],
+             f"{show(loads['detector'], 2)} s, {show(loads['qwen2vl'], 1)} s, {show(loads['whisper_small'], 1)} s and "
+             f"{show(loads['whisper_base'], 1)} s to load the detector, the VLM, Whisper-Small and Whisper-Base into one VDevice",
+             f"`{base}/conc/conc_four.jsonl`", setting,
+             f"An earlier attempt (`conc_main`) failed to load Whisper-Small (HAILO_COMMUNICATION_CLOSED, USB re-enumeration, no "
+             f"replug needed); this retry loaded all four. {len(verdicts)} verdict texts identical across scenarios, but every crop "
+             "answered \"Yes. Yes.\" with this lab prompt copy, so that checks drift only."),
+    ]
+
+
+def real_footage(root: Path) -> list:
+    """Real factory CCTV (Mendeley, CC BY 4.0) through the overnight scan, with ignore zones and ignore objects (stage2/real-footage)."""
+    base = f"{EVAL}/stage2/real-footage"
+    plain, zoned = (load(root, f"{base}/{name}/summary.json") for name in ("v4-no-zones", "v4-zones"))
+    v5_plain, v5_zoned = (load(root, f"{base}/{name}/summary.json") for name in ("v5-val-no-zones", "v5-val-zones"))
+    replay = load(root, f"{base}/objects/replay.json")["runs"]
+    v4, v5 = replay["v4-night"]["totals"], replay["v5-val"]["totals"]
+    rows, candidates = plain["night_summary"]["events"], plain["scanned"]["candidates"]
+    hours = dec(plain["night_summary"]["footage_hours"])
+    confirmed = plain["night_summary"]["counts"]["confirmed"]
+    if (v4["rows_none"], v4["rows_zones"]) != (rows, zoned["night_summary"]["events"]) or plain["scanned"]["files"] != 566 \
+            or (v5["rows_none"], v5["rows_zones"]) != (v5_plain["night_summary"]["events"], v5_zoned["night_summary"]["events"]):
+        raise FactError(f"{base}/objects/replay.json: the replay does not reproduce the end-to-end rows")
+    ignored = zoned["night_summary"]["ignored"]
+    dropped_f = sum(c["forklift"] for c in ignored.values())
+    dropped_p = sum(c["person"] for c in ignored.values())
+    cam03 = replay["v5-val"]["per_camera"]["CAM03"]
+    data = ("Önal and Dandıl (2024), Video Dataset for Safe and Unsafe Behaviours, Mendeley Data, CC BY 4.0: 566 train/val clips "
+            "of three factory cameras laid out as one night (no test-role clip)")
+    setting = f"{ZENBOOK_3A}; the overnight scan end to end, Fast search at 1 frame/s, look-v2-fast visual checks"
+    caveat = ("No labels: whether a row is a real close call is a judgement from the images. Short curated clips, one run each.")
+    return [
+        Fact("real.rows_no_zones", [Decimal(rows), Decimal(candidates), hours, Decimal(rows) / hours, Decimal(confirmed)],
+             f"{rows} morning-list rows from {candidates} candidates in {show(hours, 3)} camera-hours ({show(Decimal(rows) / hours, 1)} "
+             f"rows per camera-hour) with detector v4 and no ignore rules; {confirmed} confirmed by the visual check",
+             f"`{base}/v4-no-zones/summary.json`", f"{setting}; detector o2s_max (v4) at 0.25; {data}",
+             f"Judged from the images, every row's \"forklift\" is fixed machinery; the synthetic footage gives about 240 per "
+             f"camera-hour. {caveat}"),
+        Fact("real.rows_zones", [Decimal(zoned["night_summary"]["events"]), Decimal(dropped_f), Decimal(dropped_p)],
+             f"{zoned['night_summary']['events']} row left with three forklift-only ignore zones; {dropped_f} forklift and "
+             f"{dropped_p} person detections dropped", f"`{base}/v4-zones/summary.json`, `{base}/v4-zones/site-ignore.json`",
+             f"{setting}; detector v4; one zone from the scan's own suggestion (accepted as offered), two drawn by hand on one camera "
+             f"from its stills; {data}",
+             f"In-sample: the zones were set on the same footage they are scored on. The remaining row is a control cabinet. {caveat}"),
+        Fact("real.objects_v4", [Decimal(v4["rows_none"]), Decimal(v4["rows_zones"]), Decimal(v4["rows_objects"])],
+             f"{v4['rows_none']} rows with no ignore rules, {v4['rows_zones']} with the zones, {v4['rows_objects']} with ignore "
+             "objects instead (detector v4, the same night)", f"`{base}/objects/replay.json`",
+             "Replay of the night's saved detections through the ignore rules (`objects/replay_objects.py`); objects at min IoU 0.7",
+             f"In-sample: one object from the scan's suggestion, the others picked by the operator from the stable boxes of this "
+             f"same footage. {caveat}"),
+        Fact("real.objects_v5", [Decimal(v5["rows_none"]), Decimal(v5["rows_zones"]), Decimal(v5["rows_objects"]),
+                                 Decimal(replay["v5-val"]["files"]), Decimal(cam03["frames_forklift_objects"]), Decimal(cam03["frames_forklift_none"])],
+             f"{v5['rows_none']} rows with detector v5 and no ignore rules, {v5['rows_zones']} with the zones, {v5['rows_objects']} "
+             f"with ignore objects, on {replay['v5-val']['files']} clean val clips; on the forklift-area camera "
+             f"{cam03['frames_forklift_objects']} of {cam03['frames_forklift_none']} frames with a forklift box kept",
+             f"`{base}/objects/replay.json`; end-to-end rows `{base}/v5-val-no-zones/summary.json`, `{base}/v5-val-zones/summary.json`",
+             "Detector v5 HEF (o2s_max build) at 0.40; replay of the saved detections; objects at min IoU 0.7",
+             "In-sample twice over: v5 was selected on val-role clips, and the objects (die plates, press) were picked from these "
+             f"clips' stable boxes. 0.18 camera-hours. A synthetic test bounds what an object can hide (`objects/synthetic_crossing.json`). {caveat}"),
     ]
 
 
@@ -680,8 +1459,9 @@ def settings(root: Path, configs: dict, tests: int) -> list:
              "with HailoRT 5.3.2 (UGen300 section)."),
         Fact("hailo.hef_hashes", [Decimal(recorded), Decimal(len(models))], f"{recorded} of {len(models)} HEF SHA-256 values recorded",
              "`config/hailo-manifest.json`", "Device mode refuses a HEF without a recorded hash",
-             "The detector HEF is built from calibration frames outside the repository, so this manifest records no hash; "
-             "the device runs used a local manifest (`data/evaluation/stage2/device/README.md`)."),
+             "The detector HEFs (detector v5, the default, and the optional detector v4) are built from calibration frames outside "
+             "the repository, so this manifest records no hash for them; the device runs used a local manifest "
+             "(`data/evaluation/stage2/device/README.md`)."),
         Fact("tests.collected", [Decimal(tests)], f"{tests} test cases", "`python -m pytest --collect-only -q tests`", "Current `tests/`",
              "Collected count; tests that need a UGen300, the real models (`TRACEBRIEF_TEST_MODELS=1`), a real browser "
              "(`TRACEBRIEF_TEST_BROWSER=1`), Python 3.11 or a recorded device buffer skip themselves."),
@@ -731,6 +1511,523 @@ def freeze_checks(root: Path, configs: dict) -> list:
     ]
 
 
+def signed(value, places: int) -> str:
+    """A value printed with a leading + when it is above zero (the number itself is what the documents compare)."""
+    return ("+" if dec(value) > 0 else "") + show(value, places)
+
+
+def event_matching(root: Path, configs: dict) -> list:
+    """Event-level recall and precision of the Fast search profile on held-out synthetic runs, under five matching rules,
+    with the single-camera distance estimate (data/evaluation/stage2/eval-events, corrected truth of amendment 1)."""
+    base = f"{EVAL}/stage2/eval-events"
+    result, frozen = load(root, f"{base}/results_amendment1.json"), load(root, f"{base}/results.json")
+    if (result["runs"], result["gt_events"], result["candidates"]) != (33, 33, 31) or (frozen["runs"], frozen["candidates"]) != (33, 31):
+        raise FactError(f"{base}/results*.json: not 33 runs, 33 events and 31 candidates")
+    fast = configs["vision-compact.json"]
+    metrics = result["metrics"]
+
+    def counts(name):
+        recall, precision = metrics[name]["strict_recall"], metrics[name]["precision"]
+        if recall["n"] != 33 or precision["n"] != 31 or metrics[name]["false_candidates"] != precision["n"] - precision["k"]:
+            raise FactError(f"{base}/results_amendment1.json: metrics {name} do not count 33 events and 31 candidates")
+        return recall, precision, metrics[name]["false_candidates"]
+
+    source = f"`{base}/results_amendment1.json`"
+    setting = (f"Fast search profile as of 2026-11-04 on the host CPU (`config/vision-compact.json`: Stage I YOLOX-tiny, {fast['sample_fps']:g} frame/s, "
+               f"confidence {show(fast['confidence'])}, gap ratio {show(fast['gap_ratio'])}, at least {fast['min_samples']} samples, {fast['threads']} threads); "
+               "protocol frozen before scoring (`FREEZE.json`, `FREEZE_AMENDMENT_1.json` in the study folder)")
+    setting_note = ("33 held-out synthetic warehouse runs (10 s, one worker and one forklift, one close call each); 24 of them never processed by the "
+                    "detector, 9 its Stage I test runs. One generator, one camera per run; no clip without a close call, so false alarms on safe footage are not measured.")
+    facts = []
+    for key, name, label, note in (
+            ("events.strict", "primary_peak_time_and_location", "peak in the event window and the person within 2.5 m of the truth person (strict)", setting_note),
+            ("events.interval", "interval_overlap_with_location", "candidate interval overlapping the event window and the person within 2.5 m (lenient)",
+             "Same candidates as the strict rule; only the match changes. Pre-registered as a sensitivity variant, not the headline."),
+            ("events.onset", "onset_first_evidence_with_location", "first evidence frame in the event window and the person within 2.5 m",
+             "Same candidates; stricter in time than the peak rule.")):
+        recall, precision, false = counts(name)
+        facts.append(Fact(key, [Decimal(recall["k"]), Decimal(recall["n"]), Decimal(precision["k"]), Decimal(precision["n"]), Decimal(false)],
+                          f"{recall['k']} of {recall['n']} events found and {precision['k']} of {precision['n']} candidates correct ({false} false), "
+                          f"matching rule: {label}", source, setting, note))
+    recall, precision, _ = counts("primary_peak_time_and_location")
+    facts.append(Fact("events.strict_ci", [dec(x) * 100 for x in recall["wilson95"] + precision["wilson95"]],
+                      f"{show(dec(recall['wilson95'][0]) * 100, 0)}–{show(dec(recall['wilson95'][1]) * 100, 0)}% event recall and "
+                      f"{show(dec(precision['wilson95'][0]) * 100, 0)}–{show(dec(precision['wilson95'][1]) * 100, 0)}% candidate precision: "
+                      "Wilson 95% intervals of the strict rule", source, setting, "Small sample: 33 events; the intervals are about 14 points wide on each side."))
+    cohort = result["by_cohort"]["gdino_v1_primary"]
+    facts.append(Fact("events.unseen_runs", [Decimal(cohort["strict_recall"]["k"]), Decimal(cohort["strict_recall"]["n"]),
+                                             Decimal(cohort["precision"]["k"]), Decimal(cohort["precision"]["n"])],
+                      f"{cohort['strict_recall']['k']} of {cohort['strict_recall']['n']} events found and {cohort['precision']['k']} of {cohort['precision']['n']} "
+                      "candidates correct on the runs the detector had never processed (strict rule)", source, setting,
+                      f"The other {result['by_cohort']['phase2_primary']['runs']} runs were the detector's own Stage I test runs."))
+    causes = result["miss_causes"]
+    late, single, apart = (causes[k] for k in ("candidate interval overlaps but its peak is outside the window",
+                                               "one positive 1 Hz sample only (grouping requires 2)",
+                                               "both actors detected but image-space gap above rule threshold"))
+    if late + single + apart != recall["n"] - recall["k"] or len(result["misses"]) != recall["n"] - recall["k"] \
+            or late != metrics["primary_peak_time_and_location"]["false_candidates"]:
+        raise FactError(f"{base}/results_amendment1.json: the miss causes do not add up to the missed events")
+    facts.append(Fact("events.misses", [Decimal(recall["n"] - recall["k"]), Decimal(late), Decimal(single), Decimal(apart)],
+                      f"{recall['n'] - recall['k']} events missed under the strict rule: {late} had a candidate whose interval covers the event but whose peak falls "
+                      f"before the window, {single} had a single positive 1 frame/s sample (two are required), {apart} had both actors detected in every "
+                      "sample but the image gap never under the rule", source, setting,
+                      "The four late-peak cases are also the four false candidates: the peak is the first sampled frame where the boxes touch."))
+    nearest = result["single_camera_distance"]["candidates_peak_bottom_edge"]
+    old = frozen["single_camera_distance"]["candidates_peak_bottom_edge"]
+    facts.append(Fact("events.distance_error", [dec(nearest["median_error_m"]), dec(nearest["mae_m"]), dec(nearest["share_unsafe_estimate_farther"]) * 100,
+                                                dec(nearest["share_within_1m"]) * 100, Decimal(nearest["n"])],
+                      f"{signed(nearest['median_error_m'], 2)} m median error and {show(nearest['mae_m'], 2)} m mean absolute error of the single-camera "
+                      f"distance estimate at the candidates' peak frames; {show(dec(nearest['share_unsafe_estimate_farther']) * 100, 0)}% of the errors on the unsafe side "
+                      f"(estimate farther than truth) and {show(dec(nearest['share_within_1m']) * 100, 0)}% within a metre ({nearest['n']} candidates)",
+                      source, setting,
+                      f"Corrected truth (amendment 1). Before the correction the same measures were median {signed(old['median_error_m'], 2)} m, "
+                      f"MAE {show(old['mae_m'], 2)} m, {show(dec(old['share_unsafe_estimate_farther']) * 100, 0)}% unsafe (`{base}/results.json`). "
+                      "Uses the simulator's exact camera matrices; a real site would need its own calibration."))
+    return facts
+
+
+def ground_distance(root: Path) -> list:
+    """Floor-plane distance prototype on synthetic multi-camera footage (data/evaluation/stage2/ground-distance); not a shipped alert rule."""
+    base = f"{EVAL}/stage2/ground-distance"
+    record = load(root, f"{base}/distance_eval.json")
+    overall, confusion = record["overall"], record["close_1p5m_confusion_gt_boxes"]["true/edge_depth"]
+    source = f"`{base}/distance_eval.json`"
+    setting = ("Prototype method `edge_depth` (person box bottom against the nearest edge of the forklift box, on the floor plane), run on the host CPU "
+               f"({show(record['wall_s'], 1)} s for the whole evaluation); not part of the shipped alert rules. Synthetic multi-camera warehouse scenes, "
+               "a re-used test set used here for geometry only, 1 frame/s, pairs with true distance at most 8 m, both boxes clear of the bottom edge")
+    gt, det = overall["gt/true/edge_depth"], overall["det/true/edge_depth"]
+    s2, s5 = overall["gt/site2/edge_depth"], overall["gt/site5/edge_depth"]
+    if s2["n"] != s5["n"] or confusion["true_close_est_close"] + confusion["true_close_est_far"] != 54 \
+            or sum(confusion.values()) != gt["n"] or det["n"] != 524:
+        raise FactError(f"{base}/distance_eval.json: unexpected pair counts")
+    close = confusion["true_close_est_close"] + confusion["true_close_est_far"]
+    far = confusion["true_far_est_close"] + confusion["true_far_est_far"]
+    return [
+        Fact("ground.floor_error", [dec(gt["mae_median_m"]), dec(gt["p90_abs_m"]), dec(gt["within_0p5m"]) * 100, dec(gt["within_1m"]) * 100, dec(gt["bias_m"]), Decimal(gt["n"])],
+             f"{show(gt['mae_median_m'], 2)} m median and {show(gt['p90_abs_m'], 2)} m 90th-percentile absolute floor-distance error; "
+             f"{show(dec(gt['within_0p5m']) * 100, 0)}% of pairs within half a metre and {show(dec(gt['within_1m']) * 100, 0)}% within a metre; "
+             f"mean bias {signed(gt['bias_m'], 2)} m ({gt['n']} pairs; annotated boxes, the dataset's own floor homography)",
+             source, setting, "The simulator's annotated 2D boxes, so detector errors are not included. The truth distance uses the vehicle's 3D box, which excludes a carried load."),
+        Fact("ground.site_calibrated", [dec(s2["mae_median_m"]), dec(s2["p90_abs_m"]), dec(s5["mae_median_m"]), dec(s5["p90_abs_m"]), Decimal(s2["n"])],
+             f"{show(s2['mae_median_m'], 2)} m median and {show(s2['p90_abs_m'], 2)} m 90th-percentile error with a simulated site calibration (variant site2), "
+             f"{show(s5['mae_median_m'], 2)} m and {show(s5['p90_abs_m'], 2)} m with more click noise (variant site5); {s2['n']} pairs each",
+             source, setting, "The site calibration is a floor rectangle clicked in the image; site2 and site5 are the two noise levels the evaluation script simulates "
+             "(2 px and 5 px per `ground-distance/README.md` in the study folder). The real-site error is inferred from these synthetic results, not measured."),
+        Fact("ground.detector_boxes", [dec(det["mae_median_m"]), dec(det["p90_abs_m"]), dec(det["within_1m"]) * 100, Decimal(det["n"])],
+             f"{show(det['mae_median_m'], 2)} m median and {show(det['p90_abs_m'], 2)} m 90th-percentile absolute floor-distance error with the Stage I detector's "
+             f"boxes; {show(dec(det['within_1m']) * 100, 0)}% within a metre ({det['n']} pairs)", source, setting,
+             "Detector boxes matched to the annotated boxes at IoU 0.5 or more; fewer and easier pairs than the annotated-box row."),
+        Fact("ground.close_calls", [Decimal(confusion["true_close_est_close"]), Decimal(close), Decimal(confusion["true_far_est_close"]), Decimal(far)],
+             f"{confusion['true_close_est_close']} of {close} pairs truly under the close-call distance were estimated under it; "
+             f"{confusion['true_far_est_close']} of {far} farther pairs were also estimated under it (distance 1.5 m)", source, setting,
+             "Annotated boxes, dataset homography. At a 1.5 m threshold the method misses "
+             f"{confusion['true_close_est_far']} close pairs; the estimate is a ranking hint, not a gate."),
+    ]
+
+
+def workflow_soak(root: Path) -> list:
+    """86 back-to-back full-workflow nights on the UGen300 at 3 A, as the harness recorded them (data/evaluation/stage2/workflow-soak)."""
+    base = f"{EVAL}/stage2/workflow-soak"
+    nights = jsonl(root, f"{base}/nights.ndjson")
+    if [n["night"] for n in nights] != list(range(1, len(nights) + 1)):
+        raise FactError(f"{base}/nights.ndjson: not nights 1 to {len(nights)} in order")
+    passed = [n for n in nights if n["ok"]]
+    failed = [n for n in nights if not n["ok"]]
+    if len(failed) != 1 or any(not (n["candidates"] == 9 and n["events"] == n["records"] == n["verified_ok"] == 8 and n["layer_problems"] == 0 and n["exit"] == 0
+                                    and n["never_interleaved"] and "HailoRT 5.3.2" in n["hardware"]) for n in passed):
+        raise FactError(f"{base}/nights.ndjson: not one failed night and every other with 9 candidates, 8 events, 8 of 8 records verified")
+    bad = failed[0]
+    after = [n for n in nights if n["night"] > bad["night"]]
+    if not after or not all(n["ok"] for n in after) or after[0]["replug_message"] or bad["device_before"] == bad["device_after"] or bad["replug_message"] or bad["jobs"] != 0:
+        raise FactError(f"{base}/nights.ndjson: the failed night is not a device error without a replug request followed by only passing nights")
+    hours = Decimal((datetime.fromisoformat(nights[-1]["end"]) - datetime.fromisoformat(nights[0]["start"])).total_seconds()) / 3600
+    stalls = sum(n["hang"] for n in nights) + sum(n["killed"] for n in nights)
+    replugs = sum(n["replug_message"] for n in nights)
+    fingerprints = len({n["det_fp"] for n in passed}) + len({n["draft_fp"] for n in passed})
+    walls = [dec(n["wall_s"]) for n in passed]
+    mean = sum(walls) / len(walls)
+    first, last = sum(walls[:5]) / 5, sum(walls[-5:]) / 5
+    drift = (last / first - 1) * 100
+    readings = [json.loads(line)["reading"]["ts0_temperature"] for line in read_text(root / base / "temps.ndjson").splitlines() if line.strip()]
+    hottest, start, end = dec(max(readings)), dec(readings[0]), dec(readings[-1])
+    source = f"`{base}/nights.ndjson`"
+    setting = (f"{ZENBOOK_3A}; HailoRT 5.3.2, firmware 5.3.2; detector `yolox_s_warehouse_v5_o2s_max.hef` and Qwen2-VL-2B HEF; Fast search profile; "
+               "fresh analysis process per night; each night the demo site of nine "
+               "synthetic recordings (`scripts/make_demo_site.py`, one outside the scan window): scan, candidates, visual checks on the chip, "
+               "device draft attempts, with two template fallbacks per passing night. The harness also checked events and verified records. "
+               "One night started after the previous one ended, 2026-11-28 17:01 to 11-29 00:58")
+    return [
+        Fact("workflow.nights", [Decimal(len(passed)), Decimal(len(nights)), Decimal(len(failed)), Decimal(bad["night"])],
+             f"{len(passed)} of {len(nights)} back-to-back nights passed and {len(failed)} failed (night {bad['night']}, exit {bad['exit']}); each passing night "
+             "ended with exit 0, 9 candidates, 8 events and 8 of 8 event records verified", source, setting,
+             "Counted from the harness's record of every night; none was left out. The detection and draft fingerprints are identical on all passing nights"
+             f" ({fingerprints} distinct values in all). Nine candidates and eight events are the same demo site every night: this is repeatability, not accuracy."),
+        Fact("workflow.failed_night", [Decimal(bad["night"]), Decimal(bad["exit"]), Decimal(len(after))],
+             f"Night {bad['night']} ended with exit {bad['exit']} and no jobs. All {len(after)} subsequent nights passed. The harness flagged a device error "
+             f"and recorded a new UGen300 USB address ({bad['device_before']} to {bad['device_after']}). The next night passed with no replug request logged.",
+             source, setting,
+             "The harness record shows the device error and the changed address; the failing call (the visual-check model's load) is in the HailoRT log, which is not copied here. "
+             "The same night's runtime was kept for diagnosis."),
+        Fact("workflow.hours", [hours, Decimal(len(nights)), Decimal(stalls), Decimal(replugs)],
+             f"{show(hours, 2)} hours of back-to-back full-workflow nights ({len(nights)} nights, first start to last end); {stalls} hangs or kills and "
+             f"{replugs} replug requests", source, setting,
+             f"A hang is a night folder with no new file for 10 minutes. The failed night (night {bad['night']}) is included in the hours."),
+        Fact("workflow.wall_s", [min(walls), max(walls), mean, drift],
+             f"{show(min(walls), 1)}–{show(max(walls), 1)} s per passing night (mean {show(mean, 1)} s) in the phased run; the last five passing nights' mean is "
+             f"{show(drift, 1)}% above the first five", source, setting,
+             "Two groups of about 290 s and 306 s, from the drafts phase. The last five against the first five is the drift measure; first night to last night differ more."),
+        Fact("workflow.temperature", [hottest, start, end],
+             f"{show(hottest, 1)} °C highest chip temperature (sensor ts0, read between nights), from {show(start, 1)} °C before the first night; "
+             f"{show(end, 1)} °C after the last", f"`{base}/temps.ndjson`", setting, f"{len(readings)} readings, one every sixth night, taken between nights, not during them."),
+    ]
+
+
+def detector_v5(root: Path) -> list:
+    """Detector v5 (v4-S fine-tuned with real factory CCTV): the pre-registered gates it was held to (data/evaluation/stage2/detector-v5)."""
+    base = f"{EVAL}/stage2/detector-v5"
+    summary, prereg = load(root, f"{base}/out/summary.json"), load(root, f"{base}/PREREG.json")
+    results, criteria = summary["results"], summary["criteria"]
+    v5, s = results["v5"], results["v4-S"]
+    found = re.fullmatch(r"SDG Stage I pair precision >= ([\d.]+) and recall >= ([\d.]+)", prereg["criteria"]["N1a"])
+    if not found:
+        raise FactError(f"{base}/PREREG.json: criterion N1a has an unexpected form")
+    floor = dec(found[1])
+    for name, model in (("v5", v5), ("v4-S", s)):
+        pair = model["stage1"]
+        if abs(dec(pair["precision"]) - pct(pair["tp"], pair["tp"] + pair["fp"]) / 100) > Decimal("1e-9") \
+                or criteria[name]["N1a"]["pass"] != (dec(pair["precision"]) >= floor):
+            raise FactError(f"{base}/out/summary.json: {name} N1a does not follow from its pair counts and the registered floor")
+    if criteria["v5"]["all_pass"] is not False or criteria["v5"]["N1a"]["pass"] is not False or criteria["v4-S"]["all_pass"] is not True:
+        raise FactError(f"{base}/out/summary.json: unexpected verdicts")
+    gates = {arm: [k for k in criteria[arm] if k != "all_pass"] for arm in ("v5", "v4-S")}
+    passed = {arm: sum(criteria[arm][k]["pass"] for k in gates[arm]) for arm in gates}
+    source = f"`{base}/out/summary.json`, `{base}/PREREG.json`"
+    setting = (f"YOLOX-s fine-tuned from v4-S with pseudo-labels on real factory CCTV frames, confidence {show(v5['freeze']['confidence'])}, frozen "
+               f"{v5['freeze']['frozen_utc']} before any test inference; gates registered {prereg['written_utc']} (`stage2/detector-v5/PREREG.json`); "
+               "ONNX models scored on the host CPU")
+    pair, ref = v5["stage1"], s["stage1"]
+    loco, loco_ref = v5["loco_test"], s["loco_test"]
+    kb, kb_ref = v5["kb_test"], s["kb_test"]
+    mbase = f"{base}/mendeley-test"
+    clean, every, report = (load(root, f"{mbase}/results_clean29.json"), load(root, f"{mbase}/results_all32.json"),
+                            load(root, f"{mbase}/label_report.json"))
+    mt = clean["criteria"]
+    mt_passed = sum(bool(v) for v in mt.values())
+    if clean["mendeley_test_pass"] != (mt_passed == len(mt)) or len(mt) != 5:
+        raise FactError(f"{mbase}/results_clean29.json: MT verdict does not follow from its criteria")
+    mv, ms = clean["models"]["v5"], clean["models"]["v4-S"]
+    if mv["confidence"] != v5["freeze"]["confidence"]:
+        raise FactError(f"{mbase}/results_clean29.json: v5 scored at a confidence other than its frozen one")
+    av = every["models"]["v5"]["metrics"]
+    vm, sm = mv["metrics"], ms["metrics"]
+    audit = report["audit_round1"]
+    checked = len(report["hard_selected"]) + len(audit["ids"])
+    msource = f"`{mbase}/results_clean29.json`, `{mbase}/results_all32.json`, `{mbase}/labels_clean29.json`"
+    msetting = (f"{vm['frames_scored']} frames at 1 fps from 29 held-out test clips of the Mendeley CCTV dataset (one factory, three fixed cameras); "
+                "the 3 test clips byte-identical to training clips are excluded; v5 was fine-tuned on other clips of the same three cameras, so this "
+                f"is a test on new clips of known cameras, not on a new site; pre-registered scorer, v5 at {show(mv['confidence'])}, v4-S at "
+                f"{show(ms['confidence'])}, ONNX on the host CPU")
+    mlabels = (f"Test labels: two models and an object detector labelled every frame independently; a third model decided their disagreements; "
+               f"the project owner checked {checked} frames (the {len(report['hard_selected'])} hardest and {len(audit['ids'])} drawn at random); "
+               f"{audit['changed_scoring_relevant']} of the {len(audit['ids'])} random frames needed a scoring-relevant change.")
+    return [
+        Fact("v5.mendeley_test", [Decimal(mt_passed), Decimal(len(mt)), dec(vm["forklift"]["ap50"]), dec(sm["forklift"]["ap50"]),
+                                  Decimal(vm["events_detected"]), Decimal(vm["event_clips"]), Decimal(sm["events_detected"]), Decimal(checked)],
+             f"{mt_passed} of {len(mt)} pre-registered criteria passed by v5: forklift AP50 {show(vm['forklift']['ap50'], 3)} against "
+             f"{show(sm['forklift']['ap50'], 3)} for v4-S, and {vm['events_detected']} of {vm['event_clips']} clips with a person and a forklift "
+             f"together detected, against {sm['events_detected']} for v4-S; test labels checked by a person on {checked} frames",
+             msource, msetting, mlabels + f" With all 32 test clips v5 scores {show(av['forklift']['ap50'], 3)} forklift AP50."),
+        Fact("v5.mendeley_detail", [dec(vm["forklift"]["recall"]), dec(vm["forklift"]["precision"]), dec(vm["person"]["ap50"]),
+                                    dec(sm["person"]["ap50"]), dec(sm["forklift"]["recall"])],
+             f"{show(vm['forklift']['recall'], 3)} forklift recall and {show(vm['forklift']['precision'], 3)} precision for v5 at its frozen confidence; "
+             f"person AP50 {show(vm['person']['ap50'], 3)} against {show(sm['person']['ap50'], 3)} for v4-S; v4-S forklift recall "
+             f"{show(sm['forklift']['recall'], 3)}", msource, msetting, mlabels),
+        Fact("v5.mendeley_fixed_fp", [dec(vm["forklift"]["fixed_fp_per_min"]), dec(sm["forklift"]["fixed_fp_per_min"]),
+                                      dec(vm["negative_false_forklift_frames_per_min"]), dec(sm["negative_false_forklift_frames_per_min"])],
+             f"{show(vm['forklift']['fixed_fp_per_min'], 2)} fixed false forklift boxes per minute for v5 against "
+             f"{show(sm['forklift']['fixed_fp_per_min'], 2)} for v4-S; {show(vm['negative_false_forklift_frames_per_min'], 2)} against "
+             f"{show(sm['negative_false_forklift_frames_per_min'], 2)} frames with a false forklift per minute on clips without any forklift",
+             msource, msetting, "A fixed false box recurs at the same place in at least half of the clip's other frames (for example a press machine)."),
+
+        Fact("v5.gate_n1a", [dec(pair["precision"]), floor, Decimal(pair["tp"]), Decimal(pair["fp"]), Decimal(pair["fn"]),
+                             Decimal(ref["tp"]), Decimal(ref["fp"]), Decimal(ref["fn"])],
+             f"{show(pair['precision'], 3)} pair precision for v5 on the Stage I test frames against a pre-registered minimum of {show(floor)} "
+             f"(gate N1a, not passed); {pair['tp']} / {pair['fp']} / {pair['fn']} TP / FP / FN against {ref['tp']} / {ref['fp']} / {ref['fn']} for v4-S",
+             source, setting, "Two more false pairs out of 57. The registered rule required all six gates to pass. "
+             f"Pair recall is unchanged ({show(pair['recall'], 3)})."),
+        Fact("v5.gates", [Decimal(passed["v5"]), Decimal(len(gates["v5"])), Decimal(passed["v4-S"]), Decimal(len(gates["v4-S"]))],
+             f"v5 passed {passed['v5']} of {len(gates['v5'])} gates and did not meet the pre-registered adoption rule. "
+             f"v4-S passed {passed['v4-S']} of {len(gates['v4-S'])} gates. v5 passed {mt_passed} of {len(mt)} criteria (MT1 to MT5) on the "
+             "real-CCTV test clips (v5.mendeley_test); under the registered rule v5 is still not adopted, because gate N1a failed.",
+             source, setting, "Since 2026-11-27 the project configures v5 at confidence 0.40 as the Fast search default on the CPU and UGen300 (README.md). "
+             "`config/hailo-manifest.json` points the default `detector` entry to `models/hailo/yolox_s_warehouse_v5.hef`. "
+             "The optional v4 HEF is selected with `TRACEBRIEF_HAILO_DETECTOR=detector_v4`."),
+        Fact("v5.loco", [dec(loco["forklift"]["ap50"]), dec(loco["forklift"]["recall"]), dec(loco["forklift"]["precision"]),
+                         dec(loco_ref["forklift"]["ap50"]), dec(loco_ref["forklift"]["recall"]), dec(loco_ref["forklift"]["precision"])],
+             f"{show(loco['forklift']['ap50'], 3)} / {show(loco['forklift']['recall'], 3)} / {show(loco['forklift']['precision'], 3)} forklift AP50 / recall / precision "
+             f"for v5 at the held-out real site (LOCO), against {show(loco_ref['forklift']['ap50'], 3)} / {show(loco_ref['forklift']['recall'], 3)} / "
+             f"{show(loco_ref['forklift']['precision'], 3)} for v4-S", source, setting,
+             f"{loco['images']} images; the difference to v4-S is inside the bootstrap interval for AP50 and recall (gate N2a passed)."),
+        Fact("v5.keremberke", [dec(kb["forklift"]["ap50"]), dec(kb["person"]["ap50"]), dec(kb["pair"]["recall"]),
+                               dec(kb_ref["forklift"]["ap50"]), dec(kb_ref["person"]["ap50"]), dec(kb_ref["pair"]["recall"])],
+             f"{show(kb['forklift']['ap50'], 3)} / {show(kb['person']['ap50'], 3)} / {show(kb['pair']['recall'], 2)} forklift AP50 / person AP50 / pair recall "
+             f"for v5 on the keremberke test split, against {show(kb_ref['forklift']['ap50'], 3)} / {show(kb_ref['person']['ap50'], 3)} / "
+             f"{show(kb_ref['pair']['recall'], 2)} for v4-S", source, setting,
+             f"{kb['images']} images; all three are lower than v4-S, within the registered non-inferiority margins (gate N2b passed)."),
+    ]
+
+
+def device_o2s_max_accuracy(root: Path) -> list:
+    """Accuracy of the o2s_max detector build on the UGen300 on the two real-image test sets, against the same model as ONNX."""
+    base = f"{EVAL}/stage2/device/o2s-max"
+    scores = f"{base}/scores/device_hailo"
+    run = load(root, f"{base}/detect/o2s_max/device_run.json")
+    loco, kb = load(root, f"{scores}/loco_test_results.json"), load(root, f"{scores}/kb_test_results.json")
+    v4 = load(root, f"{EVAL}/stage2/detector-v4/out/v4-S/loco_test_results.json")["summary"]["forklift"]
+    if run["hef_sha256"] != O2S_MAX_SHA or loco["confidence"] != 0.25 or kb["confidence"] != 0.25 \
+            or run["sets"]["loco_test"]["frames"] != loco["summary"]["images"] or run["sets"]["kb_test"]["frames"] != kb["summary"]["images"] \
+            or dec(loco["reference"]["summary"]["forklift"]["ap50"]) != dec(v4["ap50"]):
+        raise FactError(f"{scores}: not o2s_max at confidence 0.25 on the LOCO and keremberke frames, or a different ONNX reference from detector v4-S")
+    dev, ref = loco["summary"]["forklift"], loco["reference"]["summary"]["forklift"]
+    ci = loco["bootstrap"]["ci95"]
+    kdev, kref = kb["summary"], kb["reference"]["summary"]
+    source = f"`{scores}/loco_test_results.json`, `{scores}/kb_test_results.json`"
+    setting = (f"{ZENBOOK_3A}; HailoRT 5.3.2, firmware 5.3.2; detector HEF o2s_max `{O2S_MAX_SHA[:12]}`, confidence 0.25, NMS IoU 0.45; "
+               "the reference is the same v4-S weights as ONNX on the host CPU, scored by the same scorer")
+    return [
+        Fact("device3a.loco_ap50", [dec(dev["ap50"]), dec(dev["precision"]), dec(dev["recall"]), Decimal(dev["tp"]), Decimal(dev["fp"]),
+                                    dec(ref["ap50"]), dec(ref["precision"]), dec(ref["recall"]), Decimal(ref["tp"]), Decimal(ref["fp"])],
+             f"{show(dev['ap50'], 3)} / {show(dev['precision'], 3)} / {show(dev['recall'], 3)} forklift AP50 / precision / recall on the UGen300 "
+             f"({dev['tp']} TP, {dev['fp']} FP), against {show(ref['ap50'], 3)} / {show(ref['precision'], 3)} / {show(ref['recall'], 3)} for the same model as ONNX "
+             f"({ref['tp']} TP, {ref['fp']} FP), at the held-out real site (LOCO)", source, setting,
+             f"{loco['summary']['images']} images, {dev['gt']} forklifts, one site. o2s gives the same detections on these frames (device3a.max_identical), so the figures hold for both builds. "
+             "The bootstrap interval of the difference to ONNX includes zero for AP50 and recall."),
+        Fact("device3a.loco_ci", [dec(x) for x in ci["forklift_ap50"] + ci["forklift_recall"]],
+             f"{show(ci['forklift_ap50'][0], 2)}–{show(ci['forklift_ap50'][1], 2)} forklift AP50 and {show(ci['forklift_recall'][0], 2)}–{show(ci['forklift_recall'][1], 2)} "
+             "recall on the UGen300: bootstrap 95% intervals at the held-out real site", source, setting,
+             "Image-level bootstrap; the images come from one site, so they are correlated and the intervals are optimistic."),
+        Fact("device3a.kb_ap50", [dec(kdev["forklift"]["ap50"]), dec(kdev["person"]["ap50"]), dec(kdev["pair"]["recall"]),
+                                  dec(kref["forklift"]["ap50"]), dec(kref["person"]["ap50"]), dec(kref["pair"]["recall"])],
+             f"{show(kdev['forklift']['ap50'], 3)} / {show(kdev['person']['ap50'], 3)} / {show(kdev['pair']['recall'], 2)} forklift AP50 / person AP50 / pair recall on the "
+             f"UGen300 on the keremberke test split, against {show(kref['forklift']['ap50'], 3)} / {show(kref['person']['ap50'], 3)} / {show(kref['pair']['recall'], 2)} "
+             "for the same model as ONNX", source, setting, f"{kdev['images']} images, {kdev['pair']['pair_images']} with a person and a forklift; real forklift photos."),
+    ]
+
+
+def power_rapl(root: Path) -> list:
+    """Host CPU package energy per analysed recording, host-CPU backend against the UGen300 backend (data/evaluation/stage2/power-rapl)."""
+    base = f"{EVAL}/stage2/power-rapl"
+    unit = Decimal("3.6e-9")  # joules per count of the Energy Meter counter (pico-watt-hour)
+    summary = load(root, f"{base}/summary.json")
+
+    def rows(name):
+        with open(root / base / name, encoding="utf-8-sig", newline="") as handle:
+            return list(csv.DictReader(handle))
+
+    runs = {}
+    for mode in ("cpu", "hailo"):
+        jobs, samples = load(root, f"{base}/{mode}-jobs-jobs.json"), rows(f"{mode}-jobs-samples.csv")
+        if [j["run"] for j in jobs] != [1, 2, 3] or any(j["status"] != "completed" for j in jobs):
+            raise FactError(f"{base}/{mode}-jobs-jobs.json: not three completed runs")
+        out = []
+        for job, saved in zip(jobs, summary["runs"][mode]):
+            window = [r for r in samples if int(r["run"]) == job["run"] and r["tag"] in ("start", "job", "end")]
+            seconds = dec(window[-1]["t"]) - dec(window[0]["t"])
+            joules = (dec(job["energy_end"]) - dec(job["energy_start"])) * unit
+            if abs(joules - dec(saved["energy_J"])) > Decimal("0.06") or job["id"] != saved["job_id"]:
+                raise FactError(f"{base}: run {job['run']} of {mode} differs from summary.json")
+            out.append((dec(job["wall_s"]), joules, joules / seconds))
+        runs[mode] = out
+    idle = rows("idle-baseline-samples.csv")
+    idle_s = dec(idle[-1]["t"]) - dec(idle[0]["t"])
+    idle_w = (dec(idle[-1]["pkg_energy"]) - dec(idle[0]["pkg_energy"])) * unit / idle_s
+    if abs(idle_w - dec(summary["idle"]["idle_no_server"]["mean_W"])) > Decimal("0.001"):
+        raise FactError(f"{base}/idle-baseline-samples.csv differs from summary.json")
+    stat = lambda mode, i: [r[i] for r in runs[mode]]
+    mean = lambda values: sum(values) / len(values)
+    cpu_j, hailo_j = stat("cpu", 1), stat("hailo", 1)
+    ratio = mean(cpu_j) / mean(hailo_j)
+    source = f"`{base}/cpu-jobs-jobs.json`, `{base}/hailo-jobs-jobs.json`, `{base}/*-samples.csv`"
+    setting = ("ASUS Zenbook UX5400ZF (Core i7-1260P), Windows 11, AC power, UGen300 on USB; Intel RAPL package counter "
+               "(`\\Energy Meter(RAPL_Package0_PKG)\\Energy`, Windows performance counters), joules from the counter difference between the start and end of each "
+               "analysis job; Fast search profile, bundled `warehouse-1` sample, models warm (one unmeasured warm-up job per backend), the two backends run one after the other")
+    scope = ("Intel RAPL package counter on the laptop; excludes the UGen300's own power draw (not measured); "
+             "one 9 s sample recording, 3 runs per backend")
+    note = ("Package energy is not total system energy: the display, drive, fan, adapter losses and the accelerator itself are outside it, "
+            "so the UGen300 figure understates the cost of that path. No estimate of the device's own draw is made.")
+
+    def energy(key, mode, label):
+        j, wh = stat(mode, 1), [x / 3600 for x in stat(mode, 1)]
+        return Fact(key, [mean(j), mean(wh), min(j), max(j), min(wh), max(wh)],
+                    f"{show(mean(j), 0)} J ({show(mean(wh), 3)} Wh) mean host CPU package energy per analysed recording on the {label}, "
+                    f"range {show(min(j), 0)}–{show(max(j), 0)} J ({show(min(wh), 3)}–{show(max(wh), 3)} Wh); {scope}", source, setting, note)
+
+    def pair(key, index, places, text):
+        c, h = stat("cpu", index), stat("hailo", index)
+        return Fact(key, [mean(c), min(c), max(c), mean(h), min(h), max(h)],
+                    f"{show(mean(c), places)} ({show(min(c), places)}–{show(max(c), places)}) {text[0]} on the host-CPU backend and "
+                    f"{show(mean(h), places)} ({show(min(h), places)}–{show(max(h), places)}) {text[0]} on the UGen300 backend{text[1]}; {scope}",
+                    source, setting, note)
+
+    return [
+        energy("power.cpu_energy", "cpu", "host-CPU backend"),
+        energy("power.hailo_energy", "hailo", "UGen300 backend"),
+        pair("power.mean_w", 2, 1, ("W mean package power (mean, range of the three runs)", "")),
+        pair("power.wall_s", 0, 1, ("s from job submission to completion (mean, range of the three runs)", "")),
+        Fact("power.idle_w", [idle_w, idle_s], f"{show(idle_w, 2)} W mean package power with no server running, over {show(idle_s, 0)} s; {scope}",
+             f"`{base}/idle-baseline-samples.csv`", setting, "Idle is spiky (background Windows activity); the mean is above the median, so energy above idle is uncertain by about 20 J per job."),
+        Fact("power.ratio", [ratio, mean(cpu_j), mean(hailo_j)],
+             f"{show(ratio, 1)} times less host CPU package energy per recording on the UGen300 backend ({show(mean(cpu_j), 0)} J against {show(mean(hailo_j), 0)} J, "
+             f"ranges do not overlap); {scope}", source, setting,
+             note + " Wall time is about the same on both backends, so the difference is power, not speed. Draft text comes from a different model on each backend."),
+    ]
+
+
+def voice_accuracy(root: Path) -> list:
+    """Whisper-Small on the UGen300 over 480 synthetic voice-note clips: English WER and Chinese CER, clean and at 10 dB SNR
+    (data/evaluation/stage2/voice-accuracy)."""
+    base = f"{EVAL}/stage2/voice-accuracy"
+    summary = load(root, f"{base}/summary.json")
+    rows = [r for r in jsonl(root, f"{base}/results.jsonl") if "clip" in r]
+    clips = {r["clip"] for r in jsonl(root, f"{base}/clips.jsonl")}
+    if summary["problems"] or summary["n_results"] != 480 or len(rows) != 480 or {r["clip"] for r in rows} != clips or any(r["error"] for r in rows) \
+            or any(r["model"]["file"] != "Whisper-Small.hef" or r["model"]["hailort_version"] != "5.3.2" or r["model"]["runtime"] != "hailo" for r in rows):
+        raise FactError(f"{base}: not 480 distinct clips, each run on Whisper-Small.hef on the device with HailoRT 5.3.2 and no error")
+    cells = summary["cells"]
+    for key, cell in cells.items():  # the unreadable-character counts of the summary against the raw hypotheses
+        if key.endswith("/all"):
+            mine = [r for r in rows if r["language"] == cell["language"] and r["condition"] == cell["condition"]]
+            if len(mine) != cell["n_clips"] or sum("\ufffd" in r["hypothesis"] for r in mine) != cell["clips_with_fffd"] \
+                    or sum(r["hypothesis"].count("\ufffd") for r in mine) != cell["fffd_chars"]:
+                raise FactError(f"{base}/summary.json: {key} differs from results.jsonl")
+    en = {c: cells[f"en/{c}/all"] for c in ("clean", "noise10")}
+    zh = {c: cells[f"zh/{c}/all"] for c in ("clean", "noise10")}
+    if any(x["n_scored"] != 120 for x in list(en.values()) + list(zh.values())) or summary["noise_effect"]["en/all"]["n_sentences"] != 60:
+        raise FactError(f"{base}/summary.json: not 120 scored clips per cell and 60 paired sentences")
+    percent = lambda value: dec(value) * 100
+    interval = lambda cell: [percent(x) for x in cell["ci95"]]
+    sign = lambda value: ("+" if value > 0 else "-") + show(abs(value), 1)
+    source = f"`{base}/summary.json`, `{base}/results.jsonl`"
+    language_scope = "language selected explicitly (English or Chinese)"
+    setting = (f"Whisper-Small HEF (the one the app uses), HailoRT 5.3.2, on the UGen300 of the ASUS Zenbook 14X laptop; {language_scope}; synthetic speech from an offline "
+               "text-to-speech model, two voices per language, synthetic noise at 10 dB SNR; error rates are corpus-level (sum of edits over sum of reference words or "
+               f"characters), intervals are bootstrap 95% over sentences ({summary['bootstrap_draws']} draws, seed {summary['seed']}); protocol written before any result "
+               "(`PROTOCOL.md`)")
+    scope = f"synthetic text-to-speech speech (offline, two voices per language), synthetic noise, run on the UGen300 with the Whisper HEF the app uses; {language_scope}"
+    scope_zh = (scope + "; the Chinese voices are Mainland Mandarin reading Simplified text, and the runtime's decoder emits U+FFFD when a character "
+                "spans tokens")
+    facts = []
+    lo = {k: interval(v) for k, v in en.items()}
+    facts.append(Fact("voice.en_wer", [percent(en["clean"]["rate"]), *lo["clean"], percent(en["noise10"]["rate"]), *lo["noise10"], Decimal(en["clean"]["n_scored"])],
+                      f"{show(percent(en['clean']['rate']), 1)}% ({show(lo['clean'][0], 1)}–{show(lo['clean'][1], 1)}%) English word error rate on clean speech and "
+                      f"{show(percent(en['noise10']['rate']), 1)}% ({show(lo['noise10'][0], 1)}–{show(lo['noise10'][1], 1)}%) with noise added, {en['clean']['n_scored']} clips each "
+                      f"(60 sentences, two voices); noise at 10 dB SNR; {scope}", source, setting,
+                      "Numbers are spoken as words in the reference and the transcript is folded to the same form before scoring."))
+    lo = {k: interval(v) for k, v in zh.items()}
+    facts.append(Fact("voice.zh_cer", [percent(zh["clean"]["rate"]), *lo["clean"], percent(zh["noise10"]["rate"]), *lo["noise10"], Decimal(zh["clean"]["n_scored"])],
+                      f"{show(percent(zh['clean']['rate']), 1)}% ({show(lo['clean'][0], 1)}–{show(lo['clean'][1], 1)}%) Chinese character error rate on clean speech and "
+                      f"{show(percent(zh['noise10']['rate']), 1)}% ({show(lo['noise10'][0], 1)}–{show(lo['noise10'][1], 1)}%) with noise added (folded: Traditional and Simplified "
+                      f"forms count as the same), {zh['clean']['n_scored']} clips each (60 sentences, two voices); noise at 10 dB SNR; {scope_zh}", source, setting,
+                      "Roughly one character in three is wrong. The folded rate is the primary figure of the protocol; the strict rate is the next fact."))
+    facts.append(Fact("voice.zh_cer_strict", [percent(zh["clean"]["rate_strict"]), percent(zh["noise10"]["rate_strict"]), Decimal(zh["clean"]["n_scored"])],
+                      f"{show(percent(zh['clean']['rate_strict']), 1)}% Chinese character error rate on clean speech and {show(percent(zh['noise10']['rate_strict']), 1)}% "
+                      f"with noise added when a Simplified character where the reference is Traditional counts as an error (script-strict), {zh['clean']['n_scored']} clips each; "
+                      f"noise at 10 dB SNR; {scope_zh}", source, setting, "The summary gives no bootstrap interval for the strict rate."))
+    facts.append(Fact("voice.zh_fffd", [Decimal(zh["clean"]["clips_with_fffd"]), Decimal(zh["clean"]["n_scored"]), Decimal(zh["clean"]["fffd_chars"]),
+                                        Decimal(zh["noise10"]["clips_with_fffd"]), Decimal(zh["noise10"]["n_scored"]), Decimal(zh["noise10"]["fffd_chars"])],
+                      f"{zh['clean']['clips_with_fffd']} of {zh['clean']['n_scored']} clean Chinese clips contain the replacement character U+FFFD "
+                      f"({zh['clean']['fffd_chars']} characters) and {zh['noise10']['clips_with_fffd']} of {zh['noise10']['n_scored']} noisy ones "
+                      f"({zh['noise10']['fffd_chars']} characters); noise at 10 dB SNR; {scope_zh}", source, setting,
+                      "Counted from the raw transcripts. The replacement characters count as errors in the rates above; no English clip contains one."))
+    for key, language, label, scope_text in (("voice.en_noise_effect", "en", "English word error rate", scope), ("voice.zh_noise_effect", "zh", "Chinese character error rate", scope_zh)):
+        effect = summary["noise_effect"][f"{language}/all"]
+        diff, (low, high) = percent(effect["difference"]), (percent(x) for x in effect["ci95"])
+        facts.append(Fact(key, [abs(diff), abs(low), abs(high), Decimal(effect["n_sentences"])],
+                          f"{sign(diff)} points paired difference in {label}, noisy minus clean (bootstrap confidence interval {sign(low)} to {sign(high)}), over {effect['n_sentences']} paired sentences "
+                          f"(two voices each); noise at 10 dB SNR; {scope_text}", source, setting,
+                          "The interval includes zero" + (": the data neither show a noise effect nor rule one out." if low < 0 < high else ".")))
+    for key, language, scope_text in (("voice.en_speed", "en", scope), ("voice.zh_speed", "zh", scope_zh)):
+        mine = [r for r in rows if r["language"] == language]
+        seconds, factor = median([r["seconds"] for r in mine]), median([dec(r["seconds"]) / dec(r["audio_seconds"]) for r in mine])
+        facts.append(Fact(key, [seconds, factor, Decimal(len(mine))],
+                          f"{show(seconds, 2)} s median device time per clip and a median real-time factor of {show(factor, 2)} ({len(mine)} {'English' if language == 'en' else 'Chinese'} "
+                          f"clips, clean and noisy together); {scope_text}", source, setting,
+                          "Time from the start of the transcription call to its result, model already loaded; real-time factor is device time over audio length."))
+    return facts
+
+
+def workflow_soak_1202(root: Path) -> list:
+    """The second full-workflow soak (2026-12-02 to 12-03, build of 12-02), with the figures of both soaks added up
+    (data/evaluation/stage2/workflow-soak-1202 and workflow-soak)."""
+    base, first_base = f"{EVAL}/stage2/workflow-soak-1202", f"{EVAL}/stage2/workflow-soak"
+    nights, earlier = jsonl(root, f"{base}/nights.ndjson"), jsonl(root, f"{first_base}/nights.ndjson")
+    events = jsonl(root, f"{base}/events.ndjson")
+    if [n["night"] for n in nights] != list(range(1, len(nights) + 1)):
+        raise FactError(f"{base}/nights.ndjson: not nights 1 to {len(nights)} in order")
+    passed, failed = [n for n in nights if n["ok"]], [n for n in nights if not n["ok"]]
+    if len(failed) != 1 or any(not (n["candidates"] == 9 and n["events"] == n["records"] == n["verified_ok"] == 8 and n["layer_problems"] == 0 and n["exit"] == 0
+                                    and n["never_interleaved"] and "HailoRT 5.3.2" in n["hardware"]) for n in passed):
+        raise FactError(f"{base}/nights.ndjson: not one failed night and every other with 9 candidates, 8 events, 8 of 8 records verified")
+    bad = failed[0]
+    after = [n for n in nights if n["night"] > bad["night"]]
+    if not after or not all(n["ok"] for n in after) or after[0]["replug_message"] or bad["device_before"] == bad["device_after"] or bad["replug_message"] or bad["jobs"] != 0:
+        raise FactError(f"{base}/nights.ndjson: the failed night is not a device error without a replug request followed by only passing nights")
+    hours = Decimal((datetime.fromisoformat(nights[-1]["end"]) - datetime.fromisoformat(nights[0]["start"])).total_seconds()) / 3600
+    stalls = sum(n["hang"] for n in nights) + sum(n["killed"] for n in nights)
+    replugs = sum(n["replug_message"] for n in nights)
+    walls = [dec(n["wall_s"]) for n in passed]
+    mean = sum(walls) / len(walls)
+    drift = (sum(walls[-5:]) / sum(walls[:5]) - 1) * 100
+    readings = [json.loads(line)["reading"]["ts0_temperature"] for line in read_text(root / base / "temps.ndjson").splitlines() if line.strip()]
+    coolest, hottest = dec(min(readings)), dec(max(readings))
+    foreign = sorted({e["data"]["night"] for e in events if e["kind"] == "foreign-python-during-night"})
+    earlier_passed = [n for n in earlier if n["ok"]]
+    prints = {key: {n[key] for n in passed + earlier_passed} for key in ("det_fp", "draft_fp")}
+    if any(len({n[key] for n in passed}) != 1 for key in prints) or any(len(v) != 1 for v in prints.values()):
+        raise FactError(f"{base}/nights.ndjson: the passing nights do not share one detection and one draft fingerprint with the 11-28 soak")
+    total, total_passed = len(nights) + len(earlier), len(passed) + len(earlier_passed)
+    source = f"`{base}/nights.ndjson`"
+    setting = (f"{ZENBOOK_3A.split(' (3 A)')[0].split(';')[0].replace(' on the Thunderbolt 4 USB-C port of', ' on')}; HailoRT 5.3.2, firmware 5.3.2; "
+               "detector `yolox_s_warehouse_v5_o2s_max.hef` and Qwen2-VL-2B HEF; Fast search profile; build of 2026-12-02; same harness as the 11-28 soak; "
+               "fresh analysis process per night; each night the demo site of nine "
+               "synthetic recordings (`scripts/make_demo_site.py`, one outside the scan window): scan, candidates, visual checks on the chip, "
+               "device draft attempts, with two template fallbacks per passing night. The harness also checked events and verified records. "
+               "One night started after the previous one ended, 2026-12-02 18:32 to 12-03 04:27")
+    return [
+        Fact("workflow2.nights", [Decimal(len(passed)), Decimal(len(nights)), Decimal(len(failed)), Decimal(bad["night"])],
+             f"{len(passed)} of {len(nights)} back-to-back nights passed and {len(failed)} failed (night {bad['night']}, exit {bad['exit']}); each passing night "
+             "ended with exit 0, 9 candidates, 8 events and 8 of 8 event records verified", f"{source}, `{base}/events.ndjson`", setting,
+             "Counted from the harness's record of every night; none was left out. Nine candidates and eight events are the same demo site every night: this is repeatability, "
+             f"not accuracy. The harness also logged an unrelated Python process on the laptop during {len(foreign)} nights (nights "
+             f"{', '.join(str(n) for n in foreign)}; event `foreign-python-during-night`); every one of those nights is counted as it ended."),
+        Fact("workflow2.failed_night", [Decimal(bad["night"]), Decimal(bad["exit"]), Decimal(len(after))],
+             f"Night {bad['night']} ended with exit {bad['exit']} and no jobs. All {len(after)} subsequent nights passed. The harness flagged a device error "
+             f"and recorded a new UGen300 USB address ({bad['device_before']} to {bad['device_after']}). The next night passed with no replug request logged.",
+             source, setting, "Described only from the harness record. The failing call is not in the copied files. The same night's runtime was kept for diagnosis."),
+        Fact("workflow2.hours", [hours, Decimal(len(nights)), Decimal(stalls), Decimal(replugs)],
+             f"{show(hours, 2)} hours of back-to-back full-workflow nights ({len(nights)} nights, first start to last end); {stalls} hangs or kills and "
+             f"{replugs} replug requests", source, setting, f"A hang is a night folder with no new file for 10 minutes. The failed night (night {bad['night']}) is included in the hours."),
+        Fact("workflow2.wall_s", [min(walls), max(walls), mean, abs(drift)],
+             f"{show(min(walls), 1)}–{show(max(walls), 1)} s per passing night (mean {show(mean, 1)} s) in the phased run; the last five passing nights' mean is "
+             f"{show(abs(drift), 1)}% {'above' if drift >= 0 else 'below'} the first five", source, setting,
+             "Drift is the last five passing nights against the first five."),
+        Fact("workflow2.temperature", [coolest, hottest],
+             f"{show(coolest, 1)} °C lowest and {show(hottest, 1)} °C highest chip temperature (sensor ts0, read between nights)", f"`{base}/temps.ndjson`", setting,
+             f"{len(readings)} readings, the first before the first night, then one every sixth night, taken between nights, not during them."),
+        Fact("workflow2.fingerprints", [Decimal(len(passed)), Decimal(len(earlier_passed))],
+             f"{len(passed)} passing nights share one detection fingerprint and one draft fingerprint, and both are the same two values as on the {len(earlier_passed)} "
+             "passing nights of the 11-28 soak", f"{source}, `{first_base}/nights.ndjson`", setting,
+             "Computed from the per-night records of both soaks, passing nights only; the failed night has no fingerprints of its own (the harness records a placeholder), "
+             "which is why the study's own summary reports them as not identical. Same output on two builds a few days apart is repeatability, not accuracy."),
+        Fact("workflow2.combined", [Decimal(total), Decimal(total_passed), Decimal(total - total_passed)],
+             f"{total} full-workflow nights across fresh analysis processes, {total_passed} passed and {total - total_passed} failed (soaks of 11-28 and 12-02). "
+             "After each device error, the next night passed with no replug request logged.", f"{source}, `{first_base}/nights.ndjson`",
+             f"{ZENBOOK_3A}; HailoRT 5.3.2, firmware 5.3.2; detector `yolox_s_warehouse_v5_o2s_max.hef` and Qwen2-VL-2B HEF; "
+             "Fast search profile; both soaks used one demo site and a fresh analysis process per night.",
+             f"{len(earlier)} nights on 11-28 ({len(earlier_passed)} passed) and {len(nights)} on 12-02 ({len(passed)} passed). The soaks used different application builds."),
+    ]
+
+
 def collect(root: Path = ROOT, tests: int | None = None) -> Report:
     root = Path(root)
     configs = {path.name: load(root, f"config/{path.name}") for path in sorted((root / "config").glob("vision*.json"))}
@@ -739,7 +2036,7 @@ def collect(root: Path = ROOT, tests: int | None = None) -> Report:
     report.sections = [
         ("Detector on the held-out test runs (Stage I models)", detection),
         ("Detector time on the CPU (Stage I models)", timing),
-        ("Detector v4 (Stage II, pre-registered; Fast search since 2026-11-05)", detector_v4(root, configs)),
+        ("Detector v4 (Stage II, pre-registered; Fast search 2026-11-05 to 2026-11-27, since then the Fast search (detector v4) profile)", detector_v4(root, configs)),
         ("Visual check (Qwen2-VL-2B, CPU)", visual_check(root)),
         ("Frame timing of evidence frames and crops (erratum, 2026-11-06)", frame_timing(root)),
         ("Stage I drafting evaluation (Qwen2.5-1.5B, CPU)", drafting(root)),
@@ -747,6 +2044,25 @@ def collect(root: Path = ROOT, tests: int | None = None) -> Report:
         ("UGen300 (Stage II; USB at 0.9 A, reduced-performance mode)", device(root, configs)),
         ("UGen300 visual check and drafts against the CPU path (Stage II; USB at 0.9 A)", device_look(root)),
         ("UGen300 drafts with the Qwen2.5-1.5B HEF, pre-registered (Stage II; USB at 0.9 A)", device_llm(root)),
+        ("UGen300 visual check: verdict first (look-v2-fast), pre-registered (Stage II; USB at 0.9 A)", device_look_fast(root)),
+        ("UGen300 on a 3 A USB-C port (Stage II; Zenbook 14X, Thunderbolt 4)", device_zenbook(root)),
+        ("UGen300 at 3 A: detector build o2s_max, and look-v2-fast on the look benchmark (Stage II; Zenbook 14X)", device_o2s_max(root)),
+        ("Host load of a 16-camera synthetic night, CPU only against the UGen300 (Stage II; USB at 0.9 A)", host_load(root)),
+        ("Host load of the same night at 3 A, both backends on one laptop (Stage II; Zenbook 14X, Thunderbolt 4)", host_load_3a(root)),
+        ("UGen300 soak at 3 A: detector alone for 10.8 hours (Stage II; Zenbook 14X)", soak(root)),
+        ("Demo nights back to back on the UGen300 at 3 A (Stage II; Zenbook 14X)", demo_nights(root)),
+        ("Event-level matching, strict and lenient, on held-out synthetic runs (Stage II; host CPU)", event_matching(root, configs)),
+        ("Floor-plane distance prototype on synthetic scenes (Stage II; host CPU; not a shipped rule)", ground_distance(root)),
+        ("Detector v5 against its pre-registered gates (Stage II; host CPU)", detector_v5(root)),
+        ("UGen300 at 3 A: detector accuracy on the real-image test sets, against ONNX (Stage II; Zenbook 14X)", device_o2s_max_accuracy(root)),
+        ("Full workflow soak on the UGen300 at 3 A: 86 nights back to back (Stage II; Zenbook 14X)", workflow_soak(root)),
+        ("Host CPU package energy per analysed recording, host CPU against the UGen300 (Stage II; Zenbook UX5400ZF; excludes the UGen300's own draw)", power_rapl(root)),
+        ("Voice-note transcription accuracy on synthetic speech, Whisper-Small on the UGen300 (Stage II; Zenbook 14X)", voice_accuracy(root)),
+        ("Second full workflow soak on the UGen300: 107 nights back to back, build of 12-02, and both soaks together (Stage II; Zenbook 14X)", workflow_soak_1202(root)),
+        ("The same laptop's Intel CPU and Iris Xe iGPU against the UGen300 (Stage II; Zenbook 14X, OpenVINO)", intel_igpu(root)),
+        ("Scan throughput: parallel decode workers and the throughput fix (Stage II; Zenbook 14X, 3 A, synthetic footage)", capacity(root)),
+        ("Several models resident on one UGen300, driven at once (Stage II; Zenbook 14X, 3 A, HailoRT 5.3.2)", concurrency(root)),
+        ("Real factory CCTV through the overnight scan, with ignore zones and ignore objects (Stage II; Zenbook 14X, 3 A)", real_footage(root)),
         ("Settings, device manifest and tests", settings(root, configs, count_tests(root) if tests is None else tests)),
     ]
     report.checks = freeze_checks(root, configs)
@@ -773,11 +2089,11 @@ def render(report: Report) -> str:
         "README.md and the files in `docs/` mark a quoted value with an HTML comment, `<!-- fact: key -->`, just before the number, "
         "and `tests/test_facts.py` checks every marked number against this list, rounded to the decimals the document prints.",
         "",
-        "Accuracy figures are from a public synthetic warehouse dataset (S9), except in the detector v4 section, which also reports two "
-        "real-image test sets (LOCO and keremberke) and a public synthetic multi-camera dataset (S21) (a re-used test). Times are CPU measurements on our "
-        "Intel Core i7-10700 workstation, which was shared with other work, except in the UGen300 section: those were measured "
-        "on the device over USB with a source advertising 0.9 A, so HailoRT ran it in reduced-performance mode; re-measure on "
-        "a 3 A USB-C port before quoting them as the device's speed.",
+        "The original accuracy figures are from a public synthetic warehouse dataset (S9). Later detector studies also report "
+        "public real-image tests (LOCO and keremberke) and a re-used test from a public synthetic multi-camera dataset (S21). "
+        "Each result names the hardware and workload. Early device runs used a USB source advertising 0.9 A, which triggered "
+        "HailoRT's reduced-performance mode. The later device sections identify the port, detector build and workload. The factory "
+        "CCTV study reports counts with ignore rules chosen on the footage being scored."
     ]
     for title, facts in report.sections:
         lines += ["", f"## {title}", "", "| Key | Value | Source | Frozen setting | Note |", "|---|---|---|---|---|"]
