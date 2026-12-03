@@ -1,0 +1,753 @@
+{
+  "backend": "hailo",
+  "started_at": "2026-11-17T04:13:48.675219+00:00",
+  "site": "m1-g1-k1",
+  "cameras": 16,
+  "hwaccel_requested": "auto",
+  "review_requested": 0,
+  "host": {
+    "platform": "Windows-10-10.0.26100-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "python": "3.10.22",
+    "logical_cpus": 16
+  },
+  "settings": {
+    "sample_fps": 1.0,
+    "decode": "auto",
+    "decode_threads": 2,
+    "decode_workers": 1,
+    "drafts": "overnight",
+    "search_profile": "fast"
+  },
+  "env": {
+    "TRACEBRIEF_VLM_THREADS": null,
+    "TRACEBRIEF_CPU_WORKERS": null,
+    "TRACEBRIEF_VLM_MODEL": null,
+    "TRACEBRIEF_VLM_PROJECTOR": null,
+    "TRACEBRIEF_LLM_MODEL": null,
+    "TRACEBRIEF_FFMPEG": "ffmpeg.exe"
+  },
+  "phases": [
+    {
+      "phase": "baseline",
+      "start": 1794888828.789,
+      "end": 1794888858.791
+    },
+    {
+      "phase": "load",
+      "start": 1794888858.791,
+      "end": 1794888877.175,
+      "load_seconds": {
+        "detector": 0.272,
+        "vlm": 10.763
+      }
+    },
+    {
+      "phase": "detection",
+      "start": 1794888877.206,
+      "end": 1794891639.828,
+      "files": 16,
+      "exit_code": 0
+    },
+    {
+      "phase": "visual_check",
+      "start": 1794891643.613,
+      "end": 1794891643.613,
+      "candidates": 0
+    },
+    {
+      "phase": "draft",
+      "start": 1794891643.613,
+      "end": 1794891643.613,
+      "candidates": 0
+    }
+  ],
+  "device": {
+    "hardware": "HAILO10H \u00b7 device usb/001:002 \u00b7 firmware 5.3.2 (release,app) \u00b7 HailoRT 5.3.2",
+    "hailort": "5.3.2",
+    "hefs": {
+      "detector": {
+        "file": "yolox_s_warehouse_v4_o2s_max.hef",
+        "sha256": "7d2b22325a0aee2f12c5bd03958bf208177fd0f38fa67375fc068c840a4832e3",
+        "source": "scripts/hailo/compile_yolox_hef.py --optimization-level 2 (build o2s_max, compiler_optimization_level=max, 3 contexts: Dataflow Compiler 5.3.0, calibration seed 20261105, QFT 1,024 frames x 4 epochs) from weights/yolox-s-warehouse-v4.onnx"
+      },
+      "vlm": {
+        "file": "Qwen2-VL-2B-Instruct.hef",
+        "sha256": "7b2a8ee15269172a6b5e63690ac88d3e59ff9eeaacb3d99d6e1049bc59fbc407",
+        "source": "https://dev-public.hailo.ai/v5.3.0/blob/Qwen2-VL-2B-Instruct.hef"
+      }
+    }
+  },
+  "files": [
+    {
+      "file": "CAM01_20261104_220000.mp4",
+      "start": 1794888880.084,
+      "end": 1794888984.821,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 104.125,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 104.125,
+        "inference_s": 17.253,
+        "inference_ms_per_frame": 4.793,
+        "decode_wait_s": 55.045,
+        "decode_cpu_s": null,
+        "detector_s": 20.877,
+        "evidence_s": 12.893,
+        "hash_s": 0.0,
+        "hash_read_s": 102.844,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "decode_path": "software, keyframes only",
+        "hwaccel_reason": "software keyframe-only decoding, the cheapest path for H.264 with keyframes within the sampling interval",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM02_20261104_220000.mp4",
+      "start": 1794888996.299,
+      "end": 1794889124.605,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 127.593,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 127.593,
+        "inference_s": 17.481,
+        "inference_ms_per_frame": 4.856,
+        "decode_wait_s": 56.701,
+        "decode_cpu_s": null,
+        "detector_s": 22.333,
+        "evidence_s": 25.094,
+        "hash_s": 0.0,
+        "hash_read_s": 126.156,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "decode_path": "software, keyframes only",
+        "hwaccel_reason": "software keyframe-only decoding, the cheapest path for H.264 with keyframes within the sampling interval",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM03_20261104_220000.mp4",
+      "start": 1794889136.367,
+      "end": 1794889267.548,
+      "candidates": 241,
+      "timing": {
+        "wall_s": 130.453,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 130.453,
+        "inference_s": 17.864,
+        "inference_ms_per_frame": 4.962,
+        "decode_wait_s": 55.403,
+        "decode_cpu_s": null,
+        "detector_s": 23.311,
+        "evidence_s": 27.504,
+        "hash_s": 0.0,
+        "hash_read_s": 128.937,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "decode_path": "software, keyframes only",
+        "hwaccel_reason": "software keyframe-only decoding, the cheapest path for H.264 with keyframes within the sampling interval",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM04_20261104_220000.mp4",
+      "start": 1794889279.305,
+      "end": 1794889406.657,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 126.625,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 126.625,
+        "inference_s": 17.535,
+        "inference_ms_per_frame": 4.871,
+        "decode_wait_s": 56.875,
+        "decode_cpu_s": null,
+        "detector_s": 22.886,
+        "evidence_s": 23.158,
+        "hash_s": 0.0,
+        "hash_read_s": 125.031,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "decode_path": "software, keyframes only",
+        "hwaccel_reason": "software keyframe-only decoding, the cheapest path for H.264 with keyframes within the sampling interval",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM05_20261104_220000.mp4",
+      "start": 1794889418.109,
+      "end": 1794889548.573,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 129.781,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 129.781,
+        "inference_s": 17.807,
+        "inference_ms_per_frame": 4.946,
+        "decode_wait_s": 58.759,
+        "decode_cpu_s": null,
+        "detector_s": 22.749,
+        "evidence_s": 25.654,
+        "hash_s": 0.0,
+        "hash_read_s": 128.0,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "decode_path": "software, keyframes only",
+        "hwaccel_reason": "software keyframe-only decoding, the cheapest path for H.264 with keyframes within the sampling interval",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM06_20261104_220000.mp4",
+      "start": 1794889561.02,
+      "end": 1794889694.696,
+      "candidates": 241,
+      "timing": {
+        "wall_s": 132.906,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 132.906,
+        "inference_s": 17.733,
+        "inference_ms_per_frame": 4.926,
+        "decode_wait_s": 57.584,
+        "decode_cpu_s": null,
+        "detector_s": 23.21,
+        "evidence_s": 28.27,
+        "hash_s": 0.0,
+        "hash_read_s": 131.422,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "decode_path": "software, keyframes only",
+        "hwaccel_reason": "software keyframe-only decoding, the cheapest path for H.264 with keyframes within the sampling interval",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM07_20261104_220000.mp4",
+      "start": 1794889707.166,
+      "end": 1794889835.964,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 128.015,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 128.015,
+        "inference_s": 17.822,
+        "inference_ms_per_frame": 4.951,
+        "decode_wait_s": 57.316,
+        "decode_cpu_s": null,
+        "detector_s": 23.077,
+        "evidence_s": 23.344,
+        "hash_s": 0.0,
+        "hash_read_s": 126.781,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "decode_path": "software, keyframes only",
+        "hwaccel_reason": "software keyframe-only decoding, the cheapest path for H.264 with keyframes within the sampling interval",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM08_20261104_220000.mp4",
+      "start": 1794889847.5,
+      "end": 1794889977.16,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 128.984,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 128.984,
+        "inference_s": 17.542,
+        "inference_ms_per_frame": 4.873,
+        "decode_wait_s": 57.094,
+        "decode_cpu_s": null,
+        "detector_s": 22.473,
+        "evidence_s": 25.795,
+        "hash_s": 0.0,
+        "hash_read_s": 127.281,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "decode_path": "software, keyframes only",
+        "hwaccel_reason": "software keyframe-only decoding, the cheapest path for H.264 with keyframes within the sampling interval",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM09_20261104_220000.mp4",
+      "start": 1794889988.787,
+      "end": 1794890121.557,
+      "candidates": 241,
+      "timing": {
+        "wall_s": 132.016,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 132.016,
+        "inference_s": 17.188,
+        "inference_ms_per_frame": 4.774,
+        "decode_wait_s": 57.707,
+        "decode_cpu_s": null,
+        "detector_s": 22.582,
+        "evidence_s": 27.798,
+        "hash_s": 0.0,
+        "hash_read_s": 130.5,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "decode_path": "software, keyframes only",
+        "hwaccel_reason": "software keyframe-only decoding, the cheapest path for H.264 with keyframes within the sampling interval",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM10_20261104_220000.mp4",
+      "start": 1794890133.075,
+      "end": 1794890259.625,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 125.735,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 125.735,
+        "inference_s": 17.438,
+        "inference_ms_per_frame": 4.844,
+        "decode_wait_s": 56.448,
+        "decode_cpu_s": null,
+        "detector_s": 22.744,
+        "evidence_s": 22.799,
+        "hash_s": 0.0,
+        "hash_read_s": 124.344,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "decode_path": "software, keyframes only",
+        "hwaccel_reason": "software keyframe-only decoding, the cheapest path for H.264 with keyframes within the sampling interval",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM11_20261104_220000.mp4",
+      "start": 1794890271.234,
+      "end": 1794890407.622,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 135.703,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 135.703,
+        "inference_s": 17.678,
+        "inference_ms_per_frame": 4.911,
+        "decode_wait_s": 58.797,
+        "decode_cpu_s": null,
+        "detector_s": 23.107,
+        "evidence_s": 29.364,
+        "hash_s": 0.0,
+        "hash_read_s": 134.016,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "decode_path": "software, keyframes only",
+        "hwaccel_reason": "software keyframe-only decoding, the cheapest path for H.264 with keyframes within the sampling interval",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM12_20261104_220000.mp4",
+      "start": 1794890419.142,
+      "end": 1794890548.909,
+      "candidates": 241,
+      "timing": {
+        "wall_s": 129.141,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 129.141,
+        "inference_s": 17.388,
+        "inference_ms_per_frame": 4.83,
+        "decode_wait_s": 56.619,
+        "decode_cpu_s": null,
+        "detector_s": 22.672,
+        "evidence_s": 26.482,
+        "hash_s": 0.0,
+        "hash_read_s": 127.688,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "decode_path": "software, keyframes only",
+        "hwaccel_reason": "software keyframe-only decoding, the cheapest path for H.264 with keyframes within the sampling interval",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM13_20261104_220000.mp4",
+      "start": 1794890560.298,
+      "end": 1794890688.533,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 127.547,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 127.547,
+        "inference_s": 17.702,
+        "inference_ms_per_frame": 4.917,
+        "decode_wait_s": 56.674,
+        "decode_cpu_s": null,
+        "detector_s": 23.199,
+        "evidence_s": 23.049,
+        "hash_s": 0.0,
+        "hash_read_s": 126.235,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "decode_path": "software, keyframes only",
+        "hwaccel_reason": "software keyframe-only decoding, the cheapest path for H.264 with keyframes within the sampling interval",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM14_20261104_220000.mp4",
+      "start": 1794890700.115,
+      "end": 1794890832.829,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 132.0,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 132.0,
+        "inference_s": 17.643,
+        "inference_ms_per_frame": 4.901,
+        "decode_wait_s": 59.551,
+        "decode_cpu_s": null,
+        "detector_s": 22.798,
+        "evidence_s": 26.731,
+        "hash_s": 0.0,
+        "hash_read_s": 130.562,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "decode_path": "software, keyframes only",
+        "hwaccel_reason": "software keyframe-only decoding, the cheapest path for H.264 with keyframes within the sampling interval",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM15_20261104_220000.mp4",
+      "start": 1794890844.246,
+      "end": 1794890979.158,
+      "candidates": 241,
+      "timing": {
+        "wall_s": 134.078,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 134.078,
+        "inference_s": 17.515,
+        "inference_ms_per_frame": 4.865,
+        "decode_wait_s": 57.216,
+        "decode_cpu_s": null,
+        "detector_s": 22.878,
+        "evidence_s": 29.16,
+        "hash_s": 0.0,
+        "hash_read_s": 132.672,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "decode_path": "software, keyframes only",
+        "hwaccel_reason": "software keyframe-only decoding, the cheapest path for H.264 with keyframes within the sampling interval",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM16_20261104_220000.mp4",
+      "start": 1794890990.618,
+      "end": 1794891115.449,
+      "candidates": 240,
+      "timing": {
+        "wall_s": 124.094,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 124.094,
+        "inference_s": 17.488,
+        "inference_ms_per_frame": 4.858,
+        "decode_wait_s": 56.323,
+        "decode_cpu_s": null,
+        "detector_s": 22.447,
+        "evidence_s": 21.489,
+        "hash_s": 0.0,
+        "hash_read_s": 122.765,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "decode_path": "software, keyframes only",
+        "hwaccel_reason": "software keyframe-only decoding, the cheapest path for H.264 with keyframes within the sampling interval",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    }
+  ],
+  "candidates_detected": 3845,
+  "files_done": 16,
+  "footage_s": 57600.0,
+  "candidate_timings": [
+    {
+      "step": "visual_check",
+      "timings": []
+    },
+    {
+      "step": "draft",
+      "timings": []
+    }
+  ],
+  "review_outcomes": []
+}

@@ -1,0 +1,415 @@
+{
+  "note": "SHA-256 hashes cover the released copies listed here. Local paths were normalised and unrelated process names were anonymised where present. Original hashes are retained where a published copy was edited.",
+  "files": {
+    "README.md": {
+      "sha256": "a22f75ff2ff7ca6100da308ff92fff980634df69e6cc30fcb3b2976f120fe43b",
+      "change": "written here"
+    },
+    "m1/g1-k1/extract.json": {
+      "sha256": "966485719b6207eec5a537a416f3e96c8f25bedca12b34f2ff1421aee36f3602",
+      "copied_from": "<study>/capacity/m1-raw/g1-k1/extract.json",
+      "identical": false,
+      "source_sha256": "836ca23e92af169af7884bb0bb3c002277021453a3b601fd964f968d21cf5618",
+      "public_copy_edited": true
+    },
+    "m1/g1-k1/run.json": {
+      "sha256": "01eba793f99938092f98f170f41fb488df6d7cba9619c213faa73ef8b92638fd",
+      "copied_from": "<study>/capacity/m1-raw/g1-k1/run.json",
+      "identical": false,
+      "source_sha256": "f8880579d4acd3e18c7c86303db47d4bbfd0aa915684882450c1daedeb7a92e0",
+      "public_copy_edited": true
+    },
+    "m1/g1-k2/extract.json": {
+      "sha256": "e54794d9e62944934cba68b3465980a64e21cd0d4220c5b390462b61a51cbc32",
+      "copied_from": "<study>/capacity/m1-raw/g1-k2/extract.json",
+      "identical": false,
+      "source_sha256": "5687322726b184b482a5ae5ea89486a9eaecd88658459851e80666f92f24568b",
+      "public_copy_edited": true
+    },
+    "m1/g1-k2/run.json": {
+      "sha256": "de7f9ee626ae802ca59fddc95f7f2964b66db4d63026d594f2fbfa5a0bfd09b2",
+      "copied_from": "<study>/capacity/m1-raw/g1-k2/run.json",
+      "identical": false,
+      "source_sha256": "bb36b919425148694d7eb837d72d81d9f5df201b30eedd0311e78cba70177308",
+      "public_copy_edited": true
+    },
+    "m1/g1-k4/extract.json": {
+      "sha256": "b4e7bea978747ef4b6c7d620af653f51daffe489c0b44b6b36b259e08a0564d9",
+      "copied_from": "<study>/capacity/m1-raw/g1-k4/extract.json",
+      "identical": false,
+      "source_sha256": "992be8adae29e52eaf81bdefd957a2c274827d718caf73cdc1c8da148cc1972d",
+      "public_copy_edited": true
+    },
+    "m1/g1-k4/run.json": {
+      "sha256": "9b085162f7ac0a1435416731849bc4e142f1185a255dc2227ecf1a0d750936c7",
+      "copied_from": "<study>/capacity/m1-raw/g1-k4/run.json",
+      "identical": false,
+      "source_sha256": "6b50b8713e58b6ab373ea641a9074d6ef37761eaa96c9406f32b66b0c2a6c44d",
+      "public_copy_edited": true
+    },
+    "m1/g1-k6/extract.json": {
+      "sha256": "2ad1b1aea5a34fa5eb9b75be7e6628da8e1e306c4b6d78dba3f12771e89ecc05",
+      "copied_from": "<study>/capacity/m1-raw/g1-k6/extract.json",
+      "identical": false,
+      "source_sha256": "c505c374fe9f9a31b5a45286860d60ff76b31725b075c4bf63a960047100d62c",
+      "public_copy_edited": true
+    },
+    "m1/g1-k6/run.json": {
+      "sha256": "4bed892e56369260a849a973161dbb518b0c93c200ec49698bfa8d725130a57c",
+      "copied_from": "<study>/capacity/m1-raw/g1-k6/run.json",
+      "identical": false,
+      "source_sha256": "cf67dcef01a1ce3e789ebbbf3593214241b484ed1d84b3fa4016f7ba46d147cf",
+      "public_copy_edited": true
+    },
+    "m1/g1-k8/extract.json": {
+      "sha256": "a009a9da5ca15957bba68367bde2409af2c2f75beb62bf5948e6c4c349c20b9e",
+      "copied_from": "<study>/capacity/m1-raw/g1-k8/extract.json",
+      "identical": false,
+      "source_sha256": "c60ef6fafc42fc50ea73ba0059bf841f54ba18b0b1d22eb789bcde1e592d3cce",
+      "public_copy_edited": true
+    },
+    "m1/g1-k8/run.json": {
+      "sha256": "873a45aa6b072284e06e52562e8a6632fd18921d6776cecacdcc2d7c840f6481",
+      "copied_from": "<study>/capacity/m1-raw/g1-k8/run.json",
+      "identical": false,
+      "source_sha256": "1da78d037259c85df7e7f2bac3c45106c060f9b9a1127975e5fb088542bebd31",
+      "public_copy_edited": true
+    },
+    "m1/g1z-k1/extract.json": {
+      "sha256": "37c6fde1ddce82aa4a6759a89cdfd8ce6cc75ec8194df41779db1af1aac49d80",
+      "copied_from": "<study>/capacity/m1-raw/g1z-k1/extract.json",
+      "identical": false,
+      "source_sha256": "ee1d59db0fd795c32d7f47b3f94b7fa57d1d25c88f6b82a0001e7799772ef718",
+      "public_copy_edited": true
+    },
+    "m1/g1z-k1/run.json": {
+      "sha256": "dae92cb0b8287998601fe6e983c457486ad9d8f585268a67852fa89a3cc1c4d5",
+      "copied_from": "<study>/capacity/m1-raw/g1z-k1/run.json",
+      "identical": false,
+      "source_sha256": "a7227e66cbd98513271e928f7d0c3737da898c3277bed9c836f4784359eac2bf",
+      "public_copy_edited": true
+    },
+    "m1/g1z-k2/extract.json": {
+      "sha256": "4f8bd56838c92dc96d7a0de96585881554f2f3c67e07ae8dacac7a38d1b36e9b",
+      "copied_from": "<study>/capacity/m1-raw/g1z-k2/extract.json",
+      "identical": false,
+      "source_sha256": "7dea71b23b64c9cf57e0a534f29391e73abf7338248b712c37b8085e69fdc271",
+      "public_copy_edited": true
+    },
+    "m1/g1z-k2/run.json": {
+      "sha256": "1f87071ebacb69fa76452fa555d0bb1879d21e115b6e105493a71fbc07c43b3b",
+      "copied_from": "<study>/capacity/m1-raw/g1z-k2/run.json",
+      "identical": false,
+      "source_sha256": "bc1252053ef9c2b83e919e923b35afaabc60d5bf8702735f5e03fbd1d7f6a15d",
+      "public_copy_edited": true
+    },
+    "m1/g1z-k4/extract.json": {
+      "sha256": "cd32840999ed8223843cb830a594a0846e8afff3557e41dca83ce61064595c8e",
+      "copied_from": "<study>/capacity/m1-raw/g1z-k4/extract.json",
+      "identical": false,
+      "source_sha256": "b873022df114a8441d90b99044d96ed9f863a5ea122ba596d7a83b101ade2623",
+      "public_copy_edited": true
+    },
+    "m1/g1z-k4/run.json": {
+      "sha256": "7b9d974f9c068b5632bafaf8b1860dd4526dab315ca9ca5aae2a9779b86cb027",
+      "copied_from": "<study>/capacity/m1-raw/g1z-k4/run.json",
+      "identical": false,
+      "source_sha256": "008acfb66d5e08dfd940a4cb6c2bedbf41e96cfd926d0bc5cea1d20cb461a5e7",
+      "public_copy_edited": true
+    },
+    "m1/g1z-k6/extract.json": {
+      "sha256": "869887ff7ecb25c423bba95582a2a87f7f960f23f6d57f39226845aff7739daa",
+      "copied_from": "<study>/capacity/m1-raw/g1z-k6/extract.json",
+      "identical": false,
+      "source_sha256": "677af498d2c61d8107e4c2d7c9f415cc95db0689bcaa6e428700418620aa8256",
+      "public_copy_edited": true
+    },
+    "m1/g1z-k6/run.json": {
+      "sha256": "e532c8fe868e4a4e62583ffc2ca7d7547072647edb244e8f68f6a053dfd44ead",
+      "copied_from": "<study>/capacity/m1-raw/g1z-k6/run.json",
+      "identical": false,
+      "source_sha256": "bf87e153bd527a9c5157e10360a9e3f7382baa246aba2e470767f8fadf403466",
+      "public_copy_edited": true
+    },
+    "m1/g1z-k8/extract.json": {
+      "sha256": "c219e810d4e6d066a139738db1d8bba69732d62879c4f3f93c07e94c5b3d1ea5",
+      "copied_from": "<study>/capacity/m1-raw/g1z-k8/extract.json",
+      "identical": false,
+      "source_sha256": "2864d5a365771e664ac66a0509117acd5a7b45a7b6ec297fb74b4ce746f96b90",
+      "public_copy_edited": true
+    },
+    "m1/g1z-k8/run.json": {
+      "sha256": "985cf594b8187952c058d01ea9b2a1d1fe13e323af935298561cd1e4e2bad16e",
+      "copied_from": "<study>/capacity/m1-raw/g1z-k8/run.json",
+      "identical": false,
+      "source_sha256": "f3d598996108cdf2412bd5ba62461449d1b6fb32d9ff7b34dff04543abd79a9a",
+      "public_copy_edited": true
+    },
+    "m1/g2-k1/extract.json": {
+      "sha256": "4a3ef82aaed84ae42ef0b3c072c19258f47f323136e2a721e3cefb57ddcdf24e",
+      "copied_from": "<study>/capacity/m1-raw/g2-k1/extract.json",
+      "identical": false,
+      "source_sha256": "dedd1210baf307bf9032e0058551c625326d9638322bb0b875763382ff4c8716",
+      "public_copy_edited": true
+    },
+    "m1/g2-k1/run.json": {
+      "sha256": "04be795bc4f83b63ad8c9db95a5c4cfdb121463e40bdb8f355ebc85d7fb65d5e",
+      "copied_from": "<study>/capacity/m1-raw/g2-k1/run.json",
+      "identical": false,
+      "source_sha256": "d31b4540a7c0fb387bbef3b59a87d5fbe8545bda436a23651590880e897ba957",
+      "public_copy_edited": true
+    },
+    "m1/g2-k2/extract.json": {
+      "sha256": "a7e585dc238181625edfcc7e19f4141aa69964548ede4f1e03b68f9f4bc8e5b0",
+      "copied_from": "<study>/capacity/m1-raw/g2-k2/extract.json",
+      "identical": false,
+      "source_sha256": "98e235f6d8c7b4ecd471bf3d7a978f8cf2bfb380a279c551666c5ae87d2c28b0",
+      "public_copy_edited": true
+    },
+    "m1/g2-k2/run.json": {
+      "sha256": "7b72e13159188779cf517c74a311c263895f4cc41577fcda4ecab6826320b5fb",
+      "copied_from": "<study>/capacity/m1-raw/g2-k2/run.json",
+      "identical": false,
+      "source_sha256": "54e2530d6ce57ed351fa495155bffb4bbef73d02e312fce7aeb5d12a1401df0f",
+      "public_copy_edited": true
+    },
+    "m1/g2-k4/extract.json": {
+      "sha256": "f041c36241351f478c4126c81862bf4e899995a5b4ffd491f0fd4189eba85739",
+      "copied_from": "<study>/capacity/m1-raw/g2-k4/extract.json",
+      "identical": false,
+      "source_sha256": "e684588bc8cab4eb50eed134c02c23440e1a6e44727410e6373279ee05304bad",
+      "public_copy_edited": true
+    },
+    "m1/g2-k4/run.json": {
+      "sha256": "15a66996d3b1ef4311cfd8e8a7c2864c924f3ea1c193586a0df7eba2c1a05409",
+      "copied_from": "<study>/capacity/m1-raw/g2-k4/run.json",
+      "identical": false,
+      "source_sha256": "ab51d0c1757c875885f3d5d3a06a464fbade8bbb5e73565b51a9916651d36129",
+      "public_copy_edited": true
+    },
+    "m1/g2-k6/extract.json": {
+      "sha256": "a36129f0985359f1314f89ce8d98d18ae090424ca24f7337a78cfb5461f5efd6",
+      "copied_from": "<study>/capacity/m1-raw/g2-k6/extract.json",
+      "identical": false,
+      "source_sha256": "1cbb5b5b3230ae0dbe7080a5b98166b9d6f2d540467e080f5bf229dfd6d39dc8",
+      "public_copy_edited": true
+    },
+    "m1/g2-k6/run.json": {
+      "sha256": "b2ccccc1c93590126b240ae977df4f1e436ba95ea952e76741979fbae74d3f63",
+      "copied_from": "<study>/capacity/m1-raw/g2-k6/run.json",
+      "identical": false,
+      "source_sha256": "020d5d7fa9f6af4401ad6e8a5d88a500e72bdbb521a2bef0da21ffc12b508200",
+      "public_copy_edited": true
+    },
+    "m1/g2-k8/extract.json": {
+      "sha256": "9a95db031f3fc5db2acb9b3eabe4e096bc4cb4705e89668f832e8725f9a02211",
+      "copied_from": "<study>/capacity/m1-raw/g2-k8/extract.json",
+      "identical": false,
+      "source_sha256": "44bdd262282e3c119fe4fb4481fe08d148176c416518bee09fe705c3cb6c374c",
+      "public_copy_edited": true
+    },
+    "m1/g2-k8/run.json": {
+      "sha256": "be2a629d43b5ae3bbc95c303cbb05d0664e033513cfeaec77d5693f4e6dadac6",
+      "copied_from": "<study>/capacity/m1-raw/g2-k8/run.json",
+      "identical": false,
+      "source_sha256": "4dd2bce81879523eecd64285747f33e7d809d34f1c0ebccbba9f54be78fd4b46",
+      "public_copy_edited": true
+    },
+    "m1/g2z-k1/extract.json": {
+      "sha256": "76112456d218f59fcdf7141b3dbe0b9e8a29b5e33ecfaaf7d462d1a5b2914ec7",
+      "copied_from": "<study>/capacity/m1-raw/g2z-k1/extract.json",
+      "identical": false,
+      "source_sha256": "562b02f22c7897e7479158ae9ce2ae5720c19dcb3782600a9162e647beb14a0d",
+      "public_copy_edited": true
+    },
+    "m1/g2z-k1/run.json": {
+      "sha256": "b56f44a5186bd0ea65e8a7a641ce272fbefa2bf476240571de9e4a7dda770dee",
+      "copied_from": "<study>/capacity/m1-raw/g2z-k1/run.json",
+      "identical": false,
+      "source_sha256": "1550ab71f1c1676e6b98a6356ad9ea95448abf29b76c2f4d688b25857523838d",
+      "public_copy_edited": true
+    },
+    "m1/g2z-k2/extract.json": {
+      "sha256": "13a3a83efcc0055109687256f34135d8d8162844ebd8018b2ad127ee53598f67",
+      "copied_from": "<study>/capacity/m1-raw/g2z-k2/extract.json",
+      "identical": false,
+      "source_sha256": "f54b782ff265b60f4efd0cc437e40f48811acd91d6b60fd667f30f73bda5c7fe",
+      "public_copy_edited": true
+    },
+    "m1/g2z-k2/run.json": {
+      "sha256": "de89735fe8c600c6ce9ea95744e5d7af47c70c20763257d515406c693b4832a7",
+      "copied_from": "<study>/capacity/m1-raw/g2z-k2/run.json",
+      "identical": false,
+      "source_sha256": "f2a57defc7408b41bb7c42c6d9988efb92cafb8c4df431dd9bee95dcbaf5ec17",
+      "public_copy_edited": true
+    },
+    "m1/g2z-k4/extract.json": {
+      "sha256": "1ad6f838ac0a651d3304a60fcd2072015215971db71699cccf037cf53e5f82c9",
+      "copied_from": "<study>/capacity/m1-raw/g2z-k4/extract.json",
+      "identical": false,
+      "source_sha256": "02fd46c23d9e9221a825735ccefb463e6cbf19db1164db0000aac982ec4580c6",
+      "public_copy_edited": true
+    },
+    "m1/g2z-k4/run.json": {
+      "sha256": "79c4e1df222afa2bc2a707bfb0118f11490c933b9e0862c03f4c5e0176cdabf9",
+      "copied_from": "<study>/capacity/m1-raw/g2z-k4/run.json",
+      "identical": false,
+      "source_sha256": "74d6322313601b65c63b5f5014d7fed1c386eef14742e154fe78244876b33d16",
+      "public_copy_edited": true
+    },
+    "m1/g2z-k8/extract.json": {
+      "sha256": "a5638412a7fc7be8b18db31d4e5f90328eabffe1d25b22156fc313236517347e",
+      "copied_from": "<study>/capacity/m1-raw/g2z-k8/extract.json",
+      "identical": false,
+      "source_sha256": "68f3acf7932349a7ac9fb9a4785bbd54bf8d68757448fdd3dacc8399dc48e5e1",
+      "public_copy_edited": true
+    },
+    "m1/g2z-k8/run.json": {
+      "sha256": "4df24f7a1123d7f12880c0ba15ec2292c4f79dc40a01c81fc1bebbc74a59f7a1",
+      "copied_from": "<study>/capacity/m1-raw/g2z-k8/run.json",
+      "identical": false,
+      "source_sha256": "d41537ddf2622a6212c8c74a093388573535a05ba62d0201465d8528eaad57e1",
+      "public_copy_edited": true
+    },
+    "m1/m1_analyze.py": {
+      "sha256": "b134bb93e450cc719d1a0633baab3195e3f6745635c4b31f93e3ce3ef2dec4bf",
+      "copied_from": "<study>/capacity/m1-raw/m1_analyze.py",
+      "identical": true
+    },
+    "m1/m1_capacity.py": {
+      "sha256": "7fc12621c0a4de28a5349f0be80831d1d4b71829256930bb7a0fd4dbfb315806",
+      "copied_from": "<study>/capacity/m1-raw/m1_capacity.py",
+      "identical": true
+    },
+    "m1/m1_summary.json": {
+      "sha256": "43801b1914306590dbe2e95931aa585bfdbdbee91c9fdb541a97e9aae2114b47",
+      "copied_from": "<study>/capacity/m1-raw/m1_summary.json",
+      "identical": true
+    },
+    "m1/zenbook-helpers/host_load_m1.py": {
+      "sha256": "050538177e2f70f688a75586fa19dec48d8d4c9bd910fe5dd57cbcbb2d9511f0",
+      "copied_from": "<study>/capacity/m1-raw/zenbook-helpers/host_load_m1.py",
+      "identical": false,
+      "source_sha256": "4bb38748821b452810f1b16d28d8400c681eb3ed4d8cbff7081c2e17f01c0c88",
+      "public_copy_edited": true
+    },
+    "m1/zenbook-helpers/m1_extract.py": {
+      "sha256": "ef815209f7f4317d3f0b763a32efdb5f0f288fabbabcb68559e1519653881481",
+      "copied_from": "<study>/capacity/m1-raw/zenbook-helpers/m1_extract.py",
+      "identical": true
+    },
+    "m1/zenbook-helpers/m1_prep.py": {
+      "sha256": "775c272f36f4b699e3ede41032bb12c2296161a2cfcbdd5e1406144452623ff1",
+      "copied_from": "<study>/capacity/m1-raw/zenbook-helpers/m1_prep.py",
+      "identical": false,
+      "source_sha256": "7e500f40aa99e6cce7062d834facd9ec3e678ef2bd5dea44dad072dc2306b018",
+      "public_copy_edited": true
+    },
+    "m1/zenbook-helpers/m1_prep_zone.py": {
+      "sha256": "a2863c979dcb60a472af82e239b3e5f3c1758888be8dbc572c38053f49174011",
+      "copied_from": "<study>/capacity/m1-raw/zenbook-helpers/m1_prep_zone.py",
+      "identical": false,
+      "source_sha256": "69258cd7b5ea0b60b3dcfdf429758e14929b763ffb8cca5988ce4ef2cdba3d95",
+      "public_copy_edited": true
+    },
+    "tp/g1-k1/extract.json": {
+      "sha256": "20bfdb0574110301bb125b448f5195d4b259388f0255f21e10f70acae4ae9638",
+      "copied_from": "<study>/capacity/tp-raw/g1-k1/extract.json",
+      "identical": false,
+      "source_sha256": "bf2ab1b3fa6dcb66206677979f0761b38d799c664a774d460710ff65d305a8a9",
+      "public_copy_edited": true
+    },
+    "tp/g1-k1/run.json": {
+      "sha256": "a57c3173ab0f00c4d93f2db4090d2d007fd2ad8e47812e7516d95f5f1e2d1cfe",
+      "copied_from": "<study>/capacity/tp-raw/g1-k1/run.json",
+      "identical": false,
+      "source_sha256": "35fb720654f525add952c05d420b76ba6a6b40f5f2e653b3f2440c4dc471ea21",
+      "public_copy_edited": true
+    },
+    "tp/g1-k8/extract.json": {
+      "sha256": "83b509d45acc06ea4d6625048f65f250f3ca62c98ae83be6b592b7e40f16a49a",
+      "copied_from": "<study>/capacity/tp-raw/g1-k8/extract.json",
+      "identical": false,
+      "source_sha256": "7fded4711dfe5ce1ee9bbd23c6d45d03fad7a52ce468408b0dd916001b24c32a",
+      "public_copy_edited": true
+    },
+    "tp/g1-k8/run.json": {
+      "sha256": "eae7e4481ea56e41df2cd84c973286a3b24e51803419da9caab5535558c957e7",
+      "copied_from": "<study>/capacity/tp-raw/g1-k8/run.json",
+      "identical": false,
+      "source_sha256": "3f8aa33a434f57cd4720438193d440826b37cbea69a9b7c4edf7a39767f82197",
+      "public_copy_edited": true
+    },
+    "tp/g1z-k1/extract.json": {
+      "sha256": "403b9fd90f6be82fd9c293a4d31bafbdb5f86534ab7a4a26303a06c9f821d0e9",
+      "copied_from": "<study>/capacity/tp-raw/g1z-k1/extract.json",
+      "identical": false,
+      "source_sha256": "5b74dfb8f7ff2ebdd49f7ba19bf060384680b9962792153f23bb22b08750795a",
+      "public_copy_edited": true
+    },
+    "tp/g1z-k1/run.json": {
+      "sha256": "8c8488ee0d85e541555af7397755e5cecce7a832b0e38dc096a67b6a898fb057",
+      "copied_from": "<study>/capacity/tp-raw/g1z-k1/run.json",
+      "identical": false,
+      "source_sha256": "5e8d4a5a7421cc58dcd9e67a9345bd16d58dbc4f03e0c48e032732a45e6a1513",
+      "public_copy_edited": true
+    },
+    "tp/g1z-k8/extract.json": {
+      "sha256": "69cf71540e96aa6bf7f69d7a2a038eff0963e7747f224a1187f64b110f962d45",
+      "copied_from": "<study>/capacity/tp-raw/g1z-k8/extract.json",
+      "identical": false,
+      "source_sha256": "9c190bfdca8170a322df739c3d69b0a030bf074e135f29bc05a75e734f59e3b1",
+      "public_copy_edited": true
+    },
+    "tp/g1z-k8/run.json": {
+      "sha256": "ae01cc5d2f90c37efb28cf37d646ba5794d99fe04eda6e01973101e9d42d6e9f",
+      "copied_from": "<study>/capacity/tp-raw/g1z-k8/run.json",
+      "identical": false,
+      "source_sha256": "57783408da5c68887c1833215bf00e6371afb4135f6ea0286a80e96dea5ce623",
+      "public_copy_edited": true
+    },
+    "tp/g2-k1/extract.json": {
+      "sha256": "3f5eeaab43e956075c17a865b87dd1b19cf7e853a3a56accb8e817fec53c62d8",
+      "copied_from": "<study>/capacity/tp-raw/g2-k1/extract.json",
+      "identical": false,
+      "source_sha256": "2248af9f1866a61d3f687e31a209c2c3985c6021ce2f006f8df0ce8c52a56e3f",
+      "public_copy_edited": true
+    },
+    "tp/g2-k1/run.json": {
+      "sha256": "0c04a3f34e511ae48a2c1986bf7946f84d6d35fe6857eae28608e7eac3d96b74",
+      "copied_from": "<study>/capacity/tp-raw/g2-k1/run.json",
+      "identical": false,
+      "source_sha256": "be47b00ece41ba953d6e086160b4f205ba93668b3ae302e6d0311fb4df7c1082",
+      "public_copy_edited": true
+    },
+    "tp/g2-k8/extract.json": {
+      "sha256": "163ca662173ba67ae325f590d32110665a22463541f641e87c859bdd703f3cd2",
+      "copied_from": "<study>/capacity/tp-raw/g2-k8/extract.json",
+      "identical": false,
+      "source_sha256": "40fc3b392a939e1b200d4a2512b095b08b9d8b8c41a9f1d49fd49bafa7d60aac",
+      "public_copy_edited": true
+    },
+    "tp/g2-k8/run.json": {
+      "sha256": "de38433b246f628969cbfc9603a0a9170cc4268fa091d9652b9b2c0af84d79fb",
+      "copied_from": "<study>/capacity/tp-raw/g2-k8/run.json",
+      "identical": false,
+      "source_sha256": "9f53ad479333cb16019089f1f3bacba14217f3ef9139de65425c107a7d63c76a",
+      "public_copy_edited": true
+    },
+    "tp/tp_compare.json": {
+      "sha256": "df2cbf70ff98b14367af30fe22e5173b3b4da681d9c2b3f4f4d32bd765ac97dd",
+      "copied_from": "<study>/capacity/tp-raw/tp_compare.json",
+      "identical": true
+    },
+    "tp/tp_compare.py": {
+      "sha256": "88aa322415bf17975e729f0f8578d547e5fee0d29928cf039e12704b4af86261",
+      "copied_from": "<study>/capacity/tp-raw/tp_compare.py",
+      "identical": true
+    },
+    "tp/tp_summary.json": {
+      "sha256": "347b5981515005de5191bfe38f5905b2fce19ebb1b744c94792200903f3c1579",
+      "copied_from": "<study>/capacity/tp-raw/tp_summary.json",
+      "identical": true
+    }
+  }
+}

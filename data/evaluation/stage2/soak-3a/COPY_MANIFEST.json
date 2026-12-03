@@ -1,0 +1,529 @@
+{
+  "note": "SHA-256 hashes cover the released copies listed here. Local paths were normalised and unrelated process names were anonymised where present. Original hashes are retained where a published copy was edited.",
+  "files": {
+    "README.md": {
+      "sha256": "1cd8b861d573c94196e1700c05b370d8fd631687ccbbe6a4d32d08842c8b1011",
+      "change": "written here",
+      "source_sha256": "83d5c3eaf678c8aede6a0d22251298239f8f4e6ed424b24c4d6529bfaaa33f15",
+      "public_copy_edited": true
+    },
+    "rounds/round-1.json": {
+      "sha256": "6ccf974aee18f38fd3fe5a48923497636dffc988339515ecd6545a07492ebb8d",
+      "copied_from": "<study>/lab/soak-20261111/round-1.json",
+      "identical": false,
+      "source_sha256": "7aeeab4c3e06cd672c4ae96be48efb205213323fa1b1cc7ff48f2243c1a34f44",
+      "public_copy_edited": true
+    },
+    "rounds/round-10.json": {
+      "sha256": "ed7963a4a2b9aa16b02f6ee4bbec95f2dbe225b99bb1c3ee5e8e23ad93c91e3f",
+      "copied_from": "<study>/lab/soak-20261111/round-10.json",
+      "identical": false,
+      "source_sha256": "8ea97ff17ba563167db2de4f12c04dcf03a15dcfb4860dec8bfa3ebaa4898c17",
+      "public_copy_edited": true
+    },
+    "rounds/round-11.json": {
+      "sha256": "173afd54fcad1168b8ce17fb24f0020558c06e6f3db505afd2feb2c9e8af1a62",
+      "copied_from": "<study>/lab/soak-20261111/round-11.json",
+      "identical": false,
+      "source_sha256": "f04fdf10eedf80f13c974283802fb4d983fbdf2ec49987f072b7cfda06fec04f",
+      "public_copy_edited": true
+    },
+    "rounds/round-12.json": {
+      "sha256": "daaf62a654b09fdb39b1961d9a84704ea97dbad8db5fee5c7c5137d3111d409d",
+      "copied_from": "<study>/lab/soak-20261111/round-12.json",
+      "identical": false,
+      "source_sha256": "50b365dcda4a22c1ad1783ecde28ec678a05fab6a432a037366177f92f636fc7",
+      "public_copy_edited": true
+    },
+    "rounds/round-13.json": {
+      "sha256": "eb1891f0af4d1bc8da5b211a4fbe4b082fb2be80192cd1afa7179f07ba2a5a87",
+      "copied_from": "<study>/lab/soak-20261111/round-13.json",
+      "identical": false,
+      "source_sha256": "1d7ba0188f047dc9d9b21ecd1118cc93d60f2ef077dfc53c35c1e6edb04164cb",
+      "public_copy_edited": true
+    },
+    "rounds/round-14.json": {
+      "sha256": "0e97fdc71cca2308a403957a056bfeb698e83a83ccdedcdffaf0baf1e2c198eb",
+      "copied_from": "<study>/lab/soak-20261111/round-14.json",
+      "identical": false,
+      "source_sha256": "9dfc64fce3722aac6d9cd1f6636c07b526aefcbb1093e5cbab569fa8a5c360cb",
+      "public_copy_edited": true
+    },
+    "rounds/round-15.json": {
+      "sha256": "badc30eb540d6afa4282424adbd44ca2ff2ee1626e03dcbb6d228e00cef92a2a",
+      "copied_from": "<study>/lab/soak-20261111/round-15.json",
+      "identical": false,
+      "source_sha256": "70a34cc3b899cab90fc5814cae203620e234ea2413dbdcf18e074a21d5181348",
+      "public_copy_edited": true
+    },
+    "rounds/round-16.json": {
+      "sha256": "9fd802b00b73e9f16ba7d0ec79aa21d10024dd696d31b1f7bd5d459c2e8dcce7",
+      "copied_from": "<study>/lab/soak-20261111/round-16.json",
+      "identical": false,
+      "source_sha256": "c96f7207583c6d258aa36b8af39849fed00cfc656e787d70f00fb26c3ba95156",
+      "public_copy_edited": true
+    },
+    "rounds/round-17.json": {
+      "sha256": "5bc3c10dae13d223de56eb89f66a74f7afa6c54138f8a7e2827349218ae729d7",
+      "copied_from": "<study>/lab/soak-20261111/round-17.json",
+      "identical": false,
+      "source_sha256": "e1a84e47065cb0c6fcc7936d5b37a469fe9c9ccba04618e0b541c6775b5052be",
+      "public_copy_edited": true
+    },
+    "rounds/round-18.json": {
+      "sha256": "b7a4e6f5fc296300cd97318538361222a3fee46c91f1ad0ed0e95d547e8dfd13",
+      "copied_from": "<study>/lab/soak-20261111/round-18.json",
+      "identical": false,
+      "source_sha256": "8d8e10a32309524628b214e075f8a7631bd403426ea09a2a5fff4b774dd9292a",
+      "public_copy_edited": true
+    },
+    "rounds/round-19.json": {
+      "sha256": "8d3a7a0a910f04ea1517660a4c90adbce4e430701cd4f9d9baab89f3484c8bc0",
+      "copied_from": "<study>/lab/soak-20261111/round-19.json",
+      "identical": false,
+      "source_sha256": "9b5df435c8d051a353864c921839ccc635581c99dcc2881b8a8a227297059baa",
+      "public_copy_edited": true
+    },
+    "rounds/round-2.json": {
+      "sha256": "a7e9560be37c58c7a67ee6c441f4dee104d50125d6d41565e63e267024342e84",
+      "copied_from": "<study>/lab/soak-20261111/round-2.json",
+      "identical": false,
+      "source_sha256": "6225df904e3e41f0ee7ed04e703d666589719a1347e469beaf8277e2298c4dbf",
+      "public_copy_edited": true
+    },
+    "rounds/round-20.json": {
+      "sha256": "1617af0b6eabb56eee1552b5124839d3d2c67e5084a0567ebf96b06ae25d1452",
+      "copied_from": "<study>/lab/soak-20261111/round-20.json",
+      "identical": false,
+      "source_sha256": "6a383199e30001865a5127189b9b195734730e9ba19f2e4603f197c65340f219",
+      "public_copy_edited": true
+    },
+    "rounds/round-21.json": {
+      "sha256": "c26f30da0ec1ae7077469abe1afeedc61139e751bc6c264bc696c44890ae9a0a",
+      "copied_from": "<study>/lab/soak-20261111/round-21.json",
+      "identical": false,
+      "source_sha256": "6a5af176e2a52e97c021b9a52fc27adaf029c0435ea9842ca978ee7731c14114",
+      "public_copy_edited": true
+    },
+    "rounds/round-22.json": {
+      "sha256": "eebf8d132557ec2326aa9a40abd22ded3e35ca1b65fc9f4595e6e4f264ffae3a",
+      "copied_from": "<study>/lab/soak-20261111/round-22.json",
+      "identical": false,
+      "source_sha256": "08d0bdaffdff0c72db0b9360cd58f2ad8c1aca32c54f385856ac4c3b25f2e9db",
+      "public_copy_edited": true
+    },
+    "rounds/round-23.json": {
+      "sha256": "230fab0ddf45b188e31dd6c34487101af2b8215f863bfe2e6740813af6ae7fab",
+      "copied_from": "<study>/lab/soak-20261111/round-23.json",
+      "identical": false,
+      "source_sha256": "3ca21fe6bb0054c59f201b3312e0568cc93e41c6b315da0af7a047e9ff33d90d",
+      "public_copy_edited": true
+    },
+    "rounds/round-24.json": {
+      "sha256": "c6c17268374a76be3c2a515cdbed7391e02e7cf497f66b520a972b8ce9a3e21e",
+      "copied_from": "<study>/lab/soak-20261111/round-24.json",
+      "identical": false,
+      "source_sha256": "b5a49aebd08a622065cac9b370fc718103e16ffdd07c3a5ce2fe55b18eefdc9d",
+      "public_copy_edited": true
+    },
+    "rounds/round-25.json": {
+      "sha256": "4dab614125407ffaddbfaa2f9ad3237caacb1c5f89ce9914ed3dadd69d6b848b",
+      "copied_from": "<study>/lab/soak-20261111/round-25.json",
+      "identical": false,
+      "source_sha256": "9dbb9def484c757b5c318c2c329cd730b4e204ed4e98e580710fa53a53b90e71",
+      "public_copy_edited": true
+    },
+    "rounds/round-26.json": {
+      "sha256": "3c8801d1560b8771526f0928a31b4c9c1b86b53e4e202a066f1a85f8209d04ea",
+      "copied_from": "<study>/lab/soak-20261111/round-26.json",
+      "identical": false,
+      "source_sha256": "e5f07d5b88a6f623167bfdb7f00e1576944e552107b00fe968c71b71a58beb09",
+      "public_copy_edited": true
+    },
+    "rounds/round-27.json": {
+      "sha256": "f1f3dc1f8aef3068d29192e96dddd1b2035a71749e398ca2aa0ae99958be8a5f",
+      "copied_from": "<study>/lab/soak-20261111/round-27.json",
+      "identical": false,
+      "source_sha256": "5b50b1bd4079fd955e4dc69a11af36879e7f50bd117f9f6613852a7318875e3f",
+      "public_copy_edited": true
+    },
+    "rounds/round-28.json": {
+      "sha256": "f5814f3077d53e4c696cacc15f2704bebe2942d1236c5316eabe3d5eb660fde8",
+      "copied_from": "<study>/lab/soak-20261111/round-28.json",
+      "identical": false,
+      "source_sha256": "68e6a80672b379adbedaacf77c77524363a429062470042c06fb8369e79b9f8c",
+      "public_copy_edited": true
+    },
+    "rounds/round-29.json": {
+      "sha256": "7493c5a81f7349544be4d1dffbfd9a515c8e5bc1f429a5d533f2bcca1f01b3a9",
+      "copied_from": "<study>/lab/soak-20261111/round-29.json",
+      "identical": false,
+      "source_sha256": "bd365d0b447efb5fa35fec10b3523a5e0d8dcc8da2058fda90a302a0894870a0",
+      "public_copy_edited": true
+    },
+    "rounds/round-3.json": {
+      "sha256": "f7d7ab60d87b825df90a2036a04a8d025f61dc8bbf21fea0c767ca62ba21178a",
+      "copied_from": "<study>/lab/soak-20261111/round-3.json",
+      "identical": false,
+      "source_sha256": "42fbb4d104a33b6fe234b81fa162149e3d354a767d3f801b36d97bd571bfd475",
+      "public_copy_edited": true
+    },
+    "rounds/round-30.json": {
+      "sha256": "c260fd84d608c33c1c765f48aff87535a1c5fd88fadf92d3bed84852087a957d",
+      "copied_from": "<study>/lab/soak-20261111/round-30.json",
+      "identical": false,
+      "source_sha256": "bcf659c899f74ad4fb2d9d44a8d82c69368b697b6c18092980e4bb2da31da026",
+      "public_copy_edited": true
+    },
+    "rounds/round-31.json": {
+      "sha256": "ab38432d6b1ce10fb0ee84a5ac9472beede01add457d9e6cf6990be141ba2741",
+      "copied_from": "<study>/lab/soak-20261111/round-31.json",
+      "identical": false,
+      "source_sha256": "ccd166b4b36cddff6ae5f7fc57a44217d41544678ba92b8aa093af33a941344c",
+      "public_copy_edited": true
+    },
+    "rounds/round-32.json": {
+      "sha256": "78a695d4950d69166721beeb45dc25c3efe753f0430cb5ac9c69da32189467b5",
+      "copied_from": "<study>/lab/soak-20261111/round-32.json",
+      "identical": false,
+      "source_sha256": "c87f5f0e56c9c18570fa79bbde682e0ba13a6515e5a016e8281bca2683ed84b2",
+      "public_copy_edited": true
+    },
+    "rounds/round-33.json": {
+      "sha256": "5cd8545394769fac9a5e7017efb04b6ef38b4733b64ed840d7c1d8b1d4a4c7a9",
+      "copied_from": "<study>/lab/soak-20261111/round-33.json",
+      "identical": false,
+      "source_sha256": "ef7d4263a3cea391b6b8e2085d87b3ce0b5107e1f283df0b1873cffe852e0b85",
+      "public_copy_edited": true
+    },
+    "rounds/round-34.json": {
+      "sha256": "409fb2d76f85d0b6b50569490b99932c10daad1471c97171974c5eb4a9baded8",
+      "copied_from": "<study>/lab/soak-20261111/round-34.json",
+      "identical": false,
+      "source_sha256": "30acb1b0ff76bf3b36fd332c46f610b54b59496c51beb26be27a165c1f4c2e97",
+      "public_copy_edited": true
+    },
+    "rounds/round-35.json": {
+      "sha256": "bbaa5dda2668d45732abd12978d183fde1e53871b5a93b20773a99580062c118",
+      "copied_from": "<study>/lab/soak-20261111/round-35.json",
+      "identical": false,
+      "source_sha256": "03815312448f3ef2861e9949191b984d67581d2bb6c2de0d856bc3f9772f40d1",
+      "public_copy_edited": true
+    },
+    "rounds/round-36.json": {
+      "sha256": "d90ce5cd19262cf6af78ebb20d50ac18381b4a1bd4417d66d13b65bb1eeffa8e",
+      "copied_from": "<study>/lab/soak-20261111/round-36.json",
+      "identical": false,
+      "source_sha256": "754ebad4019ee93988d7676953a1ff004f1ea32714519289020d220e0a05b565",
+      "public_copy_edited": true
+    },
+    "rounds/round-37.json": {
+      "sha256": "e1be24694091b3e774b368e7424359fb7cfddd51eda81420a3228d77db73d176",
+      "copied_from": "<study>/lab/soak-20261111/round-37.json",
+      "identical": false,
+      "source_sha256": "7c0fb528b5668160d64904ae68ea37ce6aee23622f0de8a683c49b4e9d34ac7a",
+      "public_copy_edited": true
+    },
+    "rounds/round-38.json": {
+      "sha256": "2c863b2723a9bd11864713e41be5acfcb0f383e925efc12975ca085d2a69bf95",
+      "copied_from": "<study>/lab/soak-20261111/round-38.json",
+      "identical": false,
+      "source_sha256": "65679fd2cebe1569853e540e4f5cbe2e4e7719a29bec9d3edeb428c0c63d7d55",
+      "public_copy_edited": true
+    },
+    "rounds/round-39.json": {
+      "sha256": "6f5f84476b7be2d66d3590bc7ae25bd6f253be1052b7e900b17cd3798da5a33c",
+      "copied_from": "<study>/lab/soak-20261111/round-39.json",
+      "identical": false,
+      "source_sha256": "53725b430ccfa37ba6457799a75576e322245d29e575613b405050545a51232c",
+      "public_copy_edited": true
+    },
+    "rounds/round-4.json": {
+      "sha256": "bb375b384cfddc405f9f0b22b12660d610351d1d437cd1b875714af5328e9ca0",
+      "copied_from": "<study>/lab/soak-20261111/round-4.json",
+      "identical": false,
+      "source_sha256": "d8ca4675e34a8235c7d23514fc27391dc654900a84de3ffef240dfe783d122d7",
+      "public_copy_edited": true
+    },
+    "rounds/round-40.json": {
+      "sha256": "f89b9fd5c99ab97b7bec51e6d0923c84115d1e035c596da9bd8f837bff97b2db",
+      "copied_from": "<study>/lab/soak-20261111/round-40.json",
+      "identical": false,
+      "source_sha256": "cd799543c9e5cdb49e59f3cf9b0aac530cb133b4da11e3716f6143205ed33fa5",
+      "public_copy_edited": true
+    },
+    "rounds/round-41.json": {
+      "sha256": "9b6db3fac722ba60fb2bf0dcf9e2cf8fb3fcc45e2768fa21d484dd2f9d49eb5b",
+      "copied_from": "<study>/lab/soak-20261111/round-41.json",
+      "identical": false,
+      "source_sha256": "1759c13f44a437b34a7da4d7d4059cec315f049742df30851adeea47b6429142",
+      "public_copy_edited": true
+    },
+    "rounds/round-42.json": {
+      "sha256": "769ffd7e8d3ae51ba7354ba531b06064e129f357db2f49bcdc66dfe1f8a7e0c5",
+      "copied_from": "<study>/lab/soak-20261111/round-42.json",
+      "identical": false,
+      "source_sha256": "f924af4c12aa2972b42aa0a4b49a6fab5d1a80936a6456330f00d56f20650da1",
+      "public_copy_edited": true
+    },
+    "rounds/round-43.json": {
+      "sha256": "411c7225c07e4d7385782d21885ad5473b918bb176f4d9454b76661f3a421dc0",
+      "copied_from": "<study>/lab/soak-20261111/round-43.json",
+      "identical": false,
+      "source_sha256": "f935523b22a46880ed458c420f0be99c5b0f30fa5e0e17ea78967e59dab93327",
+      "public_copy_edited": true
+    },
+    "rounds/round-44.json": {
+      "sha256": "9ebe9de59d7a0800970755754a623c105bbaa54edac277bc16540b1758587409",
+      "copied_from": "<study>/lab/soak-20261111/round-44.json",
+      "identical": false,
+      "source_sha256": "caa103a5075d09def6fcb3f3925e18d7159084816231d46ad02f9d226d9d49c1",
+      "public_copy_edited": true
+    },
+    "rounds/round-45.json": {
+      "sha256": "cd101a9971cdfda102edba4b5a09ba31fdbdb130f1c70beb1e772aa47dcd5d5f",
+      "copied_from": "<study>/lab/soak-20261111/round-45.json",
+      "identical": false,
+      "source_sha256": "0bc3b8ca5d56e6fb2d2cd446d73ee7b41290b08053016e742c8f02b33659b1c6",
+      "public_copy_edited": true
+    },
+    "rounds/round-46.json": {
+      "sha256": "882207e1860802f9e4590a5cc70611d0cf72e052d8d4b8dbeaf6e0ce4f48d72f",
+      "copied_from": "<study>/lab/soak-20261111/round-46.json",
+      "identical": false,
+      "source_sha256": "3624036b5ceac14b8cfd3c1b5081dd6c433c406035d24f1e2f0ca60bdcd5bd57",
+      "public_copy_edited": true
+    },
+    "rounds/round-47.json": {
+      "sha256": "17985c1a01c2bd8cdc1ace9ea89bb6f3b0f4e9eb29177c2257d8d7d7e3ea96dd",
+      "copied_from": "<study>/lab/soak-20261111/round-47.json",
+      "identical": false,
+      "source_sha256": "5de3a73e9b13984136862da603287d814c4d6c09d57de47b8a527883cb3ae884",
+      "public_copy_edited": true
+    },
+    "rounds/round-48.json": {
+      "sha256": "bfbdc938b865850c1ac701ea5fb9fc540df6864ccdc6878b6eb1bb0003e41926",
+      "copied_from": "<study>/lab/soak-20261111/round-48.json",
+      "identical": false,
+      "source_sha256": "23e9ae779136f4d68e8abc193148a3b897636bd9bf2cbdd73da824962f06e35c",
+      "public_copy_edited": true
+    },
+    "rounds/round-49.json": {
+      "sha256": "661e0c433460e17f431db8f53d970b69a2c54741d2e809ce037e16c75da6fa17",
+      "copied_from": "<study>/lab/soak-20261111/round-49.json",
+      "identical": false,
+      "source_sha256": "99ff278394ec8b0d813f25f95b47d0bb37032d9922ee9d4731a2d8838e5f8e19",
+      "public_copy_edited": true
+    },
+    "rounds/round-5.json": {
+      "sha256": "a7a806a8eefe5f389a7a1fb5a43a1aac38ad669e3c8e09b887f27f03a5976147",
+      "copied_from": "<study>/lab/soak-20261111/round-5.json",
+      "identical": false,
+      "source_sha256": "0f63822de5f56d4d018c82aa0e0f4b70a39a852ef05b6847e178285b2406623c",
+      "public_copy_edited": true
+    },
+    "rounds/round-50.json": {
+      "sha256": "37d1f8efe427284aef003a8b2703dbfc2647a2fc556f34ce0e37a3344ceffad2",
+      "copied_from": "<study>/lab/soak-20261111/round-50.json",
+      "identical": false,
+      "source_sha256": "03f6debd80dcbfb90b20503cbc20deaba1fd91e043f247f6c51ec54454eb032e",
+      "public_copy_edited": true
+    },
+    "rounds/round-51.json": {
+      "sha256": "bd50ee41b8e00c74407d592e8002e6af54dd676a7ebce67ec3826e23171a79da",
+      "copied_from": "<study>/lab/soak-20261111/round-51.json",
+      "identical": false,
+      "source_sha256": "17b5136dc2b31d021286c3045df2f8c71494e3023be5742add3125fd4848e1bd",
+      "public_copy_edited": true
+    },
+    "rounds/round-52.json": {
+      "sha256": "6114bea8f2550db15b0f991f1440af87c06568bff696b0b2268c8be9d2a8efb6",
+      "copied_from": "<study>/lab/soak-20261111/round-52.json",
+      "identical": false,
+      "source_sha256": "1a6800501bae64c1d39ae05c9ed1368fbe87ea8e18f142e24d81755138e2c67c",
+      "public_copy_edited": true
+    },
+    "rounds/round-53.json": {
+      "sha256": "11a4ff0735f25c6a1b1afe27252df07672e5dcb3122f281b8c59f3b84f68a47d",
+      "copied_from": "<study>/lab/soak-20261111/round-53.json",
+      "identical": false,
+      "source_sha256": "34695e4101b87fe16932ed189ade486ea9fd59970f927f20cba99886ed3c0c36",
+      "public_copy_edited": true
+    },
+    "rounds/round-54.json": {
+      "sha256": "0a0144edf7369782b7a2d8293c720312078040bcc50170293c94d37c66d3f3e3",
+      "copied_from": "<study>/lab/soak-20261111/round-54.json",
+      "identical": false,
+      "source_sha256": "9f398091ab84d366de33cb091d53f7032ce8c8ceae8c72b1d7101c55c7df30a3",
+      "public_copy_edited": true
+    },
+    "rounds/round-55.json": {
+      "sha256": "dba8a7b29874b5445ffaaec262b4239ce4a7f466133f4a38ee6a2daec5ce0d07",
+      "copied_from": "<study>/lab/soak-20261111/round-55.json",
+      "identical": false,
+      "source_sha256": "55b1fe88d7a168f72dd73fae56ac2467a8ab2337a2ce40088dc1d7672f28c286",
+      "public_copy_edited": true
+    },
+    "rounds/round-56.json": {
+      "sha256": "2db6cf95c0d634cc84a3ab8749ce745074cd5da99835d97cd7f89439bcf36c2c",
+      "copied_from": "<study>/lab/soak-20261111/round-56.json",
+      "identical": false,
+      "source_sha256": "474f4258dd0c582dfe6c8362a2eaa3e4bec96310a770f4cbf7b7397e92904b8c",
+      "public_copy_edited": true
+    },
+    "rounds/round-57.json": {
+      "sha256": "f13b14a22aa6b020273f72c75fbdba6ce2bb5eab60cc0d671d92d35387c619e4",
+      "copied_from": "<study>/lab/soak-20261111/round-57.json",
+      "identical": false,
+      "source_sha256": "321f13a9974f99fbf808b18b76f9b796b719e04f96881035065b829cf3d09559",
+      "public_copy_edited": true
+    },
+    "rounds/round-58.json": {
+      "sha256": "6c948993e9d7d0110f2076cb02a883c70d42e6b4b2aed1ebc6629b3954a81dcc",
+      "copied_from": "<study>/lab/soak-20261111/round-58.json",
+      "identical": false,
+      "source_sha256": "31c3315c74e9a59e75084f22ea7a828301cbdde94a12bd0fdc01fc9bbfc3de82",
+      "public_copy_edited": true
+    },
+    "rounds/round-59.json": {
+      "sha256": "6319b28dfc8a810ac0f57b6f2bc1c16bbea17f3e8731a02cbe691bbc156bd462",
+      "copied_from": "<study>/lab/soak-20261111/round-59.json",
+      "identical": false,
+      "source_sha256": "e2777d8e0dfbcac2e2bad2812e58dca1da65047babfde43c7c8a25e385dd937a",
+      "public_copy_edited": true
+    },
+    "rounds/round-6.json": {
+      "sha256": "5847d2b273d1b46bb463cbec17a7e2ff4047ac1dec5e4abd29c9026e563a10fc",
+      "copied_from": "<study>/lab/soak-20261111/round-6.json",
+      "identical": false,
+      "source_sha256": "6f6c43d2cda0839048e4f88daa7ef03330d2b941c3604858ecad52e4b7320a3a",
+      "public_copy_edited": true
+    },
+    "rounds/round-60.json": {
+      "sha256": "638bc75c2e4eb3f8192edc8ba5bfe5ff54250df2cc8890b2a29d097e2cb38349",
+      "copied_from": "<study>/lab/soak-20261111/round-60.json",
+      "identical": false,
+      "source_sha256": "91e983d0c8c5c15429748f931a91af3c408a3f42810e54e0040449bf0b3a3440",
+      "public_copy_edited": true
+    },
+    "rounds/round-61.json": {
+      "sha256": "677ef8672961efe22404d4f24a19527a2c1c4b58b8dd8ad631a0b7fbfc332d2b",
+      "copied_from": "<study>/lab/soak-20261111/round-61.json",
+      "identical": false,
+      "source_sha256": "f3a68fdd71027e981228cc626463cdb67b458fa0c942a4e4f547bfedc40cf9b1",
+      "public_copy_edited": true
+    },
+    "rounds/round-62.json": {
+      "sha256": "835a94df80798861ac09489466d4f3be37c7d0e8c42ebded27ce9afc510279fc",
+      "copied_from": "<study>/lab/soak-20261111/round-62.json",
+      "identical": false,
+      "source_sha256": "87bdb58231d88101420da344e12c6af13ffe92c43e1ae51b666035f8a4c7facd",
+      "public_copy_edited": true
+    },
+    "rounds/round-63.json": {
+      "sha256": "a81043653a6f852eef4a0d86fd78605fdd9978955df7186dbf82c928392eb647",
+      "copied_from": "<study>/lab/soak-20261111/round-63.json",
+      "identical": false,
+      "source_sha256": "f5ab84b11b6b369da9279b6956a7baad6804169c08dc44db9a97365af3a00703",
+      "public_copy_edited": true
+    },
+    "rounds/round-64.json": {
+      "sha256": "eebd2217616259fe9dcf4d9df181ca84e9a9b7acd5b43b62692ce78c5856167c",
+      "copied_from": "<study>/lab/soak-20261111/round-64.json",
+      "identical": false,
+      "source_sha256": "939f99d5285783f738679a535b0175e89101b0bcfbdb1f97bc905b8b1314a9fa",
+      "public_copy_edited": true
+    },
+    "rounds/round-65.json": {
+      "sha256": "d40d5d1ea52dfb506154205f8baae3b74f6dc87a69d72afa6c6440f062481c3c",
+      "copied_from": "<study>/lab/soak-20261111/round-65.json",
+      "identical": false,
+      "source_sha256": "7f736b501db45ce48279d5b761eba2983ca3922ea23e77ba0baa7633434d0ab8",
+      "public_copy_edited": true
+    },
+    "rounds/round-66.json": {
+      "sha256": "66a2479efe6515abc4c17652ec8b9f6c4123ebf3f084e0388d7870c56de3e0ed",
+      "copied_from": "<study>/lab/soak-20261111/round-66.json",
+      "identical": false,
+      "source_sha256": "79fd012316c1290d65094c246feba18c614756de84c74ffe5ab1fd47c2c14e7a",
+      "public_copy_edited": true
+    },
+    "rounds/round-67.json": {
+      "sha256": "7b4f395b91f4f0164f6bb54d75bf60969ad90090fd8732327bfb3060a42bca16",
+      "copied_from": "<study>/lab/soak-20261111/round-67.json",
+      "identical": false,
+      "source_sha256": "33bf4ce11ab7a1eb7144e671f034fb35d9d23d2299b4196c5498a85b3a0212cf",
+      "public_copy_edited": true
+    },
+    "rounds/round-68.json": {
+      "sha256": "dd77ed924987a173c67a986e30df53d1c961afd01c25cc9a37c05ed32f6c7d8c",
+      "copied_from": "<study>/lab/soak-20261111/round-68.json",
+      "identical": false,
+      "source_sha256": "13ee9cd5887a1035919f396cf38a65cacc083a30e65eb7574a33871e1e5d0e76",
+      "public_copy_edited": true
+    },
+    "rounds/round-69.json": {
+      "sha256": "132f2eeafec4d3d49e2f6447a61338e70d91aa69bf116abe72429c56bf1dd28c",
+      "copied_from": "<study>/lab/soak-20261111/round-69.json",
+      "identical": false,
+      "source_sha256": "22f7a05d75843b48b4528609cfd9e9fc99ea798876f5351b4639b9fc528d68ad",
+      "public_copy_edited": true
+    },
+    "rounds/round-7.json": {
+      "sha256": "e88085dc889dd135f8791a5509870e577766e223ac50c99468c427e93fa3cacd",
+      "copied_from": "<study>/lab/soak-20261111/round-7.json",
+      "identical": false,
+      "source_sha256": "b439aa66d6dccf6dda56f0975a72f9e9ccccbce7363e9a8dcf0b4dc28f84d359",
+      "public_copy_edited": true
+    },
+    "rounds/round-70.json": {
+      "sha256": "5faa09756b66934632af8808af5bafba971c76285614f7bee59bd104ddb2b98c",
+      "copied_from": "<study>/lab/soak-20261111/round-70.json",
+      "identical": false,
+      "source_sha256": "f853c00ec0812c593d3b75976452d02e3684a77590945147a6b57218e7cf3920",
+      "public_copy_edited": true
+    },
+    "rounds/round-71.json": {
+      "sha256": "edc6397435c324c9502ef323ba43949fa5ead43e7ec9ed3f6d0d9b5703be5657",
+      "copied_from": "<study>/lab/soak-20261111/round-71.json",
+      "identical": false,
+      "source_sha256": "41abead092a8cdbc3e1ea04744566cacacacf3cd0dce0a1274dd2618ebb4a614",
+      "public_copy_edited": true
+    },
+    "rounds/round-72.json": {
+      "sha256": "5a89cdf992c108d09dc73ed50c37c228d3a718abebe231cffa523b46994b88f4",
+      "copied_from": "<study>/lab/soak-20261111/round-72.json",
+      "identical": false,
+      "source_sha256": "352271f7fa3e5eb26ab6c4fc9500369f5f5e214c978273ffbab8078aea26da4d",
+      "public_copy_edited": true
+    },
+    "rounds/round-8.json": {
+      "sha256": "51d1fa52246797c275e4efc22a4b466f3b9be674a44b894a2dcda060e58c8c17",
+      "copied_from": "<study>/lab/soak-20261111/round-8.json",
+      "identical": false,
+      "source_sha256": "c78f318b439b380d973034c06c705b3acb0ec0b0f87ef0ff904b92e5c6ae4c04",
+      "public_copy_edited": true
+    },
+    "rounds/round-9.json": {
+      "sha256": "5321e94cef34162813316bb87a79d49de19cb6645864097994833d0f52105b7e",
+      "copied_from": "<study>/lab/soak-20261111/round-9.json",
+      "identical": false,
+      "source_sha256": "ac8ac714a5fbe20f41421b91a86778f02649fcca9c7561cc604728f191a99065",
+      "public_copy_edited": true
+    },
+    "temp_read.py": {
+      "sha256": "2e171e67f1d6a9c3c2c42afc9c32f3ba4ce9ddde706db2ac0eae6383a3fd60e2",
+      "copied_from": "tracebrief\\lab\\temp_read.py",
+      "identical": true
+    },
+    "temps.txt": {
+      "sha256": "7fe060dbd7712f24087b8803e8d2d2e8c5062b163a408b40562a561d084f2e7c",
+      "copied_from": "<study>/lab/soak-20261111/temps.txt",
+      "identical": true
+    },
+    "settings.json": {
+      "sha256": "185dc11b25ff5450ffc1aa906d15f462ccab679352cef5e8a7fe13ea2fa6dfee",
+      "change": "Run settings transcribed from the original PowerShell driver."
+    }
+  }
+}

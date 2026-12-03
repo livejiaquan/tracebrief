@@ -1,0 +1,721 @@
+{
+  "backend": "hailo",
+  "started_at": "2026-11-16T23:14:12.395350+00:00",
+  "site": "m1-g1z-k2",
+  "cameras": 16,
+  "hwaccel_requested": "off",
+  "review_requested": 0,
+  "host": {
+    "platform": "Windows-10-10.0.26100-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "python": "3.10.22",
+    "logical_cpus": 16
+  },
+  "settings": {
+    "sample_fps": 1.0,
+    "decode": "auto",
+    "decode_threads": 2,
+    "decode_workers": 2,
+    "drafts": "overnight",
+    "search_profile": "fast"
+  },
+  "env": {
+    "TRACEBRIEF_VLM_THREADS": null,
+    "TRACEBRIEF_CPU_WORKERS": null,
+    "TRACEBRIEF_VLM_MODEL": null,
+    "TRACEBRIEF_VLM_PROJECTOR": null,
+    "TRACEBRIEF_LLM_MODEL": null,
+    "TRACEBRIEF_FFMPEG": "ffmpeg.exe"
+  },
+  "phases": [
+    {
+      "phase": "baseline",
+      "start": 1794870852.528,
+      "end": 1794870882.538
+    },
+    {
+      "phase": "load",
+      "start": 1794870882.538,
+      "end": 1794870900.674,
+      "load_seconds": {
+        "detector": 0.278,
+        "vlm": 10.583
+      }
+    },
+    {
+      "phase": "detection",
+      "start": 1794870900.693,
+      "end": 1794872170.93,
+      "files": 16,
+      "exit_code": 0
+    },
+    {
+      "phase": "visual_check",
+      "start": 1794872171.154,
+      "end": 1794872171.154,
+      "candidates": 0
+    },
+    {
+      "phase": "draft",
+      "start": 1794872171.154,
+      "end": 1794872171.154,
+      "candidates": 0
+    }
+  ],
+  "device": {
+    "hardware": "HAILO10H \u00b7 device usb/001:002 \u00b7 firmware 5.3.2 (release,app) \u00b7 HailoRT 5.3.2",
+    "hailort": "5.3.2",
+    "hefs": {
+      "detector": {
+        "file": "yolox_s_warehouse_v4_o2s_max.hef",
+        "sha256": "7d2b22325a0aee2f12c5bd03958bf208177fd0f38fa67375fc068c840a4832e3",
+        "source": "scripts/hailo/compile_yolox_hef.py --optimization-level 2 (build o2s_max, compiler_optimization_level=max, 3 contexts: Dataflow Compiler 5.3.0, calibration seed 20261105, QFT 1,024 frames x 4 epochs) from weights/yolox-s-warehouse-v4.onnx"
+      },
+      "vlm": {
+        "file": "Qwen2-VL-2B-Instruct.hef",
+        "sha256": "7b2a8ee15269172a6b5e63690ac88d3e59ff9eeaacb3d99d6e1049bc59fbc407",
+        "source": "https://dev-public.hailo.ai/v5.3.0/blob/Qwen2-VL-2B-Instruct.hef"
+      }
+    }
+  },
+  "files": [
+    {
+      "file": "CAM01_20261104_220000.mp4",
+      "start": 1794870903.593,
+      "end": 1794871038.197,
+      "candidates": 0,
+      "timing": {
+        "wall_s": 134.281,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 134.281,
+        "inference_s": 18.935,
+        "inference_ms_per_frame": 5.26,
+        "decode_wait_s": 81.74,
+        "decode_cpu_s": null,
+        "detector_s": 24.051,
+        "evidence_s": 0.0,
+        "hash_s": 13.203,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "hardware decoding is off in the site file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM02_20261104_220000.mp4",
+      "start": 1794870903.625,
+      "end": 1794871038.293,
+      "candidates": 0,
+      "timing": {
+        "wall_s": 134.344,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 134.344,
+        "inference_s": 22.533,
+        "inference_ms_per_frame": 6.259,
+        "decode_wait_s": 68.512,
+        "decode_cpu_s": null,
+        "detector_s": 28.736,
+        "evidence_s": 0.0,
+        "hash_s": 13.203,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "hardware decoding is off in the site file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM03_20261104_220000.mp4",
+      "start": 1794871053.088,
+      "end": 1794871198.084,
+      "candidates": 0,
+      "timing": {
+        "wall_s": 144.625,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 144.625,
+        "inference_s": 18.781,
+        "inference_ms_per_frame": 5.217,
+        "decode_wait_s": 90.245,
+        "decode_cpu_s": null,
+        "detector_s": 22.695,
+        "evidence_s": 0.0,
+        "hash_s": 13.656,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "hardware decoding is off in the site file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM04_20261104_220000.mp4",
+      "start": 1794871053.152,
+      "end": 1794871198.178,
+      "candidates": 0,
+      "timing": {
+        "wall_s": 144.672,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 144.672,
+        "inference_s": 20.387,
+        "inference_ms_per_frame": 5.663,
+        "decode_wait_s": 87.068,
+        "decode_cpu_s": null,
+        "detector_s": 24.636,
+        "evidence_s": 0.0,
+        "hash_s": 13.656,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "hardware decoding is off in the site file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM06_20261104_220000.mp4",
+      "start": 1794871212.866,
+      "end": 1794871355.586,
+      "candidates": 0,
+      "timing": {
+        "wall_s": 142.375,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 142.375,
+        "inference_s": 20.365,
+        "inference_ms_per_frame": 5.657,
+        "decode_wait_s": 90.132,
+        "decode_cpu_s": null,
+        "detector_s": 23.663,
+        "evidence_s": 0.0,
+        "hash_s": 13.172,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "hardware decoding is off in the site file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM05_20261104_220000.mp4",
+      "start": 1794871212.804,
+      "end": 1794871355.665,
+      "candidates": 0,
+      "timing": {
+        "wall_s": 142.532,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 142.532,
+        "inference_s": 21.825,
+        "inference_ms_per_frame": 6.063,
+        "decode_wait_s": 87.238,
+        "decode_cpu_s": null,
+        "detector_s": 25.919,
+        "evidence_s": 0.0,
+        "hash_s": 13.188,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "hardware decoding is off in the site file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM08_20261104_220000.mp4",
+      "start": 1794871370.618,
+      "end": 1794871514.01,
+      "candidates": 0,
+      "timing": {
+        "wall_s": 143.062,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 143.062,
+        "inference_s": 19.215,
+        "inference_ms_per_frame": 5.338,
+        "decode_wait_s": 91.903,
+        "decode_cpu_s": null,
+        "detector_s": 22.617,
+        "evidence_s": 0.0,
+        "hash_s": 13.156,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "hardware decoding is off in the site file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM07_20261104_220000.mp4",
+      "start": 1794871370.568,
+      "end": 1794871514.146,
+      "candidates": 0,
+      "timing": {
+        "wall_s": 143.234,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 143.234,
+        "inference_s": 18.918,
+        "inference_ms_per_frame": 5.255,
+        "decode_wait_s": 90.855,
+        "decode_cpu_s": null,
+        "detector_s": 23.002,
+        "evidence_s": 0.0,
+        "hash_s": 13.14,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "hardware decoding is off in the site file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM09_20261104_220000.mp4",
+      "start": 1794871528.676,
+      "end": 1794871672.538,
+      "candidates": 0,
+      "timing": {
+        "wall_s": 143.516,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 143.516,
+        "inference_s": 18.428,
+        "inference_ms_per_frame": 5.119,
+        "decode_wait_s": 89.623,
+        "decode_cpu_s": null,
+        "detector_s": 21.725,
+        "evidence_s": 0.0,
+        "hash_s": 13.984,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "hardware decoding is off in the site file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM10_20261104_220000.mp4",
+      "start": 1794871528.736,
+      "end": 1794871672.609,
+      "candidates": 0,
+      "timing": {
+        "wall_s": 143.547,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 143.547,
+        "inference_s": 20.719,
+        "inference_ms_per_frame": 5.755,
+        "decode_wait_s": 88.225,
+        "decode_cpu_s": null,
+        "detector_s": 24.791,
+        "evidence_s": 0.0,
+        "hash_s": 13.984,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "hardware decoding is off in the site file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM12_20261104_220000.mp4",
+      "start": 1794871688.145,
+      "end": 1794871832.437,
+      "candidates": 0,
+      "timing": {
+        "wall_s": 143.968,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 143.968,
+        "inference_s": 17.757,
+        "inference_ms_per_frame": 4.933,
+        "decode_wait_s": 89.855,
+        "decode_cpu_s": null,
+        "detector_s": 21.808,
+        "evidence_s": 0.0,
+        "hash_s": 13.297,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "hardware decoding is off in the site file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM11_20261104_220000.mp4",
+      "start": 1794871688.112,
+      "end": 1794871832.643,
+      "candidates": 0,
+      "timing": {
+        "wall_s": 144.14,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 144.14,
+        "inference_s": 19.487,
+        "inference_ms_per_frame": 5.413,
+        "decode_wait_s": 86.846,
+        "decode_cpu_s": null,
+        "detector_s": 24.525,
+        "evidence_s": 0.0,
+        "hash_s": 13.281,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "hardware decoding is off in the site file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM13_20261104_220000.mp4",
+      "start": 1794871847.997,
+      "end": 1794871992.978,
+      "candidates": 0,
+      "timing": {
+        "wall_s": 144.703,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 144.703,
+        "inference_s": 22.754,
+        "inference_ms_per_frame": 6.321,
+        "decode_wait_s": 90.031,
+        "decode_cpu_s": null,
+        "detector_s": 26.068,
+        "evidence_s": 0.0,
+        "hash_s": 13.656,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "hardware decoding is off in the site file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM14_20261104_220000.mp4",
+      "start": 1794871848.124,
+      "end": 1794871993.359,
+      "candidates": 0,
+      "timing": {
+        "wall_s": 144.937,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 144.937,
+        "inference_s": 22.282,
+        "inference_ms_per_frame": 6.189,
+        "decode_wait_s": 81.188,
+        "decode_cpu_s": null,
+        "detector_s": 26.596,
+        "evidence_s": 0.0,
+        "hash_s": 13.625,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "hardware decoding is off in the site file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM15_20261104_220000.mp4",
+      "start": 1794872010.246,
+      "end": 1794872154.975,
+      "candidates": 0,
+      "timing": {
+        "wall_s": 143.891,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 143.891,
+        "inference_s": 18.126,
+        "inference_ms_per_frame": 5.035,
+        "decode_wait_s": 89.831,
+        "decode_cpu_s": null,
+        "detector_s": 21.204,
+        "evidence_s": 0.0,
+        "hash_s": 14.422,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "hardware decoding is off in the site file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    },
+    {
+      "file": "CAM16_20261104_220000.mp4",
+      "start": 1794872011.582,
+      "end": 1794872156.15,
+      "candidates": 0,
+      "timing": {
+        "wall_s": 144.172,
+        "sampled_frames": 3600,
+        "model_load_s": 0.0,
+        "wall_without_model_load_s": 144.172,
+        "inference_s": 19.614,
+        "inference_ms_per_frame": 5.448,
+        "decode_wait_s": 79.595,
+        "decode_cpu_s": null,
+        "detector_s": 23.982,
+        "evidence_s": 0.0,
+        "hash_s": 14.187,
+        "resumed": false
+      },
+      "sampling": {
+        "mode": "keyframes",
+        "reason": "keyframes at most 1 s apart, within the 1 s sampling interval",
+        "hwaccel": null,
+        "hwaccel_reason": "hardware decoding is off in the site file",
+        "interval_s": 1.0,
+        "keyframe_gap_s": 1.0,
+        "max_sample_gap_s": 1.0,
+        "decoder_threads": 2,
+        "frame_index": "sampled-frame number in this file; times are stream timestamps",
+        "resumed_at_s": []
+      },
+      "video": {
+        "duration_s": 3600.0,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "frame_count": null
+      }
+    }
+  ],
+  "candidates_detected": 0,
+  "files_done": 16,
+  "footage_s": 57600.0,
+  "candidate_timings": [
+    {
+      "step": "visual_check",
+      "timings": []
+    },
+    {
+      "step": "draft",
+      "timings": []
+    }
+  ],
+  "review_outcomes": []
+}

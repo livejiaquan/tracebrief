@@ -1,0 +1,12 @@
+{
+    "time": "Wed Nov 11 15:59:24 2026",
+    "inference_mode": "full_async",
+    "network_groups": [
+        {
+            "name": "yolox_s_warehouse_v4",
+            "full_hef_path": "tracebrief\\hef\\yolox_s_warehouse_v4_o2s_max.hef",
+            "FPS": "474.830690"
+        }
+    ],
+    "time_to_run": "540.00 seconds"
+}

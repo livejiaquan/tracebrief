@@ -1,0 +1,8 @@
+{
+  "command": "hailortcli run2",
+  "detector_hef": "yolox_s_warehouse_v4_o2s_max.hef",
+  "seconds_per_round": 540,
+  "batch_size": 8,
+  "rounds": 72,
+  "source_sha256": "d7a2e83e3115c67e3ea77a54162f085c2d335385b2fccafae6d0b173ba497b56"
+}

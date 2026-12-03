@@ -1,0 +1,236 @@
+{
+ "g1-k1": {
+  "before_cam_h_per_h": 16.88,
+  "after_cam_h_per_h": 20.85,
+  "speedup": 1.24,
+  "before_wall_s": 3412.5,
+  "after_wall_s": 2762.6,
+  "before_busy_cpus": 3.61,
+  "after_busy_cpus": 5.03,
+  "before_system_cpu_s": 8631.0,
+  "after_system_cpu_s": 11993.0,
+  "before_hash_s_mean": 11.1,
+  "after_hash_s_mean": 0.0,
+  "before_decoder": [
+   [
+    "None"
+   ],
+   [
+    "keyframes"
+   ]
+  ],
+  "after_decoder": [
+   [
+    "None"
+   ],
+   [
+    "keyframes"
+   ]
+  ],
+  "candidates": [
+   3845,
+   3845
+  ],
+  "same_candidates": true,
+  "same_observations": true,
+  "gpu_videodecode_pct_avg": [
+   0.0,
+   0.0
+  ]
+ },
+ "g1-k8": {
+  "before_cam_h_per_h": 27.75,
+  "after_cam_h_per_h": 26.69,
+  "speedup": 0.96,
+  "before_wall_s": 2075.7,
+  "after_wall_s": 2157.8,
+  "before_busy_cpus": 8.38,
+  "after_busy_cpus": 8.12,
+  "before_system_cpu_s": 15605.0,
+  "after_system_cpu_s": 15944.0,
+  "before_hash_s_mean": 34.2,
+  "after_hash_s_mean": 0.0,
+  "before_decoder": [
+   [
+    "None"
+   ],
+   [
+    "keyframes"
+   ]
+  ],
+  "after_decoder": [
+   [
+    "None"
+   ],
+   [
+    "keyframes"
+   ]
+  ],
+  "candidates": [
+   3845,
+   3845
+  ],
+  "same_candidates": true,
+  "same_observations": true,
+  "gpu_videodecode_pct_avg": [
+   0.0,
+   0.0
+  ]
+ },
+ "g1z-k1": {
+  "before_cam_h_per_h": 32.56,
+  "after_cam_h_per_h": 37.27,
+  "speedup": 1.14,
+  "before_wall_s": 1769.0,
+  "after_wall_s": 1545.5,
+  "before_busy_cpus": 2.88,
+  "after_busy_cpus": 3.4,
+  "before_system_cpu_s": 3805.0,
+  "after_system_cpu_s": 4192.0,
+  "before_hash_s_mean": 10.9,
+  "after_hash_s_mean": 0.0,
+  "before_decoder": [
+   [
+    "None"
+   ],
+   [
+    "keyframes"
+   ]
+  ],
+  "after_decoder": [
+   [
+    "None"
+   ],
+   [
+    "keyframes"
+   ]
+  ],
+  "candidates": [
+   0,
+   0
+  ],
+  "same_candidates": true,
+  "same_observations": true,
+  "gpu_videodecode_pct_avg": [
+   0.0,
+   0.0
+  ]
+ },
+ "g1z-k8": {
+  "before_cam_h_per_h": 59.9,
+  "after_cam_h_per_h": 59.45,
+  "speedup": 0.99,
+  "before_wall_s": 961.6,
+  "after_wall_s": 969.0,
+  "before_busy_cpus": 9.29,
+  "after_busy_cpus": 9.33,
+  "before_system_cpu_s": 8279.0,
+  "after_system_cpu_s": 8353.0,
+  "before_hash_s_mean": 34.8,
+  "after_hash_s_mean": 0.0,
+  "before_decoder": [
+   [
+    "None"
+   ],
+   [
+    "keyframes"
+   ]
+  ],
+  "after_decoder": [
+   [
+    "None"
+   ],
+   [
+    "keyframes"
+   ]
+  ],
+  "candidates": [
+   0,
+   0
+  ],
+  "same_candidates": true,
+  "same_observations": true,
+  "gpu_videodecode_pct_avg": [
+   0.0,
+   0.0
+  ]
+ },
+ "g2-k1": {
+  "before_cam_h_per_h": 5.27,
+  "after_cam_h_per_h": 13.47,
+  "speedup": 2.56,
+  "before_wall_s": 5466.8,
+  "after_wall_s": 2138.5,
+  "before_busy_cpus": 2.05,
+  "after_busy_cpus": 3.88,
+  "before_system_cpu_s": 6890.0,
+  "after_system_cpu_s": 6730.0,
+  "before_hash_s_mean": 9.8,
+  "after_hash_s_mean": 0.0,
+  "before_decoder": [
+   [
+    "d3d11va"
+   ],
+   [
+    "all"
+   ]
+  ],
+  "after_decoder": [
+   [
+    "d3d11va"
+   ],
+   [
+    "all"
+   ]
+  ],
+  "candidates": [
+   1920,
+   1920
+  ],
+  "same_candidates": true,
+  "same_observations": true,
+  "gpu_videodecode_pct_avg": [
+   33.4,
+   60.4
+  ]
+ },
+ "g2-k8": {
+  "before_cam_h_per_h": 9.66,
+  "after_cam_h_per_h": 17.66,
+  "speedup": 1.83,
+  "before_wall_s": 2981.4,
+  "after_wall_s": 1630.6,
+  "before_busy_cpus": 4.43,
+  "after_busy_cpus": 6.09,
+  "before_system_cpu_s": 8441.0,
+  "after_system_cpu_s": 8822.0,
+  "before_hash_s_mean": 27.7,
+  "after_hash_s_mean": 0.0,
+  "before_decoder": [
+   [
+    "d3d11va"
+   ],
+   [
+    "all"
+   ]
+  ],
+  "after_decoder": [
+   [
+    "d3d11va"
+   ],
+   [
+    "all"
+   ]
+  ],
+  "candidates": [
+   1920,
+   1920
+  ],
+  "same_candidates": true,
+  "same_observations": true,
+  "gpu_videodecode_pct_avg": [
+   78.0,
+   112.0
+  ]
+ }
+}
