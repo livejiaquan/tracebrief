@@ -94,14 +94,32 @@ def test_shipped_profiles_point_to_frozen_compact_weights():
     root = Path(__file__).resolve().parents[1]
     profiles = json.loads((root/'config'/'search_profiles.json').read_text(encoding="utf-8"))
     assert profiles['default'] == 'broader'
-    assert [p['id'] for p in profiles['profiles']] == ['broader', 'fast', 'stricter', 'stage1']
+    assert [p['id'] for p in profiles['profiles']] == ['broader', 'fast', 'stricter', 'fast-v4', 'stage1']
     models = {}
-    for profile_id in ('fast', 'stage1'):
+    for profile_id in ('fast', 'fast-v4', 'stage1'):
         profile = next(p for p in profiles['profiles'] if p['id'] == profile_id)
         settings = json.loads((root/'config'/profile['settings_file']).read_text(encoding="utf-8"))
         assert settings['backend'] == 'compact-onnx'
         weights = root/settings['model_path']
         assert hashlib.sha256(weights.read_bytes()).hexdigest() == settings['model_sha256']
         models[profile_id] = (settings['model_path'], profile.get('device', True))
-    # Fast search runs detector v4; the Stage I detector stays selectable on the CPU only.
-    assert models == {'fast': ('weights/yolox-s-warehouse-v4.onnx', True), 'stage1': ('weights/yolox-tiny-warehouse.onnx', False)}
+    # Fast search runs detector v5 (since 2026-11-27); detector v4 stays selectable to reproduce its results, on the CPU
+    # and (with its HEF) on the UGen300; the Stage I detector stays selectable on the CPU only.
+    assert models == {'fast': ('weights/yolox-s-warehouse-v5.onnx', True), 'fast-v4': ('weights/yolox-s-warehouse-v4.onnx', True),
+                      'stage1': ('weights/yolox-tiny-warehouse.onnx', False)}
+
+
+def test_fast_search_runs_the_frozen_v5_detector_and_v4_keeps_its_frozen_settings():
+    root = Path(__file__).resolve().parents[1]
+    profiles = {p['id']: p for p in json.loads((root/'config'/'search_profiles.json').read_text(encoding="utf-8"))['profiles']}
+    load = lambda profile_id: json.loads((root/'config'/profiles[profile_id]['settings_file']).read_text(encoding="utf-8"))
+    v5, v4 = load('fast'), load('fast-v4')
+    # detector-v5 freeze: epoch-6 checkpoint, ONNX 35981c6d…, frozen confidence 0.40; v4-S unchanged at 0.25.
+    assert (v5['model_id'], v5['model_sha256'], v5['model_revision'], v5['confidence']) == (
+        'YOLOX-s-warehouse-person-forklift-v5', '35981c6de5815c824c328b397d368b0d84633fa34599ba271ef4b945d56b2f07',
+        '7c74e3c3e1f8a5e97f9c4fede822bafdcf0dd9e8ce476e09206cb6b067c52f1f', 0.4)
+    assert (v4['model_sha256'], v4['confidence']) == ('fdcc92d11740c6a33125ef7c6d1412a7e55785a096c72a5fa899288571f05be2', 0.25)
+    # Everything but the model and its confidence is the same, so v5 changes only the detector.
+    differ = {'model_path', 'model_sha256', 'model_id', 'model_revision', 'confidence'}
+    assert {k: v for k, v in v5.items() if k not in differ} == {k: v for k, v in v4.items() if k not in differ}
+    assert set(v5) == set(v4)

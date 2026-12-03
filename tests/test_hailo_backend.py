@@ -14,7 +14,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from tracebrief import look_prompt
+from tracebrief import look_fast, look_prompt
 from tracebrief.hailo_backend import DeviceError, HailoRuntime, parse_nms, to_source_boxes, verify_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -408,6 +408,7 @@ def test_failed_load_is_reported_by_health(fake_hailo, manifest, tmp_path, monke
     server.warm_device()
     status, body = get(server, "/api/health")
     assert body["state"] == "failed" and "UGen300 not found: replug the USB-C cable" in body["error"] and body["device"] is None
+    assert body["ok"] is False
 
 
 def test_hailo_mode_offers_only_searches_that_run_on_the_device(fake_hailo, manifest, tmp_path, monkeypatch):
@@ -425,9 +426,100 @@ def test_hailo_mode_offers_only_searches_that_run_on_the_device(fake_hailo, mani
     assert responses[0][0] == 400 and "Fast search" in responses[0][1]["error"]
 
 
+
+def v4_manifest(manifest, tmp_path):
+    """The fixture manifest plus an optional detector_v4 entry (the v4 HEF, compiled from detector v4's ONNX)."""
+    import hashlib
+    from conftest import V4_ONNX
+    value = json.loads(manifest.read_text(encoding="utf-8"))
+    path = tmp_path / "hefs" / "detector_v4.hef"
+    path.write_bytes(b"fixture detector v4 hef")
+    value["models"]["detector_v4"] = {"file": str(path), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                                      "source": "test fixture", "onnx_sha256": V4_ONNX}
+    manifest.write_text(json.dumps(value), encoding="utf-8")
+    return path
+
+
+def test_device_mode_offers_detector_v5_by_default_and_v4_only_with_its_hef(fake_hailo, manifest, tmp_path, monkeypatch):
+    fake = fake_hailo()
+    v4_hef = v4_manifest(manifest, tmp_path)
+    server = hailo_server(monkeypatch, tmp_path, manifest)
+    monkeypatch.delenv("TRACEBRIEF_HAILO_DETECTOR", raising=False)
+    status, body = get(server, "/api/search-profiles")
+    assert [p["id"] for p in body["profiles"]] == ["fast"] and body["default"] == "fast"
+    runtime = server.device_runtime()
+    assert runtime.models["detector"]["file"] == "detector.hef" and runtime.detector.confidence == 0.4
+    server.close_device()
+    server.DEVICE.update(runtime=None, error=None)
+    # Reproducing detector v4's device results: its HEF is loaded, at its own frozen confidence, and only its search is offered.
+    monkeypatch.setenv("TRACEBRIEF_HAILO_DETECTOR", "detector_v4")
+    status, body = get(server, "/api/search-profiles")
+    assert [p["id"] for p in body["profiles"]] == ["fast-v4"] and body["default"] == "fast-v4"
+    runtime = server.device_runtime()
+    assert runtime.models["detector"]["file"] == v4_hef.name and runtime.detector.confidence == 0.25
+    assert str(fake.models[-1].path) == str(v4_hef)
+
+
+@pytest.mark.parametrize("problem, message", [
+    ("missing-hash", "records no onnx_sha256"),
+    ("missing-entry", "has no 'detector_v4' entry"),
+    ("invalid-json", "Cannot parse HEF manifest"),
+])
+def test_no_device_search_reports_the_manifest_problem_before_creating_a_job(fake_hailo, manifest, tmp_path, monkeypatch,
+                                                                             problem, message):
+    fake = fake_hailo()
+    value = json.loads(manifest.read_text(encoding="utf-8"))
+    del value["models"]["detector"]["onnx_sha256"]
+    manifest.write_text("{" if problem == "invalid-json" else json.dumps(value), encoding="utf-8")
+    server = hailo_server(monkeypatch, tmp_path, manifest)
+    monkeypatch.setenv("TRACEBRIEF_HAILO_DETECTOR", "detector_v4" if problem == "missing-entry" else "")
+    status, body = get(server, "/api/search-profiles")
+    assert status == 200 and body["profiles"] == [] and body["default"] is None
+    assert message in body["reason"]
+
+    handler = object.__new__(server.Handler)
+    handler.headers = {}
+    handler.path = "/api/jobs"
+    handler.read_json = lambda: {"sample_id": "warehouse-1"}
+    responses = []
+    handler.json_response = lambda body, status=200: responses.append((status, body))
+    handler.do_POST()
+    assert responses == [(400, {"error": body["reason"]})]
+    assert not (server.RUNTIME / "jobs").exists()
+    with pytest.raises(DeviceError, match=message):
+        server.device_runtime()
+    assert not fake.vdevices
+
+
+def test_a_powershell_manifest_with_a_bom_can_be_verified_and_offer_searches(manifest, tmp_path, monkeypatch):
+    manifest.write_text(manifest.read_text(encoding="utf-8"), encoding="utf-8-sig")
+    server = hailo_server(monkeypatch, tmp_path, manifest)
+    monkeypatch.delenv("TRACEBRIEF_HAILO_DETECTOR", raising=False)
+
+    assert verify_manifest(manifest, tmp_path)["detector"]["file"] == "detector.hef"
+    status, body = get(server, "/api/search-profiles")
+    assert status == 200 and body["default"] == "fast"
+
+
+def test_a_search_whose_onnx_is_not_the_hefs_is_refused_on_the_device(fake_hailo, manifest, tmp_path, monkeypatch):
+    from tracebrief import device_pipeline
+    fake_hailo()
+    server = hailo_server(monkeypatch, tmp_path, manifest)
+    monkeypatch.delenv("TRACEBRIEF_HAILO_DETECTOR", raising=False)
+    runtime = server.device_runtime()
+    v4 = json.loads((ROOT / "config" / "vision-compact-v4.json").read_text(encoding="utf-8"))
+    with pytest.raises(ValueError, match="compiled from ONNX 35981c6de581; this search's settings are for fdcc92d11740"):
+        device_pipeline.check_settings(runtime, {**v4, "confidence": runtime.detector.confidence})
+    assert device_pipeline.check_settings(runtime, compact_settings())["model_sha256"] == runtime.models["detector"]["onnx_sha256"]
+    server.close_device()
+
+
 # A whole job on the device
 
-def test_hailo_job_runs_detection_check_and_draft_on_the_device(fake_hailo, manifest, tmp_path, monkeypatch):
+@pytest.mark.parametrize("fail_completion_write", [False, True])
+def test_hailo_job_runs_detection_check_and_draft_on_the_device(
+    fake_hailo, manifest, tmp_path, monkeypatch, fail_completion_write,
+):
     np = pytest.importorskip("numpy"); Image = pytest.importorskip("PIL.Image")
     from tracebrief import media
     fake = fake_hailo()
@@ -446,9 +538,25 @@ def test_hailo_job_runs_detection_check_and_draft_on_the_device(fake_hailo, mani
     monkeypatch.setattr(media, "crop_at", crop)
     forbid_cpu_models(server, monkeypatch)
     job_id = queued_job(server)
+    update_job = server.update_job
+
+    def check_write_order(job_id, **changes):
+        if changes.get("status") == "completed":
+            assert server.device_health()["last_job_at"] is None
+            if fail_completion_write:
+                raise OSError("completion write failed")
+        return update_job(job_id, **changes)
+
+    monkeypatch.setattr(server, "update_job", check_write_order)
     server.process_job(job_id, synthetic_video(tmp_path / "clip.avi"), SOURCE, compact_settings(), {"id": "fast"})
     job = server.read_job(job_id)
+    if fail_completion_write:
+        assert job["status"] == "failed" and job["error"] == "completion write failed"
+        assert server.device_health()["last_job_at"] is None
+        server.close_device()
+        return
     assert job["status"] == "completed", job.get("error")
+    assert server.device_health()["last_job_at"]
     result = job["result"]
     hashes = {name: entry["sha256"] for name, entry in json.loads(manifest.read_text(encoding="utf-8"))["models"].items()}
     assert result["backend"] == "hailo" and "device 0001:01:00.0" in result["hardware_label"]
@@ -458,14 +566,22 @@ def test_hailo_job_runs_detection_check_and_draft_on_the_device(fake_hailo, mani
     assert event["vision_record"]["evidence"][0]["pairs"][0]["person_bbox"] == [100.0, 50.0, 140.0, 200.0]
     check = event["visual_check"]
     assert check["status"] == "confirmed" and check["runtime"] == "hailo" and check["model_sha256"] == hashes["vlm"]
-    assert check["prompt_version"] == "look-v2"
+    # look-v2-fast gives the verdict; the draft phase writes the description (look-v2's request alone) before drafting.
+    assert check["prompt_version"] == "look-v2-fast" and check["forklift"] == check["person"] == "yes"
+    assert check["description"] == "A worker walks beside a forklift in the aisle." and check["description_pending"] is False
+    assert check["description_prompt_version"] == "look-v2-describe"
     assert event["generation_method"] == "ugen300-qwen2-vl-draft" and event["title"] == "Person beside forklift in aisle"
     vlm = fake.vlms[0]
-    look_call, draft_call = vlm.calls
-    assert look_call["prompt"][1]["content"][1]["text"] == look_prompt.PROMPT
+    look_call, describe_call, draft_call = vlm.calls
+    assert look_call["prompt"][1]["content"][1]["text"] == look_fast.PROMPT
+    assert look_call["max_generated_tokens"] == look_fast.VERDICT_TOKENS
     assert look_call["frames"][0].shape == (336, 336, 3) and look_call["frames"][0].dtype == np.uint8
+    assert describe_call["prompt"][1]["content"][1]["text"] == look_fast.DESCRIBE_PROMPT
+    assert (describe_call["frames"][0] == look_call["frames"][0]).all()  # the same crop
+    assert check["description_context"] == "separate"  # the follow-up describe is opt-in (server.describe_follow_up)
     assert draft_call["frames"] == [] and draft_call["do_sample"] is False and draft_call["seed"] == 19
-    assert vlm.events == ["clear", "generate", "clear"] * 2  # a fresh context for every item
+    assert "A worker walks beside a forklift in the aisle." in draft_call["prompt"][1]["content"][0]["text"]
+    assert vlm.events == ["clear", "generate", "clear"] * 3 and fake.follow_ups == 0  # a fresh context for every item
     assert len(fake.vdevices) == 1 and not fake.vdevices[0].released  # stays resident for the next job
     page = server.export_html(result)
     assert "UGen300 Qwen2-VL-2B" in page and "Host CPU" not in page
@@ -474,8 +590,12 @@ def test_hailo_job_runs_detection_check_and_draft_on_the_device(fake_hailo, mani
 
 # Phases: the detector and the VLM take turns on the device
 
-def test_a_hailo_job_detects_the_whole_clip_then_checks_every_candidate_then_drafts(fake_hailo, manifest, tmp_path, monkeypatch):
+@pytest.mark.parametrize("follow_up", [False, True])
+def test_a_hailo_job_detects_the_whole_clip_then_checks_every_candidate_then_drafts(fake_hailo, manifest, tmp_path, monkeypatch,
+                                                                                   follow_up):
     pytest.importorskip("numpy")
+    if follow_up:  # the opt-in follow-up describe (tried, not adopted)
+        monkeypatch.setenv("TRACEBRIEF_DESCRIBE_FOLLOW_UP", "1")
     fake = fake_hailo(queue=8)
     fake.boxes = pair_when_bright
     server = hailo_server(monkeypatch, tmp_path, manifest)
@@ -489,8 +609,16 @@ def test_a_hailo_job_detects_the_whole_clip_then_checks_every_candidate_then_dra
     assert job["status"] == "completed", job.get("error")
     assert len(job["result"]["events"]) == 2
     # All ten sampled frames in batches of eight, then both visual checks, then both drafts; nothing interleaved.
-    assert fake.timeline == [("detect", 8), ("detect", 2), ("look",), ("look",), ("draft",), ("draft",)] and fake.overlaps == []
-    assert seen == ["visual_check", "visual_check", "draft", "draft"]  # the job record names the running phase
+    # By default each draft starts with its candidate's description, still in the draft phase; with the opt-in follow-up
+    # each verdict is followed at once by its description, on the same context, in the visual check phase.
+    if follow_up:
+        assert fake.timeline == [("detect", 8), ("detect", 2), ("look",), ("describe",), ("look",), ("describe",), ("draft",),
+                                 ("draft",)] and fake.overlaps == [] and fake.follow_ups == 2
+        assert seen == ["visual_check"] * 4 + ["draft"] * 2  # the job record names the running phase
+    else:
+        assert fake.timeline == [("detect", 8), ("detect", 2), ("look",), ("look",), ("describe",), ("draft",), ("describe",),
+                                 ("draft",)] and fake.overlaps == [] and fake.follow_ups == 0
+        assert seen == ["visual_check"] * 2 + ["draft"] * 4  # descriptions in "draft"
     phases = job["phases"]
     assert job["phase"] == "done" and list(phases) == list(server.PHASES)
     assert phases["detection"]["sampled_frames"] == 10 and phases["detection"]["candidates"] == 2
@@ -512,18 +640,27 @@ def test_the_detector_and_the_vlm_never_run_at_once_even_when_two_jobs_overlap(f
     forbid_cpu_models(server, monkeypatch)
     runtime = server.device_runtime()
     assert runtime.detector.turns is runtime.vlm.turns is runtime.turns
-    # Two clips analysed at once (two server threads): each job's detector, visual-check and draft calls take turns.
-    first_job, second_job = queued_job(server), queued_job(server, "bbbbbbbbbbbbbbbb")
-    jobs = [threading.Thread(target=server.process_job, args=(job_id, two_moment_video(tmp_path / f"{job_id}.avi"), SOURCE, compact_settings()))
-            for job_id in (first_job, second_job)]
+    # A finished review whose drafts were left for its first open, drafted while a new clip is analysed.
+    observations = [{"id": "event-001-obs-1", "time": 3.0, "text": "At 3s: Predicted person and forklift boxes are close but do not overlap in the image."}]
+    events = [{"id": f"event-00{i}", "title": "Interaction awaiting review", "summary": "", "status": "draft", "notes": "", "history": [],
+               "observations": [{**observations[0], "id": f"event-00{i}-obs-1"}], "uncertainties": [], "review_questions": [],
+               "visual_check": {"status": "confirmed", "time": 3.0, "description": "A worker walks beside a forklift.", "forklift": "yes", "person": "yes"}}
+              for i in (1, 2, 3)]
+    opened = "eeeeeeeeeeeeeeee"
+    server.write_json(server.job_path(opened), {"id": opened, "status": "completed", "result": {"events": events, "drafts_pending": True}})
+    analysed = queued_job(server)
+    jobs = [threading.Thread(target=server.process_job, args=(analysed, two_moment_video(tmp_path / "clip.avi"), SOURCE, compact_settings())),
+            threading.Thread(target=server.draft_pending, args=(opened,))]
     for thread in jobs:
         thread.start()
     for thread in jobs:
         thread.join(60)
-    assert all(server.read_job(job_id)["status"] == "completed" for job_id in (first_job, second_job))
+    assert server.read_job(analysed)["status"] == "completed" and server.read_job(opened)["drafting"]["status"] == "completed"
     assert fake.overlaps == []
     kinds = [entry[0] for entry in fake.timeline]
-    assert kinds.count("look") == 4 and kinds.count("draft") == 4 and "detect" in kinds
+    assert kinds.count("look") == 2 and kinds.count("draft") == 5
+    first = kinds.index("detect")
+    assert kinds[first:first + 2] == ["detect", "detect"]  # the clip's one detector call ran whole, in its turn
     server.close_device()
 
 
@@ -596,6 +733,27 @@ def test_a_detector_job_that_fails_on_the_device_raises_instead_of_reading_as_no
     detector.close()  # closing again is harmless
 
 
+@pytest.mark.parametrize("buffer", [
+    [],
+    [[[float("nan"), 0.2, 0.3, 0.4, 0.9]], []],
+    [[[0.1, 0.2, float("inf"), 0.4, 0.1]], []],
+    [[[0.1, 0.2, 0.3, 0.4, float("-inf")]], []],
+    [[[0.1, 0.2, 0.3, 0.4, float("nan")]], []],
+])
+def test_the_detector_rejects_invalid_by_class_output(fake_hailo, tmp_path, monkeypatch, buffer):
+    np = pytest.importorskip("numpy")
+    from tracebrief import hailo_backend as hb
+    fake = fake_hailo()
+    hef = tmp_path / "detector.hef"; hef.write_bytes(b"hef")
+    detector = hb.HailoDetector(hb.shared_vdevice(fake), hef)
+    frame = np.zeros((416, 416, 3), np.uint8)
+    assert detector.detect(frame, 320, 240) == []
+    output = detector.slots[0][0].output()
+    monkeypatch.setattr(output, "get_buffer", lambda: buffer)
+    with pytest.raises(DeviceError, match="NMS"):
+        detector.detect(frame, 320, 240)
+
+
 def test_a_job_whose_wait_times_out_during_cleanup_shuts_the_detector_down(fake_hailo, tmp_path):
     np = pytest.importorskip("numpy")
     from tracebrief import hailo_backend as hb
@@ -631,7 +789,7 @@ def test_a_failed_phase_keeps_the_time_it_took(fake_hailo, manifest, tmp_path, m
     saved = server.read_job(job_id)["phases"]["visual_check"]
     # Windows can end a sleep up to one timer tick (about 16 ms) early, so the bound is below the sleep.
     assert saved["seconds"] >= 0.03 and "finished_at" not in saved
-    resumed = server.Phases(job_id, None, server.read_job(job_id)["phases"])  # the saved entries, added to
+    resumed = server.Phases(job_id, None, server.read_job(job_id)["phases"])  # as a resumed scan file loads them
     with resumed.run("visual_check"):
         pass
     assert resumed.seconds("visual_check") >= 0.03 and resumed.done["visual_check"]["finished_at"]
@@ -808,7 +966,7 @@ def test_vlm_and_detector_timings_use_the_high_resolution_clock(fake_hailo, mani
     fake_hailo(queue=4)
     monkeypatch.setattr(hailo_backend, "time", FrozenMonotonic())
     monkeypatch.setattr(device_pipeline, "time", FrozenMonotonic())
-    runtime = HailoRuntime(manifest, tmp_path, confidence=.25, nms_iou=.45)
+    runtime = HailoRuntime(manifest, tmp_path, confidence=compact_settings()["confidence"], nms_iou=.45)
     try:
         assert runtime.vlm.check(Image.new("RGB", (64, 48)))["tokens_per_s"] is not None
         settings = {**compact_settings(), "output_dir": str(tmp_path / "frames")}
@@ -831,12 +989,14 @@ def test_real_device_runs_both_models():
         ok, image = cap.read(); cap.release()
         assert ok
         detections = runtime.detector.detect(letterbox(image)[0], image.shape[1], image.shape[0])
+        assert {"person", "forklift"} <= {d["class_name"] for d in detections}, detections
         assert all(d["class_name"] in CLASSES and 0 <= d["bbox_xyxy"][0] < d["bbox_xyxy"][2] <= image.shape[1] for d in detections)
         result = runtime.vlm.check(Image.fromarray(image[:, :, ::-1]))
         assert "answer" in result, result.get("raw_text")
         assert runtime.identity["devices"][0].get("architecture") == "HAILO10H"
     finally:
         runtime.close()
+
 
 def test_device_tests_skip_when_the_manifest_hefs_are_not_on_this_machine(tmp_path):
     """A Windows host with HailoRT and a UGen300 but the repository's manifest (null hashes) skips, not fails."""
@@ -853,3 +1013,57 @@ def test_device_tests_skip_when_the_manifest_hefs_are_not_on_this_machine(tmp_pa
     hefs["vlm"].unlink()
     assert "vlm HEF" in device_manifest_problem({"TRACEBRIEF_HAILO_MANIFEST": str(manifest)}, str(ROOT))
 
+
+# look-v2-fast: the verdict first, the description when a reviewer first opens the candidate
+
+def test_a_fast_check_is_described_when_the_candidate_is_first_opened(fake_hailo, manifest, tmp_path, monkeypatch):
+    pytest.importorskip("numpy")
+    from tracebrief import record_chain
+    fake = fake_hailo()
+    fake.boxes = lambda frame: [[normalized(PERSON, .9)], [normalized(FORKLIFT, .8)]]
+    server = hailo_server(monkeypatch, tmp_path, manifest)
+    host_media(server, monkeypatch)
+    forbid_cpu_models(server, monkeypatch)
+    review = server.review_candidates
+    monkeypatch.setattr(server, "review_candidates", lambda *args, **kwargs: review(*args, **{**kwargs, "draft": False}))
+    job_id = queued_job(server)
+    server.process_job(job_id, synthetic_video(tmp_path / "clip.avi"), SOURCE, compact_settings(), {"id": "fast"})
+    job = server.read_job(job_id)
+    assert job["status"] == "completed", job.get("error")
+    check = job["result"]["events"][0]["visual_check"]
+    assert check["status"] == "confirmed" and check["description_pending"] is True and "description" not in check
+    assert check["raw_text"] == "Yes. Yes" and check["stopped_at_object_end"] is True  # left after the two answers
+    assert [entry[0] for entry in fake.timeline if entry[0] != "detect"] == ["look"]
+    page = server.export_html(job["result"])
+    assert "No description was generated for this check." in page
+    from test_scan import handler
+    request = handler(f"/api/jobs/{job_id}/events/event-001/description", "POST"); request.do_POST()
+    status, body = request.responses[0]
+    assert status == 200 and body["visual_check"]["description"] == "A worker walks beside a forklift in the aisle."
+    assert body["visual_check"]["description_pending"] is False and body["visual_check"]["status"] == "confirmed"
+    result = server.read_job(job_id)["result"]
+    assert result["events"][0]["visual_check"] == body["visual_check"]
+    assert record_chain.entries(result)[-1]["action"] == "description-written" and record_chain.stored_problems(result) == []
+    request = handler(f"/api/jobs/{job_id}/events/event-001/description", "POST"); request.do_POST()
+    assert request.responses[0] == (200, {"visual_check": body["visual_check"]})  # written once
+    assert [entry[0] for entry in fake.timeline if entry[0] != "detect"] == ["look", "describe"]
+    server.close_device()
+
+
+def test_the_full_look_v2_check_stays_available_on_the_device(fake_hailo, manifest, tmp_path, monkeypatch):
+    pytest.importorskip("numpy")
+    from tracebrief import device_pipeline
+    fake = fake_hailo()
+    fake.boxes = lambda frame: [[normalized(PERSON, .9)], [normalized(FORKLIFT, .8)]]
+    server = hailo_server(monkeypatch, tmp_path, manifest)
+    host_media(server, monkeypatch)
+    forbid_cpu_models(server, monkeypatch)
+    runtime = server.device_runtime()
+    runtime.look_mode = "full"
+    job_id = queued_job(server)
+    server.process_job(job_id, synthetic_video(tmp_path / "clip.avi"), SOURCE, compact_settings(), {"id": "fast"})
+    check = server.read_job(job_id)["result"]["events"][0]["visual_check"]
+    assert check["prompt_version"] == "look-v2" and check["description"] == "A worker walks beside a forklift in the aisle."
+    assert not device_pipeline.needs_description({"visual_check": check})
+    assert [entry[0] for entry in fake.timeline if entry[0] != "detect"] == ["look", "draft"]
+    server.close_device()

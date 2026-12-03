@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ignore zones and objects</title>
+<style>
+  :root { --bg:#f6f5f2; --fg:#1d1d1b; --muted:#6b6a66; --line:#d8d6d0; --accent:#c2410c; --ok:#15803d; --card:#ffffff; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#171716; --fg:#ecebe7; --muted:#a3a29d; --line:#3a3936; --accent:#fb923c; --ok:#4ade80; --card:#21201e; } }
+  :root[data-theme="dark"] { --bg:#171716; --fg:#ecebe7; --muted:#a3a29d; --line:#3a3936; --accent:#fb923c; --ok:#4ade80; --card:#21201e; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.45 system-ui, sans-serif; }
+  main { max-width:1280px; margin:0 auto; padding:16px; }
+  h1 { font-size:18px; margin:0 0 4px; }
+  p.lead { color:var(--muted); margin:0 0 12px; }
+  .row { display:flex; gap:16px; flex-wrap:wrap; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px; }
+  .left { flex:3 1 560px; min-width:0; }
+  .right { flex:1 1 300px; min-width:0; }
+  canvas { width:100%; height:auto; display:block; cursor:crosshair; background:#000; border-radius:4px; }
+  label { display:block; margin:8px 0 2px; color:var(--muted); font-size:12px; }
+  input[type=text], select { width:100%; box-sizing:border-box; padding:6px; background:var(--bg); color:var(--fg); border:1px solid var(--line); border-radius:4px; }
+  button { padding:6px 10px; margin:6px 6px 0 0; background:var(--bg); color:var(--fg); border:1px solid var(--line); border-radius:4px; cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .zone { border-bottom:1px solid var(--line); padding:6px 0; }
+  .zone.selected { outline:2px solid var(--accent); outline-offset:2px; border-radius:4px; }
+  .zone .meta { color:var(--muted); font-size:12px; }
+  .zone .controls { display:flex; gap:6px; align-items:center; }
+  .zone .controls input { flex:1 1 auto; }
+  .zone .controls select { width:auto; }
+  pre { white-space:pre-wrap; word-break:break-all; font-size:11px; max-height:240px; overflow:auto; background:var(--bg); padding:8px; border-radius:4px; }
+  .ok { color:var(--ok); } .warn { color:var(--accent); }
+  .zone .controls input.iou { flex:0 0 64px; width:64px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ignore zones and objects for one camera</h1>
+  <p class="lead">Mark fixed machinery (a press, a coil feeder, die plates on the floor) that is mistaken for a forklift. Both are a <strong>site decision by the supervisor</strong>, apply from the next recording scanned and are recorded, with how many detections they dropped, in every review record.</p>
+  <p class="lead"><strong>Object</strong> (the narrower choice): the detector's box for that thing is remembered, and only a detection of the chosen class whose box matches it (IoU at least the object's minimum, 0.7 unless changed) is dropped. A moving forklift can also be dropped if its box matches. Pick one of the camera's stable "forklift" boxes (dashed) or drag a box by hand; a box drawn by hand has to match the detector's box closely to have any effect.</p>
+  <p class="lead"><strong>Area</strong>: a detection of the chosen class whose footprint (the bottom-centre of its box) is inside the zone, with at least half of its box inside, is dropped, whatever it is. Use it for a machine the detector boxes in many shapes. A zone for persons also hides real close calls there; use it only where nobody walks.</p>
+  <div class="row">
+    <div class="panel left">
+      <div class="row" style="gap:8px; align-items:end">
+        <div style="flex:1 1 200px"><label>Camera</label><select id="camera"></select></div>
+        <div><button id="still">Load a still from the scan</button></div>
+        <div><label>…or open an image</label><input type="file" id="file" accept="image/*"></div>
+      </div>
+      <canvas id="cv" width="1280" height="720"></canvas>
+      <div id="hint" class="lead" style="margin-top:6px"></div>
+    </div>
+    <div class="panel right">
+      <label>Camera ID (as in the site file)</label>
+      <input type="text" id="cam" value="CAM01">
+      <label>Mark</label>
+      <select id="mode">
+        <option value="object">Object: ignore this box only</option>
+        <option value="area">Area: ignore anything standing here</option>
+      </select>
+      <label>New object or zone applies to</label>
+      <select id="scope">
+        <option value="forklift">Forklift detections</option>
+        <option value="person">Person detections</option>
+        <option value="both">Both</option>
+      </select>
+      <label>Objects</label>
+      <div id="objects"></div>
+      <label>Zones</label>
+      <div id="zones"></div>
+      <button class="primary" id="savesite">Save to the site file</button><button id="reload">Reload</button>
+      <div id="status" style="margin-top:8px"></div>
+      <label>Site file block (cameras.&lt;id&gt;.ignore and ignore_objects)</label>
+      <pre id="out"></pre>
+      <button id="copy">Copy JSON</button>
+    </div>
+  </div>
+</main>
+<script>
+(() => {
+  const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  const $ = id => document.getElementById(id);
+  const MIN_IOU = 0.7;  // ignore_zones.OBJECT_RULE
+  const requested = new URLSearchParams(location.search).get('camera');
+  let img = null, zones = [], objects = [], stable = [], draft = [], rect = null, selected = -1, drag = null, server = false, cameras = {}, shown = null;
+
+  function status(t, warn) { $('status').innerHTML = ''; const s = document.createElement('span'); s.className = warn ? 'warn' : 'ok'; s.textContent = t; $('status').append(s); }
+  const size = () => [cv.width, cv.height];
+  const mode = () => $('mode').value;
+  function hint() {
+    $('hint').textContent = mode() === 'object'
+      ? 'Click a dashed box (one of this camera\'s stable "forklift" boxes from the night\'s scan) to remember it as an object, or drag a box by hand. Escape cancels.'
+      : 'Click to place the corners of a new zone; click the first corner again (or press Enter) to close it. Right-click removes the last corner. Drag a corner of the selected zone to move it.';
+  }
+  // Zones and objects are kept in this image's pixels; each is saved with image_size, so the scan scales it to the video.
+  function toImage(zone) {
+    const [w, h] = size(), [zw, zh] = zone.image_size || [w, h];
+    return { ...zone, points: zone.points.map(([x, y]) => [x * w / zw, y * h / zh]), image_size: [w, h] };
+  }
+  function boxToImage(item) {
+    const [w, h] = size(), [zw, zh] = item.image_size || [w, h], [x1, y1, x2, y2] = item.box;
+    return { ...item, box: [x1 * w / zw, y1 * h / zh, x2 * w / zw, y2 * h / zh], image_size: [w, h] };
+  }
+  function block() {
+    return zones.map(z => ({ ...z, points: z.points.map(p => p.map(v => +v.toFixed(1))), image_size: img ? size() : z.image_size }));
+  }
+  function objectBlock() {
+    return objects.map(o => ({ ...o, box: o.box.map(v => +v.toFixed(1)), image_size: img ? size() : o.image_size }));
+  }
+  function show() { $('out').textContent = JSON.stringify({ [$('cam').value]: { ignore: block(), ignore_objects: objectBlock() } }, null, 1); }
+
+  async function api(path, options) {
+    const r = await fetch(path, options);
+    const body = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(body.error || `Request failed (${r.status})`);
+    return body;
+  }
+  async function start() {
+    try {
+      const data = await api('/api/scan/status');
+      if (!data.enabled) throw new Error('no site scan');
+      server = true;
+      // Save writes the camera chosen above, so the ID follows it (typed by hand only without a running scan).
+      $('cam').readOnly = true; $('cam').title = 'The camera chosen above; Save writes its zones and objects.';
+      listCameras(data.site.cameras || {}, requested);
+    } catch {
+      $('camera').replaceChildren(new Option('No site scan running: open an image and paste the block by hand', ''));
+      $('still').disabled = true; $('savesite').disabled = true; $('reload').disabled = true;
+      if (requested) status(`Camera ${requested} is unavailable. No site scan is running.`, true);
+    }
+  }
+  function listCameras(entries, wanted) {
+    cameras = entries;
+    const options = Object.entries(cameras).map(([id, c]) => new Option(`${c.name} (${id})`, id));
+    const unavailable = wanted && !Object.hasOwn(cameras, wanted);
+    if (unavailable || !options.length) {
+      const placeholder = new Option(options.length ? 'Choose a camera' : 'No cameras available', '');
+      placeholder.disabled = true;
+      options.unshift(placeholder);
+    }
+    $('camera').replaceChildren(...options);
+    if (unavailable) $('camera').value = '';
+    else if (wanted) $('camera').value = wanted;
+    pick();
+    if (unavailable) status(`Camera ${wanted} is unavailable.`, true);
+  }
+  function pick() {
+    const id = $('camera').value;
+    $('still').disabled = $('savesite').disabled = !id;
+    // Another camera's image is dropped first, so no zone is drawn on the wrong camera while (or if) its still loads.
+    if (id !== shown) { img = null; shown = id; }
+    $('cam').value = id;
+    zones = (cameras[id]?.ignore || []).map(z => JSON.parse(JSON.stringify(z)));
+    objects = (cameras[id]?.ignore_objects || []).map(o => JSON.parse(JSON.stringify(o)));
+    if (img) { zones = zones.map(toImage); objects = objects.map(boxToImage); }
+    else if (zones.length) [cv.width, cv.height] = zones[0].image_size;
+    else if (objects.length) [cv.width, cv.height] = objects[0].image_size;
+    selected = -1; draft = []; rect = null; stable = []; list(); draw();
+    if (!id) { $('out').textContent = ''; return; }
+    show();
+    loadStill(); loadStable();
+  }
+  async function loadStable() {
+    // The night's most stable "forklift" boxes of this camera (the same clustering as the suggestions), suggested or not.
+    const id = $('camera').value;
+    try {
+      const data = await api('/api/scan/static');
+      if (id !== $('camera').value) return;  // another camera was chosen meanwhile
+      const camera = (data.cameras || []).find(c => c.camera === id);
+      stable = (camera?.stable_boxes || []).map(b => ({ ...b, night: data.night }));
+      draw();
+    } catch { if (id === $('camera').value) stable = []; }
+  }
+  async function loadStill() {
+    const id = $('camera').value;
+    status(`Loading a still of ${id}…`);
+    try {
+      const still = await api(`/api/scan/cameras/${encodeURIComponent(id)}/still`);
+      if (id === $('camera').value) open(still.url, `Still from ${still.file}`, id);
+    } catch (e) { if (id === $('camera').value) status(`No still for this camera yet (${e.message}); open an image instead.`, true); }
+  }
+  function open(url, note, camera) {
+    const im = new Image();
+    im.onload = () => {
+      if (camera && camera !== $('camera').value) return;  // a late still of another camera
+      const before = img ? size() : null;
+      img = im; cv.width = im.naturalWidth; cv.height = im.naturalHeight;
+      zones = zones.map(z => before && !z.image_size ? { ...z, image_size: before } : z).map(toImage);
+      objects = objects.map(o => before && !o.image_size ? { ...o, image_size: before } : o).map(boxToImage);
+      draft = []; rect = null; list(); draw(); show();
+      if (note) status(note);
+    };
+    im.src = url;
+  }
+  $('camera').onchange = pick;
+  $('mode').onchange = () => { draft = []; rect = null; hint(); draw(); };
+  $('still').onclick = loadStill;
+  $('reload').onclick = async () => {
+    try { const data = await api('/api/scan/status'); listCameras(data.site.cameras || {}, $('camera').value || requested); }
+    catch (e) { status(`Not reloaded: ${e.message}`, true); }
+  };
+  $('file').onchange = e => { const f = e.target.files[0]; if (f) open(URL.createObjectURL(f)); };
+  $('cam').onchange = show;
+
+  function pos(ev) { const r = cv.getBoundingClientRect(); return [(ev.clientX - r.left) * cv.width / r.width, (ev.clientY - r.top) * cv.height / r.height]; }
+  const near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < Math.max(8, cv.width / 120);
+  function iou(a, b) {
+    const w = Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])), h = Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+    const inter = w * h, union = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter;
+    return union > 0 ? inter / union : 0;
+  }
+  const stableInImage = b => boxToImage({ box: b.box, image_size: b.video_size }).box;
+  cv.addEventListener('mousedown', ev => {
+    if (!img || ev.button !== 0) return;
+    if (mode() === 'object') { rect = { from: pos(ev), to: pos(ev) }; ev.preventDefault(); return; }
+    if (selected < 0 || draft.length) return;
+    const p = pos(ev), i = zones[selected].points.findIndex(q => near(p, q));
+    if (i >= 0) { drag = i; ev.preventDefault(); }
+  });
+  cv.addEventListener('mousemove', ev => {
+    if (rect) { rect.to = pos(ev); draw(); return; }
+    if (drag !== null) { zones[selected].points[drag] = pos(ev); draw(); }
+  });
+  window.addEventListener('mouseup', () => {
+    if (rect) { const r = rect; rect = null; finishObject(r); cv.dataset.dragged = '1'; return; }
+    if (drag !== null) { drag = null; cv.dataset.dragged = '1'; show(); list(); }
+  });
+  cv.addEventListener('click', ev => {
+    if (!img) return;
+    if (cv.dataset.dragged) { delete cv.dataset.dragged; return; }
+    if (mode() === 'object') return;
+    const p = pos(ev);
+    if (draft.length >= 3 && near(p, draft[0])) { close(); return; }
+    draft.push(p); draw();
+  });
+  cv.addEventListener('contextmenu', ev => { ev.preventDefault(); draft.pop(); draw(); });
+  window.addEventListener('keydown', ev => {
+    if (ev.key === 'Enter' && draft.length >= 3) close();
+    if (ev.key === 'Escape') { draft = []; rect = null; draw(); }
+  });
+  function objectClass() {
+    const value = $('scope').value;
+    if (value === 'both') { status('An object is remembered for one class: choose forklift or person detections.', true); return null; }
+    return value;
+  }
+  function finishObject(r) {
+    const [ax, ay] = r.from, [bx, by] = r.to;
+    const small = Math.abs(bx - ax) < Math.max(6, cv.width / 160) || Math.abs(by - ay) < Math.max(6, cv.height / 160);
+    let item;
+    if (small) {  // a click: the smallest stable box under it
+      const hits = stable.map(b => ({ b, box: stableInImage(b) }))
+        .filter(({ box }) => ax >= box[0] && ax <= box[2] && ay >= box[1] && ay <= box[3])
+        .sort((p, q) => (p.box[2] - p.box[0]) * (p.box[3] - p.box[1]) - (q.box[2] - q.box[0]) * (q.box[3] - q.box[1]));
+      if (!hits.length) { draw(); return; }
+      const { b, box } = hits[0];
+      if (b.ignored_by) { status(`That box is already ignored (${b.ignored_by}).`, true); draw(); return; }
+      const twin = objects.find(o => iou(o.box, box) >= 0.9);
+      if (twin) { status(`That box is already in the list as "${twin.label}".`, true); draw(); return; }
+      item = { box, source: 'detector-box', note: `stable box of the night ${b.night}: in ${Math.round(b.presence * 100)}% of 10 s windows, ${b.frames} frames, ${b.files} recordings` };
+    } else {
+      item = { box: [Math.min(ax, bx), Math.min(ay, by), Math.max(ax, bx), Math.max(ay, by)], source: 'drawn' };
+    }
+    const kind = objectClass(); if (!kind) { draw(); return; }
+    const label = prompt('Name what is there (e.g. "Die plates", "Press 2"):', 'Fixed object');
+    if (label === null || !label.trim()) { status('An object needs a name; it was not added.', true); draw(); return; }
+    objects.push({ label: label.trim(), class: kind, ...item, image_size: size(), tolerance: { min_iou: MIN_IOU }, added_at: new Date().toISOString() });
+    list(); draw(); show();
+    status(item.source === 'drawn'
+      ? 'Object added from a box drawn by hand. Only a detection whose box matches it closely is dropped; save it to the site file to use it.'
+      : 'Object added from the detector\'s own box. Save it to the site file to use it in the scan.');
+  }
+  function close() {
+    const label = prompt('Name what is there (e.g. "Press 2", "Coil feeder"):', 'Fixed machine');
+    if (label === null || !label.trim()) { status('A zone needs a name; it was not added.', true); return; }
+    zones.push({ label: label.trim(), scope: $('scope').value, points: draft, image_size: size(), source: 'drawn', added_at: new Date().toISOString() });
+    draft = []; selected = zones.length - 1; list(); draw(); show();
+    status('Zone added here. Save it to the site file to use it in the scan.');
+  }
+  const origin = { 'static-suggestion': 'from a recurring box suggestion', 'detector-box': "picked from the detector's stable boxes", drawn: 'drawn by hand' };
+  function list() {
+    const box = $('zones'); box.replaceChildren();
+    if (!zones.length) { const p = document.createElement('div'); p.className = 'zone meta'; p.textContent = 'No zones for this camera.'; box.append(p); }
+    zones.forEach((z, i) => {
+      const row = document.createElement('div'); row.className = `zone${i === selected ? ' selected' : ''}`;
+      const controls = document.createElement('div'); controls.className = 'controls';
+      const name = document.createElement('input'); name.type = 'text'; name.value = z.label; name.onchange = () => { z.label = name.value; show(); };
+      const scope = document.createElement('select');
+      for (const v of ['forklift', 'person', 'both']) scope.append(new Option(v, v));
+      scope.value = z.scope; scope.onchange = () => { z.scope = scope.value; show(); draw(); };
+      const pick = document.createElement('button'); pick.textContent = i === selected ? 'Selected' : 'Edit';
+      pick.onclick = () => { selected = i; list(); draw(); };
+      const drop = document.createElement('button'); drop.textContent = 'Remove';
+      drop.onclick = () => { zones.splice(i, 1); selected = -1; list(); draw(); show(); };
+      controls.append(name, scope, pick, drop);
+      const meta = document.createElement('div'); meta.className = 'meta';
+      meta.textContent = `${z.points.length} corners · ${origin[z.source] || 'drawn'}${z.added_at ? ` · added ${z.added_at.slice(0, 10)}` : ''}`;
+      row.append(controls, meta); box.append(row);
+    });
+    const list2 = $('objects'); list2.replaceChildren();
+    if (!objects.length) { const p = document.createElement('div'); p.className = 'zone meta'; p.textContent = 'No objects for this camera.'; list2.append(p); }
+    objects.forEach((o, i) => {
+      const row = document.createElement('div'); row.className = 'zone';
+      const controls = document.createElement('div'); controls.className = 'controls';
+      const name = document.createElement('input'); name.type = 'text'; name.value = o.label; name.onchange = () => { o.label = name.value; show(); draw(); };
+      const kind = document.createElement('select');
+      for (const v of ['forklift', 'person']) kind.append(new Option(v, v));
+      kind.value = o.class; kind.onchange = () => { o.class = kind.value; show(); draw(); };
+      const iou = document.createElement('input'); iou.type = 'number'; iou.className = 'iou'; iou.min = '0.5'; iou.max = '0.95'; iou.step = '0.05';
+      iou.title = 'Minimum IoU with the remembered box for a detection to be dropped (0.5 to 0.95; 0.7 by default)';
+      iou.value = (o.tolerance?.min_iou ?? MIN_IOU); iou.onchange = () => { o.tolerance = { min_iou: +iou.value }; show(); draw(); };
+      const drop = document.createElement('button'); drop.textContent = 'Remove';
+      drop.onclick = () => { objects.splice(i, 1); list(); draw(); show(); };
+      controls.append(name, kind, iou, drop);
+      const meta = document.createElement('div'); meta.className = 'meta';
+      meta.textContent = `box ${o.box.map(v => Math.round(v)).join(', ')} · IoU ≥ ${o.tolerance?.min_iou ?? MIN_IOU} · ${origin[o.source] || 'drawn'}${o.added_at ? ` · added ${o.added_at.slice(0, 10)}` : ''}`;
+      row.append(controls, meta); list2.append(row);
+    });
+  }
+  $('savesite').onclick = async () => {
+    try {
+      const saved = await api('/api/scan/ignore', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ camera: $('camera').value, zones: block(), objects: objectBlock() }) });
+      cameras[saved.camera] = { ...(cameras[saved.camera] || {}), ignore: saved.zones, ignore_objects: saved.objects };
+      status(`Saved ${saved.zones.length} zone(s) and ${saved.objects.length} object(s) for ${saved.camera} to the site file. They apply from the next recording scanned.`);
+      loadStable();
+    } catch (e) { status(`Not saved: ${e.message}`, true); }
+  };
+  $('copy').onclick = () => navigator.clipboard && navigator.clipboard.writeText($('out').textContent);
+
+  function draw() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    if (img) ctx.drawImage(img, 0, 0);
+    const s = Math.max(2, cv.width / 400);
+    ctx.font = `${6 * s}px system-ui`; ctx.lineWidth = s;
+    zones.forEach((z, i) => {
+      const color = z.scope === 'forklift' ? '245,158,11' : z.scope === 'person' ? '56,189,248' : '239,68,68';
+      ctx.fillStyle = `rgba(${color},${i === selected ? 0.35 : 0.2})`; ctx.strokeStyle = `rgb(${color})`;
+      ctx.beginPath(); z.points.forEach((p, k) => k ? ctx.lineTo(...p) : ctx.moveTo(...p)); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.fillText(`${z.label} (${z.scope})`, z.points[0][0] + 3 * s, z.points[0][1] + 8 * s);
+      if (i === selected) z.points.forEach(p => { ctx.beginPath(); ctx.arc(p[0], p[1], 2.5 * s, 0, 7); ctx.fill(); });
+    });
+    if (mode() === 'object') {
+      ctx.setLineDash([4 * s, 3 * s]);
+      stable.forEach(b => {
+        const [x1, y1, x2, y2] = stableInImage(b);
+        ctx.strokeStyle = b.ignored_by ? 'rgba(160,160,160,0.8)' : 'rgba(192,132,252,0.95)';
+        ctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
+        ctx.fillStyle = ctx.strokeStyle; ctx.fillText(`${Math.round(b.presence * 100)}%${b.ignored_by ? ' (ignored)' : ''}`, x1 + 2 * s, y2 - 2 * s);
+      });
+      ctx.setLineDash([]);
+    }
+    objects.forEach(o => {
+      const [x1, y1, x2, y2] = o.box;
+      ctx.fillStyle = 'rgba(20,184,166,0.22)'; ctx.strokeStyle = 'rgb(20,184,166)';
+      ctx.fillRect(x1, y1, x2 - x1, y2 - y1); ctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
+      ctx.fillStyle = '#fff'; ctx.fillText(`${o.label} (${o.class} object, IoU ≥ ${o.tolerance?.min_iou ?? MIN_IOU})`, x1 + 3 * s, y1 + 8 * s);
+    });
+    if (rect) {
+      const [ax, ay] = rect.from, [bx, by] = rect.to;
+      ctx.strokeStyle = '#14b8a6'; ctx.strokeRect(Math.min(ax, bx), Math.min(ay, by), Math.abs(bx - ax), Math.abs(by - ay));
+    }
+    if (draft.length) {
+      ctx.strokeStyle = '#fb923c'; ctx.fillStyle = '#fb923c';
+      ctx.beginPath(); draft.forEach((p, k) => k ? ctx.lineTo(...p) : ctx.moveTo(...p)); ctx.stroke();
+      draft.forEach(p => { ctx.beginPath(); ctx.arc(p[0], p[1], 2.5 * s, 0, 7); ctx.fill(); });
+    }
+  }
+  hint(); list(); show(); start();
+})();
+</script>
+</body>
+</html>

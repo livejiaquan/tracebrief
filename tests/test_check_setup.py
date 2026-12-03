@@ -6,6 +6,8 @@ from pathlib import Path
 import subprocess
 import sys
 
+from conftest import V5_ONNX
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -18,11 +20,13 @@ def run(tmp_path, **env):
     return result.returncode, report, {row["check"]: row for row in report["checks"]}
 
 
-def manifest(tmp_path, vlm_sha=None):
+def manifest(tmp_path, vlm_sha=None, *, onnx_hash=True):
     hefs = {name: tmp_path / f"{name}.hef" for name in ("detector", "vlm")}
     for name, file in hefs.items():
         file.write_bytes(name.encode())
     entries = {name: {"file": str(file), "sha256": hashlib.sha256(file.read_bytes()).hexdigest()} for name, file in hefs.items()}
+    if onnx_hash:
+        entries["detector"]["onnx_sha256"] = V5_ONNX
     if vlm_sha:
         entries["vlm"]["sha256"] = vlm_sha
     path = tmp_path / "manifest.json"
@@ -61,6 +65,7 @@ def test_hailo_backend_checks_hailort_and_every_hef_hash(tmp_path):
     assert report["backend"] == "hailo" and "the device is not opened" in report["scope"]
     assert "vision imports" not in rows and "generation model" not in rows
     assert rows["HEFs"]["ready"], rows["HEFs"]["detail"]
+    assert rows["Device search profiles"]["ready"]
     try:
         import hailo_platform  # noqa: F401
     except ImportError:
@@ -73,8 +78,51 @@ def test_hailo_backend_reports_a_hash_mismatch(tmp_path):
     assert "mismatch" in rows["HEFs"]["detail"]
 
 
+def test_hailo_setup_reports_whether_the_pinned_whisper_file_exists(tmp_path):
+    path = manifest(tmp_path)
+    speech = tmp_path / "whisper_small.hef"
+    value = json.loads(path.read_text(encoding="utf-8"))
+    value["models"]["whisper_small"] = {"file": str(speech), "sha256": hashlib.sha256(b"whisper").hexdigest()}
+    path.write_text(json.dumps(value), encoding="utf-8")
+    env = {"TRACEBRIEF_BACKEND": "hailo", "TRACEBRIEF_HAILO_MANIFEST": str(path)}
+    _, _, rows = run(tmp_path, **env)
+    assert not rows["Whisper files present"]["ready"] and not rows["Whisper files present"]["required"]
+    assert "whisper_small" in rows["Whisper files present"]["detail"]
+    assert rows["HEFs"]["ready"]
+
+    speech.write_bytes(b"whisper")
+    _, _, rows = run(tmp_path, **env)
+    assert rows["Whisper files present"]["ready"]
+
+
+def test_hailo_setup_reports_a_malformed_optional_whisper_entry(tmp_path):
+    path = manifest(tmp_path)
+    value = json.loads(path.read_text(encoding="utf-8"))
+    value["models"]["whisper_small"] = {"file": ["whisper.hef"], "sha256": "a" * 64}
+    path.write_text(json.dumps(value), encoding="utf-8")
+
+    _, report, rows = run(tmp_path, TRACEBRIEF_BACKEND="hailo", TRACEBRIEF_HAILO_MANIFEST=str(path))
+    assert report["backend"] == "hailo" and rows["HEFs"]["ready"]
+    whisper = rows["Whisper files present"]
+    assert not whisper["required"] and not whisper["ready"]
+    assert "whisper_small" in whisper["detail"]
+
+
+def test_hailo_backend_is_not_ready_without_the_detector_onnx_hash(tmp_path):
+    code, report, rows = run(tmp_path, TRACEBRIEF_BACKEND="hailo",
+                             TRACEBRIEF_HAILO_MANIFEST=str(manifest(tmp_path, onnx_hash=False)))
+    assert code == 1 and not report["ready"]
+    assert rows["HEFs"]["ready"]  # the artifacts are intact, but no device profile matches
+    assert not rows["Device search profiles"]["ready"]
+    assert "onnx_sha256" in rows["Device search profiles"]["detail"]
+
+
 def test_repository_manifest_pins_the_public_vlm_hef():
     models = json.loads((ROOT / "config" / "hailo-manifest.json").read_text(encoding="utf-8"))["models"]
     assert models["vlm"]["sha256"] == "7b2a8ee15269172a6b5e63690ac88d3e59ff9eeaacb3d99d6e1049bc59fbc407"
     assert models["vlm"]["source"].startswith("https://dev-public.hailo.ai/v5.3.0/")
     assert models["detector"]["sha256"] is None  # compiled locally; a rebuild gives a different hash
+    # The default detector HEF is detector v5's; v4's is an optional entry (TRACEBRIEF_HAILO_DETECTOR=detector_v4).
+    assert models["detector"]["onnx_sha256"] == "35981c6de5815c824c328b397d368b0d84633fa34599ba271ef4b945d56b2f07"
+    assert models["detector_v4"]["onnx_sha256"] == "fdcc92d11740c6a33125ef7c6d1412a7e55785a096c72a5fa899288571f05be2"
+    assert models["detector_v4"]["sha256"] is None

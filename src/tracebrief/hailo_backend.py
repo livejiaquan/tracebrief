@@ -18,7 +18,8 @@ LLM/VLM at a time, hailo_model_zoo_genai docs/USAGE.rst). On the UGen300 over US
 models must live in this one process; the VLM's token read holds the GIL, so detection and generation
 do not overlap in practice. The two models therefore take turns (Turns): a job runs in phases, all
 detection, then every visual check, then every draft (server.Phases), and a second process that finds
-the device held fails at once with DeviceError instead of waiting.
+the device held fails at once with DeviceError instead of waiting. A Whisper HEF for supervisor voice notes
+(HailoSpeech) joins them on the same VDevice when the first note is transcribed and takes its turn the same way.
 
 Device loss. Releasing HailoRT objects at the end of a process can drop the UGen300 off USB until it is replugged
 (device_guard); opening the VDevice arms the guard, and from then on the close() methods here keep their objects
@@ -29,12 +30,15 @@ from __future__ import annotations
 from contextlib import contextmanager
 import hashlib
 import json
+import math
+import os
 from pathlib import Path
+import re
 import sys
 import threading
 import time
 
-from . import device_guard, drafting, look_prompt
+from . import device_guard, drafting, look_fast, look_prompt
 
 GROUP_ID = "SHARED"
 CLASSES = ("person", "forklift")
@@ -70,6 +74,10 @@ class DeviceError(RuntimeError):
     """The UGen300 run cannot proceed; the message says why and what to change. Never a CPU fallback."""
 
 
+class OptionalModelConfigError(DeviceError):
+    """An optional model failed validation before a device load was attempted."""
+
+
 def held_elsewhere(exc: Exception) -> bool:
     """HailoRT's answer when another process holds the USB device, or the USB link failed otherwise (see LIBUSB_FAILURE)."""
     text = str(exc).strip()
@@ -82,7 +90,7 @@ def held_error(device_id=None) -> DeviceError:
     where = "On a Windows host over USB" if sys.platform == "win32" else "Over USB"
     return DeviceError(f"{device} is {HELD}: HailoRT returned HAILO_LIBUSB_FAILURE ({LIBUSB_FAILURE}). {where} only one "
                        "process can open the device (HailoRT 5.3.2 on Windows: LIBUSB_ERROR_ACCESS), and TraceBrief runs both "
-                       "models in one process. Stop the other process (another TraceBrief server, "
+                       "models in one process. Stop the other process (another TraceBrief server or scan, "
                        "scripts/hailo/bench_ugen300.py, hailortcli) and try again; if none is running, the USB link itself "
                        "failed: reconnect the UGen300.")
 
@@ -124,22 +132,46 @@ def release_matches(installed: str, expected: str) -> bool:
     return str(installed).split(".")[:len(want)] == want
 
 
-def verify_manifest(path: Path, root: Path, hailort_version: str | None = None) -> dict:
+def detector_key() -> str:
+    """The manifest entry loaded as the detector: TRACEBRIEF_HAILO_DETECTOR, else "detector" (detector v5).
+
+    "detector_v4" loads the v4 HEF instead, to reproduce results measured with it; the search offered on the
+    device is then the profile built on that HEF's ONNX model (server.search_profiles).
+    """
+    return os.environ.get("TRACEBRIEF_HAILO_DETECTOR", "").strip() or "detector"
+
+
+def read_manifest(path: Path) -> dict:
+    """Read the HEF manifest without opening the device or hashing any files."""
+    path = Path(path)
+    try:
+        manifest = json.loads(path.read_text(encoding="utf-8-sig"))
+    except FileNotFoundError as exc:
+        raise DeviceError(f"HEF manifest not found: {path}. Set TRACEBRIEF_HAILO_MANIFEST or create config/hailo-manifest.json.") from exc
+    except OSError as exc:
+        raise DeviceError(f"Cannot read HEF manifest {path}: {exc}") from exc
+    except ValueError as exc:
+        raise DeviceError(f"Cannot parse HEF manifest {path}: {exc}") from exc
+    if not isinstance(manifest, dict) or not isinstance(manifest.get("models", {}), (dict, type(None))):
+        raise DeviceError(f"Cannot parse HEF manifest {path}: expected a JSON object with a models object.")
+    return manifest
+
+
+def verify_manifest(path: Path, root: Path, hailort_version: str | None = None, detector: str | None = None) -> dict:
     """Hash every HEF in the manifest before anything is loaded.
 
-    Returns {name: {path, file, sha256, source, hash_s}} for "detector" and "vlm". A missing file,
-    an unrecorded or mismatched SHA-256, or a HailoRT release other than the manifest's raises
-    DeviceError, so a wrong or corrupted HEF is never handed to HailoRT.
+    Returns {name: {path, file, sha256, source, hash_s, onnx_sha256}} for "detector" and "vlm"; the detector is
+    the manifest entry named by `detector` (default detector_key()). A missing file, an unrecorded or mismatched
+    SHA-256, or a HailoRT release other than the manifest's raises DeviceError, so a wrong or corrupted HEF is
+    never handed to HailoRT.
     """
     path = Path(path)
-    if not path.is_file():
-        raise DeviceError(f"HEF manifest not found: {path}. Set TRACEBRIEF_HAILO_MANIFEST or create config/hailo-manifest.json.")
-    manifest = json.loads(path.read_text(encoding="utf-8"))
+    manifest = read_manifest(path)
     expected = manifest.get("hailort")
     if hailort_version and expected and not release_matches(hailort_version, expected):
         raise DeviceError(f"The HEFs in {path.name} are for HailoRT {expected}, but HailoRT {hailort_version} is installed. "
                           "Install the matching HailoRT, or download and compile HEFs for this release and update the manifest.")
-    return {name: verify_entry(path, manifest, name, root) for name in ("detector", "vlm")}
+    return {"detector": verify_entry(path, manifest, detector or detector_key(), root), "vlm": verify_entry(path, manifest, "vlm", root)}
 
 
 def verify_entry(path: Path, manifest: dict, name: str, root: Path) -> dict:
@@ -161,7 +193,16 @@ def verify_entry(path: Path, manifest: dict, name: str, root: Path) -> dict:
     if digest != str(entry["sha256"]).lower():
         raise DeviceError(f"{name} HEF SHA-256 mismatch: {file} hashes to {digest}, but {path.name} records "
                           f"{entry['sha256']}. Refusing to load it.")
-    return {"path": file, "file": file.name, "sha256": digest, "source": entry.get("source"), "hash_s": hash_s}
+    return {"path": file, "file": file.name, "sha256": digest, "source": entry.get("source"), "hash_s": hash_s,
+            "onnx_sha256": entry.get("onnx_sha256")}
+
+
+def manifest_entries(path: Path) -> dict:
+    """The manifest's model entries as recorded, nothing hashed; {} when it cannot be read."""
+    try:
+        return read_manifest(path).get("models") or {}
+    except DeviceError:
+        return {}
 
 
 def letterbox_ratio(width: int, height: int, size: int = INPUT_SIZE) -> float:
@@ -264,13 +305,21 @@ def to_source_boxes(per_class, width: int, height: int, size: int = INPUT_SIZE, 
     scale = size / letterbox_ratio(width, height, size)
     detections = []
     for name, boxes in zip(CLASSES, parse_nms(per_class, len(CLASSES))):
-        for y0, x0, y1, x1, score in boxes:
+        for row in boxes:
+            if not all(map(math.isfinite, row)):
+                raise DeviceError("Detector NMS output contains a non-finite box coordinate or score.")
+            y0, x0, y1, x1, score = row
             if score < confidence:
                 continue
             box = [round(min(max(v * scale, 0), limit), 2) for v, limit in ((x0, width), (y0, height), (x1, width), (y1, height))]
             if box[2] > box[0] and box[3] > box[1]:
                 detections.append({"class_name": name, "confidence": round(float(score), 4), "bbox_xyxy": box})
     return sorted(detections, key=lambda d: -d["confidence"])
+
+
+def frame_key(frame) -> str:
+    """SHA-256 of a VLM input frame: which crop a kept verdict context belongs to."""
+    return hashlib.sha256(frame.tobytes()).hexdigest()
 
 
 def pad_to_square(image, fill=(114, 114, 114)):
@@ -501,8 +550,13 @@ class HailoDetector:
             raise done["error"]
         if not done.get("finished"):
             raise DeviceError(f"A detector job on {self.hef.name} returned from wait() without its completion callback.")
-        return [to_source_boxes(bindings.output().get_buffer(), width, height, confidence=self.confidence)
-                for (bindings, _, _), (_, width, height) in zip(slots, group)]
+        results = []
+        for (bindings, _, _), (_, width, height) in zip(slots, group):
+            buffer = bindings.output().get_buffer()
+            if isinstance(buffer, list) and not buffer:
+                raise DeviceError(f"Detector NMS output has no per-class arrays for {self.hef.name}.")
+            results.append(to_source_boxes(buffer, width, height, confidence=self.confidence))
+        return results
 
     def last_buffers(self) -> tuple:
         """Raw and HailoRT-converted output of the first slot, for recording a test fixture on the device."""
@@ -563,7 +617,7 @@ def json_object_end(text: str) -> int | None:
     return ObjectEnd().feed(text)
 
 
-def read_reply(model, start) -> dict:
+def read_reply(model, start, scan=None, fresh: bool = True, keep: bool = False) -> dict:
     """One greedy generation on a GenAI model (VLM or LLM), left as soon as the reply holds a complete JSON object.
 
     start() opens the model's token stream. Both prompts ask for one JSON object, and nothing after it is ever read:
@@ -571,12 +625,18 @@ def read_reply(model, start) -> dict:
     VLM sometimes went on after the closing brace until the token limit (15 of 148 Stage I crops, 38 s instead of
     14 s); leaving the stream ended the generation within half a second. A reply is cut at the end of its first
     object, so a trailing "}" cannot spoil the parse either. The context is cleared before and after: system
-    messages are only accepted on a fresh context, and nothing carries over between items.
+    messages are only accepted on a fresh context, and nothing carries over between items. fresh=False asks on the
+    context left by the previous reply (a follow-up turn); keep=True leaves this reply's context in place for one,
+    unless the generation fails.
+
+    scan decides where the answer ends (default ObjectEnd); look_fast.VerdictEnd ends a look-v2-fast reply after its two
+    yes/no answers. "stopped_at_object_end" is True when the scan found the end of the answer before the stream ended.
     """
-    model.clear_context()
+    if fresh:
+        model.clear_context()
     started = time.perf_counter()
     first = last = None
-    tokens, scan = [], ObjectEnd()
+    tokens, scan, failed = [], scan or ObjectEnd(), True
     try:
         with start() as stream:
             for token in stream:
@@ -585,8 +645,15 @@ def read_reply(model, start) -> dict:
                 tokens.append(token)
                 if scan.feed(token) is not None:
                     break
+        failed = False
     finally:
-        model.clear_context()
+        if failed or not keep:
+            try:
+                model.clear_context()
+            except Exception as exc:
+                if not failed:
+                    raise
+                print(f"TraceBrief: clearing the GenAI context failed: {exc}", file=sys.stderr)
     text = "".join(tokens)[:scan.end]
     for end in END_TOKENS:
         text = text.replace(end, "")
@@ -603,6 +670,12 @@ class HailoVLM:
     text alone (frames=[], which the VLM API documents as generation without vision input). The
     context is cleared before and after every item: system messages are only accepted on a fresh
     context, and nothing carries over between candidates.
+
+    One exception: quick_check(keep_context=True) leaves the verdict's context (system message, crop,
+    question and two-word answer) in place, and a describe() of the same crop right after it asks the
+    description request as a follow-up turn on it, without a second image. On the UGen300 (HailoRT 5.3.2,
+    2026-11-13, 8 dev crops) the follow-up's first token came after 0.35 s instead of 1.36 s, and the
+    description took about 1 s less with similar text. Any other generation clears that context first.
     """
 
     def __init__(self, vdevice, hef: Path, turns: Turns | None = None, device_format: str = drafting.DEVICE_PROMPT_VERSION):
@@ -613,16 +686,86 @@ class HailoVLM:
         self.turns = turns or Turns()
         self.vlm = VLM(vdevice, str(hef))
         device_guard.keep(self.vlm)
+        self.kept = None  # frame_key of the crop whose verdict context is still on the device (quick_check keep_context)
         self.frame_shape = tuple(int(v) for v in self.vlm.input_frame_shape())  # (336, 336, 3) for Qwen2-VL-2B
 
     def generate(self, prompt: list, frames: list, max_tokens: int) -> dict:
         with self.turns.hold("vlm"):
             return self._generate(prompt, frames, max_tokens)
 
-    def _generate(self, prompt: list, frames: list, max_tokens: int) -> dict:
-        """Greedy generation, left at the end of the reply's JSON object (read_reply)."""
+    def _generate(self, prompt: list, frames: list, max_tokens: int, scan=None, fresh: bool = True, keep: bool = False) -> dict:
+        """Greedy generation, left at the end of the reply's answer (read_reply; a JSON object unless scan says otherwise).
+
+        The caller holds the VLM turn. Any generation ends the kept verdict context (see the class docstring).
+        """
+        self.kept = None
         return read_reply(self.vlm, lambda: self.vlm.generate(prompt=prompt, frames=frames, max_generated_tokens=max_tokens,
-                                                              do_sample=False, seed=SEED))
+                                                              do_sample=False, seed=SEED), scan, fresh, keep)
+
+    def image_prompt(self, text: str) -> list:
+        return [{"role": "system", "content": [{"type": "text", "text": VLM_SYSTEM}]},
+                {"role": "user", "content": [{"type": "image"}, {"type": "text", "text": text}]}]
+
+    @staticmethod
+    def follow_up_prompt(text: str) -> list:
+        """A text-only user turn on the kept context: no system message (it is already there) and no image."""
+        return [{"role": "user", "content": [{"type": "text", "text": text}]}]
+
+    def quick_check(self, crop, prompt: str | None = None, keep_context: bool = False) -> dict:
+        """look-v2-fast verdict of one pair crop: the two look-v2 questions, a two-word answer, no description.
+
+        Reading stops after the two answers (look_fast.VerdictEnd). prompt overrides look_fast.PROMPT (dev trials only).
+        keep_context leaves the verdict's context on the device for a follow-up describe() of the same crop.
+        """
+        text = prompt or look_fast.PROMPT
+        if not text:
+            raise DeviceError("look_fast.PROMPT is not set.")
+        frame = vlm_frame(crop, self.frame_shape)
+        with self.turns.hold("vlm"):
+            result = self._generate(self.image_prompt(text), [frame], look_fast.VERDICT_TOKENS, look_fast.VerdictEnd(),
+                                    keep=keep_context)
+            self.kept = frame_key(frame) if keep_context else None
+        entry = {"raw_text": result["text"],
+                 **{k: result[k] for k in ("seconds", "ttft_s", "tokens", "tokens_per_s", "stopped_at_object_end")}}
+        try:
+            entry["answer"] = look_fast.parse(result["text"])
+        except ValueError as exc:
+            entry["error"] = str(exc)
+        return entry
+
+    def describe(self, crop) -> dict:
+        """look-v2's description request alone (look_fast.DESCRIBE_PROMPT) for one pair crop: one plain sentence.
+
+        Right after quick_check(crop, keep_context=True) the same request is asked as a follow-up turn on the verdict's
+        context, with no second image ("context": "follow-up"). If that call fails or returns no text, the request is
+        asked on its own with the crop, as otherwise ("context": "separate"; "follow_up_error" says why).
+        """
+        frame = vlm_frame(crop, self.frame_shape)
+        result, mode, failed = None, "separate", None
+        with self.turns.hold("vlm"):
+            if self.kept is not None and self.kept == frame_key(frame):
+                try:
+                    result = self._generate(self.follow_up_prompt(look_fast.DESCRIBE_PROMPT), [], look_fast.DESCRIBE_TOKENS,
+                                            look_fast.SentenceEnd(), fresh=False)
+                    mode = "follow-up"
+                    if not result["text"].strip():
+                        result, failed = None, "empty reply"
+                except Exception as exc:
+                    result, failed = None, f"{type(exc).__name__}: {exc}"
+                    print(f"TraceBrief: the follow-up description failed ({failed}); asking with the crop instead.", file=sys.stderr)
+            if result is None:
+                mode = "separate"
+                result = self._generate(self.image_prompt(look_fast.DESCRIBE_PROMPT), [frame], look_fast.DESCRIBE_TOKENS,
+                                        look_fast.SentenceEnd())
+        entry = {"raw_text": result["text"], "context": mode,
+                 **{k: result[k] for k in ("seconds", "ttft_s", "tokens", "tokens_per_s", "stopped_at_object_end")}}
+        if failed:
+            entry["follow_up_error"] = failed
+        try:
+            entry["description"] = look_fast.describe_text(result["text"])
+        except ValueError as exc:
+            entry["error"] = str(exc)
+        return entry
 
     def check(self, crop) -> dict:
         """Visual check of one pair crop (PIL image) with the look-v2 prompt and parser of the CPU path."""
@@ -652,6 +795,7 @@ class HailoVLM:
     def close(self):
         """Release the VLM; under device_guard it is kept instead (see the module docstring)."""
         with self.turns.hold("vlm"):  # not while a generation is running in another thread
+            self.kept = None
             device_guard.release(self.vlm, self.vlm.release)
 
 
@@ -699,12 +843,84 @@ class HailoLLM:
             device_guard.release(self.llm, self.llm.release)
 
 
+# The Whisper HEFs of Hailo's GenAI Model Zoo v5.3.0, by manifest key. On the UGen300 (HailoRT 5.3.2, 3 A, 2026-11-13,
+# synthetic 7-22 s notes) Small loaded in 3.3 s and transcribed at a real-time factor of 0.28-0.35, English correct and
+# Chinese usable as a draft; Base loaded in 1.5 s at 0.09-0.14, English with errors ("foreclift") and Chinese poor.
+# Either stayed resident beside the detector and Qwen2-VL without changing the VLM's verdicts or their timing.
+SPEECH_MODELS = {"whisper_small": "Whisper-Small", "whisper_base": "Whisper-Base"}
+SPEECH_TIMEOUT_MS = 120000  # a 60 s note took about 20 s with Small
+
+
+def speech_file_stamp(path: Path) -> tuple | None:
+    """Recognize a changed or replaced voice model file without hashing it on health polls."""
+    try:
+        stat = path.stat()
+    except (OSError, ValueError):
+        return None
+    return stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns
+
+
+def available_speech_models(manifest: Path, root: Path) -> list[str]:
+    """Whisper HEFs with a recorded SHA-256 and a local file. The hashes are checked on first use."""
+    entries = manifest_entries(manifest)
+    available = []
+    for key in SPEECH_MODELS:
+        entry = entries.get(key)
+        if not isinstance(entry, dict):
+            continue
+        file, digest = entry.get("file"), entry.get("sha256")
+        if not isinstance(file, str) or not file or not isinstance(digest, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", digest):
+            continue
+        try:
+            if (root / file).is_file():
+                available.append(key)
+        except OSError:
+            continue
+    return available
+
+
+class HailoSpeech:
+    """A Whisper HEF (genai.Speech2Text) on the process's VDevice: loaded on first use, then kept resident.
+
+    Speech2Text takes 16 kHz mono float32 PCM in [-1, 1) and returns timestamped segments; decoding is greedy, so a
+    note transcribes the same way every time. language "zh" or "en" fixes the language, None lets Whisper detect it.
+    It takes its turn on the device like the detector and the VLM (Turns), so it never runs during their calls.
+    """
+
+    def __init__(self, vdevice, hef: Path, turns: Turns | None = None):
+        from hailo_platform.genai import Speech2Text
+        self.turns = turns or Turns()
+        with self.turns.hold("speech"):
+            self.s2t = Speech2Text(vdevice, str(hef))
+        device_guard.keep(self.s2t)
+
+    def transcribe(self, audio, language: str | None = None, timeout_ms: int = SPEECH_TIMEOUT_MS) -> dict:
+        """audio: float32 samples at 16 kHz; returns the text, its segments and the seconds the device took."""
+        from hailo_platform.genai import Speech2TextTask
+        with self.turns.hold("speech"):
+            started = time.perf_counter()
+            segments = self.s2t.generate_all_segments(audio_data=audio, task=Speech2TextTask.TRANSCRIBE, language=language,
+                                                      timeout_ms=int(timeout_ms))
+            seconds = round(time.perf_counter() - started, 3)
+        rows = [{"start": round(float(getattr(s, "start_sec", 0.0)), 2), "end": round(float(getattr(s, "end_sec", 0.0)), 2),
+                 "text": str(s.text)} for s in segments]
+        return {"text": "".join(row["text"] for row in rows).strip(), "segments": rows, "seconds": seconds}
+
+    def close(self):
+        """Release the model; under device_guard it is kept instead."""
+        with self.turns.hold("speech"):
+            device_guard.release(self.s2t, self.s2t.release)
+
+
 class HailoRuntime:
     """Everything this process runs on the UGen300: one VDevice, the detector and the VLM, loaded once.
 
     Construction raises DeviceError before any model is loaded when HailoRT is missing, no device is
     found, another process holds it, the HailoRT release differs from the manifest's or a HEF's
     SHA-256 does not match. Both models share one Turns, so they never run at the same time.
+
+    A Whisper HEF for voice notes (SPEECH_MODELS) is loaded only when a note is first transcribed (speech()), on the
+    same VDevice and Turns, and then stays loaded like the others; its manifest entry is hashed then.
     """
 
     def __init__(self, manifest: Path, root: Path, confidence: float = 0.40, nms_iou: float = 0.45,
@@ -712,11 +928,15 @@ class HailoRuntime:
         hailo = hailort()
         self.version = getattr(hailo, "__version__", None)
         self.identity = identify(hailo)
+        self.manifest, self.root = Path(manifest), Path(root)
         self.models = verify_manifest(manifest, root, self.version)
         self.settings = {"confidence": float(confidence), "nms_iou": float(nms_iou), "batch_size": int(batch_size),
                          "max_boxes_per_class": int(max_boxes)}
         self.load_s = {}
         self.turns = Turns()
+        self.speech_models, self.speech_errors = {}, {}  # loaded Whisper HEFs by manifest key; why a load failed
+        self.speech_config_errors = {}
+        self.speech_lock = threading.Lock()
         self.vdevice = self.detector = self.vlm = None
         try:
             self.vdevice = shared_vdevice(hailo)
@@ -733,6 +953,64 @@ class HailoRuntime:
         except Exception as exc:
             self.close()
             raise DeviceError(f"Loading the UGen300 models failed: {type(exc).__name__}: {exc}") from exc
+
+    def speech_available(self) -> list:
+        return available_speech_models(self.manifest, self.root)
+
+    def speech(self, key: str) -> HailoSpeech:
+        """The Whisper model under manifest key `key`, loaded on first use and then kept for the life of the process.
+
+        Its HEF is hashed against the manifest first. A load that failed is not tried again in this process (the
+        device may hold part of it, and nothing is released under device_guard): restart TraceBrief after fixing it.
+        """
+        if key not in SPEECH_MODELS:
+            raise OptionalModelConfigError(f"Unknown speech model {key!r}; the manifest keys are {sorted(SPEECH_MODELS)}.")
+        with self.speech_lock:
+            if key in self.speech_models:
+                return self.speech_models[key]["model"]
+            if key in self.speech_errors:
+                raise DeviceError(self.speech_errors[key])
+            if self.vdevice is None:
+                raise DeviceError("The UGen300 runtime is closed; restart TraceBrief.")
+            manifest_stamp = speech_file_stamp(self.manifest)
+            hef_path = hef_stamp = None
+            try:
+                manifest = read_manifest(self.manifest)
+                config = (manifest.get("models") or {}).get(key)
+                if isinstance(config, dict) and isinstance(config.get("file"), str) and config["file"]:
+                    hef_path = self.root / config["file"]
+                    hef_stamp = speech_file_stamp(hef_path)
+                entry = verify_entry(self.manifest, manifest, key, self.root)
+            except (DeviceError, OSError) as exc:  # a missing, mismatched or unreadable HEF loads nothing
+                self.speech_config_errors[key] = (manifest_stamp, hef_path, hef_stamp, str(exc))
+                raise OptionalModelConfigError(str(exc)) from exc
+            self.speech_config_errors.pop(key, None)
+            tick = time.perf_counter()
+            try:
+                model = HailoSpeech(self.vdevice, entry["path"], turns=self.turns)
+            except Exception as exc:
+                self.speech_errors[key] = (f"Loading {SPEECH_MODELS[key]} ({entry['file']}) on the UGen300 failed: "
+                                           f"{type(exc).__name__}: {exc}. Restart TraceBrief to try again; if `hailortcli scan` "
+                                           "lists no device, replug the USB-C cable first.")
+                raise DeviceError(self.speech_errors[key]) from exc
+            self.load_s[key] = round(time.perf_counter() - tick, 3)
+            self.speech_models[key] = {**entry, "model": model, "name": SPEECH_MODELS[key]}
+            return model
+
+    def speech_record(self, key: str) -> dict:
+        """What a voice note records about the Whisper HEF that transcribed it."""
+        entry = self.speech_models[key]
+        return {"key": key, "name": entry["name"], "file": entry["file"], "sha256": entry["sha256"], "source": entry.get("source"),
+                "load_seconds": self.load_s.get(key), "hailort_version": self.version, "runtime": "hailo"}
+
+    def speech_state(self) -> dict:
+        """Voice-note readiness, including known validation failures for the current files."""
+        errors = self.speech_errors.copy()
+        for key, (manifest_stamp, hef_path, hef_stamp, message) in self.speech_config_errors.copy().items():
+            if speech_file_stamp(self.manifest) == manifest_stamp and (hef_path is None or speech_file_stamp(hef_path) == hef_stamp):
+                errors[key] = message
+        return {"pinned": self.speech_available(), "loaded": sorted(self.speech_models),
+                "errors": errors, "load_seconds": {k: self.load_s[k] for k in self.speech_models if k in self.load_s}}
 
     def record(self) -> dict:
         """Identity, versions and HEF hashes, for the health endpoint and every result made on the device."""
@@ -758,6 +1036,12 @@ class HailoRuntime:
 
         Under device_guard nothing is released: each part keeps its HailoRT objects until the process ends.
         """
+        for key, entry in list(getattr(self, "speech_models", {}).items()):
+            try:
+                entry["model"].close()
+            except Exception as exc:
+                print(f"TraceBrief: releasing the UGen300 {key} failed: {exc}", file=sys.stderr)
+            self.speech_models.pop(key, None)
         for name in ("vlm", "detector"):
             part = getattr(self, name, None)
             if part is not None:

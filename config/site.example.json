@@ -1,0 +1,33 @@
+{
+  "id": "warehouse-a",
+  "name": "Warehouse A",
+  "watch": "D:/NVR/export",
+  "utc_offset": "+08:00",
+  "cameras": {
+    "CAM01": { "name": "Dock 1 east", "zone": "Loading dock" },
+    "CAM02": { "name": "Aisle 3 crossing", "zone": "Racking" },
+    "CAM03": { "name": "Racking north", "zone": "Racking" },
+    "CAM04": { "name": "Yard gate", "zone": "Yard" }
+  },
+  "rules": [
+    {
+      "name": "camera_date_time",
+      "pattern": "(?:^|/)(?P<camera>[^/]+?)[_-](?P<date>\\d{8})[_-]?(?P<time>\\d{6})[^/]*$"
+    },
+    {
+      "name": "camera/date/time",
+      "pattern": "(?:^|/)(?P<camera>[^/]+)/(?P<date>\\d{4}-?\\d{2}-?\\d{2})/(?P<time>\\d{2}[-.:]?\\d{2}[-.:]?\\d{2})[^/]*$"
+    },
+    { "name": "camera folder", "pattern": "^(?P<camera>[^/]+)/" }
+  ],
+  "window": { "start": "18:00", "end": "07:00" },
+  "sample_fps": 1.0,
+  "search_profile": "fast",
+  "drafts": "on-open",
+  "stable_seconds": 60,
+  "poll_seconds": 30,
+  "decode": "auto",
+  "hwaccel": "auto",
+  "decode_threads": 2,
+  "decode_workers": 1
+}

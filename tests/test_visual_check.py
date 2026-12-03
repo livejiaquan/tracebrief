@@ -47,6 +47,19 @@ def test_key_pair_is_none_without_predicted_pairs(event):
     assert key_pair(event) is None
 
 
+def test_detector_confidence_is_person_times_forklift_of_the_key_pair(event):
+    """The review order: the scores of the key pair's two boxes in that frame's stored detections."""
+    from tracebrief.server import detector_confidence
+    record = event["vision_record"]
+    detections = {2.0: [{"class_name": "person", "confidence": 0.5, "bbox_xyxy": [10, 10, 20, 40]},
+                        {"class_name": "person", "confidence": 0.9, "bbox_xyxy": [100, 10, 110, 40]},
+                        {"class_name": "forklift", "confidence": 0.7, "bbox_xyxy": [112, 10, 150, 50]}]}
+    assert detector_confidence(record, detections) == {"score": 0.63, "person": 0.9, "forklift": 0.7, "time": 2.0}
+    record["evidence"][1]["detections"] = detections[2.0][:2]  # kept with the evidence (the overnight scan); forklift missing
+    assert detector_confidence(record, detections) is None
+    assert detector_confidence(record) is None and detector_confidence({"evidence": []}, detections) is None
+
+
 def test_verdict_needs_both_objects():
     assert verdict({"forklift": "yes", "person": "yes"}) == "confirmed"
     assert verdict({"forklift": "no", "person": "yes"}) == "check-suggested"

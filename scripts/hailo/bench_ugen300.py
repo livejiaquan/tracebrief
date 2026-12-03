@@ -55,7 +55,8 @@ def parse_args(argv=None):
     parser.add_argument("--manifest", type=Path, default=ROOT / "config/hailo-manifest.json")
     parser.add_argument("--video", type=Path, default=ROOT / "data/samples/warehouse-1.mp4")
     parser.add_argument("--frames", type=int, default=256, help="letterboxed frames per detector run")
-    parser.add_argument("--confidence", type=float, default=0.25, help="Fast search's frozen confidence (config/vision-compact-v4.json)")
+    parser.add_argument("--confidence", type=float, default=0.40,
+                        help="Fast search's frozen confidence (config/vision-compact-v5.json); 0.25 for detector v4 (TRACEBRIEF_HAILO_DETECTOR=detector_v4)")
     parser.add_argument("--nms-iou", type=float, default=0.45)
     parser.add_argument("--output", type=Path, help="JSON path (default build/hailo/bench-<UTC time>.json)")
     parser.add_argument("--record-fixture", type=Path, help="also save one raw NMS buffer, e.g. tests/fixtures/hailo/nms_by_class.npz")

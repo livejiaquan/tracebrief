@@ -1,8 +1,11 @@
 """scripts/run_tracebrief.py: environment discovery on POSIX and Windows layouts, config files, overrides."""
 import importlib.util
+import io
 import json
 import os
 from pathlib import Path
+from types import SimpleNamespace
+from urllib.request import OpenerDirector
 
 import pytest
 
@@ -89,3 +92,68 @@ def test_dry_run_prints_the_plan_and_starts_nothing(launcher, tmp_path, capsys, 
     assert launcher.main(["--install", str(install(tmp_path, os.name == "nt")), "--dry-run"]) == 0
     shown = json.loads(capsys.readouterr().out)
     assert shown["command"][1:3] == ["-m", "tracebrief"] and shown["env"]["PYTHONUTF8"] == "1"
+
+
+def test_hailo_launch_stops_when_preflight_fails(launcher, monkeypatch, capsys):
+    def preflight(command, **kwargs):
+        assert command == [launcher.sys.executable, str(ROOT / "scripts" / "check_setup.py")]
+        assert kwargs["env"]["TRACEBRIEF_BACKEND"] == "hailo"
+        return SimpleNamespace(returncode=1)
+
+    monkeypatch.setattr(launcher.subprocess, "run", preflight)
+    monkeypatch.setattr(launcher.subprocess, "Popen", lambda *args, **kwargs: pytest.fail("server started after failed preflight"))
+    assert launcher.main(["--python", launcher.sys.executable, "--set", "TRACEBRIEF_BACKEND=hailo"]) == 1
+    assert "preflight failed" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("state", ["ready", "failed", "not-loaded"])
+def test_hailo_launch_waits_for_device_health(launcher, monkeypatch, capsys, state):
+    responses = iter([{"backend": "cpu", "ok": True}, {"backend": "hailo", "state": "not-loaded"}])
+    final = {"backend": "hailo", "state": state, "error": "Detector could not load" if state == "failed" else None}
+    steps = []
+    elapsed = 0
+
+    def sleep(seconds):
+        nonlocal elapsed
+        elapsed += 30
+
+    def health(opener, url, **kwargs):
+        assert "Open" not in capsys.readouterr().out
+        assert url == "http://127.0.0.1:8786/api/health"
+        steps.append("health")
+        return io.BytesIO(json.dumps(next(responses, final)).encode())
+
+    def preflight(*args, **kwargs):
+        steps.append("preflight")
+        return SimpleNamespace(returncode=0)
+
+    def start(*args, **kwargs):
+        steps.append("launch")
+        return SimpleNamespace(poll=lambda: None, wait=lambda **kwargs: 0, terminate=lambda: steps.append("terminate"))
+
+    monkeypatch.setattr(launcher.subprocess, "run", preflight)
+    monkeypatch.setattr(launcher.subprocess, "Popen", start)
+    monkeypatch.setattr(OpenerDirector, "open", health)
+    monkeypatch.setattr(launcher, "time", SimpleNamespace(monotonic=lambda: elapsed, sleep=sleep), raising=False)
+    code = launcher.main(["--port", "8786", "--set", "TRACEBRIEF_BACKEND= HAILO "])
+    output = capsys.readouterr()
+    assert steps[:5] == ["preflight", "launch", "health", "health", "health"]
+    if state == "ready":
+        assert code == 0 and "Open http://127.0.0.1:8786" in output.out
+        assert "terminate" not in steps
+    elif state == "failed":
+        assert code == 1 and "Open" not in output.out and steps[-1] == "terminate"
+        assert "/api/health" in output.err and "Detector could not load" in output.err
+    else:  # a slow load leaves the server running
+        assert code == 0 and "terminate" not in steps and "Open" not in output.out
+        assert "still loading" in output.err and "/api/health" in output.err
+
+
+def test_cpu_launch_waits_for_the_server_without_preflight(launcher, monkeypatch):
+    def unexpected(*args, **kwargs):
+        pytest.fail("CPU launch checked device readiness")
+
+    monkeypatch.setattr(launcher.subprocess, "run", unexpected)
+    monkeypatch.setattr(OpenerDirector, "open", unexpected)
+    monkeypatch.setattr(launcher.subprocess, "Popen", lambda *args, **kwargs: SimpleNamespace(wait=lambda: 7))
+    assert launcher.main(["--set", "TRACEBRIEF_BACKEND=cpu"]) == 7

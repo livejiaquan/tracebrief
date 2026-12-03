@@ -82,7 +82,14 @@ def test_dismissal_requires_reason_without_mutating_saved_job(tmp_path, monkeypa
     handler.do_PATCH()
     assert responses[0][0] == 400
     assert server.job_path(job_id).read_bytes() == original
-    handler.read_json = lambda: {'status': 'dismissed', 'reviewer_notes': 'Fixture reason: irrelevant interaction.'}
+    # "Other" needs the note; a note without a reason code is not enough.
+    for body in ({'status': 'dismissed', 'dismiss_reason': 'other', 'reviewer_notes': notes},
+                 {'status': 'dismissed', 'reviewer_notes': 'Fixture reason: irrelevant interaction.'}):
+        handler.read_json = lambda body=body: body
+        handler.do_PATCH()
+        assert responses[-1][0] == 400
+        assert server.job_path(job_id).read_bytes() == original
+    handler.read_json = lambda: {'status': 'dismissed', 'dismiss_reason': 'other', 'reviewer_notes': 'Fixture reason: irrelevant interaction.'}
     handler.do_PATCH()
     assert responses[-1][0] == 200
     saved = server.read_job(job_id)['result']
@@ -90,6 +97,8 @@ def test_dismissal_requires_reason_without_mutating_saved_job(tmp_path, monkeypa
     assert saved['events'][0]['status'] == 'dismissed'
     assert saved['events'][0]['history'][0]['previous_status'] == 'draft'
     assert saved['events'][0]['notes'] == 'Fixture reason: irrelevant interaction.'
+    assert saved['events'][0]['dismiss_reason'] == {'code': 'other', 'label': 'Other (see the reviewer notes)',
+                                                    'text': 'Fixture reason: irrelevant interaction.'}
 
 
 def test_json_export_retains_generation_provenance_and_removes_machine_image_path():

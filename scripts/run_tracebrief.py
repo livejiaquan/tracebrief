@@ -17,18 +17,21 @@ Relative paths in the file are read from the file's folder. The server and every
 get PYTHONUTF8=1 and offline Hugging Face settings. Standard library only; any Python 3.10+ runs it.
 """
 import argparse
+from http.client import HTTPException
 import json
 import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
+import time
+from urllib.request import ProxyHandler, build_opener
 
 ROOT = Path(__file__).resolve().parents[1]
 # Variables holding a file or folder; relative values in a config file are taken from its folder.
 PATHS = {"TRACEBRIEF_VISION_PYTHON", "TRACEBRIEF_LLM_PYTHON", "TRACEBRIEF_VLM_PYTHON", "TRACEBRIEF_MODEL_DIR",
          "TRACEBRIEF_LLM_MODEL", "TRACEBRIEF_VLM_MODEL", "TRACEBRIEF_VLM_PROJECTOR", "TRACEBRIEF_COMPACT_MODEL",
-         "TRACEBRIEF_HAILO_MANIFEST", "TRACEBRIEF_RUNTIME"}
+         "TRACEBRIEF_HAILO_MANIFEST", "TRACEBRIEF_RUNTIME", "TRACEBRIEF_SITE"}
 EXECUTABLES = {"TRACEBRIEF_FFMPEG", "TRACEBRIEF_FFPROBE"}  # a bare name is looked up on PATH, a path is a path
 ENVIRONMENTS = {"TRACEBRIEF_VISION_PYTHON": "vision", "TRACEBRIEF_LLM_PYTHON": "llm"}
 MODELS = {"TRACEBRIEF_MODEL_DIR": "models/grounding-dino-tiny",
@@ -119,6 +122,28 @@ def plan(args, base=None, windows: bool = os.name == "nt"):
     return [str(python), "-m", "tracebrief", "--host", str(host), "--port", str(port)], env, notes
 
 
+def wait_for_device(process, url):
+    health_url = f"{url}/api/health"
+    opener = build_opener(ProxyHandler({}))
+    deadline = time.monotonic() + 120
+    while (remaining := deadline - time.monotonic()) > 0:
+        if (code := process.poll()) is not None:
+            raise RuntimeError(f"The server exited with code {code}. See its startup error and {health_url}.")
+        try:
+            with opener.open(health_url, timeout=min(2, remaining)) as response:
+                health = json.load(response)
+        except (OSError, HTTPException, ValueError):
+            health = None
+        if isinstance(health, dict) and health.get("backend") == "hailo":
+            if health.get("state") == "ready":
+                return True
+            if health.get("state") == "failed":
+                raise RuntimeError(f"UGen300 startup failed. Error from {health_url}: {health.get('error') or 'unknown error'}")
+        time.sleep(min(0.5, max(0, deadline - time.monotonic())))
+    # A slow model load is not a failure: leave the server running and say where to look.
+    return False
+
+
 def main(argv=None):
     args = parse_args(argv)
     command, env, notes = plan(args)
@@ -128,8 +153,38 @@ def main(argv=None):
         shown = {key: env[key] for key in sorted(env) if key.startswith(("TRACEBRIEF_", "PYTHON", "HF_", "TRANSFORMERS_"))}
         print(json.dumps({"command": command, "env": shown}, indent=2))
         return 0
+    hailo = env.get("TRACEBRIEF_BACKEND", "").strip().lower() == "hailo"
+    if hailo:
+        try:
+            check = subprocess.run([command[0], str(ROOT / "scripts" / "check_setup.py")], cwd=ROOT, env=env)
+        except OSError as exc:
+            print(f"run_tracebrief: UGen300 preflight failed: {exc}", file=sys.stderr)
+            return 1
+        if check.returncode:
+            print("run_tracebrief: UGen300 preflight failed. See the check_setup.py report above.", file=sys.stderr)
+            return check.returncode
     process = subprocess.Popen(command, cwd=ROOT, env=env)
     try:
+        if hailo:
+            host, port = command[-3], command[-1]
+            url = f"http://{host if host not in ('0.0.0.0', '') else '127.0.0.1'}:{port}"
+            try:
+                ready = wait_for_device(process, url)
+            except RuntimeError as exc:
+                print(f"run_tracebrief: {exc}", file=sys.stderr)
+                if process.poll() is None:
+                    process.terminate()
+                    try:
+                        process.wait(timeout=30)
+                    except subprocess.TimeoutExpired:
+                        process.kill()
+                        process.wait()
+                return 1
+            if ready:
+                print(f"Open {url} · UGen300 backend ready", flush=True)
+            else:
+                print(f"run_tracebrief: the UGen300 is still loading. Open {url} and watch the backend badge, "
+                      f"or check {url}/api/health.", file=sys.stderr, flush=True)
         return process.wait()
     except KeyboardInterrupt:  # the console sends Ctrl+C to the server too; give it time to stop
         try:

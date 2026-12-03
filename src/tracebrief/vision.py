@@ -11,6 +11,10 @@ DEFAULTS = {'sample_fps': 1.0, 'confidence': 0.35, 'text_threshold': 0.25, 'nms_
             'threads': 4, 'model_id': 'IDEA-Research/grounding-dino-tiny', 'model_revision': 'a2bb814dd30d776dcf7e30523b00659f4f141c71'}
 
 
+class IncompleteVideoError(ValueError):
+    """The decoder produced no frames."""
+
+
 def _iou(a, b):
     area = max(0, min(a[2],b[2])-max(a[0],b[0])) * max(0,min(a[3],b[3])-max(a[1],b[1]))
     union = (a[2]-a[0])*(a[3]-a[1])+(b[2]-b[0])*(b[3]-b[1])-area
@@ -69,7 +73,7 @@ def analyze_video(path, settings=None):
     if not cap.isOpened(): raise ValueError('Cannot decode video')
     fps=cap.get(cv2.CAP_PROP_FPS); total=int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
     width=int(cap.get(cv2.CAP_PROP_FRAME_WIDTH));height=int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
-    if fps<=0 or total<=0: cap.release();raise ValueError('Video has invalid duration')
+    if not math.isfinite(fps) or fps<=0 or total<=0: cap.release();raise ValueError('Video has invalid duration')
     stride=max(1,round(fps/cfg['sample_fps'])); observations=[]; candidates=[]
     output_dir=Path(cfg.get('output_dir','.') ).resolve();output_dir.mkdir(parents=True,exist_ok=True)
     frame_index=0
@@ -113,6 +117,7 @@ def analyze_video(path, settings=None):
                 obs['image_path']=str(image_path); candidates.append(obs)
             frame_index+=1
     finally: cap.release()
+    if not frame_index: raise IncompleteVideoError('No video frames were decoded.')
     groups=[]
     for obs in candidates:
         if not groups or obs['time_s']-groups[-1][-1]['time_s']>cfg['merge_gap_s']:groups.append([])

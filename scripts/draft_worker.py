@@ -7,7 +7,10 @@ protocol. Each request names an input file of generate_local.py's format and get
 output record. The draft-v2 messages and schema come from tracebrief.drafting, which tests check
 against generate_local.py; the model is reset and reseeded before every draft, so no cached prefix of
 an earlier candidate is reused and each draft is the one a fresh generate_local.py process writes.
-No network access is used.
+
+A request whose input names the task "translate-zh" asks instead for the near-miss form's Chinese
+translation of a brief's sentences (tracebrief.translate_prompt, zh-form-v1), with a grammar that
+fixes the number of sentences; it is reset and reseeded the same way. No network access is used.
 """
 import argparse
 import hashlib
@@ -18,7 +21,7 @@ import sys
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from tracebrief import drafting, workers  # noqa: E402
+from tracebrief import drafting, translate_prompt, workers  # noqa: E402
 
 SEED = 19
 CONTEXT = 2048
@@ -49,6 +52,8 @@ def answer(state, request):
     record = state["record"]
     if job.get("model") != record["model"]:
         raise ValueError(f"This worker has {record['model']!r} loaded; the request asks for {job.get('model')!r}.")
+    if job.get("task") == translate_prompt.TASK:
+        return translate(state, job, request)
     event = job["event"]
     system, user = drafting.prompt(event)
     llm = state["llm"]
@@ -74,6 +79,30 @@ def answer(state, request):
         "worker": workers.provenance(record, state["requests"]),
     }
     Path(request["output"]).write_text(json.dumps(output, indent=2), encoding="utf-8")
+
+
+def translate(state, job, request):
+    """One brief's sentences into Traditional Chinese: the zh-form-v1 prompt, greedy, with the sentence count fixed."""
+    record, llm = state["record"], state["llm"]
+    sentences = [str(s) for s in job["sentences"]]
+    system, user = translate_prompt.prompt(sentences)
+    llm.reset()
+    llm.set_seed(SEED)
+    started = time.monotonic()
+    result = llm.create_chat_completion(
+        messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+        grammar=state["grammar"].from_json_schema(json.dumps(translate_prompt.schema(len(sentences))), verbose=False),
+        temperature=0.0, max_tokens=translate_prompt.max_tokens(len(sentences)),
+    )
+    raw = result["choices"][0]["message"]["content"]
+    state["requests"] += 1
+    output = {
+        "task": translate_prompt.TASK, "raw_text": raw, "model_file": record["model_file"], "model_sha256": record["model_sha256"],
+        "runtime": record["runtime"], "prompt_sha256": hashlib.sha256((system + user).encode()).hexdigest(),
+        "prompt_version": translate_prompt.PROMPT_VERSION, "generation_seconds": round(time.monotonic() - started, 3),
+        "usage": result.get("usage", {}), "seed": SEED, "temperature": 0.0, "worker": workers.provenance(record, state["requests"]),
+    }
+    Path(request["output"]).write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def main(argv=None):

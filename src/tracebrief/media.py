@@ -6,7 +6,8 @@ ffmpeg.exe on Windows); otherwise they are looked up on PATH.
 frame_at writes the frame a single-clip detector analysed, so the evidence frames and the
 visual-check crop of the CPU and UGen300 paths show the moment of the boxes. The frozen
 look.crop_frame seeks with -ss instead, which is not frame-exact (docs/ERRATA.md); it stays only to
-reproduce Stage I.
+reproduce Stage I. encode_frame runs the same filters on a frame the overnight scan has already
+decoded.
 """
 from __future__ import annotations
 
@@ -29,7 +30,7 @@ SEEK_BACK_S = 10.0
 # showinfo's lines, by filter instance: each frame's integer pts and keyframe flag, and the time base they count in.
 SHOWINFO = re.compile(r"\[Parsed_showinfo_(\d+) @[^]]*\]\s*n:\s*\d+\s+pts:\s*(-?\d+)\s.*?\biskey:\s*(\d)")
 SHOWINFO_BASE = re.compile(r"\[Parsed_showinfo_(\d+) @[^]]*\]\s*config in time_base:\s*(\d+)/(\d+)")
-STREAMS_KEPT = 32  # videos' probe results kept; each timestamp list is ~1 MB per hour of video
+STREAMS_KEPT = 32  # videos' probe results kept; a night's scan reads hundreds of files, each timestamp list ~1 MB per hour
 
 
 class Recent(OrderedDict):
@@ -242,6 +243,21 @@ def frame_at(video: Path, seconds: float, output: Path, fps: float | None = None
 def crop_at(video: Path, seconds: float, region: list[int], output: Path, fps: float | None = None) -> Path:
     """The visual check's pair crop (crop_filter, JPEG quality 2) of the frame frame_at finds."""
     return frame_at(video, seconds, output, fps, crop_filter(region), quality=2)
+
+
+def encode_frame(image, output: Path, filters: str, quality: int | None = None) -> Path:
+    """Write one decoded frame (an HxWx3 uint8 BGR array) as a JPEG through ffmpeg's filters.
+
+    The scan's evidence frame (server.frame_image's scale=960:-2) and visual-check crop (crop_filter,
+    quality 2) are made this way from the frame the detector saw, instead of seeking the video again.
+    """
+    height, width = image.shape[:2]
+    output.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run([ffmpeg(), "-hide_banner", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24",
+                    "-s", f"{width}x{height}", "-i", "pipe:0", "-frames:v", "1", "-vf", filters,
+                    *(["-q:v", str(quality)] if quality else []), "-y", str(output)],
+                   input=image.tobytes(), check=True, capture_output=True, timeout=60)
+    return output
 
 
 def duration(video: Path) -> float | None:

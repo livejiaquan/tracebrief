@@ -2,9 +2,9 @@
 """Check source-checkout runtime prerequisites without running model inference.
 
 With TRACEBRIEF_BACKEND=hailo it checks the UGen300 path instead of the CPU models: the HailoRT
-Python package and its release, the host packages the device path imports, and every HEF of the
-manifest (TRACEBRIEF_HAILO_MANIFEST, default config/hailo-manifest.json) against its recorded
-SHA-256. Run it with the interpreter that will run the server. It does not open the device.
+Python package and its release, the host packages the device path imports, the required HEF hashes,
+and the availability of optional voice models in the manifest (TRACEBRIEF_HAILO_MANIFEST, default
+config/hailo-manifest.json). Run it with the interpreter that will run the server. It does not open the device.
 """
 import json
 import os
@@ -34,7 +34,7 @@ for binary in ('ffmpeg', 'ffprobe'):
     # TRACEBRIEF_FFMPEG / TRACEBRIEF_FFPROBE name the executable; otherwise it is looked up on PATH.
     found = shutil.which(os.environ.get(f'TRACEBRIEF_{binary.upper()}') or binary)
     check(binary, found, found or f'Install ffmpeg using your OS package manager, or set TRACEBRIEF_{binary.upper()} to the executable')
-for asset in ('web/index.html', 'web/app.js', 'config/vision.json', 'config/search_profiles.json', 'weights/yolox-s-warehouse-v4.onnx', 'weights/yolox-tiny-warehouse.onnx', 'data/samples/manifest.json'):
+for asset in ('web/index.html', 'web/app.js', 'config/vision.json', 'config/search_profiles.json', 'weights/yolox-s-warehouse-v5.onnx', 'weights/yolox-s-warehouse-v4.onnx', 'weights/yolox-tiny-warehouse.onnx', 'data/samples/manifest.json'):
     check(asset, (root/asset).is_file(), asset)
 
 if backend == 'hailo':
@@ -50,12 +50,24 @@ if backend == 'hailo':
     except Exception as exc:  # missing wheel, wrong platform, broken install
         version = None
         check('HailoRT', False, f'{exc.__class__.__name__}: {exc}. Install the HailoRT 5.3.x wheel that the HailoRT installer puts in its python folder.')
-    manifest = Path(os.environ.get('TRACEBRIEF_HAILO_MANIFEST', root/'config'/'hailo-manifest.json'))
+    from tracebrief import server, voice_note
+    try:
+        profiles = server.search_profiles()
+        check('Device search profiles', profiles['profiles'],
+              profiles.get('reason') or ', '.join(profile['id'] for profile in profiles['profiles']))
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        check('Device search profiles', False, f'Cannot read device search settings: {exc}')
+    manifest = server.hailo_manifest()
     try:
         models = hailo_backend.verify_manifest(manifest, root, version)
         check('HEFs', True, {name: f"{model['file']} sha256={model['sha256']}" for name, model in models.items()})
     except Exception as exc:  # DeviceError names the missing file, the unrecorded hash or the mismatch
         check('HEFs', False, f'{manifest}: {exc}')
+    needed = {voice_note.model_key(language) for language in voice_note.LANGUAGES}
+    missing = needed.difference(hailo_backend.available_speech_models(manifest, root))
+    check('Whisper files present', not missing,
+          f"Missing or unpinned HEFs: {', '.join(sorted(missing))}" if missing else
+          f"{', '.join(sorted(needed))}. Hashes are checked on first use.", required=False)
 else:
     vision_python = os.environ.get('TRACEBRIEF_VISION_PYTHON', sys.executable)
     llm_python = os.environ.get('TRACEBRIEF_LLM_PYTHON', sys.executable)
@@ -74,7 +86,7 @@ else:
     check('visual-check model (optional)', vlm_model and vlm_projector and Path(vlm_model).is_file() and Path(vlm_projector).is_file(),
           f'{vlm_model} + {vlm_projector}' if vlm_model else 'Not configured: candidates are reviewed without the visual check', required=False)
 ready = all(row['ready'] for row in checks if row['required'])
-scope = ('UGen300 path: HailoRT, host imports and HEF hashes; the device is not opened.' if backend == 'hailo'
+scope = ('UGen300 path: HailoRT, host imports, device search profiles and HEF hashes; the device is not opened.' if backend == 'hailo'
          else 'Files, tools and imports only; this does not execute inference or validate model accuracy.')
 report = {'ready': ready, 'backend': backend, 'scope': scope, 'checks': checks}
 if backend != 'hailo':

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floor calibration</title>
+<style>
+  :root { --bg:#f6f5f2; --fg:#1d1d1b; --muted:#6b6a66; --line:#d8d6d0; --accent:#c2410c; --ok:#15803d; --card:#ffffff; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#171716; --fg:#ecebe7; --muted:#a3a29d; --line:#3a3936; --accent:#fb923c; --ok:#4ade80; --card:#21201e; } }
+  :root[data-theme="dark"] { --bg:#171716; --fg:#ecebe7; --muted:#a3a29d; --line:#3a3936; --accent:#fb923c; --ok:#4ade80; --card:#21201e; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.45 system-ui, sans-serif; }
+  main { max-width:1280px; margin:0 auto; padding:16px; }
+  h1 { font-size:18px; margin:0 0 4px; }
+  p.lead { color:var(--muted); margin:0 0 12px; }
+  .row { display:flex; gap:16px; flex-wrap:wrap; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px; }
+  .left { flex:3 1 560px; min-width:0; }
+  .right { flex:1 1 300px; }
+  canvas { width:100%; height:auto; display:block; cursor:crosshair; background:#000; border-radius:4px; }
+  label { display:block; margin:8px 0 2px; color:var(--muted); font-size:12px; }
+  input[type=number], input[type=text], select { width:100%; box-sizing:border-box; padding:6px; background:var(--bg); color:var(--fg); border:1px solid var(--line); border-radius:4px; }
+  button { padding:6px 10px; margin:6px 6px 0 0; background:var(--bg); color:var(--fg); border:1px solid var(--line); border-radius:4px; cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  td, th { border-bottom:1px solid var(--line); padding:3px 4px; text-align:left; }
+  td input { width:64px; padding:2px 4px; }
+  pre { white-space:pre-wrap; word-break:break-all; font-size:11px; max-height:240px; overflow:auto; background:var(--bg); padding:8px; border-radius:4px; }
+  .ok { color:var(--ok); } .warn { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Floor calibration for one camera</h1>
+  <p class="lead">Open a still frame from the camera. Click 4 or more points on the floor in order (e.g. the corners of a taped rectangle) and enter where they are on the floor in metres. The page fits the image&rarr;floor homography and gives the <code>ground</code> block for this camera in the site file. Nothing leaves this page.</p>
+  <div class="row">
+    <div class="panel left">
+      <input type="file" id="file" accept="image/*">
+      <canvas id="cv" width="1280" height="720"></canvas>
+      <div id="hint" class="lead" style="margin-top:6px">Mode: placing calibration points. Right-click removes the last point.</div>
+    </div>
+    <div class="panel right">
+      <label>Camera ID (as in the site file)</label>
+      <input type="text" id="cam" value="CAM01">
+      <label>Floor coordinates</label>
+      <select id="mode">
+        <option value="rect">Rectangle W &times; L (click corners clockwise from the first)</option>
+        <option value="free">Type X, Y for every point</option>
+      </select>
+      <div id="rectbox">
+        <label>Width W (m, first &rarr; second corner)</label><input type="number" id="W" value="4" step="0.01">
+        <label>Length L (m, second &rarr; third corner)</label><input type="number" id="L" value="6" step="0.01">
+      </div>
+      <label>Forklift footprint depth behind the visible edge (m)</label><input type="number" id="depth" value="2.0" step="0.1">
+      <table id="pts"><thead><tr><th>#</th><th>px</th><th>X m</th><th>Y m</th></tr></thead><tbody></tbody></table>
+      <button class="primary" id="fit">Fit</button><button id="measure" disabled>Measure two points</button><button id="clear">Clear</button>
+      <div id="status" style="margin-top:8px"></div>
+      <label>Site file block (paste under cameras.&lt;id&gt;)</label>
+      <pre id="out"></pre>
+      <button id="copy" disabled>Copy JSON</button><button id="save" disabled>Save JSON</button>
+    </div>
+  </div>
+</main>
+<script>
+(() => {
+  const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  let img = null, pts = [], H = null, measuring = false, mpts = [], selection = 0;
+  const $ = id => document.getElementById(id);
+
+  $('file').onchange = e => {
+    const f = e.target.files[0]; if (!f) return;
+    const selected = ++selection;
+    img = null; reset();
+    const im = new Image();
+    im.onload = () => {
+      if (selected !== selection) return;
+      img = im; cv.width = im.naturalWidth; cv.height = im.naturalHeight; reset();
+    };
+    im.src = URL.createObjectURL(f);
+  };
+  $('mode').onchange = () => { $('rectbox').style.display = $('mode').value === 'rect' ? '' : 'none'; updatePoints(); };
+  $('W').oninput = $('L').oninput = updatePoints;
+  $('cam').oninput = $('depth').oninput = () => { invalidateFit(); draw(); };
+
+  function pos(ev) {
+    const r = cv.getBoundingClientRect();
+    return [(ev.clientX - r.left) * cv.width / r.width, (ev.clientY - r.top) * cv.height / r.height];
+  }
+  cv.addEventListener('click', ev => {
+    if (!img) return;
+    const p = pos(ev);
+    if (measuring) { mpts.push(p); if (mpts.length === 2) { measuring = false; report(); } draw(); return; }
+    pts.push({px: p, X: null, Y: null}); updatePoints();
+  });
+  cv.addEventListener('contextmenu', ev => { ev.preventDefault(); pts.pop(); updatePoints(); });
+
+  function world() {
+    if ($('mode').value === 'rect') {
+      const W = +$('W').value, L = +$('L').value;
+      const c = [[0,0],[W,0],[W,L],[0,L]];
+      return pts.map((p, i) => i < 4 ? c[i] : [p.X, p.Y]);
+    }
+    return pts.map(p => [p.X, p.Y]);
+  }
+  function table() {
+    const tb = document.querySelector('#pts tbody'); tb.innerHTML = '';
+    const w = world();
+    pts.forEach((p, i) => {
+      const tr = document.createElement('tr');
+      const fixed = $('mode').value === 'rect' && i < 4;
+      tr.innerHTML = `<td>${i+1}</td><td>${p.px[0].toFixed(0)}, ${p.px[1].toFixed(0)}</td>` +
+        (fixed ? `<td>${w[i][0]}</td><td>${w[i][1]}</td>` :
+         `<td><input type="number" step="0.01" value="${p.X ?? ''}" data-i="${i}" data-k="X"></td><td><input type="number" step="0.01" value="${p.Y ?? ''}" data-i="${i}" data-k="Y"></td>`);
+      tb.appendChild(tr);
+    });
+    tb.querySelectorAll('input').forEach(inp => inp.oninput = () => {
+      pts[+inp.dataset.i][inp.dataset.k] = inp.value === '' ? null : +inp.value;
+      invalidateFit(); draw();
+    });
+  }
+
+  // Homography by DLT with h33 = 1 (8 unknowns, least squares via normal equations).
+  function fitH(src, dst) {
+    const A = [], b = [];
+    for (let i = 0; i < src.length; i++) {
+      const [x, y] = src[i], [X, Y] = dst[i];
+      A.push([x, y, 1, 0, 0, 0, -x*X, -y*X]); b.push(X);
+      A.push([0, 0, 0, x, y, 1, -x*Y, -y*Y]); b.push(Y);
+    }
+    const n = 8, M = Array.from({length:n}, () => new Array(n+1).fill(0));
+    for (let r = 0; r < A.length; r++) for (let i = 0; i < n; i++) { for (let j = 0; j < n; j++) M[i][j] += A[r][i]*A[r][j]; M[i][n] += A[r][i]*b[r]; }
+    for (let c = 0; c < n; c++) {
+      let piv = c; for (let r = c+1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[piv][c])) piv = r;
+      [M[c], M[piv]] = [M[piv], M[c]];
+      if (Math.abs(M[c][c]) < 1e-12) return null;
+      for (let r = 0; r < n; r++) if (r !== c) { const f = M[r][c] / M[c][c]; for (let k = c; k <= n; k++) M[r][k] -= f*M[c][k]; }
+    }
+    const h = M.map((row, i) => row[n] / row[i]);
+    return [[h[0],h[1],h[2]],[h[3],h[4],h[5]],[h[6],h[7],1]];
+  }
+  const apply = (H, p) => { const w = H[2][0]*p[0] + H[2][1]*p[1] + H[2][2]; return [(H[0][0]*p[0]+H[0][1]*p[1]+H[0][2])/w, (H[1][0]*p[0]+H[1][1]*p[1]+H[1][2])/w]; };
+  function inv3(m) {
+    const [a,b,c] = m[0], [d,e,f] = m[1], [g,h,i] = m[2];
+    const A = e*i-f*h, B = -(d*i-f*g), C = d*h-e*g, det = a*A + b*B + c*C;
+    return [[A/det, -(b*i-c*h)/det, (b*f-c*e)/det],[B/det, (a*i-c*g)/det, -(a*f-c*d)/det],[C/det, -(a*h-b*g)/det, (a*e-b*d)/det]];
+  }
+
+  $('fit').onclick = () => {
+    invalidateFit();
+    const w = world();
+    if (pts.length < 4 || w.some(p => p[0] == null || p[1] == null || isNaN(p[0]) || isNaN(p[1]))) { status('Need 4 or more points with floor coordinates.', true); return; }
+    H = fitH(pts.map(p => p.px), w);
+    if (!H) { status('Points are degenerate (three on one line?).', true); return; }
+    const err = pts.map((p, i) => Math.hypot(...apply(H, p.px).map((v, k) => v - w[i][k])));
+    const rmse = Math.sqrt(err.reduce((s, e) => s + e*e, 0) / err.length);
+    const block = { ground: { image_points: pts.map(p => p.px.map(v => +v.toFixed(1))), world_points: w,
+      image_size: [cv.width, cv.height], homography: H.map(r => r.map(v => +v.toPrecision(10))),
+      reprojection_rmse_m: +rmse.toFixed(4), forklift_depth_m: +$('depth').value } };
+    $('out').textContent = JSON.stringify({[$('cam').value]: block}, null, 1);
+    fitActions();
+    status(pts.length === 4 ? `Fitted from exactly 4 points: residual is 0 by construction. Add a 5th checked point to see real error.` :
+      `Fitted. Residual RMSE ${rmse.toFixed(3)} m over ${pts.length} points.`, pts.length > 4 && rmse > 0.1);
+    draw();
+  };
+  $('measure').onclick = () => { if (!H) { status('Fit first.', true); return; } measuring = true; mpts = []; $('hint').textContent = 'Mode: click two floor points to measure.'; };
+  function fitActions() {
+    for (const id of ['copy', 'save', 'measure']) $(id).disabled = !H;
+  }
+  function invalidateFit() {
+    H = null; mpts = []; measuring = false; $('out').textContent = ''; $('status').textContent = '';
+    $('hint').textContent = 'Mode: placing calibration points. Right-click removes the last point.';
+    fitActions();
+  }
+  function updatePoints() { invalidateFit(); table(); draw(); }
+  function reset() { pts = []; updatePoints(); }
+  $('clear').onclick = reset;
+  $('copy').onclick = () => navigator.clipboard && navigator.clipboard.writeText($('out').textContent);
+  $('save').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([$('out').textContent], {type:'application/json'})); a.download = `ground-${$('cam').value}.json`; a.click(); };
+  function report() {
+    const a = apply(H, mpts[0]), b = apply(H, mpts[1]);
+    status(`Floor distance between the two clicks: ${Math.hypot(a[0]-b[0], a[1]-b[1]).toFixed(2)} m`);
+    $('hint').textContent = 'Mode: placing calibration points. Right-click removes the last point.';
+  }
+  function status(t, warn) { $('status').innerHTML = `<span class="${warn ? 'warn' : 'ok'}">${t}</span>`; }
+
+  function draw() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    if (img) ctx.drawImage(img, 0, 0);
+    const s = Math.max(2, cv.width / 400);
+    if (H) {  // 1 m floor grid over the clicked area
+      const Hi = inv3(H), w = world();
+      const xs = w.map(p => p[0]), ys = w.map(p => p[1]);
+      const x0 = Math.floor(Math.min(...xs)) - 2, x1 = Math.ceil(Math.max(...xs)) + 2, y0 = Math.floor(Math.min(...ys)) - 2, y1 = Math.ceil(Math.max(...ys)) + 2;
+      ctx.strokeStyle = 'rgba(80,200,255,0.6)'; ctx.lineWidth = s/2;
+      for (let x = x0; x <= x1; x++) { ctx.beginPath(); for (let y = y0; y <= y1; y += 0.25) { const p = apply(Hi, [x, y]); y === y0 ? ctx.moveTo(...p) : ctx.lineTo(...p); } ctx.stroke(); }
+      for (let y = y0; y <= y1; y++) { ctx.beginPath(); for (let x = x0; x <= x1; x += 0.25) { const p = apply(Hi, [x, y]); x === x0 ? ctx.moveTo(...p) : ctx.lineTo(...p); } ctx.stroke(); }
+    }
+    ctx.font = `${6*s}px system-ui`;
+    pts.forEach((p, i) => {
+      ctx.fillStyle = '#fb923c'; ctx.beginPath(); ctx.arc(p.px[0], p.px[1], 2.5*s, 0, 7); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.fillText(String(i+1), p.px[0] + 3*s, p.px[1] - 3*s);
+    });
+    if (mpts.length) { ctx.strokeStyle = '#4ade80'; ctx.lineWidth = s; ctx.beginPath(); ctx.moveTo(...mpts[0]); if (mpts[1]) ctx.lineTo(...mpts[1]); ctx.stroke(); }
+  }
+  table();
+})();
+</script>
+</body>
+</html>

@@ -4,11 +4,14 @@ The fake follows the HailoRT 5.3-5.5 Python API surface TraceBrief uses (pyhailo
 Device.scan/identify, InferModel streams and formats, ConfiguredInferModel bindings and run_async,
 genai.VLM and genai.LLM. It records calls so tests can check how the device is driven, not what a model sees:
 fake.timeline lists the detector jobs and GenAI generations in the order they started, fake.overlaps
-every moment a detector job was in flight while a GenAI model generated, fake.genai every GenAI load and
+every moment a detector job was in flight while a GenAI model generated (or Whisper transcribed), fake.genai every GenAI load and
 release in order, and fake.genai_overlaps every load made while another GenAI model was still loaded
 (the device takes one at a time). fake.held makes it answer as a UGen300 on USB that another process
 holds (HailoRT 5.3.2 on Windows). fake.job_error is the exception the next detector jobs report: as in HailoRT 5.3,
-only through the completion callback, while wait() returns as usual.
+only through the completion callback, while wait() returns as usual. A VLM generation on a context that was not cleared
+after the previous one is a follow-up turn (fake.follow_ups counts them); fake.follow_up_error, when set, is what such a
+turn raises. genai.Speech2Text (Whisper) answers fake.transcript(audio, language) as one segment per sentence and
+records each call in fake.transcriptions; fake.speech_load_error, when set, is what loading it raises.
 
 The fake device never needs device_guard (it would end the test run with os._exit), so it stays off here;
 tests/test_device_guard.py turns it on with a fake exit.
@@ -29,6 +32,26 @@ os.environ["TRACEBRIEF_DEVICE_GUARD"] = "off"
 BOX = 5
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOOK_REPLY = '{"forklift": "yes", "person": "yes", "description": "A worker walks beside a forklift in the aisle."}'
+FAST_REPLY = "Yes. Yes"  # look-v2-fast, as the device answered on 146 of the 148 Stage I test crops
+DESCRIBE_REPLY = "A worker walks beside a forklift in the aisle."
+
+
+def describe_request(prompt):
+    """The look-v2-fast description request, with or without the crop (a follow-up turn has none)."""
+    content = prompt[-1]["content"]
+    return isinstance(content, list) and content[-1].get("text") == look_fast_describe()
+
+
+def look_fast_describe():
+    from tracebrief import look_fast
+    return look_fast.DESCRIBE_PROMPT
+
+
+def image_reply(prompt):
+    """The VLM's reply to a crop: look-v2-fast, the description request or look-v2, by the prompt text."""
+    from tracebrief import look_fast
+    text = prompt[-1]["content"][-1]["text"]
+    return {look_fast.PROMPT: FAST_REPLY, look_fast.DESCRIBE_PROMPT: DESCRIBE_REPLY}.get(text, LOOK_REPLY)
 
 
 def device_manifest_problem(environ=None, root=None):
@@ -45,7 +68,8 @@ def device_manifest_problem(environ=None, root=None):
             models = json.load(handle).get("models") or {}
     except (OSError, ValueError) as exc:
         return f"no readable HEF manifest at {path} ({exc.__class__.__name__}); set TRACEBRIEF_HAILO_MANIFEST"
-    for name in ("detector", "vlm"):
+    detector = (environ.get("TRACEBRIEF_HAILO_DETECTOR") or "").strip() or "detector"
+    for name in (detector, "vlm"):
         entry = models.get(name) or {}
         file = entry.get("file") or ""
         file = file if os.path.isabs(file) else os.path.join(root, file)
@@ -126,7 +150,13 @@ def make_fake_hailo(devices=("0001:01:00.0",), classes=2, queue=8, version="5.3.
     fake.HailoRTException = type("HailoRTException", (Exception,), {})
     fake.HailoRTStatusException = type("HailoRTStatusException", (fake.HailoRTException,), {})
     fake.boxes = lambda frame: [[] for _ in range(classes)]
-    fake.reply = lambda prompt, frames: LOOK_REPLY if frames else draft_reply(prompt)
+    fake.follow_up_error = None
+    fake.follow_ups = 0
+    fake.speeches, fake.transcriptions = [], []  # Speech2Text models loaded; each transcription's call
+    fake.speech_load_error = None
+    fake.transcript = lambda audio, language: ("堆高機在充電區離揀貨員不到一公尺。沒有人受傷。" if language == "zh" else
+                                               "The forklift came within one metre of a picker. No injury.")
+    fake.reply = lambda prompt, frames: image_reply(prompt) if frames or describe_request(prompt) else draft_reply(prompt)
     fake.FormatType = types.SimpleNamespace(AUTO="AUTO", UINT8="UINT8", UINT16="UINT16", FLOAT32="FLOAT32")
     fake.FormatOrder = types.SimpleNamespace(AUTO="AUTO", NHWC="NHWC", HAILO_NMS_BY_CLASS="HAILO_NMS_BY_CLASS",
                                              HAILO_NMS_BY_SCORE="HAILO_NMS_BY_SCORE")
@@ -321,13 +351,18 @@ def make_fake_hailo(devices=("0001:01:00.0",), classes=2, queue=8, version="5.3.
                      frequency_penalty=None, max_generated_tokens=None, do_sample=None, seed=None):
             if any(m.get("role") == "system" for m in prompt):  # HailoRT accepts system messages only on a fresh context
                 assert self.events[-1:] == ["clear"]
+            if self.events[-1:] == ["generate"]:  # a follow-up turn: the previous generation's context is still there
+                fake.follow_ups += 1
+                if fake.follow_up_error is not None:
+                    raise fake.follow_up_error
             self.events.append("generate")
             self.calls.append({"prompt": prompt, "frames": frames, "max_generated_tokens": max_generated_tokens,
                                "do_sample": do_sample, "seed": seed, "temperature": temperature})
             if fake.in_flight:
                 fake.overlaps.append("the VLM generated while a detector job was in flight")
             fake.generating += 1
-            fake.timeline.append(("look",) if frames else ("draft",))
+            describing = describe_request(prompt)
+            fake.timeline.append(("describe",) if describing else ("look",) if frames else ("draft",))
             reply = fake.reply(prompt, frames)
 
             def tokens():
@@ -387,9 +422,41 @@ def make_fake_hailo(devices=("0001:01:00.0",), classes=2, queue=8, version="5.3.
                 fake.genai.append(("release", "llm"))
             self.released = True
 
+    class Speech2Text:
+        """genai.Speech2Text: float32 16 kHz mono audio in, timestamped segments out; language None detects it."""
+
+        def __init__(self, vdevice, model_path):
+            assert not vdevice.released
+            if fake.speech_load_error is not None:
+                raise fake.speech_load_error
+            self.vdevice, self.path, self.released = vdevice, model_path, False
+            fake.genai.append(("load", "speech"))
+            fake.speeches.append(self)
+
+        def generate_all_segments(self, audio_data, task=None, language=None, repetition_penalty=1.0, timeout_ms=600000):
+            import numpy as np
+            assert not self.released and task == "TRANSCRIBE"
+            assert isinstance(audio_data, np.ndarray) and audio_data.dtype == np.float32 and audio_data.ndim == 1
+            if fake.in_flight or fake.generating:
+                fake.overlaps.append("Whisper transcribed while another model was running")
+            fake.timeline.append(("speech",))
+            fake.transcriptions.append({"path": self.path, "language": language, "samples": len(audio_data), "timeout_ms": timeout_ms})
+            time.sleep(fake.delay)
+            text = fake.transcript(audio_data, language)
+            parts = re.findall(r"[^.。]+[.。]?", text)
+            return [types.SimpleNamespace(start_sec=2.0 * i, end_sec=2.0 * (i + 1), text=(" " if language != "zh" else "") + part.strip())
+                    for i, part in enumerate(parts)]
+
+        def release(self):
+            if not self.released:
+                fake.genai.append(("release", "speech"))
+            self.released = True
+
     fake.Device, fake.VDevice = Device, VDevice
     fake.genai_module = types.ModuleType("hailo_platform.genai")
     fake.genai_module.VLM, fake.genai_module.LLM, fake.genai_module.VDevice = VLM, LLM, VDevice
+    fake.genai_module.Speech2Text = Speech2Text
+    fake.genai_module.Speech2TextTask = types.SimpleNamespace(TRANSCRIBE="TRANSCRIBE", TRANSLATE="TRANSLATE")
     return fake
 
 
@@ -407,9 +474,16 @@ def fake_hailo(monkeypatch):
     return install
 
 
+V5_ONNX = "35981c6de5815c824c328b397d368b0d84633fa34599ba271ef4b945d56b2f07"  # weights/yolox-s-warehouse-v5.onnx
+V4_ONNX = "fdcc92d11740c6a33125ef7c6d1412a7e55785a096c72a5fa899288571f05be2"  # weights/yolox-s-warehouse-v4.onnx
+
+
 @pytest.fixture
 def manifest(tmp_path):
-    """A manifest whose two stand-in HEF files match their recorded SHA-256."""
+    """A manifest whose two stand-in HEF files match their recorded SHA-256.
+
+    The detector entry records detector v5's ONNX (Fast search), as the kit's manifest does.
+    """
     import hashlib
     entries = {}
     for name, payload in (("detector", b"fixture detector hef"), ("vlm", b"fixture vlm hef")):
@@ -417,6 +491,7 @@ def manifest(tmp_path):
         path.parent.mkdir(exist_ok=True)
         path.write_bytes(payload)
         entries[name] = {"file": str(path), "sha256": hashlib.sha256(payload).hexdigest(), "source": "test fixture"}
+    entries["detector"]["onnx_sha256"] = V5_ONNX
     path = tmp_path / "hailo-manifest.json"
     path.write_text(json.dumps({"hailort": "5.3", "models": entries}), encoding="utf-8")
     return path
@@ -471,13 +546,19 @@ class Llama:
         self.n_tokens += 100  # an unreset model would answer the next request from this state
         # Letters only, so the digest adds no numbers for the draft checks to reject.
         digest = hashlib.sha256(json.dumps(state, sort_keys=True).encode()).hexdigest().translate(str.maketrans("0123456789", "ghijklmnop"))
+        usage = {"prompt_tokens": len(text), "completion_tokens": 9}
         if self.handler is not None:
             content = json.dumps({"forklift": "yes", "person": "yes", "description": f"A worker stands beside a forklift {digest}."})
+        elif grammar and "sentences" in grammar[1]["properties"]:  # the near-miss form's translation: one line per sentence
+            usage["sentence_schema"] = grammar[1]["properties"]["sentences"]
+            lines = re.findall(r"^[0-9]+[.] (.*)$", messages[-1]["content"], re.M)
+            content = json.dumps({"sentences": [" ".join(["第"] + re.findall(r"[0-9]+(?:[.][0-9]+)?", line) + ["秒，人員在堆高機旁。"])
+                                                for line in lines]}, ensure_ascii=False)
         else:
             ids = re.findall(r"- (event-[0-9]+-obs-[0-9]+):", messages[-1]["content"])
             content = json.dumps({"title": "Person beside forklift", "summary": f"Stub draft {digest}.",
                                   "review_questions": ["Is another camera view available?"], "evidence_ids": ids})
-        return {"choices": [{"message": {"content": content}}], "usage": {"prompt_tokens": len(text), "completion_tokens": 9}}
+        return {"choices": [{"message": {"content": content}}], "usage": usage}
 '''
 STUB_CHAT_FORMAT = '''class MTMDChatHandler:
     def __init__(self, clip_model_path, verbose=True, use_gpu=True):
@@ -508,7 +589,7 @@ def stub_llama(tmp_path, monkeypatch):
     workers.close_all()
 
 
-# Synthetic videos (ffmpeg's native mpeg4 encoder; no model, no sample clip)
+# Synthetic videos for the overnight scan (ffmpeg's native mjpeg and mpeg4 encoders; no model, no sample clip)
 
 def have_ffmpeg():
     import shutil
@@ -519,16 +600,24 @@ def have_ffmpeg():
 needs_ffmpeg = pytest.mark.skipif(not have_ffmpeg(), reason="needs ffmpeg and ffprobe")
 
 
-def vfr_output():
-    """ffmpeg's flag for a variable-frame-rate output: -fps_mode vfr (ffmpeg 5.1+), else -vsync vfr."""
+def make_video(path, values, fps=10, codec="mjpeg", gop=None, drop_after=None, offset=None, size=(64, 48)):
+    """A clip whose frame n is a uniform grey of values[n] (mjpeg keeps it within a level or two).
+
+    gop: keyframe interval in frames (mpeg4). drop_after: keep every frame before it, then every
+    other one, with the original timestamps (a variable frame rate). offset: a start time in seconds.
+    """
     import subprocess
-    from tracebrief import media
-    try:
-        text = subprocess.run([media.ffmpeg(), "-hide_banner", "-h", "long"], capture_output=True, text=True,
-                              encoding="utf-8", errors="replace", timeout=30).stdout
-    except (OSError, subprocess.SubprocessError):
-        text = ""
-    return ["-fps_mode", "vfr"] if "-fps_mode" in text else ["-vsync", "vfr"]
+    from tracebrief import media, sampling
+    width, height = size
+    raw = b"".join(bytes([int(v)]) * (width * height * 3) for v in values)
+    vfr = ["-vf", f"select='lt(n,{drop_after})+not(mod(n,2))'", *(["-fps_mode", "vfr"] if sampling.passthrough()[0] == "-fps_mode" else ["-vsync", "vfr"])] if drop_after else []
+    encoder = ["-c:v", "mjpeg", "-q:v", "1", "-pix_fmt", "yuvj420p"] if codec == "mjpeg" else \
+              ["-c:v", "mpeg4", "-q:v", "2", "-bf", "0", "-pix_fmt", "yuv420p",
+               *(["-g", str(gop), "-sc_threshold", "1000000000"] if gop else [])]
+    subprocess.run([media.ffmpeg(), "-hide_banner", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24",
+                    "-s", f"{width}x{height}", "-r", str(fps), "-i", "pipe:0", *vfr, *encoder,
+                    *(["-output_ts_offset", str(offset)] if offset else []), str(path)], input=raw, check=True)
+    return path
 
 
 # Numbered clips for frame-exact extraction: frame n spells n in its pixels, so any image cut from it
@@ -628,11 +717,11 @@ def make_numbered_video(path, count=300, fps=30, gop=30, layout="mp4", codec="mp
     (the average rate stays within ffprobe's sign of a variable rate).
     """
     import subprocess
-    from tracebrief import media
+    from tracebrief import media, sampling
     width, height = size
     raw = b"".join(numbered_frame(n, size).tobytes() for n in range(count))
     keep = f"lt(n,{drop_after})+not(mod(n,2))" if drop_after else "*".join(f"not(eq(n,{n}))" for n in drop)
-    vfr = ["-vf", f"select='{keep}'", *vfr_output()] if keep else []
+    vfr = ["-vf", f"select='{keep}'", *(["-fps_mode", "vfr"] if sampling.passthrough()[0] == "-fps_mode" else ["-vsync", "vfr"])] if keep else []
     keyframes = ["-g", str(gop)]
     encoder = (["-c:v", "libx264", "-crf", "12", "-threads", "2", "-keyint_min", str(gop), "-sc_threshold", "0", *keyframes]
                if codec == "libx264" else ["-c:v", "mpeg4", "-q:v", "2", "-sc_threshold", "1000000000", *keyframes])

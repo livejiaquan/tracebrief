@@ -42,7 +42,7 @@ def terms(text: str) -> set[str]:
 def visual_text(event: dict) -> str:
     """The visual-check sentence the draft may use, or an empty string."""
     check = event.get("visual_check") or {}
-    if check.get("status") not in ("confirmed", "check-suggested"):
+    if check.get("status") not in ("confirmed", "check-suggested") or not check.get("description"):
         return ""
     return f"Visual check at {check['time']:g}s: {check['description']}"
 

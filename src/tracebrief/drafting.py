@@ -63,7 +63,7 @@ def prompt(event: dict) -> tuple[str, str]:
     observations = [{k: o[k] for k in ("id", "text")} for o in event.get("observations", [])]
     check = event.get("visual_check") or {}
     lines = []
-    if check.get("status") in ("confirmed", "check-suggested"):
+    if check.get("status") in ("confirmed", "check-suggested") and check.get("description"):  # none yet: a look-v2-fast check
         lines.append(f"Visual check of the key frame at {check['time']:g}s: {check['description']}")
     lines.append("Detector observations:")
     lines += [f"- {o['id']}: {o['text']}" for o in observations]

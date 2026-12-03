@@ -7,13 +7,14 @@ per frame, every frame flagged as a sync sample, where the frozen look.crop_fram
 later frame than the detector's (docs/ERRATA.md).
 """
 import collections
+import json
 import os
 from pathlib import Path
 
 import pytest
 
 from conftest import frame_number, has_encoder, make_numbered_video, needs_ffmpeg
-from tracebrief import look, media
+from tracebrief import look, media, sampling, scan_detect
 
 ROOT = Path(__file__).resolve().parents[1]
 WIDTH, HEIGHT = 160, 32
@@ -194,6 +195,7 @@ def test_a_cpu_job_shows_the_frames_the_detector_analysed(tmp_path, monkeypatch)
     event = job["result"]["events"][0]
     assert job_frames(server, job_id, event) == [151, 215, 269]  # first, peak and last evidence frame
     assert frame_number(checked[0]["image"]) == 215 and event["visual_check"]["time"] == round(215 / fps, 3)
+    assert event["detector_confidence"] == {"score": 0.72, "person": 0.9, "forklift": 0.8, "time": round(215 / fps, 3)}
 
 
 @needs_ffmpeg
@@ -225,4 +227,119 @@ def test_a_device_job_shows_the_frames_the_detector_analysed(fake_hailo, manifes
     assert job_frames(server, job_id, event) == [200, 216, 232]
     crop = server.job_path(job_id).parent / "frames" / "event-001-look.jpg"
     assert event["visual_check"]["runtime"] == "hailo" and frame_number(crop) == 216
+    assert event["detector_confidence"]["score"] == pytest.approx(0.72, abs=0.002)
     server.close_device()
+
+
+@pytest.mark.parametrize("decoded, retrieve_ok, message", [(0, True, "No video frames"),
+                                                           (30, False, "Cannot decode frame"), (30, True, None)])
+def test_a_device_upload_requires_frames_without_decode_errors(fake_hailo, manifest, tmp_path, monkeypatch,
+                                                              decoded, retrieve_ok, message):
+    cv2 = pytest.importorskip("cv2")
+    np = pytest.importorskip("numpy")
+    from test_hailo_backend import compact_settings, hailo_server, queued_job, SOURCE
+
+    class Capture:
+        def __init__(self, path):
+            self.remaining = decoded
+
+        def isOpened(self):
+            return True
+
+        def get(self, prop):
+            return {cv2.CAP_PROP_FPS: 30, cv2.CAP_PROP_FRAME_COUNT: 300,
+                    cv2.CAP_PROP_FRAME_WIDTH: 64, cv2.CAP_PROP_FRAME_HEIGHT: 48,
+                    cv2.CAP_PROP_POS_MSEC: 0}[prop]
+
+        def grab(self):
+            self.remaining -= 1
+            return self.remaining >= 0
+
+        def retrieve(self):
+            return retrieve_ok, np.zeros((48, 64, 3), dtype=np.uint8)
+
+        def release(self):
+            pass
+
+    fake_hailo()
+    monkeypatch.setattr(cv2, "VideoCapture", Capture)
+    server = hailo_server(monkeypatch, tmp_path, manifest)
+    video = tmp_path / "clip.mp4"
+    video.write_bytes(b"fixture")
+    job_id = queued_job(server)
+    try:
+        server.process_job(job_id, video, SOURCE, compact_settings(), {"id": "fast"})
+        job = server.read_job(job_id)
+        if message:
+            assert job["status"] == "failed"
+            assert message in job["error"]
+        else:
+            assert job["status"] == "completed", job.get("error")
+    finally:
+        server.close_device()
+
+
+class Numbered:
+    """The scan detector's stand-in: frames 200-232 hold a pair, closest at frame 216."""
+
+    def __init__(self, output_dir):
+        root = Path(__file__).resolve().parents[1]
+        profiles = json.loads((root / "config" / "search_profiles.json").read_text(encoding="utf-8"))["profiles"]
+        fast = next(p for p in profiles if p["id"] == "fast")
+        settings = json.loads((root / "config" / fast["settings_file"]).read_text(encoding="utf-8"))
+        self.cfg = scan_detect.check_settings({**settings, "output_dir": str(output_dir), "sample_fps": 7.5})
+        self.batch, self.load_s, self.inference_s = 1, 0.0, 0.0
+        self.record = {"id": "stand-in", "backend": "test", "sha256": "0" * 64}
+
+    def __call__(self, images):
+        results = []
+        for image in images:
+            n = frame_number(image)
+            forklift = [60.0 + abs(n - 216) / 4, 0.0, 160.0, 20.0]
+            results.append([{"class_name": "person", "confidence": 0.9, "bbox_xyxy": PERSON},
+                            {"class_name": "forklift", "confidence": 0.8, "bbox_xyxy": forklift}] if 200 <= n <= 232 else [])
+        return results
+
+
+@needs_ffmpeg
+def test_the_scan_cuts_evidence_and_crops_from_the_frames_it_timed(tmp_path):
+    """The overnight scan keeps the decoded frame with its timestamp; its images come from those pixels."""
+    pytest.importorskip("PIL"); pytest.importorskip("numpy")
+    from tracebrief import server
+    video = make_numbered_video(tmp_path / "CAM01_20261104_221500.mp4", layout="fragmented", codec=codec())
+    info = sampling.probe(video)
+    plan = {**sampling.plan(info, sampling.keyframes(video), 7.5), "info": info, "threads": 1, "hwaccel": None}
+    record = scan_detect.analyze_file(video, {}, plan, Numbered(tmp_path / "vision"))
+    event, = record["events"]
+    shown = [e for e in event["evidence"] if e.get("source_image")]
+    assert [round(e["time_s"] * 30) for e in shown] == [200, 216, 232]
+    assert [frame_number(e["source_image"]) for e in shown] == [200, 216, 232]
+    peak = next(e for e in event["evidence"] if e.get("look_crop"))
+    assert round(peak["time_s"] * 30) == 216 and frame_number(peak["look_crop"]["path"]) == 216
+    assert server.detector_confidence(event)["score"] == 0.72  # from the detections kept with the evidence
+
+
+@needs_ffmpeg
+def test_a_resumed_scan_decodes_from_a_real_keyframe_on_the_sdg_layout(tmp_path):
+    """Every frame flagged sync and a 3 s GOP: a seek 1 s early lands on a P-frame, so it goes to the real keyframe before."""
+    pytest.importorskip("numpy")
+    video = make_numbered_video(tmp_path / "clip.mp4", count=600, gop=90, layout="fragmented", codec=codec())
+    info = sampling.probe(video)
+    plan = {**sampling.plan(info, sampling.keyframes(video), 1.0), "info": info}
+    assert plan["mode"] == "all" and plan["keyframe_gap_s"] == pytest.approx(3.0)
+    for resume in (5.0, 8.0, 13.0):
+        assert sampling.resume_point(video, info, plan, resume) == pytest.approx(3 * (resume // 3) - 0.001)
+        frames = list(sampling.Sampler(video, info, plan, resume_at=resume, threads=1))
+        assert [(f["time"], frame_number(f["image"])) for f in frames[:3]] == [(resume + k, round((resume + k) * 30)) for k in range(3)]
+
+
+@needs_ffmpeg
+def test_a_resume_with_no_keyframe_found_before_it_decodes_from_the_start(tmp_path, monkeypatch):
+    pytest.importorskip("numpy")
+    video = make_numbered_video(tmp_path / "clip.mp4", count=600, gop=90, layout="fragmented", codec=codec())
+    info = sampling.probe(video)
+    plan = {**sampling.plan(info, sampling.keyframes(video), 1.0), "info": info}
+    monkeypatch.setattr(sampling, "RESUME_WINDOWS", (1,))  # the keyframes are 3 s apart
+    assert sampling.resume_point(video, info, plan, 8.0) is None and "-ss" not in sampling.command(video, info, plan, 8.0)
+    frames = list(sampling.Sampler(video, info, plan, resume_at=8.0, threads=1))
+    assert [frame_number(f["image"]) for f in frames[:2]] == [240, 270]

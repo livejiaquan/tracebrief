@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import argparse
 import base64
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
 from contextlib import contextmanager, nullcontext
 from datetime import datetime, timezone
 import hashlib
@@ -30,10 +30,10 @@ import traceback
 from urllib.parse import parse_qs, unquote, urlparse, urlsplit
 import uuid
 
-from . import cpu_pipeline, device_guard, media, workers
+from . import cpu_pipeline, device_guard, evidence, media, near_miss, pdf, record_chain, voice_note, workers
 from .cpu_pipeline import generate, visual_check
-from .hailo_backend import DeviceError
-from .look import configured as look_configured
+from .hailo_backend import DeviceError, OptionalModelConfigError
+from .look import configured as look_configured, key_pair
 
 ROOT = Path(__file__).resolve().parents[2]
 RUNTIME = Path(os.environ.get("TRACEBRIEF_RUNTIME", ROOT / ".runtime")).resolve()
@@ -44,6 +44,11 @@ BACKENDS = ("cpu", "hailo")
 # The UGen300 runtime of this process: one VDevice with the detector and VLM, created once.
 DEVICE = {"runtime": None, "error": None}
 DEVICE_LOCK = threading.Lock()
+# Health publication stays independent of the lock held during model loading.
+HEALTH_LOCK = threading.Lock()
+EMPTY_HEALTH = (None, None, None)  # fault monotonic time, public fault record, last completion time
+# The overnight scan of this process (scan.Scanner), when the server was started with a site file.
+SCAN = {"scanner": None}
 # A process that holds the UGen300 ends with os._exit (device_guard), so atexit does not stop the CPU workers there.
 device_guard.on_exit(workers.close_all)
 # Served types for the files the app ships or stores; the Windows registry can map .js to text/plain,
@@ -51,7 +56,7 @@ device_guard.on_exit(workers.close_all)
 MIME = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
         ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg",
         ".jpeg": "image/jpeg", ".mp4": "video/mp4", ".mov": "video/quicktime", ".avi": "video/x-msvideo",
-        ".mkv": "video/x-matroska", ".webm": "video/webm"}
+        ".mkv": "video/x-matroska", ".webm": "video/webm", ".ts": "video/mp2t"}
 # Detection-stage time limit: the Stage I 30 minutes at least, longer for long videos, never more than 12 hours.
 VISION_TIMEOUT_FLOOR, VISION_TIMEOUT_CAP = 1800, 12 * 3600
 # Measured Stage I CPU seconds per second of video at 1 sampled frame/s, decode included.
@@ -59,6 +64,24 @@ VISION_SECONDS_PER_VIDEO_SECOND = {"compact-onnx": 0.08, "grounding-dino": 7.1}
 CANDIDATE_STEP_SECONDS = 15  # a visual check or a draft, either path
 # The phases of a job on the UGen300, in the order they run (Phases).
 PHASES = ("detection", "visual_check", "draft")
+# Why a reviewer dismisses a candidate; "other" needs a reviewer note. web/index.html lists the same codes.
+DISMISS_REASONS = {
+    "shelf-rack": "Shelf or rack, not a forklift",
+    "other-vehicle": "Pallet truck or other vehicle",
+    "parked-no-person": "Parked forklift, no person nearby",
+    "operator-on-board": "The person is the operator on board",
+    "duplicate": "Duplicate of another candidate",
+    "camera-artefact": "Camera artefact",
+    "other": "Other (see the reviewer notes)",
+}
+MAX_RECORD = 64 * 1024 * 1024  # an exported record sent to POST /api/verify
+DESCRIBE_WAIT_S = 60  # how long POST .../description waits for the device before answering 202 (queued)
+VOICE_WAIT_S = 60  # how long POST .../voice-note waits for its transcript before answering 202 (queued)
+# Voice-note transcriptions of this process by job and record name (voice_note.key); a record left queued or running
+# by an earlier process is reported as interrupted.
+VOICE = {}
+VOICE_LOCK = threading.RLock()
+STORE_LOCK = threading.Lock()  # one upload stored and converted at a time: two copies of a note share its files
 REQUEST_TIMEOUT_S = 120  # a connection that sends or reads nothing this long is closed (Handler.timeout)
 # Host names a browser may use besides IP addresses; TRACEBRIEF_ALLOWED_HOSTS adds more (comma-separated).
 LOCAL_HOSTS = {"localhost"}
@@ -129,6 +152,16 @@ def backend():
     return name
 
 
+def describe_follow_up() -> bool:
+    """TRACEBRIEF_DESCRIBE_FOLLOW_UP=1: describe each look-v2-fast check right after its verdict, on the same context.
+
+    Tried and not adopted (off by default): in the 2026-11-13 demo night on the UGen300 each description took about 0.9 s
+    less (first token 0.35 s instead of 1.36 s), but the drafts quoting the new descriptions took as much longer, so the
+    night took 277.6 s against 277.8 s, and 7 of 9 descriptions repeated the verdict question's "powered industrial truck".
+    """
+    return os.environ.get("TRACEBRIEF_DESCRIBE_FOLLOW_UP", "").strip().lower() in ("1", "on", "true", "yes")
+
+
 def device_profile(profile):
     """Only the compact detector is compiled to a HEF; Grounding DINO searches have no device path.
 
@@ -141,14 +174,39 @@ def device_profile(profile):
     return isinstance(settings, dict) and settings.get("backend") == "compact-onnx"
 
 
+def hailo_manifest() -> Path:
+    return Path(os.environ.get("TRACEBRIEF_HAILO_MANIFEST", ROOT / "config" / "hailo-manifest.json"))
+
+
 def search_profiles():
+    """Resolve the available searches from configuration without loading a device."""
     profiles = load_json(ROOT / "config" / "search_profiles.json")
     if backend() != "hailo":
         return profiles
-    # In hailo mode only searches that run on the device are offered, so none runs on the host instead.
-    device = [p for p in profiles["profiles"] if device_profile(p)]
+
+    from .hailo_backend import detector_key, read_manifest
+    manifest, key = hailo_manifest(), detector_key()
+    device, reason = [], None
+    try:
+        entry = (read_manifest(manifest).get("models") or {}).get(key)
+        if entry is None:
+            raise DeviceError(f"{manifest} has no {key!r} entry. Add it or set TRACEBRIEF_HAILO_DETECTOR to a configured detector.")
+        if not isinstance(entry, dict):
+            raise DeviceError(f"Cannot parse HEF manifest {manifest}: the {key!r} entry must be a JSON object.")
+        onnx = entry.get("onnx_sha256")
+        if not onnx:
+            raise DeviceError(f"{manifest}: the {key!r} entry records no onnx_sha256. Add the SHA-256 of the ONNX file "
+                              "its HEF was compiled from (weights/yolox-s-warehouse-v5.onnx for v5, -v4.onnx for v4).")
+        device = [p for p in profiles["profiles"] if device_profile(p)
+                  and load_json(safe_file(ROOT / "config", p["settings_file"])).get("model_sha256") == onnx]
+        if not device:
+            raise DeviceError(f"{manifest}: no device search matches {key!r}'s onnx_sha256. Check the recorded ONNX hash "
+                              "and TRACEBRIEF_HAILO_DETECTOR.")
+    except DeviceError as exc:
+        reason = str(exc)
+
     default = profiles["default"] if any(p["id"] == profiles["default"] for p in device) else (device[0]["id"] if device else None)
-    return {**profiles, "default": default, "profiles": device}
+    return {**profiles, "default": default, "profiles": device, **({"reason": reason} if reason else {})}
 
 
 def device_runtime():
@@ -161,11 +219,11 @@ def device_runtime():
         if DEVICE["runtime"] is None:
             from .hailo_backend import HailoRuntime
             try:
-                profiles = search_profiles()["profiles"]
-                if not profiles:
-                    raise DeviceError("No search approach uses the compact detector, the only detector compiled for the UGen300.")
-                settings = load_json(safe_file(ROOT / "config", profiles[0]["settings_file"]))
-                manifest = Path(os.environ.get("TRACEBRIEF_HAILO_MANIFEST", ROOT / "config" / "hailo-manifest.json"))
+                profiles = search_profiles()
+                if profiles.get("reason"):
+                    raise DeviceError(profiles["reason"])
+                manifest = hailo_manifest()
+                settings = load_json(safe_file(ROOT / "config", profiles["profiles"][0]["settings_file"]))
                 DEVICE["runtime"] = HailoRuntime(manifest, ROOT, confidence=settings.get("confidence", 0.40),
                                                  nms_iou=settings.get("nms_iou", 0.45),
                                                  batch_size=int(os.environ.get("TRACEBRIEF_HAILO_BATCH", "8")))
@@ -177,6 +235,22 @@ def device_runtime():
                 DEVICE["error"] = str(exc)
                 raise
         return DEVICE["runtime"]
+
+
+def note_fault(exc):
+    """Publish the latest UGen300 fault and retain the last completed job."""
+    with HEALTH_LOCK:
+        _, _, last_job_at = DEVICE.get("health", EMPTY_HEALTH)
+        DEVICE["health"] = (time.monotonic(), {"at": now(), "message": str(exc)}, last_job_at)
+
+
+def device_job_done(started):
+    """Publish a persisted device completion, clearing only faults recorded before it started."""
+    with HEALTH_LOCK:
+        fault_time, fault, _ = DEVICE.get("health", EMPTY_HEALTH)
+        if fault_time is not None and fault_time < started:
+            fault_time, fault = None, None
+        DEVICE["health"] = (fault_time, fault, now())
 
 
 def close_device():
@@ -203,7 +277,10 @@ def warm_device():
 
 def device_health():
     """Health in hailo mode; reads the loaded runtime and never loads models itself."""
-    runtime = DEVICE["runtime"]
+    runtime, error = DEVICE["runtime"], DEVICE["error"]
+    with HEALTH_LOCK:
+        _, last_fault, last_job_at = DEVICE.get("health", EMPTY_HEALTH)
+    state = "ready" if runtime else "failed" if error else "not-loaded"
     version = runtime.version if runtime else None
     if version is None:
         try:
@@ -211,11 +288,25 @@ def device_health():
             version = hailort().__version__
         except Exception:
             pass
-    return {"ok": True, "version": "0.1.0", "backend": "hailo",
-            "state": "ready" if runtime else "failed" if DEVICE["error"] else "not-loaded", "error": DEVICE["error"],
+    return {"ok": state != "failed", "version": "0.1.0", "backend": "hailo", "state": state, "error": error,
             "hardware": runtime.hardware_label() if runtime else "UGen300 not loaded", "hailort_version": version,
+            "last_fault": last_fault, "last_job_at": last_job_at,
             "device": runtime.record() if runtime else None, "local_generation_available": runtime is not None,
-            "visual_check_available": runtime is not None, "offline": True}
+            "visual_check_available": runtime is not None, "voice_notes": voice_health(runtime), "offline": True}
+
+
+def voice_health(runtime):
+    """Whether supervisor voice notes can be transcribed here: only on the UGen300, with a Whisper HEF in the manifest."""
+    if runtime is None:
+        return {"available": False, "reason": "The UGen300 models are not loaded yet." if not DEVICE["error"] else DEVICE["error"]}
+    state = runtime.speech_state()
+    needed = sorted({voice_note.model_key(language) for language in voice_note.LANGUAGES})
+    missing = [name for name in needed if name not in state["pinned"]]
+    reason = next(iter(state["errors"].values()), None)
+    if not reason and missing:
+        reason = (f"The {', '.join(missing)} HEF is missing or unpinned. Install it and record its SHA-256 in the HEF "
+                  "manifest to record voice notes.")
+    return {**state, "available": not missing and not state["errors"], "reason": reason}
 
 
 def public_profile(profile):
@@ -252,14 +343,40 @@ def detector_crop(raw):
     return crop
 
 
+def detector_confidence(item, detections=None):
+    """The detector's own score for a candidate, P(person) x P(forklift), from its stored detections.
+
+    The pair is the one the visual check crops (look.key_pair: the evidence frame nearest the peak and
+    its closest pair); each factor is that box's confidence among the frame's detections, kept with
+    the evidence (overnight scan) or in the record's observations (detections: time -> detections).
+    The review lists are ordered by it, highest first; it never removes a candidate. None when the
+    frame's detections were not stored (records made before the score was kept).
+    """
+    chosen = key_pair({"vision_record": item})
+    if chosen is None:
+        return None
+    frame, pair = chosen
+    found = frame.get("detections") or (detections or {}).get(float(frame.get("time_s", -1))) or []
+
+    def score(name, box):
+        return next((float(d["confidence"]) for d in found if isinstance(d, dict) and d.get("class_name") == name
+                     and list(d.get("bbox_xyxy") or []) == list(box)), None)
+    person, forklift = score("person", pair["person_bbox"]), score("forklift", pair["forklift_bbox"])
+    if person is None or forklift is None:
+        return None
+    return {"score": round(person * forklift, 4), "person": person, "forklift": forklift, "time": float(frame.get("time_s", 0))}
+
+
 def normalize_vision(raw, job_id, video, frame=None):
     """Adapt the vision worker output without inventing unobserved actions.
 
-    frame(video, output, seconds) writes each evidence frame; by default frame_image, the frame the
-    detector analysed at that time.
+    frame(video, output, seconds) writes each evidence frame: frame_image, the frame the detector
+    analysed at that time, unless the overnight scan passes the frames it kept from decoding.
     """
     fps = detector_rate(raw)
     frame = frame or (lambda video, output, seconds: frame_image(video, output, seconds, fps))
+    detections = {float(o["time_s"]): o.get("detections") for o in raw.get("observations", [])
+                  if isinstance(o, dict) and "time_s" in o}
     events = []
     directory = job_path(job_id).parent
     for index, item in enumerate(raw.get("events", [])):
@@ -322,6 +439,7 @@ def normalize_vision(raw, job_id, video, frame=None):
             "end": end, "peak": peak, "status": "draft", "summary": "",
             "observations": observations, "uncertainties": uncertainties,
             "review_questions": [], "notes": "", "reviewer_notes": "", "history": [], "vision_record": item,
+            "detector_confidence": detector_confidence(item, detections),
         })
     return events
 
@@ -348,7 +466,12 @@ def stage_progress(low: float, high: float, elapsed: float, expected: float) -> 
 @contextmanager
 def ticking(job_id, low, high, expected, message):
     """Keep progress and elapsed time moving, once a second, while one blocking step runs."""
-    update_job(job_id, progress=round(low, 1), message=message)
+    def show(progress, text):
+        with LOCK:
+            if read_job(job_id).get("status") == "running":
+                update_job(job_id, progress=progress, message=text)
+
+    show(round(low, 1), message)
     stop = threading.Event()
     started = time.monotonic()
 
@@ -356,7 +479,7 @@ def ticking(job_id, low, high, expected, message):
         while not stop.wait(1):
             elapsed = time.monotonic() - started
             try:
-                update_job(job_id, progress=stage_progress(low, high, elapsed, expected), message=f"{message} · {int(elapsed)}s elapsed")
+                show(stage_progress(low, high, elapsed, expected), f"{message} · {int(elapsed)}s elapsed")
             except OSError as exc:
                 print(f"TraceBrief: progress update failed: {exc}", file=sys.stderr, flush=True)
     thread = threading.Thread(target=tick, daemon=True, name="tracebrief-progress")
@@ -376,7 +499,7 @@ class Phases:
     draft. Measured on a UGen300 over USB (HailoRT 5.3.2, Windows host, 0.9 A): while the VLM generated
     in the same process the detector ran at 0.37-0.38 FPS (72-74 FPS alone), because the genai binding
     holds the GIL while it reads tokens, and a second process cannot open the device at all. done: the
-    entries of phases already run, whose times are added to.
+    entries of phases already run (a resumed overnight scan file).
     """
 
     def __init__(self, job_id, device, done=None):
@@ -394,7 +517,7 @@ class Phases:
         try:
             yield entry
             entry["finished_at"] = now()
-        finally:  # also kept when the phase fails
+        finally:  # also kept when the phase fails, so a resumed scan file counts the time spent before
             entry["seconds"] = round(entry["seconds"] + time.perf_counter() - tick, 3)
             if turns is not None:  # how often the device changed model during this phase: at most once, at its start
                 entry["model_switches"] = entry.get("model_switches", 0) + turns.switches - switches
@@ -425,7 +548,8 @@ def run_vision_process(job_id, directory, script, request, output, expected, mes
     """Run a detection script of scripts/ in the vision environment; progress moves until it exits or passes its limit."""
     interpreter = os.environ.get("TRACEBRIEF_VISION_PYTHON", sys.executable)
     timeout = vision_timeout(expected)
-    with (directory / "vision.log").open("wb") as log:
+    log_path = directory / "vision.log"
+    with log_path.open("wb") as log:
         process = subprocess.Popen(
             [interpreter, str(ROOT / "scripts" / script), str(request), str(output)],
             cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
@@ -448,8 +572,18 @@ def run_vision_process(job_id, directory, script, request, output, expected, mes
                 except subprocess.TimeoutExpired:
                     process.kill()
                     process.wait()
-        if process.returncode:
-            raise RuntimeError(f"Vision analysis failed (exit {process.returncode}). See the local run log.")
+    if process.returncode:
+        # Keep the full traceback in the log, and surface decoding errors on the job.
+        try:
+            with log_path.open("rb") as log:
+                log.seek(max(0, log_path.stat().st_size - 4096))
+                lines = log.read().splitlines()
+        except OSError:
+            lines = []
+        kind, _, detail = lines[-1].partition(b": ") if lines else (b"", b"", b"")
+        if detail and kind in (b"tracebrief.vision.IncompleteVideoError", b"tracebrief.sampling.SamplingError"):
+            raise RuntimeError(detail.decode("utf-8", errors="replace"))
+        raise RuntimeError(f"Vision analysis failed (exit {process.returncode}). See the local run log.")
     return load_json(output)
 
 
@@ -468,13 +602,16 @@ def apply_draft(event, audit, directory):
     }
 
 
-def check_candidate(job_id, event, input_path, video_size, directory, device, extra):
-    """The visual check of one candidate, on the device or the host CPU; a failed crop is recorded, a device fault raised."""
+def check_candidate(job_id, event, input_path, video_size, directory, device, extra, describe=False):
+    """The visual check of one candidate, on the device or the host CPU; a failed crop is recorded, a device fault raised.
+
+    describe (device): describe a look-v2-fast check right after its verdict, on the same context.
+    """
     if device is not None:
         from . import device_pipeline
         try:
             event["visual_check"] = device_pipeline.visual_check(device, event, input_path, video_size, directory / "frames",
-                                                                 f"/media/jobs/{job_id}/frames", **extra)
+                                                                 f"/media/jobs/{job_id}/frames", **extra, describe_now=describe)
         except (OSError, subprocess.SubprocessError) as exc:  # the host-side ffmpeg crop; device faults propagate
             event["visual_check"] = {"status": "unavailable", "reason": f"Visual check crop failed: {exc}"}
     else:
@@ -494,14 +631,21 @@ def draft_candidate(event, directory, device):
     apply_draft(event, audit, directory)
 
 
-def review_candidates(job_id, events, input_path, video_size, directory, device, crop=None, phases=None):
+def review_candidates(job_id, events, input_path, video_size, directory, device, crop=None, draft=True, saved=None, timings=None,
+                      steps=None, phases=None, describe=None):
     """The visual check and the draft of every candidate, in 72-97% of the job's progress.
 
     On the host CPU each candidate is checked, then drafted, in its own slice of the range. On the
     UGen300 the steps run in phases (see Phases): every candidate's visual check, then every draft,
     so the device changes model once per phase rather than once per candidate. crop: how the pair crop is
-    made (a single clip passes detector_crop; default media.crop_at at the file's own frame rate).
-    phases (a Phases) times each device phase.
+    made (a single clip passes detector_crop, the scan its decoded crops; default media.crop_at at the
+    file's own frame rate). draft=False leaves the drafts for draft_pending (an overnight scan set to
+    draft on first open); steps, on the device, names the phases to run instead. A
+    candidate that already has a visual check or a draft (a resumed scan) keeps it. saved(events)
+    runs after each candidate, timings, when given, gets each candidate's step times, and phases (a
+    Phases) times each device phase. describe, on the device: whether each look-v2-fast check is described
+    right after its verdict, as a follow-up on the same context (default: only with describe_follow_up() on,
+    and when this call also drafts); otherwise the draft phase describes each candidate before drafting it.
     """
     extra = {"make_crop": crop} if crop else {}
     if device is None:
@@ -509,26 +653,53 @@ def review_candidates(job_id, events, input_path, video_size, directory, device,
             # Each candidate has its own slice of 72-97%: the visual check, then the draft.
             low, high = 72 + 25 * index / len(events), 72 + 25 * (index + 1) / len(events)
             middle = low + 0.45 * (high - low)
-            with ticking(job_id, low, middle, CANDIDATE_STEP_SECONDS, f"Visual check of candidate {index+1} of {len(events)}"):
-                check_candidate(job_id, event, input_path, video_size, directory, None, extra)
-            with ticking(job_id, middle, high, CANDIDATE_STEP_SECONDS, f"Drafting local review {index+1} of {len(events)}"):
-                draft_candidate(event, directory, None)
+            tick, step_times = time.monotonic(), {}
+            if "visual_check" not in event:
+                with ticking(job_id, low, middle, CANDIDATE_STEP_SECONDS, f"Visual check of candidate {index+1} of {len(events)}"):
+                    check_candidate(job_id, event, input_path, video_size, directory, None, extra)
+                step_times["visual_check_s"] = round(time.monotonic() - tick, 3)
+            if draft and "generation_method" not in event:
+                tick = time.monotonic()
+                with ticking(job_id, middle, high, CANDIDATE_STEP_SECONDS, f"Drafting local review {index+1} of {len(events)}"):
+                    draft_candidate(event, directory, None)
+                step_times["draft_s"] = round(time.monotonic() - tick, 3)
+            if timings is not None and step_times:
+                timings.append({"id": event["id"], **step_times})
+            if saved:
+                saved(events)
         return
+    steps = tuple(steps or (("visual_check", "draft") if draft else ("visual_check",)))
+    describe = describe_follow_up() and "draft" in steps if describe is None else describe
     shares = {"visual_check": 0.45, "draft": 0.55}
+    weight = sum(shares[step] for step in steps)
     low = 72.0
-    for step in ("visual_check", "draft"):
-        high = low + 25 * shares[step]
+    by_id = {entry["id"]: entry for entry in timings} if timings is not None else {}
+    for step in steps:
+        high = low + 25 * shares[step] / weight
+        done = "visual_check" if step == "visual_check" else "generation_method"
+        todo = [event for event in events if done not in event]
+        if not todo:
+            low = high
+            continue
         with phases.run(step) if phases else nullcontext({}) as entry:
-            for index, event in enumerate(events):
-                start, end = low + (high - low) * index / len(events), low + (high - low) * (index + 1) / len(events)
-                message = (f"Visual check of candidate {index+1} of {len(events)} on the UGen300" if step == "visual_check"
-                           else f"Drafting review {index+1} of {len(events)} on the UGen300")
+            for index, event in enumerate(todo):
+                start, end = low + (high - low) * index / len(todo), low + (high - low) * (index + 1) / len(todo)
+                message = (f"Visual check of candidate {index+1} of {len(todo)} on the UGen300" if step == "visual_check"
+                           else f"Drafting review {index+1} of {len(todo)} on the UGen300")
+                tick = time.perf_counter()
                 with ticking(job_id, start, end, CANDIDATE_STEP_SECONDS, message):
                     if step == "visual_check":
-                        check_candidate(job_id, event, input_path, video_size, directory, device, extra)
+                        check_candidate(job_id, event, input_path, video_size, directory, device, extra, describe)
                     else:
                         draft_candidate(event, directory, device)
-            entry["candidates"] = len(events)
+                if timings is not None:
+                    if event["id"] not in by_id:
+                        by_id[event["id"]] = {"id": event["id"]}
+                        timings.append(by_id[event["id"]])
+                    by_id[event["id"]][f"{step}_s"] = round(time.perf_counter() - tick, 3)
+                if saved:
+                    saved(events)
+            entry["candidates"] = sum(done in event for event in events)  # including any done before a restart
         low = high
 
 
@@ -603,12 +774,274 @@ def process_job(job_id, input_path, source, inference_settings, search_profile=N
         if phases is not None:
             result["schedule"] = phases.record()
             extra["phase"] = "done"
+        record_chain.start(result, now())
         update_job(job_id, status="completed", progress=100, message="Analysis complete. Review each observation before approval.",
                    result=result, **extra)
+        if device is not None:
+            device_job_done(started)
     except Exception as exc:
         if isinstance(exc, DeviceError):
+            note_fault(exc)
             close_device()  # a device fault can leave the runtime unusable; the next job reloads it
         update_job(job_id, status="failed", progress=0, message=str(exc), error=str(exc))
+
+
+def draft_pending(job_id, first=None):
+    """Draft the candidates of a completed job that have no draft yet: an overnight scan set to draft on first open.
+
+    The requested candidate goes first. A candidate the reviewer has already edited keeps the
+    reviewer's text. Progress is in the job's "drafting" entry; the review itself stays completed.
+    """
+    directory = job_path(job_id).parent
+    timings = []
+    try:
+        device = device_runtime() if backend() == "hailo" else None
+        if device is not None:
+            from . import device_pipeline
+        events = read_job(job_id)["result"]["events"]
+        pending = sorted((e for e in events if not e.get("generation_method") and not e.get("history")),
+                         key=lambda e: e["id"] != first)
+        for done, event in enumerate(pending):
+            update_job(job_id, drafting={"status": "running", "done": done, "total": len(pending), "current": event["id"],
+                                         "timings": timings})
+            tick = time.monotonic()
+            audit = device_pipeline.generate(device, event, directory) if device is not None else generate(event, ROOT, directory)
+            with LOCK:
+                job = read_job(job_id)
+                target = next(e for e in job["result"]["events"] if e["id"] == event["id"])
+                described = "description_seconds" in audit and device_pipeline.needs_description(target)
+                if described:
+                    target["visual_check"] = event["visual_check"]  # described before drafting (a look-v2-fast check)
+                if not target.get("history"):  # edited while this draft was written: the reviewer's text stays
+                    apply_draft(target, audit, directory)
+                    record_chain.ensure(job["result"], now())
+                    record_chain.append(job["result"], now(), "draft-written", [target], method=audit["method"],
+                                        model_sha256=(audit.get("model_output") or {}).get("model_sha256"))
+                elif described:
+                    record_chain.ensure(job["result"], now())
+                    record_chain.append(job["result"], now(), "description-written", [target],
+                                        prompt_version=target["visual_check"].get("description_prompt_version"))
+                timings.append({"id": event["id"], "draft_s": round(time.monotonic() - tick, 3)})
+                write_json(job_path(job_id), job)
+        with LOCK:
+            job = read_job(job_id)
+            job["result"]["drafts_pending"] = False
+            job["drafting"] = {"status": "completed", "done": len(pending), "total": len(pending), "timings": timings,
+                               "finished_at": now()}
+            job["updated_at"] = now()
+            write_json(job_path(job_id), job)
+    except Exception as exc:
+        if isinstance(exc, DeviceError):
+            note_fault(exc)
+            close_device()
+        update_job(job_id, drafting={"status": "failed", "error": str(exc), "timings": timings})
+
+
+def describe_candidate(job_id, event_id):
+    """The description of a candidate's look-v2-fast visual check, written when a reviewer first opens it (UGen300).
+
+    Runs in POOL, so it waits for any job or draft on the device and never splits a job's phases. The candidate's
+    check gains the description and the record's hash chain a "description-written" entry; returns the check.
+    """
+    from . import device_pipeline
+    directory = job_path(job_id).parent
+    with LOCK:
+        event = next(e for e in read_job(job_id)["result"]["events"] if e["id"] == event_id)
+        if not device_pipeline.needs_description(event):
+            return event.get("visual_check")
+        event = json.loads(json.dumps(event))
+    try:
+        check = device_pipeline.describe(device_runtime(), event, directory / "frames")
+    except DeviceError as exc:
+        note_fault(exc)
+        close_device()
+        raise
+    with LOCK:
+        job = read_job(job_id)
+        target = next(e for e in job["result"]["events"] if e["id"] == event_id)
+        if device_pipeline.needs_description(target):
+            target["visual_check"] = check
+            record_chain.ensure(job["result"], now())
+            record_chain.append(job["result"], now(), "description-written", [target],
+                                prompt_version=check.get("description_prompt_version"))
+            job["updated_at"] = now()
+            write_json(job_path(job_id), job)
+        return target["visual_check"]
+
+
+def voice_record_path(job_id, name):
+    return job_path(job_id).parent / "voice" / f"{name}.json"
+
+
+def read_voice(job_id, name):
+    """A transcription record of a job's voice note; one that an earlier process left queued or running is interrupted."""
+    with VOICE_LOCK:  # the record and whether its transcription runs, read together (a finishing one writes done first)
+        record = load_json(voice_record_path(job_id, name))
+        live = (job_id, name) in VOICE
+    if record.get("status") in ("queued", "running") and not live:
+        record = {**record, "status": "interrupted", "error": "TraceBrief restarted before this note was transcribed; record or upload it again."}
+    return record
+
+
+def store_voice(job_id, audio: bytes, content_type, filename, language):
+    """Keep an uploaded note under the job's voice/ folder and convert it for Whisper; returns (record name, upload facts).
+
+    The original is kept as recorded (its SHA-256 names it); the 16 kHz mono WAV beside it is what the device hears.
+    A file that is not audio, or longer than voice_note.MAX_SECONDS, is a ValueError and leaves nothing behind.
+    """
+    suffix = voice_note.extension(content_type, filename)
+    digest = hashlib.sha256(audio).hexdigest()
+    name = voice_note.key(digest, language)
+    folder = job_path(job_id).parent / "voice"
+    folder.mkdir(parents=True, exist_ok=True)
+    original, wav = folder / f"{digest}{suffix}", folder / voice_note.wav_name(digest)
+    with STORE_LOCK:
+        if not original.is_file():
+            part = original.with_name(original.name + f".{uuid.uuid4().hex[:8]}.part")
+            part.write_bytes(audio)
+            retried(lambda: os.replace(part, original))
+        try:
+            if wav.is_file():
+                seconds = round(voice_note.wav_seconds(wav), 3)
+            else:  # converted under another name and renamed when complete, so a reader never sees half a WAV
+                part = wav.with_name(f"{digest}.{uuid.uuid4().hex[:8]}.part.wav")
+                try:
+                    seconds = voice_note.convert(original, part)
+                    retried(lambda: os.replace(part, wav))
+                finally:
+                    part.unlink(missing_ok=True)
+        except (ValueError, OSError, EOFError) as exc:
+            original.unlink(missing_ok=True)
+            wav.unlink(missing_ok=True)
+            raise ValueError(str(exc)) from exc
+    return name, {"audio_sha256": digest, "audio_file": original.name, "audio_type": (content_type or "").split(";")[0].strip(),
+                  "audio_seconds": seconds, "wav_sha256": voice_note.sha256(wav)}
+
+
+def transcribe_voice(job_id, name, upload, language):
+    """Transcribe one stored note on the UGen300 (in POOL, so never inside a job's phases); writes its record."""
+    path = voice_record_path(job_id, name)
+    base = {**upload, "language_requested": language}
+    try:
+        write_json(path, {**base, "status": "running", "started_at": now()})
+        record = voice_note.transcribe(device_runtime(), path.parent / voice_note.wav_name(upload["audio_sha256"]), language, upload)
+        write_json(path, record)
+        return record
+    except Exception as exc:
+        if isinstance(exc, DeviceError) and not isinstance(exc, OptionalModelConfigError):
+            note_fault(exc)
+            close_device()
+        record = {**base, "status": "failed", "error": str(exc) if isinstance(exc, (DeviceError, ValueError)) else
+                  f"Transcription failed: {type(exc).__name__}: {exc}", "failed_at": now()}
+        write_json(path, record)
+        return record
+
+
+def submit_voice(job_id, name, upload, language):
+    """The transcription of a stored note: the one already running or done, or a new one queued on the device."""
+    path = voice_record_path(job_id, name)
+    with VOICE_LOCK:
+        future = VOICE.get((job_id, name))
+        if future is None:
+            if path.is_file() and load_json(path).get("status") == "done":
+                return None
+            write_json(path, {**upload, "language_requested": language, "status": "queued", "queued_at": now()})
+            future = VOICE[(job_id, name)] = POOL.submit(transcribe_voice, job_id, name, upload, language)
+            future.add_done_callback(lambda done: forget_voice(job_id, name, done))
+    return future
+
+
+def forget_voice(job_id, name, future):
+    with VOICE_LOCK:
+        if VOICE.get((job_id, name)) is future:
+            del VOICE[(job_id, name)]
+
+
+def translate_pending(job_id):
+    """Write the Chinese form drafts of briefs that are missing one, changed since, or fell back to English.
+
+    The local Qwen2.5-1.5B translates on the host CPU on either backend; without it the form prints
+    the English. A brief edited while its translation was written keeps no translation. Progress is in
+    the job's "translating" entry; each stored translation is an entry of the record's hash chain.
+    """
+    directory = job_path(job_id).parent
+    try:
+        if not near_miss.model_configured():
+            update_job(job_id, translating={"status": "unavailable", "error": "The local language model (TRACEBRIEF_LLM_MODEL) is not "
+                                            "configured, so the form prints the English text."})
+            return
+        events = read_job(job_id)["result"]["events"]
+        pending = [e for e in events if e.get("status") != "dismissed" and
+                   near_miss.translation_state(e) in ("missing", "stale", "fallback")]
+        failed = []
+        for done, event in enumerate(pending):
+            update_job(job_id, translating={"status": "running", "done": done, "total": len(pending), "current": event["id"]})
+            translation = near_miss.translate(event, ROOT, directory)
+            if translation["errors"]:  # the model did not answer: nothing is stored, so the brief can be drafted again
+                failed.append(f"{event['id']}: {translation['errors'][0]}")
+                continue
+            with LOCK:
+                job = read_job(job_id)
+                target = next(e for e in job["result"]["events"] if e["id"] == event["id"])
+                if near_miss.source_sha256(target) == translation["source_sha256"]:
+                    stamp = now()
+                    translation["at"] = stamp
+                    target["translation_zh"] = translation
+                    record_chain.ensure(job["result"], stamp)
+                    record_chain.append(job["result"], stamp, "translation-drafted", [target], method=translation["method"],
+                                        model_sha256=translation.get("model_sha256"), prompt_version=translation["prompt_version"])
+                    job["updated_at"] = stamp
+                    write_json(job_path(job_id), job)
+        if failed:
+            update_job(job_id, translating={"status": "failed", "error": " ".join(failed), "done": len(pending) - len(failed),
+                                            "total": len(pending)})
+        else:
+            update_job(job_id, translating={"status": "completed", "done": len(pending), "total": len(pending), "finished_at": now()})
+    except Exception as exc:
+        update_job(job_id, translating={"status": "failed", "error": str(exc)})
+
+
+def chained_job(job_id):
+    """A job record whose completed result has a hash chain; a record made before chains existed gets its first entry now."""
+    with LOCK:
+        job = read_job(job_id)
+        if job.get("status") == "completed" and record_chain.ensure(job["result"], now()):
+            job["updated_at"] = now()
+            write_json(job_path(job_id), job)
+    return job
+
+
+def present(result):
+    """A record as the workspace and the exports show it: each brief's evidence links, its Chinese-draft state, the chain's head."""
+    shown = json.loads(json.dumps(result))
+    for event in shown.get("events", []):
+        event["evidence_coverage"] = evidence.coverage(event)
+        event["translation_state"] = near_miss.translation_state(event)
+    shown["evidence_coverage"] = evidence.summary(shown.get("events", []))
+    shown["record_head"] = {"entries": len(record_chain.entries(result)), "sha256": record_chain.head(result)}
+    return shown
+
+
+def present_job(job):
+    return {**job, "result": present(job["result"])} if job.get("result") else job
+
+
+def source_video(job):
+    """The video file a job reviewed, if it is still here: a bundled sample, an upload or a scanned NVR file."""
+    source = job.get("source") or {}
+    if source.get("id") and source.get("path"):
+        try:
+            return safe_file(ROOT / "data" / "samples", source["path"])
+        except FileNotFoundError:
+            return None
+    url = str(source.get("video_url", ""))
+    if url.startswith("/media/uploads/"):
+        try:
+            return safe_file(RUNTIME / "uploads", url.removeprefix("/media/uploads/"))
+        except FileNotFoundError:
+            return None
+    scanned = Path((job.get("scan") or {}).get("path", ""))
+    return scanned if scanned.suffix.lower() in MIME and scanned.is_file() else None
 
 
 METHOD_LABELS = {
@@ -643,7 +1076,66 @@ def visual_check_html(event):
     image = embedded_frame(check.get("crop_url"), f"Visual check crop at {check['time']:.2f} seconds",
                            "Crop around the predicted person and forklift boxes, as checked by the local vision-language model.")
     return (f"<h3 id='{html.escape(event.get('id', ''))}-look'>Visual check</h3><p class='meta'>{html.escape(check.get('runtime_label', 'Local Qwen2-VL-2B'))} · key frame at {check['time']:.2f}s · {html.escape(seen)}</p>"
-            f"<p>{html.escape(check['description'])}</p>{advice}{image}")
+            f"<p>{html.escape(check.get('description') or 'No description was generated for this check.')}</p>{advice}{image}")
+
+
+COVERAGE_LABELS = {"linked": "", "needs-review": "Needs review · ", "accepted": "Accepted by the reviewer · ", "empty": ""}
+BASIS_LABELS = {"detector-record": "detector record", "visual-check": "visual check, a model note", "citation": "cited observation"}
+
+
+def coverage_html(event):
+    """The evidence-link badge of one brief and its overview, sentence by sentence, each linked to its frame."""
+    esc = lambda text: html.escape(str(text))
+    coverage = event.get("evidence_coverage") or evidence.coverage(event)
+    times = {o["id"]: o["time"] for o in event.get("observations", [])}
+    rows = []
+    for row in coverage["sentences"]:
+        if row["supported"]:
+            links = [f"<a href='#{esc(event.get('id', ''))}-look'>visual check</a>" if link == "visual-check" else
+                     f"<a href='#{esc(link)}'>{times[link]:.2f}s</a>" for link in row["links"] if link == "visual-check" or link in times]
+            rows.append(f"<li>{esc(row['text'])} <small>{esc(BASIS_LABELS[row['basis']])} → {' · '.join(links)}</small></li>")
+        else:
+            accepted = " Accepted as written by the reviewer." if row.get("accepted") else ""
+            rows.append(f"<li class='unlinked'>{esc(row['text'])} <small>No evidence link: {esc(row['reason'])}{accepted}</small></li>")
+    badge = (f"{coverage['supported']} of {coverage['total']} sentences linked" if coverage["total"] else "no overview")
+    return (f"<p class='badge {esc(coverage['state'])}'>Evidence links · {esc(COVERAGE_LABELS[coverage['state']])}{esc(badge)}</p>"
+            + (f"<ol class='sentences'>{''.join(rows)}</ol>" if rows else ""))
+
+
+def supervisor_note_html(event):
+    """The candidate's supervisor note (spoken and transcribed on the UGen300, or typed) and where it came from."""
+    note = event.get("supervisor_note") or {}
+    if not note.get("text"):
+        return "<h3>Supervisor note</h3><p>None recorded.</p>"
+    return (f"<h3>Supervisor note</h3><p style='white-space:pre-wrap'>{html.escape(note['text'])}</p>"
+            f"<p class='meta'>{html.escape(voice_note.provenance(note, 'en'))}</p>")
+
+
+def dismissal_html(event):
+    reason = event.get("dismiss_reason") or {}
+    if event.get("status") != "dismissed":
+        return ""
+    return f"<p class='label'>Dismissed: {html.escape(reason.get('label', 'reason not recorded'))}</p>"
+
+
+def chain_html(result):
+    """The record's hash chain as a table: what each entry did and the hashes that link it."""
+    esc = lambda text: html.escape(str(text))
+    entries = record_chain.entries(result)
+    if "record_chain" not in result:
+        return "<h2>Record hash chain</h2><p class='meta'>No hash chain recorded for this record.</p>"
+    anchor = entries[0].get("anchor") if entries and isinstance(entries[0], dict) else None
+    detector = anchor.get("detector") if isinstance(anchor, dict) else None
+    if not isinstance(detector, dict) or any(not isinstance(e, dict) or not isinstance(e.get("events"), dict) for e in entries):
+        return "<h2>Record hash chain</h2><p class='meta'>The recorded hash chain is malformed.</p>"
+    rows = "".join(f"<tr><td>{esc(e.get('seq'))}</td><td>{esc(e.get('at', ''))}</td><td>{esc(e.get('action', ''))}</td>"
+                   f"<td>{esc(', '.join(sorted(e['events'])) or '—')}</td><td><code>{esc(e.get('sha256', ''))}</code></td>"
+                   f"<td><code>{esc(str(e.get('prev_sha256', ''))[:16])}…</code></td></tr>" for e in entries)
+    return (f"<section><h2>Record hash chain</h2><p class='meta'>{len(entries)} entries · head <code>{esc(entries[-1].get('sha256', ''))}</code><br>"
+            f"Anchored to the source video SHA-256 {esc(anchor.get('source_sha256', '—'))} and the detector "
+            f"{esc(detector.get('sha256') or detector.get('revision') or '—')}. "
+            "Check an exported JSON record with <code>python scripts/verify_record.py record.json</code>.</p>"
+            f"<table class='chain'><tr><th>#</th><th>At</th><th>Action</th><th>Candidates</th><th>SHA-256</th><th>Previous</th></tr>{rows}</table></section>")
 
 
 def export_html(result):
@@ -657,18 +1149,66 @@ def export_html(result):
         observations = "".join(observation_blocks)
         unknowns = "".join(f"<li>{esc(x)}</li>" for x in event["uncertainties"])
         questions = "".join(f"<li>{esc(x)}</li>" for x in event.get("review_questions", []))
-        blocks.append(f"<section><p class='label'>{esc(event['status'])} · {event['start']:.2f}–{event['end']:.2f}s</p><h2>{esc(event['title'])}</h2><p>{esc(event['summary'])}</p>{visual_check_html(event)}<h3>Linked observations</h3><ol>{observations}</ol><h3>Unresolved details</h3><ul>{unknowns}</ul><h3>Review questions</h3><ul>{questions}</ul><h3>Reviewer notes</h3><p>{esc(event.get('notes', '')) or 'None recorded.'}</p><p class='meta'>Draft method: {esc(METHOD_LABELS.get(event.get('generation_method'), event.get('generation_method') or 'not recorded'))}<br>Review history entries: {len(event.get('history', []))}</p></section>")
-    return f"""<!doctype html><html lang='en'><meta charset='utf-8'><title>TraceBrief — {esc(result['title'])}</title><style>body{{font:16px/1.6 Arial,sans-serif;max-width:900px;margin:48px auto;color:#20313a;padding:24px}}h1{{font-size:36px}}h2{{font-size:25px}}h3{{font-size:17px}}.label{{text-transform:uppercase;font-size:12px;letter-spacing:1px;color:#146b62}}.meta,small{{color:#65747a;font-size:12px}}section{{border-top:1px solid #cbd5d8;padding:24px 0}}li{{margin-bottom:10px}}@media print{{body{{margin:0;max-width:none}}section{{break-inside:avoid}}}}</style><p class='label'>TraceBrief / Local incident review</p><h1>{esc(result['title'])}</h1><p>{esc(result['source_label'])}</p><p class='meta'>Created {esc(result['generated_at'])}<br>Source SHA-256: {esc(result['source_sha256'])}<br>{esc(result['hardware_label'])}<br>Search approach: {esc((result.get('search_profile') or {}).get('label', 'Earlier analysis; see recorded settings in JSON'))}</p><p>This document records candidate interactions for human review. It does not establish physical distance, contact, responsibility, or safety compliance.</p>{''.join(blocks) or '<section>No candidate events were found. This does not establish absence of risk.</section>'}<footer class='meta'>Generated locally by TraceBrief. The original video and audit JSON should accompany formal review.</footer></html>"""
+        observed = near_miss.when(event, result, "en")
+        playback = f"{near_miss.clock(event['start'])}–{near_miss.clock(event['end'])} into the recording"
+        estimate = near_miss.ground_parts(event.get("ranking"), "en")  # a floor-calibrated camera only
+        estimate = (f"<p class='meta'>Estimated distance (from the image): {esc(' · '.join(estimate))}<br>"
+                    f"{esc(near_miss.GROUND_NOTE['en'])}</p>" if estimate else "")
+        blocks.append(f"<section><p class='label'>{esc(event['status'])}</p>"
+                      f"<p class='meta'>Observed incident time · {observed}<br>Playback window · {playback}</p>"
+                      f"{dismissal_html(event)}<h2>{esc(event['title'])}</h2>{estimate}<p>{esc(event['summary'])}</p>{coverage_html(event)}{visual_check_html(event)}<h3>Linked observations</h3><ol>{observations}</ol><h3>Unresolved details</h3><ul>{unknowns}</ul><h3>Review questions</h3><ul>{questions}</ul><h3>Reviewer notes</h3><p>{esc(event.get('notes', '')) or 'None recorded.'}</p>{supervisor_note_html(event)}<p class='meta'>Draft method: {esc(METHOD_LABELS.get(event.get('generation_method'), event.get('generation_method') or 'not recorded'))}<br>Review history entries: {len(event.get('history', []))}</p></section>")
+    scan = result.get("scan")
+    camera = (f"<br>Camera: {esc(scan['camera_name'])}{' · ' + esc(scan['zone']) if scan.get('zone') else ''} · recording started "
+              f"{esc(scan['start'])} (from the {esc(scan['start_source'].replace('_', ' '))})" if scan else "")
+    links = evidence.summary(result["events"])
+    linked = (f"<br>Evidence links: {links['supported']} of {links['sentences']} sentences in {links['briefs']} brief{'s' if links['briefs'] != 1 else ''}"
+              f"{' · ' + str(links['needs_review']) + ' brief' + ('s' if links['needs_review'] != 1 else '') + ' need review' if links['needs_review'] else ''}"
+              if links["sentences"] else "")
+    head = record_chain.head(result)
+    chained = f"<br>Record hash (head of {len(record_chain.entries(result))} chain entries): {esc(head)}" if head else ""
+    return f"""<!doctype html><html lang='en'><meta charset='utf-8'><title>TraceBrief — {esc(result['title'])}</title><style>body{{font:16px/1.6 Arial,sans-serif;max-width:900px;margin:48px auto;color:#20313a;padding:24px}}h1{{font-size:36px}}h2{{font-size:25px}}h3{{font-size:17px}}.label{{text-transform:uppercase;font-size:12px;letter-spacing:1px;color:#146b62}}.meta,small{{color:#65747a;font-size:12px}}section{{border-top:1px solid #cbd5d8;padding:24px 0}}li{{margin-bottom:10px}}.badge{{display:inline-block;font-size:12px;font-weight:bold;color:#146b62;border:1px solid #d6e5d9;background:#eaf2ed;border-radius:4px;padding:2px 8px}}.badge.needs-review,.badge.accepted{{color:#8a6339;border-color:#e7d8bf;background:#fff8ed}}.sentences{{font-size:14px}}.sentences li.unlinked{{color:#8a6339}}.sentences a{{color:#146b62}}table.chain{{border-collapse:collapse;font-size:11px;width:100%}}table.chain td,table.chain th{{border:1px solid #cbd5d8;padding:4px;text-align:left;vertical-align:top}}code{{font-size:11px;word-break:break-all}}@media print{{body{{margin:0;max-width:none}}section{{break-inside:avoid}}}}</style><p class='label'>TraceBrief / Local incident review</p><h1>{esc(result['title'])}</h1><p>{esc(result['source_label'])}</p><p class='meta'>Created {esc(result['generated_at'])}<br>Source SHA-256: {esc(result['source_sha256'])}{camera}<br>{esc(result['hardware_label'])}<br>Search approach: {esc((result.get('search_profile') or {}).get('label', 'Earlier analysis; see recorded settings in JSON'))}{linked}{chained}</p><p>This document records candidate interactions for human review. It does not establish physical distance, contact, responsibility, or safety compliance. Each sentence of a brief is listed with the evidence it restates or cites; a sentence without one is marked for review.</p>{''.join(blocks) or '<section>No candidate events were found. This does not establish absence of risk.</section>'}{chain_html(result)}<footer class='meta'>Generated locally by TraceBrief. The original video and audit JSON should accompany formal review.</footer></html>"""
 
 
 def export_record(result):
-    """Keep evidence facts while omitting machine-specific inference image paths."""
-    portable = json.loads(json.dumps(result))
-    for event in portable.get("events", []):
-        for evidence in event.get("vision_record", {}).get("evidence", []):
-            if "image_path" in evidence:
-                evidence["image_file"] = Path(evidence.pop("image_path")).name
-    return portable
+    """The portable record: evidence facts without machine-specific inference image paths, each brief's evidence links,
+    and the hash chain that scripts/verify_record.py checks."""
+    return present(record_chain.portable(result))
+
+
+def export_form(result, lang="zh"):
+    """The near-miss report form, Chinese or English, with the evidence frames embedded."""
+    return near_miss.form_html(present(result), lang, embedded_frame)
+
+
+class NeedsConfirmation(ValueError):
+    """A brief with unsupported sentences was marked reviewed without the reviewer accepting them."""
+
+    def __init__(self, sentences):
+        count = len(sentences)
+        super().__init__(f"{count} sentence{'s' if count != 1 else ''} of the overview {'have' if count != 1 else 'has'} no evidence link. "
+                         "Cite an observation, for example [obs-2], remove the sentence, or confirm that you accept it as written.")
+        self.sentences = sentences
+
+
+def proposed_coverage(job, event_id, data):
+    """The evidence links an edited overview would have; nothing is saved."""
+    if job.get("status") != "completed":
+        raise ValueError("Analysis has not completed")
+    event = json.loads(json.dumps(next(e for e in job["result"]["events"] if e["id"] == event_id)))
+    summary = data.get("summary", event.get("summary", ""))
+    if not isinstance(summary, str) or len(summary) > 10000: raise ValueError("Invalid summary")
+    changes = data.get("observations", [])
+    if not isinstance(changes, list): raise ValueError("Invalid observations")
+    texts = {c.get("id"): c.get("text") for c in changes if isinstance(c, dict) and isinstance(c.get("text"), str)}
+    for observation in event.get("observations", []):
+        observation["text"] = texts.get(observation["id"], observation["text"])[:10000]
+    return evidence.coverage(event, summary)
+
+
+def export_health():
+    """What /api/health says about the exports: the browser that prints PDFs and the model that drafts the Chinese form."""
+    browser = pdf.find_browser()
+    return {"pdf_browser": pdf.label(browser), "form_translation_available": near_miss.model_configured()}
 
 
 class Refused(Exception):
@@ -699,12 +1239,53 @@ def allowed_host(host: str) -> bool:
         return False
 
 
+class ClientDisconnected(Exception):
+    """The request socket stopped accepting reads or writes."""
+
+
+class ClientStream:
+    """Tag disconnects at the socket boundary, including reads and writes by the HTTP base handler."""
+
+    def __init__(self, stream):
+        self.stream = stream
+
+    def __getattr__(self, name):
+        return getattr(self.stream, name)
+
+    def read(self, size):
+        return self.call(self.stream.read, size)
+
+    def readline(self, size):
+        return self.call(self.stream.readline, size)
+
+    def write(self, data):
+        return self.call(self.stream.write, data)
+
+    @staticmethod
+    def call(operation, arg):
+        try:
+            return operation(arg)
+        except (BrokenPipeError, ConnectionAbortedError, ConnectionResetError, TimeoutError) as exc:
+            raise ClientDisconnected(type(exc).__name__) from exc
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "TraceBrief/0.1"
     timeout = REQUEST_TIMEOUT_S  # a stalled client does not hold a server thread forever
 
     def log_message(self, fmt, *args):
         sys.stderr.write(f"{self.log_date_time_string()} {fmt % args}\n")
+
+    def setup(self):
+        super().setup()
+        self.rfile = ClientStream(self.rfile)
+        self.wfile = ClientStream(self.wfile)
+
+    def handle(self):
+        try:
+            super().handle()
+        except ClientDisconnected as exc:
+            sys.stderr.write(f"{self.log_date_time_string()} client disconnected ({exc})\n")
 
     def json_response(self, value, status=200):
         data = json.dumps(value, ensure_ascii=False).encode()
@@ -715,13 +1296,13 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         if self.command != "HEAD": self.wfile.write(data)
 
-    def internal_error(self, exc):
-        """Log the traceback and answer 500, rather than closing the connection with no response."""
+    def internal_error(self, exc, *, committed=False):
+        """Log the traceback. Send 500 only while the response headers can still change."""
         traceback.print_exception(type(exc), exc, exc.__traceback__, file=sys.stderr)
-        try:
-            self.json_response({"error": f"Internal error ({type(exc).__name__}); see the server log."}, 500)
-        except OSError:
-            pass  # the client has gone
+        if committed:
+            self.close_connection = True
+            return
+        self.json_response({"error": f"Internal error ({type(exc).__name__}); see the server log."}, 500)
 
     def same_origin(self):
         """Refuse a POST or PATCH that a page of another site made the browser send (403).
@@ -745,9 +1326,22 @@ class Handler(BaseHTTPRequestHandler):
         kind = (self.headers.get("Content-Type") or "").split(";")[0].strip().lower()
         if n and kind != "application/json":  # a form or text/plain body is what another site's page can send unasked
             raise Refused(415, "Send the request body as application/json")
-        value = json.loads(self.rfile.read(n) or b"{}")
+        body = self.rfile.read(n)
+        if len(body) != n: raise ClientDisconnected("request body ended early")
+        value = json.loads(body or b"{}")
         if not isinstance(value, dict): raise ValueError("Request body must be a JSON object")
         return value
+
+    def read_body(self, limit, too_large):
+        """The raw request body, at most limit bytes."""
+        size = int(self.headers.get("Content-Length", 0))
+        if not 0 < size <= limit: raise ValueError(too_large if size else "The request has no body")
+        data, remaining = [], size
+        while remaining:
+            chunk = self.rfile.read(min(65536, remaining))
+            if not chunk: raise ValueError("Upload ended early")
+            data.append(chunk); remaining -= len(chunk)
+        return b"".join(data)
 
     def send_file(self, path):
         size = path.stat().st_size
@@ -757,27 +1351,39 @@ class Handler(BaseHTTPRequestHandler):
             match = re.fullmatch(r"bytes=(\d*)-(\d*)", range_header)
             if not match: raise ValueError("Unsupported byte range")
             left, right = match.groups()
+            if not (left or right): raise ValueError("Unsupported byte range")
             if left:
                 start, end = int(left), min(int(right), end) if right else end
             elif right:
                 start = max(0, size-int(right))
             if start >= size or start > end:
                 self.send_response(416); self.send_header("Content-Range", f"bytes */{size}"); self.end_headers(); return
-        self.send_response(206 if range_header else 200)
-        self.send_header("Content-Type", MIME.get(path.suffix.lower()) or mimetypes.guess_type(path.name)[0] or "application/octet-stream")
-        self.send_header("Content-Length", str(end-start+1))
-        self.send_header("Accept-Ranges", "bytes")
-        self.send_header("X-Content-Type-Options", "nosniff")
-        if range_header: self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
-        self.end_headers()
-        if self.command == "HEAD": return
-        with path.open("rb") as file:
-            file.seek(start)
-            remaining = end-start+1
-            while remaining:
-                data = file.read(min(65536, remaining))
-                if not data: break
-                self.wfile.write(data); remaining -= len(data)
+        content_type = MIME.get(path.suffix.lower()) or mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+        committed = False
+        try:
+            with (nullcontext() if self.command == "HEAD" else path.open("rb")) as file:
+                if file is not None:
+                    file.seek(start)
+                self.send_response(206 if range_header else 200)
+                self.send_header("Content-Type", content_type)
+                self.send_header("Content-Length", str(end-start+1))
+                self.send_header("Accept-Ranges", "bytes")
+                self.send_header("X-Content-Type-Options", "nosniff")
+                if range_header: self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+                self.end_headers()
+                committed = True
+                if file is None: return
+                remaining = end-start+1
+                while remaining:
+                    data = file.read(min(65536, remaining))
+                    if not data:
+                        raise EOFError("Media file ended before the advertised content length.")
+                    self.wfile.write(data)
+                    remaining -= len(data)
+        except ClientDisconnected:
+            raise
+        except Exception as exc:
+            self.internal_error(exc, committed=committed)
 
     def do_HEAD(self): self.do_GET()
 
@@ -787,27 +1393,68 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if path == "/api/health":
                 if backend() == "hailo":
-                    return self.json_response(device_health())
+                    return self.json_response({**device_health(), **export_health()})
                 model = os.environ.get("TRACEBRIEF_LLM_MODEL", "")
                 return self.json_response({"ok": True, "version": "0.1.0", "backend": "cpu", "local_generation_available": bool(model and Path(model).is_file()), "visual_check_available": look_configured(), "hardware": "host-cpu", "offline": True,
-                                           "resident_workers": cpu_pipeline.enabled(), "workers": cpu_pipeline.status()})
+                                           "resident_workers": cpu_pipeline.enabled(), "workers": cpu_pipeline.status(),
+                                           "voice_notes": {"available": False, "reason": voice_note.CPU_MESSAGE}, **export_health()})
             if path == "/api/samples":
                 rows = [{**{k:v for k,v in row.items() if k != "path"}, "video_url": f"/media/samples/{row['id']}"} for row in samples()]
                 return self.json_response({"samples": rows})
             if path == "/api/search-profiles":
                 profiles = search_profiles()
-                return self.json_response({"default": profiles["default"], "profiles": [public_profile(p) for p in profiles["profiles"]]})
-            match = re.fullmatch(r"/api/jobs/([a-f0-9]{16})(/export)?", path)
+                return self.json_response({"default": profiles["default"], "profiles": [public_profile(p) for p in profiles["profiles"]],
+                                           **({"reason": profiles["reason"]} if profiles.get("reason") else {})})
+            if path in ("/api/scan/status", "/api/scan/candidates", "/api/scan/static") or path.startswith("/api/scan/cameras/"):
+                scanner = SCAN["scanner"]
+                if scanner is None:
+                    return self.json_response({"enabled": False, "candidates": [], "nights": []})
+                if path == "/api/scan/static":  # suggestions only; nothing is ignored until the supervisor accepts one
+                    return self.json_response(scanner.static_suggestions(parse_qs(url.query).get("night", [None])[0] or None))
+                match = re.fullmatch(r"/api/scan/cameras/([^/]{1,120})/still", path)
+                if match:
+                    return self.json_response(scanner.camera_still(match[1]))
+                if path.startswith("/api/scan/cameras/"):
+                    raise FileNotFoundError(path)
+                if path == "/api/scan/status":
+                    return self.json_response(scanner.status())
+                query = {key: values[0] for key, values in parse_qs(url.query).items() if values and values[0]}
+                return self.json_response(scanner.candidates(query.get("night"), query.get("camera"), query.get("verdict"),
+                                                             query.get("sort", "severity")))
+            match = re.fullmatch(r"/api/jobs/([a-f0-9]{16})/voice/([0-9a-f]{64}-(?:auto|zh|en))", path)
             if match:
-                job = read_job(match[1])
-                if not match[2]: return self.json_response(job)
-                if job["status"] != "completed": return self.json_response({"error": "Analysis has not completed"}, 409)
-                form = parse_qs(url.query).get("format", ["html"])[0]
+                return self.json_response(read_voice(match[1], match[2]))
+            match = re.fullmatch(r"/api/jobs/([a-f0-9]{16})(/export|/verify)?", path)
+            if match:
+                if not match[2]: return self.json_response(present_job(read_job(match[1])))
+                if read_job(match[1])["status"] != "completed": return self.json_response({"error": "Analysis has not completed"}, 409)
+                job = chained_job(match[1])
+                query = parse_qs(url.query)
+                if match[2] == "/verify":
+                    video = source_video(job) if query.get("video", [""])[0] == "1" else None
+                    record = export_record(job["result"])
+                    report = record_chain.verify(record, workers.sha256(video) if video else None)
+                    if report["ok"]:
+                        notes = {event["id"]: note["text"] for event in record["events"]
+                                 if isinstance(note := event.get("supervisor_note"), dict) and note.get("text")}
+                        if notes:
+                            report["supervisor_notes"] = notes
+                    return self.json_response({**report, "video_checked": video is not None})
+                form, lang = query.get("format", ["html"])[0], query.get("lang", ["zh"])[0]
+                if form in ("form", "form-pdf") and lang not in near_miss.LANGUAGES: raise ValueError("The form language must be zh or en")
+                suffix = {"json": "json", "html": "html", "pdf": "pdf", "form": f"form-{lang}.html", "form-pdf": f"form-{lang}.pdf"}.get(form)
                 if form == "json": data = json.dumps(export_record(job["result"]), ensure_ascii=False, indent=2).encode(); mime="application/json"
-                elif form == "html": data = export_html(job["result"]).encode(); mime="text/html; charset=utf-8"
-                else: raise ValueError("Export must be html or json")
+                elif form == "html": data = export_html(present(job["result"])).encode(); mime="text/html; charset=utf-8"
+                elif form == "form": data = export_form(job["result"], lang).encode(); mime="text/html; charset=utf-8"
+                elif form in ("pdf", "form-pdf"):
+                    document = export_html(present(job["result"])) if form == "pdf" else export_form(job["result"], lang)
+                    try:
+                        data = pdf.print_pdf(document); mime = "application/pdf"
+                    except pdf.Unavailable as exc:
+                        return self.json_response({"error": str(exc)}, 503)
+                else: raise ValueError("Export must be html, json, pdf, form or form-pdf")
                 self.send_response(200); self.send_header("Content-Type", mime)
-                self.send_header("Content-Disposition", f'attachment; filename="TraceBrief-{match[1]}.{form}"')
+                self.send_header("Content-Disposition", f'attachment; filename="TraceBrief-{match[1]}.{suffix}"')
                 self.send_header("Content-Length", str(len(data))); self.end_headers()
                 if self.command != "HEAD": self.wfile.write(data)
                 return
@@ -816,6 +1463,15 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_file(safe_file(ROOT / "data" / "samples", row["path"]))
             if path.startswith("/media/uploads/"):
                 return self.send_file(safe_file(RUNTIME / "uploads", path.removeprefix("/media/uploads/")))
+            match = re.fullmatch(r"/media/scan-stills/([a-f0-9]{16}-\d{9}\.jpg)", path)
+            if match and SCAN["scanner"] is not None:
+                return self.send_file(safe_file(SCAN["scanner"].stills(), match[1]))
+            match = re.fullmatch(r"/media/scan/([a-f0-9]{16})", path)
+            if match:
+                # The NVR file a scan job reviewed; its path was recorded by the scanner, never taken from the request.
+                video = Path((read_job(match[1]).get("scan") or {}).get("path", ""))
+                if video.suffix.lower() not in MIME or not video.is_file(): raise FileNotFoundError(path)
+                return self.send_file(video)
             if path.startswith("/media/jobs/"):
                 relative = path.removeprefix("/media/jobs/")
                 if not re.fullmatch(r"[a-f0-9]{16}/frames/[A-Za-z0-9_.-]+\.jpg", relative): raise FileNotFoundError(path)
@@ -824,7 +1480,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_file(safe_file(ROOT / "web", static_name))
         except (FileNotFoundError, StopIteration): self.json_response({"error": "Not found"}, 404)
         except (ValueError, json.JSONDecodeError) as exc: self.json_response({"error": str(exc)}, 400)
-        except (BrokenPipeError, ConnectionResetError, TimeoutError): pass
+        except ClientDisconnected: raise
         except Exception as exc: self.internal_error(exc)
 
     def do_POST(self):
@@ -859,8 +1515,90 @@ class Handler(BaseHTTPRequestHandler):
                     target.unlink(missing_ok=True)
                     raise
                 return self.json_response({"id": upload_id, "filename": name}, 201)
+            if path in ("/api/scan/ignore", "/api/scan/static/accept"):
+                # The supervisor's decision: a camera's ignore zones and ignore objects, written to the site file.
+                scanner = SCAN["scanner"]
+                if scanner is None: return self.json_response({"error": "The overnight scan is not enabled"}, 409)
+                body = self.read_json()
+                if path == "/api/scan/ignore":  # "objects" left out keeps the camera's ignore objects as they are
+                    return self.json_response(scanner.set_ignore(body.get("camera"), body.get("zones"), body.get("objects")))
+                return self.json_response(scanner.accept_static(str(body.get("night") or ""), str(body.get("id") or ""), body.get("label"),
+                                                                str(body.get("mode") or "object")))
+            if path == "/api/verify":
+                # An exported JSON record, checked against its own hash chain; nothing is stored.
+                return self.json_response(record_chain.verify(self.read_json(MAX_RECORD)))
+            match = re.fullmatch(r"/api/jobs/([a-f0-9]{16})/events/(event-\d{3,})/coverage", path)
+            if match:
+                return self.json_response(proposed_coverage(read_job(match[1]), match[2], self.read_json()))
+            match = re.fullmatch(r"/api/jobs/([a-f0-9]{16})/events/(event-\d{3,})/description", path)
+            if match:
+                # A look-v2-fast check on the UGen300 has its description written when the candidate is first opened.
+                job = read_job(match[1])
+                if job["status"] != "completed": return self.json_response({"error": "Analysis has not completed"}, 409)
+                event = next(e for e in job["result"]["events"] if e["id"] == match[2])
+                check = event.get("visual_check") or {}
+                if not check.get("description_pending"): return self.json_response({"visual_check": check})
+                if backend() != "hailo": return self.json_response({"error": "Descriptions are written on the UGen300 backend"}, 409)
+                future = POOL.submit(describe_candidate, match[1], match[2])
+                try:
+                    return self.json_response({"visual_check": future.result(timeout=DESCRIBE_WAIT_S)})
+                except FutureTimeout:  # queued behind a job or a draft on the device; the caller asks again
+                    return self.json_response({"status": "queued"}, 202)
+                except DeviceError as exc:
+                    return self.json_response({"error": str(exc)}, 503)
+            match = re.fullmatch(r"/api/jobs/([a-f0-9]{16})/events/(event-\d{3,})/voice-note", path)
+            if match:
+                # A supervisor's spoken note: kept with the job, transcribed on the UGen300, returned as an editable draft.
+                audio = self.read_body(voice_note.MAX_BYTES, "Keep the voice note under one minute (the file is too large)")
+                kind = (self.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+                if kind in ("text/plain", "multipart/form-data", "application/x-www-form-urlencoded"):
+                    raise Refused(415, "Send the voice note as audio")  # what another site's page can send unasked
+                job = read_job(match[1])
+                if job["status"] != "completed": return self.json_response({"error": "Analysis has not completed"}, 409)
+                next(e for e in job["result"]["events"] if e["id"] == match[2])
+                if backend() != "hailo": return self.json_response({"error": voice_note.CPU_MESSAGE, "voice_notes": False}, 409)
+                language = (self.headers.get("X-Language") or "auto").strip().lower()
+                if language not in voice_note.LANGUAGES: raise ValueError("The note language must be auto, zh or en")
+                name, upload = store_voice(match[1], audio, self.headers.get("Content-Type"),
+                                           unquote(self.headers.get("X-Filename", "")), language)
+                future = submit_voice(match[1], name, upload, language)
+                if future is not None:
+                    try:
+                        future.result(timeout=VOICE_WAIT_S)
+                    except FutureTimeout:  # queued behind a job or a draft on the device; the page asks GET .../voice/<name>
+                        return self.json_response({"status": "queued", "name": name, **upload}, 202)
+                record = read_voice(match[1], name)
+                if record.get("status") == "failed":
+                    return self.json_response({**record, "name": name}, 503)
+                return self.json_response({**record, "name": name})
+            match = re.fullmatch(r"/api/jobs/([a-f0-9]{16})/translations", path)
+            if match:
+                with LOCK:
+                    job = read_job(match[1])
+                    if job["status"] != "completed": return self.json_response({"error": "Analysis has not completed"}, 409)
+                    if (job.get("translating") or {}).get("status") in {"queued", "running"}: return self.json_response(present_job(job), 202)
+                    job["translating"] = {"status": "queued", "done": 0, "total": None}
+                    write_json(job_path(match[1]), job)
+                POOL.submit(translate_pending, match[1])
+                return self.json_response(present_job(job), 202)
+            match = re.fullmatch(r"/api/jobs/([a-f0-9]{16})/drafts", path)
+            if match:
+                first = self.read_json().get("candidate")
+                if first is not None and (not isinstance(first, str) or not re.fullmatch(r"event-\d{3,}", first)): raise ValueError("Invalid candidate")
+                with LOCK:
+                    job = read_job(match[1])
+                    if job["status"] != "completed": return self.json_response({"error": "Analysis has not completed"}, 409)
+                    if not job["result"].get("drafts_pending"): return self.json_response(present_job(job))
+                    if (job.get("drafting") or {}).get("status") in {"queued", "running"}: return self.json_response(present_job(job), 202)
+                    job["drafting"] = {"status": "queued", "done": 0, "total": None}
+                    write_json(job_path(match[1]), job)
+                POOL.submit(draft_pending, match[1], first)
+                return self.json_response(present_job(job), 202)
             if path == "/api/jobs":
                 data = self.read_json()
+                profiles = search_profiles()
+                if profiles.get("reason"):
+                    raise ValueError(profiles["reason"])
                 if data.get("sample_id"):
                     source = dict(next(s for s in samples() if s["id"] == data["sample_id"]))
                     input_path = safe_file(ROOT / "data" / "samples", source["path"])
@@ -872,7 +1610,6 @@ class Handler(BaseHTTPRequestHandler):
                     if meta.get("duration"):
                         source["duration"] = meta["duration"]
                 else: raise ValueError("Select a sample or upload a video")
-                profiles = search_profiles()
                 profile_id = data.get("search_profile", profiles["default"])
                 if not isinstance(profile_id, str): raise ValueError("Invalid search approach")
                 profile = next((p for p in profiles["profiles"] if p["id"] == profile_id), None)
@@ -890,7 +1627,7 @@ class Handler(BaseHTTPRequestHandler):
         except Refused as exc: self.json_response({"error": str(exc)}, exc.status)
         except (FileNotFoundError, StopIteration): self.json_response({"error": "Source not found"}, 404)
         except (ValueError, json.JSONDecodeError) as exc: self.json_response({"error": str(exc)}, 400)
-        except (BrokenPipeError, ConnectionResetError, TimeoutError): pass
+        except ClientDisconnected: raise
         except Exception as exc: self.internal_error(exc)
 
     def do_PATCH(self):
@@ -905,6 +1642,8 @@ class Handler(BaseHTTPRequestHandler):
             with LOCK:
                 job = read_job(job_id)
                 if job["status"] != "completed": return self.json_response({"error": "Analysis has not completed"}, 409)
+                stamp = now()
+                record_chain.ensure(job["result"], stamp)  # a record made before chains existed; written only with this edit
                 event = next(e for e in job["result"]["events"] if e["id"] == event_id)
                 before = json.loads(json.dumps(event))
                 for key in ("title", "summary", "notes"):
@@ -915,48 +1654,96 @@ class Handler(BaseHTTPRequestHandler):
                 if "status" in data:
                     if not isinstance(data["status"], str) or data["status"] not in {"draft", "reviewed", "approved", "dismissed"}: raise ValueError("Invalid status")
                     event["status"] = data["status"]
+                if "supervisor_note" in data:
+                    note = voice_note.note_from_edit(data["supervisor_note"], job_path(job_id).parent, before.get("supervisor_note"), stamp)
+                    if note is None:
+                        event.pop("supervisor_note", None)
+                    else:
+                        event["supervisor_note"] = note
                 if "observations" in data:
                     if not isinstance(data["observations"], list): raise ValueError("Invalid observations")
                     existing = {o["id"]:o for o in event["observations"]}
                     for change in data["observations"]:
                         if not isinstance(change, dict) or not isinstance(change.get("id"), str) or change["id"] not in existing or not isinstance(change.get("text"), str): raise ValueError("Invalid observation edit")
                         existing[change["id"]]["text"] = change["text"][:10000]
-                if event["status"] == "dismissed" and not event.get("notes", "").strip():
-                    raise ValueError("Add a reviewer note explaining why this candidate is dismissed")
-                stamp = now()
-                event["history"].append({"at": stamp, "action": "reviewer-edit", "previous_status": before["status"], "new_status": event["status"],
-                                         "changes": {k:{"before":before.get(k),"after":event.get(k)} for k in ("title","summary","notes","observations","status") if before.get(k)!=event.get(k)}})
-                if event["status"] == "approved": event["approved_at"] = stamp
-                elif "approved_at" in event: del event["approved_at"]
+                if event["status"] == "dismissed" and ("status" in data or "dismiss_reason" in data):
+                    # The code given now, or the one already recorded when an earlier dismissal is updated.
+                    code = data.get("dismiss_reason") or (before.get("dismiss_reason") or {}).get("code")
+                    if not isinstance(code, str) or code not in DISMISS_REASONS:
+                        raise ValueError("Choose a reason for dismissing this candidate")
+                    if code == "other" and not event.get("notes", "").strip():
+                        raise ValueError("Add a reviewer note explaining why this candidate is dismissed")
+                    event["dismiss_reason"] = {"code": code, "label": DISMISS_REASONS[code]}
+                    if code == "other":
+                        event["dismiss_reason"]["text"] = event["notes"].strip()
+                elif event["status"] != "dismissed":
+                    event.pop("dismiss_reason", None)
+                # A brief is never marked reviewed with a sentence that has no evidence link, unless the reviewer accepts it.
+                unlinked = [row["text"] for row in evidence.coverage(event)["sentences"] if not row["supported"]]
+                accepted_now = []
+                if event["status"] in {"reviewed", "approved"} and unlinked:
+                    if data.get("accept_unsupported") is True:
+                        accepted_now = [text for text in unlinked if text not in evidence.accepted(event)]
+                        event["unsupported_accepted"] = {"sentences": unlinked, "at": stamp}
+                    elif set(unlinked) - set(evidence.accepted(event)):
+                        raise NeedsConfirmation([text for text in unlinked if text not in evidence.accepted(event)])
+                    else:
+                        event["unsupported_accepted"]["sentences"] = unlinked
+                else:
+                    event.pop("unsupported_accepted", None)
+                entry = {"at": stamp, "action": "reviewer-edit", "previous_status": before["status"], "new_status": event["status"],
+                         "changes": {k:{"before":before.get(k),"after":event.get(k)} for k in ("title","summary","notes","observations","status","dismiss_reason","supervisor_note") if before.get(k)!=event.get(k)},
+                         "chain_seq": record_chain.next_seq(job["result"])}
+                if accepted_now:
+                    entry["accepted_unsupported"] = accepted_now
+                event["history"].append(entry)
+                if data.get("status") == "approved": event["approved_at"] = stamp
+                elif event["status"] != "approved": event.pop("approved_at", None)
+                record_chain.append(job["result"], stamp, "reviewer-edit", [event], event=event_id,
+                                    **{k: v for k, v in entry.items() if k not in ("at", "action", "chain_seq")})
                 states = [e["status"] for e in job["result"]["events"]]
                 reviewed = sum(s in {"reviewed", "approved", "dismissed"} for s in states)
                 job["result"]["review_status"] = "reviewed" if reviewed == len(states) else "partially-reviewed" if reviewed else "unreviewed"
                 job["updated_at"] = now()
                 write_json(job_path(job_id), job)
-            return self.json_response({"event": event, "result": job["result"]})
+            shown = present(job["result"])
+            return self.json_response({"event": next(e for e in shown["events"] if e["id"] == event_id), "result": shown})
         except (FileNotFoundError, StopIteration): self.json_response({"error": "Review not found"}, 404)
         except Refused as exc: self.json_response({"error": str(exc)}, exc.status)
+        except NeedsConfirmation as exc: self.json_response({"error": str(exc), "unsupported": exc.sentences, "confirm": "accept_unsupported"}, 409)
+        except record_chain.BrokenChain as exc: self.json_response({"error": str(exc), "chain_broken": True}, 409)
         except (ValueError, json.JSONDecodeError) as exc: self.json_response({"error": str(exc)}, 400)
-        except (BrokenPipeError, ConnectionResetError, TimeoutError): pass
+        except ClientDisconnected: raise
         except Exception as exc: self.internal_error(exc)
 
 
-def recover_interrupted():
-    """At startup: a previous queued/running record is not evidence that its process survived."""
+def recover_interrupted(resuming=()):
+    """Restore queued scans and mark other unfinished work interrupted."""
     for path in (RUNTIME / "jobs").glob("*/job.json"):
         try:
-            recover_job(path)
+            recover_job(path, resuming)
         except Exception as exc:  # one unreadable record does not keep the server from starting
             print(f"TraceBrief: skipped {path} while recovering interrupted jobs: {type(exc).__name__}: {exc}", file=sys.stderr)
 
 
-def recover_job(path: Path):
-    """One job record at startup: a queued or running job is marked interrupted."""
+def recover_job(path: Path, resuming=()):
+    """Recover one job record, using the site's queue to identify resumable scans."""
     job = load_json(path)
     if not isinstance(job, dict):
         raise ValueError("the record is not a JSON object")
-    if job.get("status") in {"queued", "running"}:
+    unfinished = job.get("status") in {"queued", "running"}
+    if path.parent.name in resuming and (unfinished or job.get("scan_stalled")):
+        job.pop("scan_stalled", None)
+        job.update(status="queued", error=None, message="TraceBrief restarted. Queued to resume the overnight scan.")
+        write_json(path, job)
+    elif unfinished:
         job.update(status="failed", error="Application restarted before analysis completed.", message="Interrupted analysis. Start a new review.")
+        write_json(path, job)
+    elif (job.get("drafting") or {}).get("status") in {"queued", "running"}:
+        job["drafting"] = {"status": "interrupted", "error": "Application restarted while drafting; open the review to draft again."}
+        write_json(path, job)
+    if (job.get("translating") or {}).get("status") in {"queued", "running"}:
+        job["translating"] = {"status": "interrupted", "error": "Application restarted while the form was drafted; prepare it again."}
         write_json(path, job)
 
 
@@ -964,22 +1751,46 @@ def main():
     parser = argparse.ArgumentParser(description="Run TraceBrief locally")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", default=8765, type=int)
+    parser.add_argument("--site", default=os.environ.get("TRACEBRIEF_SITE"), help="site file of an overnight scan (default: TRACEBRIEF_SITE)")
     args = parser.parse_args()
     selected = backend()  # an invalid TRACEBRIEF_BACKEND stops here
     # Child interpreters, the frozen per-call scripts included, read the UTF-8 files this server writes.
     os.environ.setdefault("PYTHONUTF8", "1")
     RUNTIME.mkdir(parents=True, exist_ok=True)
-    recover_interrupted()
+    scanner, resuming = None, set()
+    if args.site:
+        # Scan jobs take turns with uploads on the one analysis pool; an interrupted scan job resumes.
+        from . import scan, site_config
+        state = device_health if selected == "hailo" else lambda: {"backend": "cpu", "resident_workers": cpu_pipeline.enabled(), "workers": cpu_pipeline.status()}
+        scanner = scan.Scanner(site_config.load(args.site), RUNTIME, submit=POOL.submit, device_state=state)
+        resuming = {row["job_id"] for row in scanner.rows(
+            "state IN ('queued', 'processing') AND job_id IS NOT NULL AND (backend = ? OR backend IS NULL)", selected)}
+    recover_interrupted(resuming)
     server = ThreadingHTTPServer((args.host, args.port), Handler)
+    if scanner is not None:
+        SCAN["scanner"] = scanner
+        scanner.start()
+        print(f"TraceBrief: scanning {scanner.site['watch']} for site {scanner.site['id']}", flush=True)
     if selected == "hailo":
         # Load the device models before the first job; /api/health reports the state or the error.
         POOL.submit(warm_device)
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))  # runs the shutdown below, as Ctrl+C does
-    print(f"TraceBrief available at http://{args.host}:{args.port}" + (" · UGen300 backend" if selected == "hailo" else ""), flush=True)
+    if selected == "hailo":
+        print(f"TraceBrief: loading UGen300 backend (http://{args.host}:{args.port}/api/health)", flush=True)
+    else:
+        print(f"TraceBrief available at http://{args.host}:{args.port}", flush=True)
     try:
         server.serve_forever()
     finally:
         server.server_close()  # no new connections while the running work finishes
+        if scanner is not None:
+            scanner.stop(timeout=0)  # takes no new file; one in progress finishes or resumes at the next start
+            if scanner.watchdog_pause and device_guard.armed():
+                # Cancel queued work first. An active stall still owns the pool, and its models already loaded.
+                # A phase that returned could have let later work (including model loading) start.
+                POOL.shutdown(wait=False, cancel_futures=True)
+                if scanner.active_stalls:
+                    device_guard.finish(1)
         # Queued jobs are cancelled (recover_interrupted marks them at the next start); a running one finishes.
         print("Waiting for a running analysis" + (", then releasing the UGen300." if selected == "hailo" else "."),
               file=sys.stderr, flush=True)

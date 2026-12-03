@@ -6,7 +6,10 @@ headers, Content-Length, partial bodies and the socket timeout are what a browse
 import http.client
 import json
 import os
+from pathlib import Path
+import select
 import socket
+import struct
 import subprocess
 import sys
 import threading
@@ -72,6 +75,27 @@ def test_an_upload_is_served_back_whole_and_in_byte_ranges(local, tmp_path):
     assert status == 416 and headers["Content-Range"] == f"bytes */{len(VIDEO)}"
     status, _, _ = local("GET", path, headers={"Range": "bytes=0-1,4-5"})  # multiple ranges are not served
     assert status == 400
+
+
+def test_media_head_validates_ranges_without_opening_the_file(local, monkeypatch):
+    status, _, body = upload(local)
+    assert status == 201
+    media_name = f'{json.loads(body)["id"]}.mp4'
+    path = f"/media/uploads/{media_name}"
+    real_open = Path.open
+
+    def open_media(file, *args, **kwargs):
+        if file.name == media_name:
+            raise TimeoutError("media open stalled")
+        return real_open(file, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "open", open_media)
+    status, headers, body = local("HEAD", path)
+    assert (status, headers["Content-Length"], body) == (200, "1024", b"")
+    status, headers, body = local("HEAD", path, headers={"Range": "bytes=10-19"})
+    assert (status, headers["Content-Range"], headers["Content-Length"], body) == (206, "bytes 10-19/1024", "10", b"")
+    status, headers, body = local("HEAD", path, headers={"Range": "bytes=1024-"})
+    assert (status, headers["Content-Range"], body) == (416, "bytes */1024", b"")
 
 
 @pytest.mark.parametrize("path", [
@@ -140,11 +164,127 @@ def test_candidate_ids_past_999_reach_the_review_routes(local):
     assert status == 404 and json.loads(body)["error"] == "Not found"
 
 
-def test_a_stalled_client_is_disconnected(local, monkeypatch):
+@pytest.mark.parametrize("body", [b'{"status":"reviewed"}', b""], ids=["valid-prefix", "empty"])
+def test_truncated_patch_disconnects_without_changing_the_candidate(local, capsys, body):
+    job_id = "0123456789abcdef"
+    path = server.job_path(job_id)
+    server.write_json(path, {"id": job_id, "status": "completed", "result": {"events": [
+        {"id": "event-001", "title": "Fixture", "summary": "", "status": "draft", "observations": [], "history": []},
+    ]}})
+    before = path.read_bytes()
+    request = (
+        f"PATCH /api/jobs/{job_id}/events/event-001 HTTP/1.1\r\nHost: 127.0.0.1\r\n"
+        f"Content-Type: application/json\r\nContent-Length: {len(body) + 5}\r\n\r\n"
+    ).encode()
+    with socket.create_connection(("127.0.0.1", local.port), timeout=10) as raw:
+        raw.sendall(request + body)
+        raw.shutdown(socket.SHUT_WR)
+        with raw.makefile("rb") as stream:
+            response = stream.read()
+    assert path.read_bytes() == before
+    assert response == b""
+    log = capsys.readouterr().err
+    assert len(log.splitlines()) == 1 and "client disconnected" in log
+
+
+def test_a_stalled_client_is_disconnected(local, monkeypatch, capsys, tmp_path):
     monkeypatch.setattr(server.Handler, "timeout", 0.5)
     with socket.create_connection(("127.0.0.1", local.port), timeout=10) as raw:
         raw.sendall(b"POST /api/uploads HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Length: 100\r\n\r\n")
         assert raw.recv(65536) == b""  # closed by the server, without an answer, once the body stops coming
+    log = capsys.readouterr().err
+    assert "client disconnected" in log and "Traceback" not in log
+    assert uploads(tmp_path) == []
+
+
+def test_a_client_reset_while_sending_the_response_is_logged_without_a_traceback(local, monkeypatch, capsys):
+    entered, handled = threading.Event(), threading.Event()
+    handle, json_response = server.Handler.handle, server.Handler.json_response
+
+    def respond_after_reset(self, value, status=200):
+        entered.set()
+        # A GET has no request body. Wait until the reset reaches the server socket before attempting a write.
+        assert select.select([self.connection], [], [], 5)[0]
+        return json_response(self, value, status)
+
+    def track_handler(self):
+        try:
+            handle(self)
+        finally:
+            handled.set()
+
+    monkeypatch.setattr(server, "samples", lambda: [])
+    monkeypatch.setattr(server.Handler, "json_response", respond_after_reset)
+    monkeypatch.setattr(server.Handler, "handle", track_handler)
+    with socket.create_connection(("127.0.0.1", local.port), timeout=10) as raw:
+        raw.sendall(b"GET /api/samples HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n")
+        assert entered.wait(5)
+        linger = struct.pack("hh" if os.name == "nt" else "ii", 1, 0)
+        raw.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, linger)
+    assert handled.wait(5)
+    log = capsys.readouterr().err
+    assert "client disconnected" in log and "Traceback" not in log
+
+
+@pytest.mark.parametrize("error", [ConnectionRefusedError, ConnectionResetError, TimeoutError])
+def test_dependency_connection_errors_produce_500_and_a_traceback(local, monkeypatch, capsys, error):
+    def samples():
+        raise error("outbound dependency failed")
+
+    monkeypatch.setattr(server, "samples", samples)
+    code, _, body = local("GET", "/api/samples")
+    assert code == 500 and error.__name__ in json.loads(body)["error"]
+    log = capsys.readouterr().err
+    assert "Traceback" in log and "outbound dependency failed" in log
+    assert "client disconnected" not in log
+
+
+@pytest.mark.parametrize("stage", ["open", "seek", "read"])
+def test_a_media_dependency_failure_sends_at_most_one_response(local, tmp_path, monkeypatch, capsys, stage):
+    folder = tmp_path / "runtime" / "uploads"
+    folder.mkdir(parents=True)
+    media_path = folder / "clip.mp4"
+    media_path.write_bytes(VIDEO)
+    real_open = Path.open
+
+    class Stream:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            pass
+
+        def seek(self, offset):
+            assert offset == 10
+            if stage == "seek":
+                raise TimeoutError("media seek stalled")
+
+        def read(self, size):
+            if size == 100:
+                return VIDEO[10:15]
+            raise TimeoutError("media read stalled")
+
+    def open_media(path, *args, **kwargs):
+        if path != media_path:
+            return real_open(path, *args, **kwargs)
+        if stage == "open":
+            raise TimeoutError("media open stalled")
+        return Stream()
+
+    monkeypatch.setattr(Path, "open", open_media)
+    monkeypatch.setattr(server.Handler, "protocol_version", "HTTP/1.1")
+    connection = b"Connection: close\r\n" if stage != "read" else b""
+    with socket.create_connection(("127.0.0.1", local.port), timeout=10) as raw:
+        raw.sendall(b"GET /media/uploads/clip.mp4 HTTP/1.1\r\nHost: 127.0.0.1\r\nRange: bytes=10-109\r\n" + connection + b"\r\n")
+        with raw.makefile("rb") as stream:
+            headers, body = stream.read().split(b"\r\n\r\n", 1)
+    if stage == "read":
+        assert headers.startswith(b"HTTP/1.1 206 ") and body == VIDEO[10:15]
+    else:
+        assert headers.startswith(b"HTTP/1.1 500 ") and "TimeoutError" in json.loads(body)["error"]
+    log = capsys.readouterr().err
+    assert "Traceback" in log and f"media {stage} stalled" in log
+    assert "client disconnected" not in log
 
 
 def test_a_corrupt_job_record_does_not_stop_the_server_from_starting(tmp_path, monkeypatch, capsys):

@@ -6,6 +6,8 @@ for text the parser never reads (data/evaluation/stage2/device/look-agreement). 
 generation within half a second on the device, with the same answer, and the next check was unchanged.
 """
 import json
+from contextlib import contextmanager
+from types import SimpleNamespace
 
 import pytest
 
@@ -70,3 +72,28 @@ def test_the_parsed_answer_is_the_full_replys_whenever_that_one_parses():
     """Cutting at the first complete object never changes an answer the frozen parser could read from the whole reply."""
     for reply in (json.dumps(ANSWER) + TRAILER, "```json\n" + json.dumps(ANSWER) + "\n```", json.dumps(ANSWER)):
         assert look_prompt.parse(reply[:hb.json_object_end(reply)]) == look_prompt.parse(reply)
+
+
+@pytest.mark.parametrize("stream_fails", [True, False])
+def test_context_cleanup_preserves_a_stream_error(stream_fails, capsys):
+    cleanup = OSError("context could not be cleared")
+
+    def clear():
+        raise cleanup
+
+    @contextmanager
+    def start():
+        def tokens():
+            yield "{"
+            if stream_fails:
+                raise RuntimeError("stream failed")
+            yield "}"
+
+        yield tokens()
+
+    model = SimpleNamespace(clear_context=clear)
+    error, message = (RuntimeError, "stream failed") if stream_fails else (OSError, str(cleanup))
+    with pytest.raises(error, match=message):
+        hb.read_reply(model, start, fresh=False)
+    if stream_fails:
+        assert str(cleanup) in capsys.readouterr().err

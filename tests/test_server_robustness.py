@@ -106,6 +106,18 @@ def test_served_types_do_not_depend_on_the_registry(tmp_path, monkeypatch, name,
     assert ("Content-Type", expected) in request.sent and ("X-Content-Type-Options", "nosniff") in request.sent
 
 
+def test_a_byte_range_requires_at_least_one_bound(tmp_path, monkeypatch):
+    monkeypatch.setattr(server, "RUNTIME", tmp_path)
+    uploads = tmp_path / "uploads"
+    uploads.mkdir()
+    (uploads / "clip.mp4").write_bytes(b"video")
+    request = handler("/media/uploads/clip.mp4")
+    request.headers["Range"] = "bytes=-"
+    request.do_GET()
+    assert request.responses == [(400, {"error": "Unsupported byte range"})]
+    assert request.wfile.getvalue() == b""
+
+
 def test_source_hash_reuses_the_detectors_streamed_hash(tmp_path, monkeypatch):
     video = tmp_path / "clip.mp4"
     video.write_bytes(b"fixture video")
@@ -239,3 +251,33 @@ def test_health_reports_the_resident_workers(monkeypatch):
     request.do_GET()
     body = request.responses[0][1]
     assert body["backend"] == "cpu" and body["resident_workers"] in (True, False) and isinstance(body["workers"], dict)
+
+
+@pytest.mark.parametrize("error", [ConnectionAbortedError, BrokenPipeError, ConnectionResetError, TimeoutError])
+def test_a_client_disconnect_is_logged_in_one_line(error, capsys, monkeypatch):
+    class StalledRequest:
+        def readline(self, size):
+            raise error("request socket closed")
+
+    def setup(self):
+        self.rfile = StalledRequest()
+
+    monkeypatch.setattr(server.BaseHTTPRequestHandler, "setup", setup)
+    value = handler()
+    value.log_date_time_string = lambda: "now"
+    value.setup()
+    value.handle()
+    err = capsys.readouterr().err
+    assert err == f"now client disconnected ({error.__name__})\n"
+    assert value.responses == []
+
+
+@pytest.mark.parametrize("error", [ValueError, ConnectionResetError])
+def test_real_server_errors_still_log_a_traceback_and_answer_500(capsys, error):
+    value = handler()
+    try:
+        raise error("boom")
+    except error as exc:
+        value.internal_error(exc)
+    assert "Traceback" in capsys.readouterr().err
+    assert value.responses[0][0] == 500
