@@ -330,7 +330,7 @@ def scanned_night(tmp_path, runtime, monkeypatch):
                 start = f"2026-11-04T{20 + index // 6:02d}:{(index % 6) * 10:02d}:00+08:00"
                 video = record(Path(site["watch"]) / f"{camera}_{index}.mp4")
                 directory = server.job_path(job_id).parent
-                server.write_json(server.job_path(job_id), {"id": job_id, "status": "completed", "scan": {"path": str(video)},
+                server.write_json(server.job_path(job_id), {"id": job_id, "status": "completed", "scan": {"path": str(video), "file": video.name},
                                                             "result": {"events": []}})
                 server.write_json(directory / "vision-output.json", {"video": {"width": W, "height": H}, "observations_file": "observations.ndjson.gz"})
                 (directory / "vision").mkdir(parents=True, exist_ok=True)

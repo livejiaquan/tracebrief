@@ -1505,8 +1505,10 @@ async function initOvernight() {
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) return loadNight();
   });
-  await loadNight();
+  // Status first: its count of finished files is the baseline for refreshing the list, so a file that finishes
+  // between the two requests is already in the list or reloads it at the next poll.
   await loadScanStatus();
+  await loadNight();
   setInterval(loadScanStatus, 5000);
 }
 async function loadNight() {
@@ -1587,9 +1589,11 @@ function renderNight(data) {
     : "Every camera's footage, checked overnight. Open a candidate to review its evidence.";
   $('night-notice').textContent = summary.counts.total
     ? `${plural(summary.events ?? summary.counts.total, 'event')} (${plural(summary.counts.total, 'candidate')}) from ${data.site.name}. Repeated candidates of one forklift are one event. The visual check is advisory: open each one and check the frames.`
-    : data.night
-      ? 'No candidates were found this night. This does not establish that the footage is free of risk.'
-      : 'Waiting for the first recordings in the watch folder.';
+    : data.night && summary.files_pending
+      ? `None found so far: ${plural(summary.files_pending, 'recording')} of this night still to scan.`
+      : data.night
+        ? 'No candidates were found this night. This does not establish that the footage is free of risk.'
+        : 'Waiting for the first recordings in the watch folder.';
   $('night-notice').className = 'notice';
   const events = data.events || [];
   $('night-count').textContent = events.length;
@@ -1899,10 +1903,11 @@ async function loadScanStatus() {
     ],
     [
       'Throughput',
-      session.processing_s
-        ? `${durationLabel(session.footage_s)} of footage in ${durationLabel(session.processing_s)} (${session.realtime_factor}× real time) this session`
+      // Elapsed wall time: files decoded side by side count once, unlike the per-file processing times.
+      session.processing_s && session.elapsed_realtime_factor
+        ? `${durationLabel(session.footage_s)} of footage in ${durationLabel(session.elapsed_s)} elapsed (${session.elapsed_realtime_factor}× real time) this session`
         : status.scanned?.processing_s
-          ? `${durationLabel(status.scanned.footage_s)} of footage in ${durationLabel(status.scanned.processing_s)} (${status.scanned.realtime_factor}× real time), all scanned files`
+          ? `${durationLabel(status.scanned.footage_s)} of footage, ${durationLabel(status.scanned.processing_s)} of processing summed per file, all scanned files`
           : 'No recording finished yet',
     ],
     [

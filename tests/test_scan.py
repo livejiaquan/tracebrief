@@ -334,6 +334,28 @@ def test_with_several_decode_workers_files_are_detected_side_by_side_before_any_
     assert len({job for _, _, job in log}) == 3 and all(r["state"] == "done" for r in scanner.rows())
 
 
+def test_throughput_uses_the_elapsed_time_when_files_are_scanned_side_by_side(tmp_path, runtime, monkeypatch):
+    monkeypatch.setenv("TRACEBRIEF_BACKEND", "hailo")
+    clock, site = Clock(), make_site(tmp_path, decode_workers=2)
+    together = threading.Barrier(2, timeout=10)
+
+    def detect_without_candidates(job_id, row, site):
+        together.wait()
+        started = time.perf_counter()
+        time.sleep(0.4)
+        return {"phase": "done", "candidates": 0, "footage_s": 60.0, "processing_s": time.perf_counter() - started, "stats": {}}
+    scanner = scan.Scanner(site, runtime, phases={**phase_stand_ins([]), "detection": detect_without_candidates}, clock=clock)
+    for name in ("CAM01_20261104_190000.mp4", "CAM02_20261104_190000.mp4"):
+        record(tmp_path / "nvr" / name)
+    scanner.poll(); clock.now += 31; scanner.poll()
+    assert scanner.run_once()
+    session = scanner.status()["session"]
+    assert session["files"] == 2 and session["footage_s"] == 120.0 and session["processing_s"] >= 0.8  # summed per file
+    assert 0.4 <= session["elapsed_s"] < 0.75  # the two files ran at the same time
+    assert session["elapsed_realtime_factor"] == round(120.0 / session["elapsed_s"], 2)
+    assert session["realtime_factor"] == round(120.0 / session["processing_s"], 2)
+
+
 def test_a_device_fault_with_several_decode_workers_pauses_and_starts_no_further_file(tmp_path, runtime, monkeypatch):
     monkeypatch.setenv("TRACEBRIEF_BACKEND", "hailo")
     clock, site, log = Clock(), make_site(tmp_path, decode_workers=2), []
@@ -812,8 +834,9 @@ def finished(scanner, clock, tmp_path, jobs):
             events.append({"id": f"event-{index+1:03d}", "start": offset, "end": offset + 5, "status": "draft", "title": "Interaction awaiting review",
                            "summary": "", "visual_check": check, "observations": [{"frame_url": f"/media/jobs/{job_id}/frames/event-{index+1:03d}-1.jpg"}],
                            "wall_clock": {"start": scan.at(row["start"], offset)}})
-        server.write_json(server.job_path(job_id), {"id": job_id, "status": "completed", "result": {"events": events, "scan": {"path": str(Path(site["watch"]) / row["path"])}},
-                                                     "scan": {"path": str(Path(site["watch"]) / row["path"])}})
+        recorded = {"path": str(Path(site["watch"]) / row["path"]), "file": row["path"]}  # as scan_record writes it
+        server.write_json(server.job_path(job_id), {"id": job_id, "status": "completed", "result": {"events": events, "scan": recorded},
+                                                     "scan": recorded})
         return {"candidates": len(events), "footage_s": 600.0, "processing_s": 50.0, "stats": {}}
     scanner.process = process
     for name in jobs:
@@ -967,6 +990,38 @@ def test_scan_endpoints(night, monkeypatch):
     job_id = night.rows("state = 'done'")[0]["job_id"]
     request = handler(f"/media/scan/{job_id}"); request.do_GET()
     assert ("Content-Type", "video/mp4") in request.sent and request.wfile.getvalue() == b"recording"
+
+
+def link(target, name):
+    try:
+        os.symlink(target, name)
+    except (OSError, NotImplementedError):
+        pytest.skip("symbolic links cannot be made here")
+
+
+def test_a_link_in_the_watch_folder_that_leads_outside_it_is_not_scanned(tmp_path, runtime):
+    clock, site = Clock(), make_site(tmp_path)
+    outside = record(tmp_path / "elsewhere" / "private.mp4", b"not footage")
+    (tmp_path / "nvr" / "CAM02").mkdir()
+    link(outside, tmp_path / "nvr" / "CAM01_20261104_190000.mp4")
+    link(tmp_path / "elsewhere", tmp_path / "nvr" / "CAM02" / "20261104")  # a linked folder
+    record(tmp_path / "nvr" / "CAM01_20261104_200000.mp4")
+    link(tmp_path / "nvr" / "CAM01_20261104_200000.mp4", tmp_path / "nvr" / "CAM01_20261104_210000.mp4")  # stays inside
+    scanner = scan.Scanner(site, runtime, clock=clock)
+    scanner.poll()
+    assert sorted(row["path"] for row in scanner.rows()) == ["CAM01_20261104_200000.mp4", "CAM01_20261104_210000.mp4"]
+
+
+def test_a_recorded_scan_file_that_now_leads_outside_the_watch_folder_is_not_served(night, monkeypatch, tmp_path):
+    monkeypatch.setattr(server, "SCAN", {"scanner": night})
+    job_id = night.rows("state = 'done'")[0]["job_id"]
+    video = Path(server.read_job(job_id)["scan"]["path"])
+    video.unlink()
+    link(record(tmp_path / "elsewhere" / "private.mp4", b"not footage"), video)
+    request = handler(f"/media/scan/{job_id}"); request.do_GET()
+    assert request.responses[0][0] == 404 and request.wfile.getvalue() == b""
+    monkeypatch.setattr(server, "frame_image", lambda *args, **kwargs: pytest.fail("a still was taken from outside the watch folder"))
+    assert night.still(job_id, 1.0) is None
 
 
 def test_only_a_recorded_scan_file_is_served(night, monkeypatch, tmp_path):

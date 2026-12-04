@@ -620,7 +620,8 @@ class Scanner:
             self.stall_seconds = float(os.environ.get("TRACEBRIEF_SCAN_STALL_SECONDS", DEVICE_STALL_SECONDS))
             if not math.isfinite(self.stall_seconds) or not 0 < self.stall_seconds <= threading.TIMEOUT_MAX:
                 raise ValueError("TRACEBRIEF_SCAN_STALL_SECONDS must be a positive, finite number of seconds")
-        self.session = {"since": server.now(), "files": 0, "footage_s": 0.0, "processing_s": 0.0, "candidates": 0}
+        # processing_s sums each file's own time; elapsed_s is the wall time the scan worked (files side by side count once).
+        self.session = {"since": server.now(), "files": 0, "footage_s": 0.0, "processing_s": 0.0, "candidates": 0, "elapsed_s": 0.0}
         self.phase_session = {name: {"files": 0, "seconds": 0.0} for name in server.PHASES}
         self.cache, self.lock, self.static_cache = {}, threading.Lock(), {}
         self.renew_seconds = max(1.0, max(5, site["poll_seconds"]) / 3)  # the claim lapses after 3 x max(5, poll) seconds
@@ -693,15 +694,30 @@ class Scanner:
             self.note = f"Watch folder not found: {watch}"
             return 0
         self.note = None
-        seen = {}
+        seen, root, folders, outside = {}, watch.resolve(), {}, 0
+
+        def inside(path: Path) -> bool:
+            """Whether a file, with every link (or Windows junction) on its way followed, is still in the watch folder."""
+            try:
+                if path.parent not in folders:  # resolved once per folder and poll
+                    folders[path.parent] = path.parent.resolve().is_relative_to(root)
+                return folders[path.parent] and (not path.is_symlink() or path.resolve().is_relative_to(root))
+            except RuntimeError:  # a link loop
+                return False
+
         for path in sorted(watch.rglob("*")):
             if path.suffix.lower() in site_config.VIDEO_SUFFIXES and not path.name.startswith("."):
                 try:
                     if path.is_file():
+                        if not inside(path):
+                            outside += 1
+                            continue
                         stat = path.stat()
                         seen[path.relative_to(watch).as_posix()] = (stat.st_size, stat.st_mtime)
                 except OSError:
                     continue
+        if outside:
+            self.note = f"Skipped {outside} file{'s' if outside != 1 else ''} that link outside the watch folder"
         known = {row["path"]: row for row in self.rows()}
         stable = []
         with self.db() as db:
@@ -752,7 +768,15 @@ class Scanner:
         return None
 
     def run(self, function, *args):
-        return self.submit(function, *args).result() if self.submit else function(*args)
+        return self.submit(self.timed, function, *args).result() if self.submit else self.timed(function, *args)
+
+    def timed(self, function, *args):
+        """function(*args), its wall time added to the session's elapsed_s (not the time it waited for the pool)."""
+        tick = time.perf_counter()
+        try:
+            return function(*args)
+        finally:
+            self.session["elapsed_s"] += time.perf_counter() - tick
 
     def phased(self) -> bool:
         """The device-aware scan: on the UGen300 the queue is reviewed in phases (see the module docstring)."""
@@ -1122,6 +1146,8 @@ class Scanner:
                 pass
         session = dict(self.session)
         session["realtime_factor"] = round(session["footage_s"] / session["processing_s"], 2) if session["processing_s"] else None
+        session["elapsed_s"] = round(session["elapsed_s"], 3)
+        session["elapsed_realtime_factor"] = round(session["footage_s"] / session["elapsed_s"], 2) if session["elapsed_s"] else None
         overall = {"files": scanned[0], "footage_s": round(scanned[1] or 0, 1), "processing_s": round(scanned[2] or 0, 1),
                    "candidates": scanned[3] or 0, "realtime_factor": round(scanned[1] / scanned[2], 2) if scanned[2] else None}
         last_stats = json.loads(last["stats"]) if last and last["stats"] else None
@@ -1239,9 +1265,9 @@ class Scanner:
         output = self.stills() / name
         if not output.is_file():
             job = self.job(job_id) or {}
-            video = Path((job.get("scan") or {}).get("path") or "")
+            video = server.scanned_video(job.get("scan"))  # inside the watch folder, or None
             try:
-                if not video.is_file():
+                if video is None:
                     return None
                 server.frame_image(video, output, seconds)
             except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):

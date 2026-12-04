@@ -399,6 +399,61 @@ assert.ok(rows.some((row) => row.includes('clip.mkv') && row.includes('Last samp
 """)
 
 
+def test_scan_throughput_uses_the_elapsed_time():
+    run_script("""
+api = async () => ({
+  enabled: true, state: 'idle', queue: {done: 2, failed: 0}, site: {watch: 'recordings'},
+  session: {files: 2, footage_s: 120, processing_s: 120, realtime_factor: 1, elapsed_s: 60, elapsed_realtime_factor: 2},
+});
+await loadScanStatus();
+const rows = $('scan-status').children.map((item) => item.textContent);
+assert.ok(rows.includes('2 min 00 s of footage in 1 min 00 s elapsed (2× real time) this session'), rows.join(' | '));
+""")
+
+
+NIGHT = """
+const candidate = {review_status: 'draft'};
+const night = (done) => ({enabled: true, night: '2026-11-04', nights: ['2026-11-04'],
+  site: {name: 'Warehouse', utc_offset: '+08:00'},
+  summary: {cameras: 1, cameras_scanned: ['dock'], files_done: done, files_pending: 1 - done, counts: {total: done}},
+  candidates: done ? [candidate] : [],
+  events: done ? [{camera_name: 'Dock', verdict: 'confirmed', candidate_count: 1, candidates: [candidate]}] : [],
+  grid: {rows: [], hours: []}});
+"""
+
+
+def test_the_first_overnight_load_does_not_miss_a_file_finishing_between_its_requests():
+    run_script(NIGHT + """
+globalThis.location = {search: ''};
+let tick;
+globalThis.setInterval = (callback) => { tick = callback; return 1; };
+$('view-overnight').classList = {add() {}};
+let done = 0;
+api = async (path) => {
+  if (path.startsWith('/api/scan/static')) return {suggestions: []};
+  const answer = path === '/api/scan/status'
+    ? {enabled: true, state: 'scanning', session: {}, site: {watch: 'nvr'},
+       queue: {queued: 0, processing: 1 - done, waiting: 0, done, failed: 0, skipped: 0}}
+    : night(done);
+  done = 1;  // the night's last file finishes right after the page's first request
+  return answer;
+};
+await initOvernight();
+await tick();
+for (let i = 0; i < 5; i += 1) await new Promise((resolve) => setImmediate(resolve));
+assert.equal($('night-count').textContent, 1);
+""")
+
+
+def test_a_night_still_scanning_with_no_candidates_says_none_found_so_far():
+    run_script(NIGHT + """
+renderNight(night(0));
+assert.equal($('night-notice').textContent, 'None found so far: 1 recording of this night still to scan.');
+renderNight({...night(0), summary: {...night(0).summary, files_done: 1, files_pending: 0}});
+assert.match($('night-notice').textContent, /^No candidates were found this night/);
+""")
+
+
 @pytest.mark.parametrize("event", ["focus", "pageshow"])
 def test_returning_to_the_morning_list_refreshes_the_selected_night(event):
     run_script("""
