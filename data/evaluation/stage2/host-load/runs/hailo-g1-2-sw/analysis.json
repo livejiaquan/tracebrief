@@ -30,14 +30,7 @@
       "host_samples": 29,
       "host_busy_avg": 0.0805,
       "host_free_cpus_avg": 14.71,
-      "host_free_cpus_min": 13.31,
-      "top_outside_avg_cores": {
-        "iCloudDrive.exe": 0.46,
-        "vmmemWSL": 0.16,
-        "chrome.exe": 0.07,
-        "svchost.exe": 0.06,
-        "SearchProtocolHost.exe": 0.04
-      }
+      "host_free_cpus_min": 13.31
     },
     {
       "phase": "load",
@@ -60,13 +53,6 @@
       "host_busy_avg": 0.0975,
       "host_free_cpus_avg": 14.44,
       "host_free_cpus_min": 13.83,
-      "top_outside_avg_cores": {
-        "iCloudDrive.exe": 0.46,
-        "vmmemWSL": 0.13,
-        "System": 0.08,
-        "svchost.exe": 0.06,
-        "WmiPrvSE.exe": 0.02
-      },
       "load_seconds": {
         "detector": 0.234,
         "vlm": 10.44
@@ -97,13 +83,6 @@
       "host_busy_avg": 0.2162,
       "host_free_cpus_avg": 12.54,
       "host_free_cpus_min": 9.32,
-      "top_outside_avg_cores": {
-        "iCloudDrive.exe": 0.49,
-        "MsMpEng.exe": 0.39,
-        "vmmemWSL": 0.19,
-        "System": 0.13,
-        "SearchProtocolHost.exe": 0.09
-      },
       "files": 2,
       "exit_code": 0
     },

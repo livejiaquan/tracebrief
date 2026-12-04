@@ -55,14 +55,7 @@
       "host_samples": 29,
       "host_busy_avg": 0.0872,
       "host_free_cpus_avg": 14.6,
-      "host_free_cpus_min": 13.4,
-      "top_outside_avg_cores": {
-        "iCloudDrive.exe": 0.45,
-        "vmmemWSL": 0.23,
-        "com.docker.backend.exe": 0.08,
-        "chrome.exe": 0.07,
-        "svchost.exe": 0.04
-      }
+      "host_free_cpus_min": 13.4
     },
     {
       "phase": "detection",
@@ -93,13 +86,6 @@
       "host_busy_avg": 0.285,
       "host_free_cpus_avg": 11.44,
       "host_free_cpus_min": 7.1,
-      "top_outside_avg_cores": {
-        "vmmemWSL": 3.45,
-        "iCloudDrive.exe": 0.5,
-        "svchost.exe": 0.08,
-        "com.docker.backend.exe": 0.07,
-        "chrome.exe": 0.05
-      },
       "files": 2,
       "exit_code": 0
     },

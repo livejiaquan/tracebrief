@@ -30,14 +30,7 @@
           "host_samples": 58,
           "host_busy_avg": 0.1009,
           "host_free_cpus_avg": 14.38,
-          "host_free_cpus_min": 11.16,
-          "top_outside_avg_cores": {
-            "iCloudDrive.exe": 0.45,
-            "vmmemWSL": 0.35,
-            "svchost.exe": 0.09,
-            "com.docker.backend.exe": 0.07,
-            "chrome.exe": 0.05
-          }
+          "host_free_cpus_min": 11.16
         },
         "detection": {
           "phase": "detection",
@@ -68,13 +61,6 @@
           "host_busy_avg": 0.2933,
           "host_free_cpus_avg": 11.31,
           "host_free_cpus_min": 6.77,
-          "top_outside_avg_cores": {
-            "vmmemWSL": 3.52,
-            "iCloudDrive.exe": 0.49,
-            "com.docker.backend.exe": 0.07,
-            "svchost.exe": 0.07,
-            "System": 0.06
-          },
           "files": 16,
           "exit_code": 0
         },
@@ -102,14 +88,7 @@
           "host_samples": 39,
           "host_busy_avg": 0.3161,
           "host_free_cpus_avg": 10.94,
-          "host_free_cpus_min": 6.72,
-          "top_outside_avg_cores": {
-            "vmmemWSL": 3.74,
-            "iCloudDrive.exe": 0.48,
-            "System": 0.15,
-            "com.docker.backend.exe": 0.09,
-            "chrome.exe": 0.08
-          }
+          "host_free_cpus_min": 6.72
         },
         "visual_check": {
           "phase": "visual_check",
@@ -136,13 +115,6 @@
           "host_busy_avg": 0.5499,
           "host_free_cpus_avg": 7.2,
           "host_free_cpus_min": 2.43,
-          "top_outside_avg_cores": {
-            "vmmemWSL": 7.5,
-            "iCloudDrive.exe": 0.56,
-            "svchost.exe": 0.09,
-            "com.docker.backend.exe": 0.07,
-            "chrome.exe": 0.06
-          },
           "candidates": 24
         },
         "draft": {
@@ -170,13 +142,6 @@
           "host_busy_avg": 0.277,
           "host_free_cpus_avg": 11.57,
           "host_free_cpus_min": 8.92,
-          "top_outside_avg_cores": {
-            "vmmemWSL": 3.38,
-            "iCloudDrive.exe": 0.53,
-            "svchost.exe": 0.08,
-            "com.docker.backend.exe": 0.07,
-            "chrome.exe": 0.05
-          },
           "candidates": 24
         }
       },
@@ -242,14 +207,7 @@
           "host_samples": 29,
           "host_busy_avg": 0.0872,
           "host_free_cpus_avg": 14.6,
-          "host_free_cpus_min": 13.4,
-          "top_outside_avg_cores": {
-            "iCloudDrive.exe": 0.45,
-            "vmmemWSL": 0.23,
-            "com.docker.backend.exe": 0.08,
-            "chrome.exe": 0.07,
-            "svchost.exe": 0.04
-          }
+          "host_free_cpus_min": 13.4
         },
         "detection": {
           "phase": "detection",
@@ -280,13 +238,6 @@
           "host_busy_avg": 0.285,
           "host_free_cpus_avg": 11.44,
           "host_free_cpus_min": 7.1,
-          "top_outside_avg_cores": {
-            "vmmemWSL": 3.45,
-            "iCloudDrive.exe": 0.5,
-            "svchost.exe": 0.08,
-            "com.docker.backend.exe": 0.07,
-            "chrome.exe": 0.05
-          },
           "files": 2,
           "exit_code": 0
         },
@@ -353,14 +304,7 @@
           "host_samples": 58,
           "host_busy_avg": 0.0786,
           "host_free_cpus_avg": 14.74,
-          "host_free_cpus_min": 11.75,
-          "top_outside_avg_cores": {
-            "iCloudDrive.exe": 0.48,
-            "vmmemWSL": 0.28,
-            "svchost.exe": 0.07,
-            "com.docker.backend.exe": 0.06,
-            "WmiPrvSE.exe": 0.02
-          }
+          "host_free_cpus_min": 11.75
         },
         "load": {
           "phase": "load",
@@ -383,13 +327,6 @@
           "host_busy_avg": 0.1108,
           "host_free_cpus_avg": 14.23,
           "host_free_cpus_min": 13.55,
-          "top_outside_avg_cores": {
-            "iCloudDrive.exe": 0.41,
-            "System": 0.17,
-            "vmmemWSL": 0.16,
-            "MemCompression": 0.08,
-            "svchost.exe": 0.05
-          },
           "load_seconds": {
             "detector": 0.3,
             "vlm": 13.312
@@ -422,13 +359,6 @@
           "host_busy_avg": 0.1915,
           "host_free_cpus_avg": 12.94,
           "host_free_cpus_min": 8.56,
-          "top_outside_avg_cores": {
-            "iCloudDrive.exe": 0.49,
-            "MsMpEng.exe": 0.34,
-            "vmmemWSL": 0.14,
-            "System": 0.11,
-            "SearchProtocolHost.exe": 0.09
-          },
           "files": 16,
           "exit_code": 0
         },
@@ -453,13 +383,6 @@
           "host_busy_avg": 0.0803,
           "host_free_cpus_avg": 14.71,
           "host_free_cpus_min": 12.1,
-          "top_outside_avg_cores": {
-            "iCloudDrive.exe": 0.48,
-            "vmmemWSL": 0.2,
-            "svchost.exe": 0.07,
-            "com.docker.backend.exe": 0.06,
-            "chrome.exe": 0.05
-          },
           "candidates": 24
         },
         "draft": {
@@ -483,13 +406,6 @@
           "host_busy_avg": 0.0827,
           "host_free_cpus_avg": 14.68,
           "host_free_cpus_min": 8.16,
-          "top_outside_avg_cores": {
-            "iCloudDrive.exe": 0.48,
-            "vmmemWSL": 0.21,
-            "svchost.exe": 0.07,
-            "com.docker.backend.exe": 0.06,
-            "chrome.exe": 0.05
-          },
           "candidates": 24
         }
       },
@@ -555,14 +471,7 @@
           "host_samples": 29,
           "host_busy_avg": 0.0805,
           "host_free_cpus_avg": 14.71,
-          "host_free_cpus_min": 13.31,
-          "top_outside_avg_cores": {
-            "iCloudDrive.exe": 0.46,
-            "vmmemWSL": 0.16,
-            "chrome.exe": 0.07,
-            "svchost.exe": 0.06,
-            "SearchProtocolHost.exe": 0.04
-          }
+          "host_free_cpus_min": 13.31
         },
         "load": {
           "phase": "load",
@@ -585,13 +494,6 @@
           "host_busy_avg": 0.0975,
           "host_free_cpus_avg": 14.44,
           "host_free_cpus_min": 13.83,
-          "top_outside_avg_cores": {
-            "iCloudDrive.exe": 0.46,
-            "vmmemWSL": 0.13,
-            "System": 0.08,
-            "svchost.exe": 0.06,
-            "WmiPrvSE.exe": 0.02
-          },
           "load_seconds": {
             "detector": 0.234,
             "vlm": 10.44
@@ -622,13 +524,6 @@
           "host_busy_avg": 0.2162,
           "host_free_cpus_avg": 12.54,
           "host_free_cpus_min": 9.32,
-          "top_outside_avg_cores": {
-            "iCloudDrive.exe": 0.49,
-            "MsMpEng.exe": 0.39,
-            "vmmemWSL": 0.19,
-            "System": 0.13,
-            "SearchProtocolHost.exe": 0.09
-          },
           "files": 2,
           "exit_code": 0
         },
@@ -695,14 +590,7 @@
           "host_samples": 29,
           "host_busy_avg": 0.0668,
           "host_free_cpus_avg": 14.93,
-          "host_free_cpus_min": 14.57,
-          "top_outside_avg_cores": {
-            "iCloudDrive.exe": 0.48,
-            "vmmemWSL": 0.16,
-            "svchost.exe": 0.05,
-            "System": 0.02,
-            "WmiPrvSE.exe": 0.02
-          }
+          "host_free_cpus_min": 14.57
         },
         "load": {
           "phase": "load",
@@ -725,13 +613,6 @@
           "host_busy_avg": 0.0992,
           "host_free_cpus_avg": 14.41,
           "host_free_cpus_min": 13.49,
-          "top_outside_avg_cores": {
-            "iCloudDrive.exe": 0.46,
-            "System": 0.14,
-            "vmmemWSL": 0.11,
-            "com.docker.backend.exe": 0.06,
-            "svchost.exe": 0.05
-          },
           "load_seconds": {
             "detector": 0.268,
             "vlm": 12.789
@@ -762,13 +643,6 @@
           "host_busy_avg": 0.1046,
           "host_free_cpus_avg": 14.33,
           "host_free_cpus_min": 10.0,
-          "top_outside_avg_cores": {
-            "iCloudDrive.exe": 0.49,
-            "vmmemWSL": 0.14,
-            "MsMpEng.exe": 0.09,
-            "com.docker.backend.exe": 0.06,
-            "svchost.exe": 0.05
-          },
           "files": 2,
           "exit_code": 0
         },
@@ -835,14 +709,7 @@
           "host_samples": 29,
           "host_busy_avg": 0.0763,
           "host_free_cpus_avg": 14.78,
-          "host_free_cpus_min": 13.54,
-          "top_outside_avg_cores": {
-            "iCloudDrive.exe": 0.48,
-            "vmmemWSL": 0.24,
-            "chrome.exe": 0.08,
-            "svchost.exe": 0.07,
-            "WmiPrvSE.exe": 0.02
-          }
+          "host_free_cpus_min": 13.54
         },
         "load": {
           "phase": "load",
@@ -865,13 +732,6 @@
           "host_busy_avg": 0.1109,
           "host_free_cpus_avg": 14.23,
           "host_free_cpus_min": 13.57,
-          "top_outside_avg_cores": {
-            "iCloudDrive.exe": 0.46,
-            "vmmemWSL": 0.16,
-            "com.docker.backend.exe": 0.14,
-            "System": 0.1,
-            "svchost.exe": 0.06
-          },
           "load_seconds": {
             "detector": 0.244,
             "vlm": 10.463
@@ -904,13 +764,6 @@
           "host_busy_avg": 0.2015,
           "host_free_cpus_avg": 12.78,
           "host_free_cpus_min": 10.03,
-          "top_outside_avg_cores": {
-            "iCloudDrive.exe": 0.48,
-            "vmmemWSL": 0.14,
-            "MsMpEng.exe": 0.12,
-            "com.docker.backend.exe": 0.06,
-            "svchost.exe": 0.04
-          },
           "files": 2,
           "exit_code": 0
         },

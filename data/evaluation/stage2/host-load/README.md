@@ -32,7 +32,7 @@
 
 ## Results: 16 cameras × 1 h, keyframes 1 s apart
 
-Measured per phase. Host CPU-seconds are the run's own processes; "free" is the Windows host's idle logical CPUs (of 16), the average and the busiest second. In the baselines 14.4 (CPU run) and 14.7 (UGen300 run) were free: about 1.5 logical CPUs go to the rest of the PC (mostly iCloud Drive and the WSL VM's idle load).
+Measured per phase. Host CPU-seconds are the run's own processes; "free" is the Windows host's idle logical CPUs (of 16), the average and the busiest second. In the baselines 14.4 (CPU run) and 14.7 (UGen300 run) were free: about 1.5 logical CPUs go to the rest of the PC (other applications and the WSL VM's idle load).
 
 | Phase | CPU only: wall | host CPU-s | avg / peak busy | free avg / min | peak RSS | UGen300: wall | host CPU-s | avg / peak busy | free avg / min | peak RSS |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -77,6 +77,7 @@ The iGPU decoder saves host CPU but limits throughput when every frame is decode
 - **Not like for like in every respect.** The CPU-only runs ran in WSL (no hardware decoder there) and the UGen300 runs natively on Windows; the device drafts with the VLM (24 of 24 passed the source checks here, but device drafts were weaker in `../device/look-agreement`), the CPU with Qwen2.5-1.5B. The CPU path uses at most 8 threads at a time because the scan takes one recording and one model step at a time; running several recordings in parallel would shorten its wall time and raise its load.
 - **Synthetic footage.** 30 s of footage repeated: candidate density, scene content and bitrate are those of the samples, not a real site. Processes that start and exit within a second are not counted; the sampler costs about 0.01–0.02 logical CPUs and is left out.
 - **One correction.** The first sampler keyed a process by its start time, which psutil derives from a boot time that moved inside WSL during `cpu-g2-2`; two running processes were counted twice at two instants. `analyze.py` removes these steps (listed in that run's `analysis.json` as `cpu_double_counts_removed`); the corrected decode CPU (1,748 s) matches the scan's own `decode_cpu_s` (1,746 s). The sampler now keys by process ID. The other runs needed no correction.
+- **Outside process names.** The samples record processes outside the run only as `other-process`. The per-phase lists of the busiest outside processes (`top_outside_avg_cores`) named other applications on the PC and were removed from `analysis.json` and `summary.json`; every other field is as computed by `analyze.py` and `summarize.py`.
 
 ## Reproduce
 
