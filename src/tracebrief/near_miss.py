@@ -442,11 +442,23 @@ def form_html(result: dict, lang: str = "zh", frame=None) -> str:
     created = stamp(datetime.now().astimezone().replace(microsecond=0))
     pages = "".join(page(e, result, lang, frame, created) for e in reported) or \
         f"<section class='page'><h1>{esc(t['title'])}</h1><p>{esc(t['none'])}</p><p class='meta'>{esc(t['produced'])} {esc(created)}</p></section>"
+    colon = "：" if lang == "zh" else ": "
+    footer = ""
     if dismissed:
         label = lambda e: (DISMISS_ZH if lang == "zh" else {}).get((e.get("dismiss_reason") or {}).get("code"),
                                                                     (e.get("dismiss_reason") or {}).get("label", "—"))
-        listed = "".join(f"<li>{esc(e['id'])} · {'–'.join(map(clock, observed_span(e)))} · {esc(label(e))}</li>" for e in dismissed)
-        pages += f"<footer><strong>{esc(t['dismissed'])}</strong><ul>{listed}</ul></footer>"
+        # The explanation recorded with the dismissal ("other" requires one), as the reviewer wrote it.
+        text = lambda e: (e.get("dismiss_reason") or {}).get("text")
+        explained = lambda e: f"{colon}{text(e).strip()}" if isinstance(text(e), str) and text(e).strip() else ""
+        listed = "".join(f"<li>{esc(e['id'])} · {'–'.join(map(clock, observed_span(e)))} · {esc(label(e) + explained(e))}</li>"
+                         for e in dismissed)
+        footer += f"<strong>{esc(t['dismissed'])}</strong><ul>{listed}</ul>"
+    # The record's hashes once for the whole document, also when no candidate page carries them.
+    entries = len(record_chain.entries(result))
+    counted = f"（{entries} {t['entries']}）" if lang == "zh" else f" ({entries} {t['entries']})"
+    footer += (f"<p><strong>{esc(t['hashes'])}</strong><br>{esc(t['video'])}{colon}<code>{esc(result.get('source_sha256', '—'))}</code>"
+               f"<br>{esc(t['record'] + counted)}{colon}<code>{esc(record_chain.head(result) or '—')}</code></p>")
+    pages += f"<footer>{footer}</footer>"
     return (f"<!doctype html><html lang='{'zh-Hant-TW' if lang == 'zh' else 'en'}'><meta charset='utf-8'>"
             f"<title>{esc(t['title'])} — {esc(result.get('title', ''))}</title><style>{STYLE}</style>{pages}</html>")
 

@@ -143,6 +143,21 @@ def test_dismissed_candidates_are_listed_not_reported():
     assert "This record has no candidate to report" in every
 
 
+def test_an_all_dismissed_form_keeps_each_explanation_and_every_form_ends_with_the_record_hash():
+    explained = {"code": "other", "label": server.DISMISS_REASONS["other"], "text": "The worker is <behind> a barrier."}
+    result = make_result([make_event(1, status="dismissed", dismiss_reason=explained),
+                          make_event(2, status="dismissed", dismiss_reason={"code": "duplicate", "label": "Duplicate"})])
+    for lang in near_miss.LANGUAGES:
+        form = near_miss.form_html(server.present(result), lang)
+        assert "class='page'><header>" not in form  # nothing reported
+        footer = form[form.rindex("<footer>"):]
+        assert "The worker is &lt;behind&gt; a barrier." in footer and "event-002" in footer
+        assert record_chain.head(result) in footer and "a" * 64 in footer
+    reported = make_result()
+    footer = near_miss.form_html(server.present(reported), "zh")
+    assert record_chain.head(reported) in footer[footer.rindex("<footer>"):]
+
+
 def test_review_text_is_escaped():
     event = make_event(summary="<script>x()</script> [obs-1].", notes="<img src=x>")
     form = near_miss.form_html(server.present(make_result([event])), "zh")
