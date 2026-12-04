@@ -1,6 +1,8 @@
 # TraceBrief
 
-TraceBrief helps warehouse supervisors review possible forklift–person close calls in CCTV and prepare a brief linked to the frames that support it.
+TraceBrief scans a warehouse's CCTV recordings overnight on one ASUS UGen300 (Hailo-10H) plugged into a Windows PC, finds possible forklift–person close calls, and gives the supervisor a morning list to review, with a draft brief linked to the frames that support it.
+
+**Start here:** [Architecture](#what-runs-where) · [Models](#models) · [UGen300 measurements](docs/HARDWARE_PLAN.md) · [Facts and their source records](docs/FACTS.md) · [Stage II evidence](data/evaluation/stage2/README.md) · [Limits](#limits)
 
 ## Key results
 
@@ -19,7 +21,9 @@ TraceBrief helps warehouse supervisors review possible forklift–person close c
 - Select a candidate. Jump from an observation to the source frame, see the detector boxes and read the visual check.
 - Edit the draft, dictate a voice note, dismiss a false candidate or mark it reviewed. Export the review as HTML, JSON or a printable form and verify the record chain.
 
-[Screenshot of a saved review of bundled footage on the CPU path](docs/images/review-workspace.png)
+![Overnight list after a demo night on the UGen300: candidates from every camera, their visual checks, and a scan status naming the device](docs/images/overnight-ugen300.png)
+
+*The morning list after a demo night of bundled synthetic recordings, scanned, checked and drafted on the UGen300 (2026-12-04). The header shows **UGEN300 DEVICE** and the scan status names the device, its firmware and the HailoRT release.* [A candidate from that night opened for review on the UGen300](docs/images/review-ugen300.png) · [A saved review on the CPU path](docs/images/review-workspace.png)
 
 ## What runs where
 
@@ -27,7 +31,40 @@ TraceBrief helps warehouse supervisors review possible forklift–person close c
 |---|---|
 | YOLOX-s runs person and forklift inference. Qwen2-VL checks candidate crops and drafts the brief. Optional Whisper-Small transcribes voice notes. | FFmpeg decodes the video. The host prepares frames, runs non-maximum suppression, groups detections, checks draft claims, stores evidence and serves the review and export UI. |
 
+```mermaid
+flowchart LR
+    rec["CCTV recordings<br/>NVR export folder"]
+    subgraph host["Windows host: Intel CPU and integrated GPU"]
+        dec["Decode and sample frames<br/>FFmpeg, software or d3d11va"]
+        post["NMS, candidate close calls,<br/>evidence frames"]
+        chk["Source checks on each draft<br/>labeled template as fallback"]
+        ui["Overnight list and review workspace<br/>edit, dismiss, mark reviewed"]
+        exp["Export: HTML, JSON, printable form<br/>verifiable record chain"]
+    end
+    subgraph dev["ASUS UGen300: Hailo-10H over USB, one model at a time"]
+        det["Phase 1: detect<br/>YOLOX-s detector v5, batches of 8"]
+        look["Phase 2: visual check<br/>Qwen2-VL-2B on candidate crops"]
+        draft["Phase 3: draft<br/>Qwen2-VL-2B, text only"]
+        asr["On demand: voice notes<br/>Whisper-Small"]
+    end
+    rec --> dec --> det --> post --> look --> draft --> chk --> ui --> exp
+    ui -.-> asr -.-> ui
+```
+
 One process owns the USB device. TraceBrief schedules batched detection first, then visual checks, then drafts. An overnight site can defer drafts until a reviewer opens a candidate. Voice transcription takes a turn on the same device. Drafts that fail the source checks fall back to a labeled template. [Scheduling and device measurements](docs/HARDWARE_PLAN.md)
+
+The host keeps decoding. H.264 with keyframes no more than one sampling interval apart is decoded keyframes-only in software; other recordings go to the system's hardware decoder (d3d11va on Windows, the Intel integrated GPU on the laptop we measured) when a test decode succeeds. On one laptop, detecting 16 camera-hours of synthetic recordings took <!-- fact: hostload3a.detection -->11812 s and 45915 host CPU-seconds on the CPU path (software decoding), against 3412 s and 4477 CPU-seconds with the UGen300 (detector v4, d3d11va decoding): 10.3 times fewer host CPU-seconds. [The laptop's CPU and Iris Xe measured against the UGen300](data/evaluation/stage2/intel-igpu/README.md)
+
+## Models
+
+| Model | Job | Runs on | Format and source | Input and output |
+|---|---|---|---|---|
+| Detector v5: YOLOX-s with two classes, person and forklift | Fast search on every sampled frame | UGen300 as a HEF; host CPU as ONNX on the CPU path | Fine-tuned by us, starting from the official YOLOX-s COCO checkpoint. ONNX in [`weights/`](weights/README.md). The HEF is quantized and compiled with Hailo Dataflow Compiler 5.3.0 by [`scripts/hailo/compile_yolox_hef.py`](scripts/hailo/compile_yolox_hef.py), which requires at least 10 dB on every output head against full precision before it compiles. [Build record](data/evaluation/stage2/device/v5-o2s-max/build-inputs.json) | `images` 1×3×416×416 in, raw predictions out; NMS and box mapping on the host |
+| Qwen2-VL-2B-Instruct | Visual check of each candidate crop, then the draft in text-only mode | UGen300 | Hailo's precompiled HEF for HailoRT 5.3.0, downloaded separately | Candidate crop and a fixed prompt in; a short verdict out, and a description for candidates that are drafted or opened |
+| Whisper-Small | Voice notes, on demand | UGen300 | Hailo's precompiled HEF for HailoRT 5.3.0, downloaded separately | 16 kHz mono audio in; a transcript the reviewer corrects before saving |
+| Grounding DINO tiny | Broader search in the CPU setup | Host CPU | Separate download ([`scripts/vision_download.py`](scripts/vision_download.py)) | Frame and text prompt in, boxes out |
+
+The device path runs HailoRT 5.3.2 on Windows 11 with Python 3.10. [`config/hailo-manifest.json`](config/hailo-manifest.json) pins each HEF by SHA-256, and TraceBrief checks the pins before loading. The CPU setup runs GGUF builds of Qwen2-VL-2B and Qwen2.5-1.5B on the host instead. Detector training data, model licenses and attributions: [weights](weights/README.md) · [third-party notices](docs/THIRD_PARTY_NOTICES.md).
 
 ## Windows + UGen300 quick start
 
@@ -86,6 +123,7 @@ Open **Overnight**. The demo site uses the bundled clips. For your own recording
 | LOCO forklift AP50 at the held-out real site | <!-- fact: device3a.loco_ap50 -->0.326 on UGen300 | v4 o2s_max HEF, public real-image test. |
 | LOCO forklift AP50, ONNX comparison | <!-- fact: v4.loco_ap50 -->0.337 on the host | Same model and images, ONNX on CPU. |
 | Default v5 HEF against v5 CPU ONNX, forklift AP50 | <!-- fact: device5.real_ap -->0.353 vs 0.362 at LOCO, 0.845 vs 0.860 on keremberke, 0.688 vs 0.682 on factory CCTV | UGen300 on a three-amp port. Batches of eight matched single frames on <!-- fact: device5.agreement -->5 of 5 test sets. [Records and HEF hash](data/evaluation/stage2/device/v5-o2s-max/README.md) |
+| Default v5 HEF against v5 CPU ONNX, Stage I pair check | <!-- fact: device5.pair_check -->0.946 pair precision and 0.898 pair recall (53 matched, 3 false and 6 missed pairs) against 0.930 and 0.898 (53, 4 and 6) | `scripts/hailo/compare_hef_onnx.py` on the UGen300: nine synthetic Stage I test runs through the app's own detector paths. [Record](data/evaluation/stage2/device/v5-o2s-max/README.md#stage-i-pair-check-on-the-device-2026-12-04) |
 | Host CPU package energy per recording | CPU-only used <!-- fact: power.ratio -->5.8× as much host package energy | One sample recording repeated on the same laptop. Intel RAPL excludes UGen300 draw, so total system energy was unmeasured. |
 | Full workflow soak | <!-- fact: workflow2.combined -->193 synthetic nights, 191 passed and 2 failed | One synthetic demo site, a fresh analysis process each night, two app builds. Each passing night had <!-- fact: workflow2.draft_methods -->7 accepted device drafts and 2 template fallbacks. Both failures were HailoRT errors while creating the visual-check model at startup, before any job. The next night passed in each case with no replug request logged. |
 | English voice notes | <!-- fact: voice.en_wer -->6.4% (4.8–8.2%) clean WER, 7.4% (5.6–9.9%) with added noise | Whisper-Small on UGen300, synthetic English speech, language selected explicitly. |

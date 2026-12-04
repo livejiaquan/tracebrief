@@ -10,7 +10,7 @@
     {
       "id": "fast",
       "label": "Fast search",
-      "description": "Purpose-trained compact detector (YOLOX-s, detector v5: v4 fine-tuned with real factory CCTV). About a second per clip on CPU. Its score on human-labelled real CCTV is still pending, and at an unseen real site v4 found only about a third of the forklifts; review the original footage.",
+      "description": "Purpose-trained compact detector (YOLOX-s, detector v5: v4 fine-tuned with real factory CCTV). About a second per clip on CPU. It passed its registered test on real CCTV from cameras seen in training (frames labelled by models, a sample checked by a person), and at an unseen real site it found only about a third of the forklifts; review the original footage.",
       "settings_file": "vision-compact-v5.json"
     },
     {
