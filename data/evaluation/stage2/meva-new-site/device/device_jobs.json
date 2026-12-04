@@ -1,0 +1,681 @@
+[
+ {
+  "job": "1f5b47e07b5a4331",
+  "file": "G339/G339_20180311_140501.avi",
+  "status": "completed",
+  "detector": {
+   "id": "YOLOX-s-warehouse-person-forklift-v5",
+   "revision": "7c74e3c3e1f8a5e97f9c4fede822bafdcf0dd9e8ce476e09206cb6b067c52f1f",
+   "backend": "YOLOX HEF on Hailo-10H (HailoRT 5.3.2)",
+   "sha256": "14296717d80dd5da06660a9726eba7975e0e02bcfdc6cbfcac531b20f6706013",
+   "hef": "yolox_s_warehouse_v5_o2s_max.hef",
+   "onnx_sha256": "35981c6de5815c824c328b397d368b0d84633fa34599ba271ef4b945d56b2f07"
+  },
+  "timing": {
+   "wall_s": 10.531,
+   "sampled_frames": 301,
+   "model_load_s": 0.0,
+   "wall_without_model_load_s": 10.531,
+   "inference_s": 1.295,
+   "inference_ms_per_frame": 4.302,
+   "decode_wait_s": 8.125,
+   "decode_cpu_s": null,
+   "detector_s": 1.45,
+   "evidence_s": 0.0,
+   "hash_s": 0.0,
+   "hash_read_s": 6.281,
+   "resumed": false
+  },
+  "sampling": {
+   "decode": null,
+   "hwaccel": "d3d11va",
+   "keyframes_only": null,
+   "frames": null,
+   "sampled": null,
+   "mode": "all",
+   "path": null
+  },
+  "phases": {
+   "detection": {
+    "seconds": 11.472,
+    "started_at": "2026-12-04T07:45:57.785208+00:00",
+    "sampled_frames": 301,
+    "candidates": 0,
+    "finished_at": "2026-12-04T07:46:09.283694+00:00",
+    "model_switches": 0
+   }
+  },
+  "events": []
+ },
+ {
+  "job": "29b94d6b3e9d4651",
+  "file": "G639/G639_20180312_102501.avi",
+  "status": "completed",
+  "detector": {
+   "id": "YOLOX-s-warehouse-person-forklift-v5",
+   "revision": "7c74e3c3e1f8a5e97f9c4fede822bafdcf0dd9e8ce476e09206cb6b067c52f1f",
+   "backend": "YOLOX HEF on Hailo-10H (HailoRT 5.3.2)",
+   "sha256": "14296717d80dd5da06660a9726eba7975e0e02bcfdc6cbfcac531b20f6706013",
+   "hef": "yolox_s_warehouse_v5_o2s_max.hef",
+   "onnx_sha256": "35981c6de5815c824c328b397d368b0d84633fa34599ba271ef4b945d56b2f07"
+  },
+  "timing": {
+   "wall_s": 12.0,
+   "sampled_frames": 301,
+   "model_load_s": 0.0,
+   "wall_without_model_load_s": 12.0,
+   "inference_s": 1.266,
+   "inference_ms_per_frame": 4.206,
+   "decode_wait_s": 9.67,
+   "decode_cpu_s": null,
+   "detector_s": 1.439,
+   "evidence_s": 0.0,
+   "hash_s": 0.0,
+   "hash_read_s": 5.5,
+   "resumed": false
+  },
+  "sampling": {
+   "decode": null,
+   "hwaccel": "d3d11va",
+   "keyframes_only": null,
+   "frames": null,
+   "sampled": null,
+   "mode": "all",
+   "path": null
+  },
+  "phases": {
+   "detection": {
+    "seconds": 12.199,
+    "started_at": "2026-12-04T07:48:11.401660+00:00",
+    "sampled_frames": 301,
+    "candidates": 0,
+    "finished_at": "2026-12-04T07:48:23.619550+00:00",
+    "model_switches": 0
+   }
+  },
+  "events": []
+ },
+ {
+  "job": "454f30bd19774511",
+  "file": "G423/G423_20180312_102501.avi",
+  "status": "completed",
+  "detector": {
+   "id": "YOLOX-s-warehouse-person-forklift-v5",
+   "revision": "7c74e3c3e1f8a5e97f9c4fede822bafdcf0dd9e8ce476e09206cb6b067c52f1f",
+   "backend": "YOLOX HEF on Hailo-10H (HailoRT 5.3.2)",
+   "sha256": "14296717d80dd5da06660a9726eba7975e0e02bcfdc6cbfcac531b20f6706013",
+   "hef": "yolox_s_warehouse_v5_o2s_max.hef",
+   "onnx_sha256": "35981c6de5815c824c328b397d368b0d84633fa34599ba271ef4b945d56b2f07"
+  },
+  "timing": {
+   "wall_s": 13.062,
+   "sampled_frames": 301,
+   "model_load_s": 0.0,
+   "wall_without_model_load_s": 13.062,
+   "inference_s": 1.408,
+   "inference_ms_per_frame": 4.678,
+   "decode_wait_s": 10.605,
+   "decode_cpu_s": null,
+   "detector_s": 1.518,
+   "evidence_s": 0.0,
+   "hash_s": 0.0,
+   "hash_read_s": 1.484,
+   "resumed": false
+  },
+  "sampling": {
+   "decode": null,
+   "hwaccel": "d3d11va",
+   "keyframes_only": null,
+   "frames": null,
+   "sampled": null,
+   "mode": "all",
+   "path": null
+  },
+  "phases": {
+   "detection": {
+    "seconds": 13.219,
+    "started_at": "2026-12-04T07:47:57.913785+00:00",
+    "sampled_frames": 301,
+    "candidates": 0,
+    "finished_at": "2026-12-04T07:48:11.147680+00:00",
+    "model_switches": 0
+   }
+  },
+  "events": []
+ },
+ {
+  "job": "767bd737c7684fa1",
+  "file": "G421/G421_20180311_141501.avi",
+  "status": "completed",
+  "detector": {
+   "id": "YOLOX-s-warehouse-person-forklift-v5",
+   "revision": "7c74e3c3e1f8a5e97f9c4fede822bafdcf0dd9e8ce476e09206cb6b067c52f1f",
+   "backend": "YOLOX HEF on Hailo-10H (HailoRT 5.3.2)",
+   "sha256": "14296717d80dd5da06660a9726eba7975e0e02bcfdc6cbfcac531b20f6706013",
+   "hef": "yolox_s_warehouse_v5_o2s_max.hef",
+   "onnx_sha256": "35981c6de5815c824c328b397d368b0d84633fa34599ba271ef4b945d56b2f07"
+  },
+  "timing": {
+   "wall_s": 12.828,
+   "sampled_frames": 301,
+   "model_load_s": 0.0,
+   "wall_without_model_load_s": 12.828,
+   "inference_s": 1.249,
+   "inference_ms_per_frame": 4.15,
+   "decode_wait_s": 10.64,
+   "decode_cpu_s": null,
+   "detector_s": 1.419,
+   "evidence_s": 0.0,
+   "hash_s": 0.0,
+   "hash_read_s": 4.063,
+   "resumed": false
+  },
+  "sampling": {
+   "decode": null,
+   "hwaccel": "d3d11va",
+   "keyframes_only": null,
+   "frames": null,
+   "sampled": null,
+   "mode": "all",
+   "path": null
+  },
+  "phases": {
+   "detection": {
+    "seconds": 12.996,
+    "started_at": "2026-12-04T07:46:31.785990+00:00",
+    "sampled_frames": 301,
+    "candidates": 0,
+    "finished_at": "2026-12-04T07:46:44.799853+00:00",
+    "model_switches": 0
+   }
+  },
+  "events": []
+ },
+ {
+  "job": "783e37c1fdc74d2c",
+  "file": "G326/G326_20180312_100002.avi",
+  "status": "completed",
+  "detector": {
+   "id": "YOLOX-s-warehouse-person-forklift-v5",
+   "revision": "7c74e3c3e1f8a5e97f9c4fede822bafdcf0dd9e8ce476e09206cb6b067c52f1f",
+   "backend": "YOLOX HEF on Hailo-10H (HailoRT 5.3.2)",
+   "sha256": "14296717d80dd5da06660a9726eba7975e0e02bcfdc6cbfcac531b20f6706013",
+   "hef": "yolox_s_warehouse_v5_o2s_max.hef",
+   "onnx_sha256": "35981c6de5815c824c328b397d368b0d84633fa34599ba271ef4b945d56b2f07"
+  },
+  "timing": {
+   "wall_s": 13.125,
+   "sampled_frames": 301,
+   "model_load_s": 0.0,
+   "wall_without_model_load_s": 13.125,
+   "inference_s": 1.279,
+   "inference_ms_per_frame": 4.249,
+   "decode_wait_s": 10.812,
+   "decode_cpu_s": null,
+   "detector_s": 1.484,
+   "evidence_s": 0.0,
+   "hash_s": 0.0,
+   "hash_read_s": 4.782,
+   "resumed": false
+  },
+  "sampling": {
+   "decode": null,
+   "hwaccel": "d3d11va",
+   "keyframes_only": null,
+   "frames": null,
+   "sampled": null,
+   "mode": "all",
+   "path": null
+  },
+  "phases": {
+   "detection": {
+    "seconds": 13.303,
+    "started_at": "2026-12-04T07:47:09.402209+00:00",
+    "sampled_frames": 301,
+    "candidates": 0,
+    "finished_at": "2026-12-04T07:47:22.716994+00:00",
+    "model_switches": 0
+   }
+  },
+  "events": []
+ },
+ {
+  "job": "9d350e3469504ab3",
+  "file": "G436/G436_20180311_142008.avi",
+  "status": "completed",
+  "detector": {
+   "id": "YOLOX-s-warehouse-person-forklift-v5",
+   "revision": "7c74e3c3e1f8a5e97f9c4fede822bafdcf0dd9e8ce476e09206cb6b067c52f1f",
+   "backend": "YOLOX HEF on Hailo-10H (HailoRT 5.3.2)",
+   "sha256": "14296717d80dd5da06660a9726eba7975e0e02bcfdc6cbfcac531b20f6706013",
+   "hef": "yolox_s_warehouse_v5_o2s_max.hef",
+   "onnx_sha256": "35981c6de5815c824c328b397d368b0d84633fa34599ba271ef4b945d56b2f07"
+  },
+  "timing": {
+   "wall_s": 10.703,
+   "sampled_frames": 301,
+   "model_load_s": 0.0,
+   "wall_without_model_load_s": 10.703,
+   "inference_s": 1.199,
+   "inference_ms_per_frame": 3.983,
+   "decode_wait_s": 8.438,
+   "decode_cpu_s": null,
+   "detector_s": 1.421,
+   "evidence_s": 0.0,
+   "hash_s": 0.0,
+   "hash_read_s": 5.766,
+   "resumed": false
+  },
+  "sampling": {
+   "decode": null,
+   "hwaccel": "d3d11va",
+   "keyframes_only": null,
+   "frames": null,
+   "sampled": null,
+   "mode": "all",
+   "path": null
+  },
+  "phases": {
+   "detection": {
+    "seconds": 10.876,
+    "started_at": "2026-12-04T07:46:58.301518+00:00",
+    "sampled_frames": 301,
+    "candidates": 0,
+    "finished_at": "2026-12-04T07:47:09.189472+00:00",
+    "model_switches": 0
+   }
+  },
+  "events": []
+ },
+ {
+  "job": "9d9b20595c204319",
+  "file": "G341/G341_20180312_101500.avi",
+  "status": "completed",
+  "detector": {
+   "id": "YOLOX-s-warehouse-person-forklift-v5",
+   "revision": "7c74e3c3e1f8a5e97f9c4fede822bafdcf0dd9e8ce476e09206cb6b067c52f1f",
+   "backend": "YOLOX HEF on Hailo-10H (HailoRT 5.3.2)",
+   "sha256": "14296717d80dd5da06660a9726eba7975e0e02bcfdc6cbfcac531b20f6706013",
+   "hef": "yolox_s_warehouse_v5_o2s_max.hef",
+   "onnx_sha256": "35981c6de5815c824c328b397d368b0d84633fa34599ba271ef4b945d56b2f07"
+  },
+  "timing": {
+   "wall_s": 10.766,
+   "sampled_frames": 301,
+   "model_load_s": 0.0,
+   "wall_without_model_load_s": 10.766,
+   "inference_s": 1.265,
+   "inference_ms_per_frame": 4.203,
+   "decode_wait_s": 8.484,
+   "decode_cpu_s": null,
+   "detector_s": 1.452,
+   "evidence_s": 0.0,
+   "hash_s": 0.0,
+   "hash_read_s": 3.547,
+   "resumed": false
+  },
+  "sampling": {
+   "decode": null,
+   "hwaccel": "d3d11va",
+   "keyframes_only": null,
+   "frames": null,
+   "sampled": null,
+   "mode": "all",
+   "path": null
+  },
+  "phases": {
+   "detection": {
+    "seconds": 10.961,
+    "started_at": "2026-12-04T07:47:22.899520+00:00",
+    "sampled_frames": 301,
+    "candidates": 0,
+    "finished_at": "2026-12-04T07:47:33.866115+00:00",
+    "model_switches": 0
+   }
+  },
+  "events": []
+ },
+ {
+  "job": "a813f86f90d04a52",
+  "file": "G420/G420_20180312_102500.avi",
+  "status": "completed",
+  "detector": {
+   "id": "YOLOX-s-warehouse-person-forklift-v5",
+   "revision": "7c74e3c3e1f8a5e97f9c4fede822bafdcf0dd9e8ce476e09206cb6b067c52f1f",
+   "backend": "YOLOX HEF on Hailo-10H (HailoRT 5.3.2)",
+   "sha256": "14296717d80dd5da06660a9726eba7975e0e02bcfdc6cbfcac531b20f6706013",
+   "hef": "yolox_s_warehouse_v5_o2s_max.hef",
+   "onnx_sha256": "35981c6de5815c824c328b397d368b0d84633fa34599ba271ef4b945d56b2f07"
+  },
+  "timing": {
+   "wall_s": 13.062,
+   "sampled_frames": 301,
+   "model_load_s": 0.0,
+   "wall_without_model_load_s": 13.062,
+   "inference_s": 1.295,
+   "inference_ms_per_frame": 4.302,
+   "decode_wait_s": 10.905,
+   "decode_cpu_s": null,
+   "detector_s": 1.421,
+   "evidence_s": 0.0,
+   "hash_s": 0.0,
+   "hash_read_s": 2.141,
+   "resumed": false
+  },
+  "sampling": {
+   "decode": null,
+   "hwaccel": "d3d11va",
+   "keyframes_only": null,
+   "frames": null,
+   "sampled": null,
+   "mode": "all",
+   "path": null
+  },
+  "phases": {
+   "detection": {
+    "seconds": 13.31,
+    "started_at": "2026-12-04T07:47:44.421903+00:00",
+    "sampled_frames": 301,
+    "candidates": 2,
+    "finished_at": "2026-12-04T07:47:57.748528+00:00",
+    "model_switches": 0
+   },
+   "visual_check": {
+    "seconds": 4.112,
+    "started_at": "2026-12-04T07:48:26.462818+00:00",
+    "candidates": 2,
+    "finished_at": "2026-12-04T07:48:30.574467+00:00",
+    "model_switches": 0
+   }
+  },
+  "events": [
+   {
+    "id": "event-001",
+    "detector_confidence": {
+     "score": 0.3944,
+     "person": 0.7297,
+     "forklift": 0.5405,
+     "time": 229.0
+    },
+    "check": {
+     "status": "confirmed",
+     "time": 229.0,
+     "crop_region": [
+      96,
+      0,
+      1824,
+      1072
+     ],
+     "seconds": 1.979,
+     "model_file": "Qwen2-VL-2B-Instruct.hef",
+     "model_sha256": "7b2a8ee15269172a6b5e63690ac88d3e59ff9eeaacb3d99d6e1049bc59fbc407",
+     "prompt_version": "look-v2-fast",
+     "prompt_sha256": "e572f20325bd3eefe5a191d9380630b0bff6e6c6283ea777a0a31b86f3dc7e1c",
+     "raw_text": "Yes. Yes",
+     "runtime": "hailo",
+     "forklift": "yes",
+     "person": "yes",
+     "answer": null
+    }
+   },
+   {
+    "id": "event-002",
+    "detector_confidence": {
+     "score": 0.3902,
+     "person": 0.8653,
+     "forklift": 0.4509,
+     "time": 281.0
+    },
+    "check": {
+     "status": "confirmed",
+     "time": 281.0,
+     "crop_region": [
+      0,
+      0,
+      1920,
+      1072
+     ],
+     "seconds": 1.983,
+     "model_file": "Qwen2-VL-2B-Instruct.hef",
+     "model_sha256": "7b2a8ee15269172a6b5e63690ac88d3e59ff9eeaacb3d99d6e1049bc59fbc407",
+     "prompt_version": "look-v2-fast",
+     "prompt_sha256": "e572f20325bd3eefe5a191d9380630b0bff6e6c6283ea777a0a31b86f3dc7e1c",
+     "raw_text": "Yes. Yes",
+     "runtime": "hailo",
+     "forklift": "yes",
+     "person": "yes",
+     "answer": null
+    }
+   }
+  ]
+ },
+ {
+  "job": "c72b3f1ab64540e3",
+  "file": "G330/G330_20180311_141000.avi",
+  "status": "completed",
+  "detector": {
+   "id": "YOLOX-s-warehouse-person-forklift-v5",
+   "revision": "7c74e3c3e1f8a5e97f9c4fede822bafdcf0dd9e8ce476e09206cb6b067c52f1f",
+   "backend": "YOLOX HEF on Hailo-10H (HailoRT 5.3.2)",
+   "sha256": "14296717d80dd5da06660a9726eba7975e0e02bcfdc6cbfcac531b20f6706013",
+   "hef": "yolox_s_warehouse_v5_o2s_max.hef",
+   "onnx_sha256": "35981c6de5815c824c328b397d368b0d84633fa34599ba271ef4b945d56b2f07"
+  },
+  "timing": {
+   "wall_s": 10.875,
+   "sampled_frames": 301,
+   "model_load_s": 0.0,
+   "wall_without_model_load_s": 10.875,
+   "inference_s": 1.235,
+   "inference_ms_per_frame": 4.103,
+   "decode_wait_s": 8.307,
+   "decode_cpu_s": null,
+   "detector_s": 1.488,
+   "evidence_s": 0.0,
+   "hash_s": 0.0,
+   "hash_read_s": 6.297,
+   "resumed": false
+  },
+  "sampling": {
+   "decode": null,
+   "hwaccel": "d3d11va",
+   "keyframes_only": null,
+   "frames": null,
+   "sampled": null,
+   "mode": "all",
+   "path": null
+  },
+  "phases": {
+   "detection": {
+    "seconds": 11.065,
+    "started_at": "2026-12-04T07:46:09.455152+00:00",
+    "sampled_frames": 301,
+    "candidates": 0,
+    "finished_at": "2026-12-04T07:46:20.544203+00:00",
+    "model_switches": 0
+   }
+  },
+  "events": []
+ },
+ {
+  "job": "e5251d199e7d4042",
+  "file": "G328/G328_20180312_102001.avi",
+  "status": "completed",
+  "detector": {
+   "id": "YOLOX-s-warehouse-person-forklift-v5",
+   "revision": "7c74e3c3e1f8a5e97f9c4fede822bafdcf0dd9e8ce476e09206cb6b067c52f1f",
+   "backend": "YOLOX HEF on Hailo-10H (HailoRT 5.3.2)",
+   "sha256": "14296717d80dd5da06660a9726eba7975e0e02bcfdc6cbfcac531b20f6706013",
+   "hef": "yolox_s_warehouse_v5_o2s_max.hef",
+   "onnx_sha256": "35981c6de5815c824c328b397d368b0d84633fa34599ba271ef4b945d56b2f07"
+  },
+  "timing": {
+   "wall_s": 9.969,
+   "sampled_frames": 301,
+   "model_load_s": 0.0,
+   "wall_without_model_load_s": 9.969,
+   "inference_s": 1.263,
+   "inference_ms_per_frame": 4.196,
+   "decode_wait_s": 7.661,
+   "decode_cpu_s": null,
+   "detector_s": 1.39,
+   "evidence_s": 0.0,
+   "hash_s": 0.0,
+   "hash_read_s": 5.656,
+   "resumed": false
+  },
+  "sampling": {
+   "decode": null,
+   "hwaccel": "d3d11va",
+   "keyframes_only": null,
+   "frames": null,
+   "sampled": null,
+   "mode": "all",
+   "path": null
+  },
+  "phases": {
+   "detection": {
+    "seconds": 10.147,
+    "started_at": "2026-12-04T07:47:34.063918+00:00",
+    "sampled_frames": 301,
+    "candidates": 0,
+    "finished_at": "2026-12-04T07:47:44.218646+00:00",
+    "model_switches": 0
+   }
+  },
+  "events": []
+ },
+ {
+  "job": "e581b9da453341a4",
+  "file": "G509/G509_20180311_141500.avi",
+  "status": "completed",
+  "detector": {
+   "id": "YOLOX-s-warehouse-person-forklift-v5",
+   "revision": "7c74e3c3e1f8a5e97f9c4fede822bafdcf0dd9e8ce476e09206cb6b067c52f1f",
+   "backend": "YOLOX HEF on Hailo-10H (HailoRT 5.3.2)",
+   "sha256": "14296717d80dd5da06660a9726eba7975e0e02bcfdc6cbfcac531b20f6706013",
+   "hef": "yolox_s_warehouse_v5_o2s_max.hef",
+   "onnx_sha256": "35981c6de5815c824c328b397d368b0d84633fa34599ba271ef4b945d56b2f07"
+  },
+  "timing": {
+   "wall_s": 10.562,
+   "sampled_frames": 301,
+   "model_load_s": 0.0,
+   "wall_without_model_load_s": 10.562,
+   "inference_s": 1.269,
+   "inference_ms_per_frame": 4.216,
+   "decode_wait_s": 8.204,
+   "decode_cpu_s": null,
+   "detector_s": 1.533,
+   "evidence_s": 0.0,
+   "hash_s": 0.0,
+   "hash_read_s": 7.437,
+   "resumed": false
+  },
+  "sampling": {
+   "decode": null,
+   "hwaccel": "d3d11va",
+   "keyframes_only": null,
+   "frames": null,
+   "sampled": null,
+   "mode": "all",
+   "path": null
+  },
+  "phases": {
+   "detection": {
+    "seconds": 10.781,
+    "started_at": "2026-12-04T07:46:20.807576+00:00",
+    "sampled_frames": 301,
+    "candidates": 0,
+    "finished_at": "2026-12-04T07:46:31.606096+00:00",
+    "model_switches": 0
+   }
+  },
+  "events": []
+ },
+ {
+  "job": "e919b858b2c3462c",
+  "file": "G508/G508_20180311_141501.avi",
+  "status": "completed",
+  "detector": {
+   "id": "YOLOX-s-warehouse-person-forklift-v5",
+   "revision": "7c74e3c3e1f8a5e97f9c4fede822bafdcf0dd9e8ce476e09206cb6b067c52f1f",
+   "backend": "YOLOX HEF on Hailo-10H (HailoRT 5.3.2)",
+   "sha256": "14296717d80dd5da06660a9726eba7975e0e02bcfdc6cbfcac531b20f6706013",
+   "hef": "yolox_s_warehouse_v5_o2s_max.hef",
+   "onnx_sha256": "35981c6de5815c824c328b397d368b0d84633fa34599ba271ef4b945d56b2f07"
+  },
+  "timing": {
+   "wall_s": 12.937,
+   "sampled_frames": 301,
+   "model_load_s": 0.0,
+   "wall_without_model_load_s": 12.937,
+   "inference_s": 1.22,
+   "inference_ms_per_frame": 4.053,
+   "decode_wait_s": 10.656,
+   "decode_cpu_s": null,
+   "detector_s": 1.454,
+   "evidence_s": 0.0,
+   "hash_s": 0.0,
+   "hash_read_s": 5.281,
+   "resumed": false
+  },
+  "sampling": {
+   "decode": null,
+   "hwaccel": "d3d11va",
+   "keyframes_only": null,
+   "frames": null,
+   "sampled": null,
+   "mode": "all",
+   "path": null
+  },
+  "phases": {
+   "detection": {
+    "seconds": 13.146,
+    "started_at": "2026-12-04T07:46:44.969527+00:00",
+    "sampled_frames": 301,
+    "candidates": 1,
+    "finished_at": "2026-12-04T07:46:58.143006+00:00",
+    "model_switches": 0
+   },
+   "visual_check": {
+    "seconds": 2.127,
+    "started_at": "2026-12-04T07:48:23.853322+00:00",
+    "candidates": 1,
+    "finished_at": "2026-12-04T07:48:25.982140+00:00",
+    "model_switches": 1
+   }
+  },
+  "events": [
+   {
+    "id": "event-001",
+    "detector_confidence": {
+     "score": 0.3868,
+     "person": 0.8325,
+     "forklift": 0.4646,
+     "time": 265.0
+    },
+    "check": {
+     "status": "confirmed",
+     "time": 265.0,
+     "crop_region": [
+      0,
+      0,
+      579,
+      851
+     ],
+     "seconds": 1.994,
+     "model_file": "Qwen2-VL-2B-Instruct.hef",
+     "model_sha256": "7b2a8ee15269172a6b5e63690ac88d3e59ff9eeaacb3d99d6e1049bc59fbc407",
+     "prompt_version": "look-v2-fast",
+     "prompt_sha256": "e572f20325bd3eefe5a191d9380630b0bff6e6c6283ea777a0a31b86f3dc7e1c",
+     "raw_text": "Yes. Yes",
+     "runtime": "hailo",
+     "forklift": "yes",
+     "person": "yes",
+     "answer": null
+    }
+   }
+  ]
+ }
+]

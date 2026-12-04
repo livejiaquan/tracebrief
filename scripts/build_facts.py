@@ -1714,6 +1714,42 @@ def meva_new_site(root: Path) -> list:
         Fact("meva.visual_check", [Decimal(second["forklift_no"]), Decimal(second["checked"])],
              f"{second['forklift_no']} of {second['checked']} of those v5 candidates marked by the visual check (look-v2-fast, Qwen2-VL-2B on the CPU) "
              "as showing no forklift, so each reaches the morning list flagged as doubted", source, setting, ""),
+    ] + meva_device(root, base)
+
+
+def meva_device(root: Path, base: str) -> list:
+    """The same 12 clips through the released overnight scan on the UGen300, end to end (stage2/meva-new-site/device)."""
+    run = load(root, f"{base}/device/device_result.json")
+    jobs = load(root, f"{base}/device/device_jobs.json")
+    if run["scan_rc"] != 0 or run["done"] != 12 or run["failed"] or round(run["footage_s"] / 60) != 60:
+        raise FactError(f"{base}/device/device_result.json: not a clean run of the 12 clips")
+    if any("Hailo-10H" not in j["detector"]["backend"] for j in jobs):
+        raise FactError(f"{base}/device/device_jobs.json: a file was not detected on the UGen300")
+    checks = [e["check"] for j in jobs for e in j["events"]]
+    if len(checks) != run["candidates"] or any(c["runtime"] != "hailo" or c["prompt_version"] != "look-v2-fast" for c in checks):
+        raise FactError(f"{base}/device/device_jobs.json: a candidate was not checked on the UGen300 with look-v2-fast")
+    rate = Decimal(str(run["footage_s"])) / Decimal(str(run["wall_s"]))
+    doubted = sum(c["status"] != "confirmed" for c in checks)
+    wall = sum(Decimal(str(j["timing"]["wall_s"])) for j in jobs)
+    decode = sum(Decimal(str(j["timing"]["decode_wait_s"])) for j in jobs)
+    infer = sum(Decimal(str(j["timing"]["inference_s"])) for j in jobs)
+    source = f"`{base}/device/device_result.json`, `{base}/device/device_jobs.json`, `{base}/device/device_scan.log`"
+    setting = ("UGen300 on the Thunderbolt 4 USB-C port of an ASUS Zenbook 14X (i7-1260P), AC power; the released overnight scan "
+               "(`python -m tracebrief.scan --until-idle`) with shipped site defaults: detector v5 HEF at 0.40, 1 frame/s, one decode worker, "
+               "look-v2-fast visual check with Qwen2-VL-2B on the chip, drafts on open; one run")
+    return [
+        Fact("meva.device_rate", [rate.quantize(Decimal("0.1")), Decimal(str(run["wall_s"])).quantize(Decimal("1"))],
+             f"{rate:.1f} camera-hours per hour end to end on the UGen300: one camera-hour of unseen 1080p CCTV from twelve cameras "
+             f"scanned and every candidate checked in {run['wall_s']:.0f} s from launch, including start-up and the 30 s wait for files to settle",
+             source, setting, "Per-file scanning alone ran at "
+             f"{Decimal(str(run['footage_s'])) / Decimal(str(run['status_scanned']['processing_s'])):.1f}x real time."),
+        Fact("meva.device_split", [infer.quantize(Decimal("0.1")), decode.quantize(Decimal("0.1")), wall.quantize(Decimal("0.1"))],
+             f"{infer:.1f} s of detector inference and {decode:.1f} s waiting for decoded frames in {wall:.1f} s of per-file detection wall time: "
+             "decoding, not the chip, set the pace", source, setting, ""),
+        Fact("meva.device_check", [Decimal(run["candidates"]), Decimal(doubted)],
+             f"{run['candidates']} false close-call candidates from the detector v5 HEF, {doubted} of them marked as doubted by the visual check on the chip "
+             "(it answered yes to a forklift on all of them; the same prompt on the CPU marked every ONNX candidate as showing no forklift)",
+             source, setting, "The three crops show a school entrance with people and an underpass with a bench and one person; none shows a forklift."),
     ]
 
 

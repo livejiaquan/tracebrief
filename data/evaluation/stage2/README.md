@@ -17,7 +17,7 @@ The records below back the measurements in [FACTS.md](../../../docs/FACTS.md). A
 | [host-load-3a](host-load-3a/) | Repeat of the synthetic host-load benchmark on a single laptop | Zenbook 14X CPU and UGen300 at 3 A | `hostload3a.*` |
 | [intel-igpu](intel-igpu/) | Detector and visual-check performance and agreement across backends | Zenbook 14X Core i7-1260P, Iris Xe and UGen300 | `intel.*` |
 | [power-rapl](power-rapl/) | Host CPU package energy per sample recording with each backend | Zenbook UX5400ZF CPU package via Intel RAPL, excluding UGen300 draw | `power.*` |
-| [meva-new-site](meva-new-site/) | False forklift boxes and close-call candidates at 12 unseen non-warehouse cameras with no forklifts; visual check on every v5 candidate | Host CPU; MEVA (CC BY 4.0) | `meva.false_rate`, `meva.visual_check` |
+| [meva-new-site](meva-new-site/) | False forklift boxes and close-call candidates at 12 unseen non-warehouse cameras with no forklifts; visual check on every v5 candidate; the same clips end to end through the overnight scan on the UGen300 | Host CPU; UGen300 on the Zenbook 14X; MEVA (CC BY 4.0) | `meva.false_rate`, `meva.visual_check`, `meva.device_rate`, `meva.device_split`, `meva.device_check` |
 | [real-footage](real-footage/) | Factory CCTV scan counts with and without ignore zones and remembered objects | Zenbook 14X with UGen300 over 3 A USB-C | `real.*` |
 | [soak-3a](soak-3a/) | Detector-only continuous load, throughput and chip temperature | Zenbook 14X with UGen300 over 3 A USB-C | `soak.*` |
 | [voice-accuracy](voice-accuracy/) | English and Chinese transcription errors on clean and noisy synthetic speech | Zenbook 14X with Whisper-Small on UGen300 | `voice.*` |

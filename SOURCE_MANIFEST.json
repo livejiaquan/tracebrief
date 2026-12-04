@@ -22,8 +22,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 16130,
-      "sha256": "77b89225a78b7e7ef72b18b0c2129eb3e88ca3c816fdcbf13204e5df272c9524"
+      "bytes": 16461,
+      "sha256": "420850600edd37b696f51d7fb94f124a6184d754eabfbcdd77ab86a361266137"
     },
     {
       "path": "config/hailo-manifest.json",
@@ -1047,8 +1047,8 @@
     },
     {
       "path": "data/evaluation/stage2/README.md",
-      "bytes": 5960,
-      "sha256": "efadc506f5f0779e23b806c41e61aec226df1baa0658b22d3237a5afde66e36e"
+      "bytes": 6119,
+      "sha256": "d60d3393fe4d84b0d37fd070dead9a142557719e73cb0ff561ab2ce2a2ea16ab"
     },
     {
       "path": "data/evaluation/stage2/capacity/COPY_MANIFEST.json",
@@ -3827,8 +3827,8 @@
     },
     {
       "path": "data/evaluation/stage2/meva-new-site/COPY_MANIFEST.json",
-      "bytes": 1439,
-      "sha256": "14d9bd3c992d392a31e3c28b8e36b065289511ee6e94f43cdc4c21be17feae4b"
+      "bytes": 2652,
+      "sha256": "aa5ea9769406088036ee0f6b295228ebe62a17151d795d1ecf9b72b5eb1044d7"
     },
     {
       "path": "data/evaluation/stage2/meva-new-site/PREREG.md",
@@ -3837,8 +3837,8 @@
     },
     {
       "path": "data/evaluation/stage2/meva-new-site/README.md",
-      "bytes": 3185,
-      "sha256": "fd0c2b87d21c39946f682604b5845f571eae3e754e100205c083a239ba81e342"
+      "bytes": 5004,
+      "sha256": "90020668b2a6a206dff9d5dcfbc590ce9a95572a6eb09183c1c1a3059d8fbb9b"
     },
     {
       "path": "data/evaluation/stage2/meva-new-site/candidates_v5.json",
@@ -3849,6 +3849,26 @@
       "path": "data/evaluation/stage2/meva-new-site/clips.json",
       "bytes": 4138,
       "sha256": "193fa7f9cc2b0b852bad9f6c57367257d0bb49d4fe079f352c40c035022aa5c6"
+    },
+    {
+      "path": "data/evaluation/stage2/meva-new-site/device/analyze_meva_device.py",
+      "bytes": 2219,
+      "sha256": "65f1e7bb3bc36a1ae473d9c7389f3d72ea1d9f944123e0c30b05599840f894f8"
+    },
+    {
+      "path": "data/evaluation/stage2/meva-new-site/device/device_jobs.json",
+      "bytes": 18158,
+      "sha256": "2c25442bb768f401190cab524ad640616435ac84344e3848919b4451877a7445"
+    },
+    {
+      "path": "data/evaluation/stage2/meva-new-site/device/device_result.json",
+      "bytes": 4875,
+      "sha256": "8f5f0ebc6528857b44fb6cb8318d5d931742e12f2e42f344a8fb07d173f536fa"
+    },
+    {
+      "path": "data/evaluation/stage2/meva-new-site/device/site-meva.json",
+      "bytes": 1418,
+      "sha256": "15b367e297f423346a07fed8462492b00496cd6880f93b4ec49ee3e0411fb6d0"
     },
     {
       "path": "data/evaluation/stage2/meva-new-site/per_frame_v5.jsonl",
@@ -4497,8 +4517,8 @@
     },
     {
       "path": "docs/FACTS.md",
-      "bytes": 139342,
-      "sha256": "e8d4ec1f8f44a200408e6d96c6e7a886e758da6c193f6225faf3e6377e2ca6ec"
+      "bytes": 141756,
+      "sha256": "934239b04609e01250b13d315ac14484475748940b88dd9bf3bc5272660866ac"
     },
     {
       "path": "docs/FAQ.md",
@@ -4612,8 +4632,8 @@
     },
     {
       "path": "scripts/build_facts.py",
-      "bytes": 198311,
-      "sha256": "d08e80f9f39eec8d077a2629ca260138dbac0813a7205444916bf86a5b9fcf05"
+      "bytes": 201638,
+      "sha256": "5dd85786ed038787ed9dac88820757ab0413197ac78d3db4b9ddd3d4e75d1d4a"
     },
     {
       "path": "scripts/build_source_release.py",

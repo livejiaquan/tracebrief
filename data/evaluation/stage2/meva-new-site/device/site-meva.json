@@ -1,0 +1,65 @@
+{
+  "id": "meva-new-site",
+  "name": "MEVA public CCTV, 12 cameras (Kitware Inc. and IARPA, CC BY 4.0)",
+  "watch": "nvr-export",
+  "utc_offset": "+08:00",
+  "cameras": {
+    "G339": {
+      "name": "MEVA school camera G339",
+      "zone": "School"
+    },
+    "G330": {
+      "name": "MEVA school camera G330",
+      "zone": "School"
+    },
+    "G509": {
+      "name": "MEVA bus camera G509",
+      "zone": "Bus"
+    },
+    "G508": {
+      "name": "MEVA bus camera G508",
+      "zone": "Bus"
+    },
+    "G421": {
+      "name": "MEVA school camera G421",
+      "zone": "School"
+    },
+    "G436": {
+      "name": "MEVA hospital camera G436",
+      "zone": "Hospital"
+    },
+    "G326": {
+      "name": "MEVA admin camera G326",
+      "zone": "Admin"
+    },
+    "G341": {
+      "name": "MEVA hospital camera G341",
+      "zone": "Hospital"
+    },
+    "G328": {
+      "name": "MEVA school camera G328",
+      "zone": "School"
+    },
+    "G420": {
+      "name": "MEVA school camera G420",
+      "zone": "School"
+    },
+    "G423": {
+      "name": "MEVA school camera G423",
+      "zone": "School"
+    },
+    "G639": {
+      "name": "MEVA school camera G639",
+      "zone": "School"
+    }
+  },
+  "rules": [
+    {
+      "name": "camera_date_time",
+      "pattern": "(?:^|/)(?P<camera>[^/]+?)[_-](?P<date>\\d{8})[_-]?(?P<time>\\d{6})[^/]*$"
+    }
+  ],
+  "sample_fps": 1.0,
+  "search_profile": "fast",
+  "drafts": "on-open"
+}
