@@ -7,8 +7,8 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 171,
-      "sha256": "db5b9fb3cd8281b6133aea204b5b4e8b82db4f7903fedfb3f7de38b9de2af8db"
+      "bytes": 198,
+      "sha256": "31704ca3ac701f4d20ab6774c016199703145e4ba96b94f6f5a71fb8d2670092"
     },
     {
       "path": "LICENSE",
@@ -22,8 +22,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 16461,
-      "sha256": "420850600edd37b696f51d7fb94f124a6184d754eabfbcdd77ab86a361266137"
+      "bytes": 21269,
+      "sha256": "e92313041044594fc28cb5c465bdd7fedc7b6b88f7bfc4d13830a8a1c3daa0fd"
     },
     {
       "path": "config/hailo-manifest.json",
@@ -32,8 +32,8 @@
     },
     {
       "path": "config/search_profiles.json",
-      "bytes": 1662,
-      "sha256": "89ce970966519290e96b1cd16d6e5ad655703ec0887e8fc6230959d888967e96"
+      "bytes": 1738,
+      "sha256": "22c3128c5f3df93bb6a93ce92d7e29ca2fbccd9f46838a1ba39e7c36387074bb"
     },
     {
       "path": "config/site.example.json",
@@ -3267,13 +3267,13 @@
     },
     {
       "path": "data/evaluation/stage2/device/v5-o2s-max/COPY_MANIFEST.json",
-      "bytes": 2488,
-      "sha256": "9eda6d56a7f003d3608d2f4e596397ae039817bfff814b9a86dc4f8c32007f23"
+      "bytes": 3305,
+      "sha256": "c64b11862d95a3fa84886085f3e2868a2e74d26135c9c57221309e8861ae4a7f"
     },
     {
       "path": "data/evaluation/stage2/device/v5-o2s-max/README.md",
-      "bytes": 2840,
-      "sha256": "87cba1cfd87e5d08a7f17467a93d1b2aad179b0fc9ce9d207190c25542ef8c11"
+      "bytes": 4027,
+      "sha256": "59ec655f9cfe6ff477b6ac768029ad280413dfedd8188026698c6ed32a6d2021"
     },
     {
       "path": "data/evaluation/stage2/device/v5-o2s-max/build-inputs.json",
@@ -3324,6 +3324,26 @@
       "path": "data/evaluation/stage2/device/v5-o2s-max/mendeley_test_device_dets.jsonl",
       "bytes": 54251,
       "sha256": "f993121de28e7fc1554d33ed0eed581bb1a9a8c9949bd520e7d42a4c127ec4d0"
+    },
+    {
+      "path": "data/evaluation/stage2/device/v5-o2s-max/pair-check/compare_stdout.txt",
+      "bytes": 342,
+      "sha256": "1db39b3ffc13156cdc50f1b0b215897643a4127215b3272d55d4641805e55eb8"
+    },
+    {
+      "path": "data/evaluation/stage2/device/v5-o2s-max/pair-check/hef_scores.json",
+      "bytes": 12304,
+      "sha256": "4a627d6df05bde763950df30b0229a6c62cdf3fd417bf2418c2b835ca7e8afd4"
+    },
+    {
+      "path": "data/evaluation/stage2/device/v5-o2s-max/pair-check/onnx_scores.json",
+      "bytes": 13095,
+      "sha256": "019a856245f8ac562f486a42964103fa7c34363724207afddd52c4d23343a22d"
+    },
+    {
+      "path": "data/evaluation/stage2/device/v5-o2s-max/pair-check/run.json",
+      "bytes": 1370,
+      "sha256": "3c4db7ae4e0f499e8d3e7c45ac24451a73a2afe00b9bcebff345e568cfe4beb7"
     },
     {
       "path": "data/evaluation/stage2/device/zenbook-3a/COPY_MANIFEST.json",
@@ -4517,8 +4537,8 @@
     },
     {
       "path": "docs/FACTS.md",
-      "bytes": 141756,
-      "sha256": "934239b04609e01250b13d315ac14484475748940b88dd9bf3bc5272660866ac"
+      "bytes": 142784,
+      "sha256": "085f10f02924932aa35f564735c39e76da1181c61efa106c1abc601a614d541f"
     },
     {
       "path": "docs/FAQ.md",
@@ -4532,8 +4552,8 @@
     },
     {
       "path": "docs/HARDWARE_PLAN.md",
-      "bytes": 42518,
-      "sha256": "2e3e018d276ea4788c4029bc659c29ae1f8d964a5358e4a3690fd74c8e3dec74"
+      "bytes": 43176,
+      "sha256": "f9d13e6dc099985b5497d30fcd62af784c92a0c35b563e2d9132caa3e5852711"
     },
     {
       "path": "docs/INSTALLATION_CHECKS.md",
@@ -4547,8 +4567,8 @@
     },
     {
       "path": "docs/THIRD_PARTY_NOTICES.md",
-      "bytes": 14926,
-      "sha256": "234a09c7c121c025752fbc91b15c47047fc01f38644d7c3119886b45ce6d1c6e"
+      "bytes": 15900,
+      "sha256": "7f69a898e67c08fd889c819a1c965aa31a6f71d1cb74eb8181e2828944b51732"
     },
     {
       "path": "docs/VISION.md",
@@ -4559,6 +4579,16 @@
       "path": "docs/VISION_RESULTS.md",
       "bytes": 14057,
       "sha256": "5faae80dd3d6712e6b563b68e6a8250440f175c39ed0baa4af84a62f926f72b0"
+    },
+    {
+      "path": "docs/images/overnight-ugen300.png",
+      "bytes": 239571,
+      "sha256": "e1e66409977b550a773446e7d7f14f22fdb925cbaeed2dbf1b78deffe029bbfe"
+    },
+    {
+      "path": "docs/images/review-ugen300.png",
+      "bytes": 406734,
+      "sha256": "a5ccd7c8a2eaef86b01ebd69c2918ad5ef1d5ffbcc6af952ccc7cec1f0f6921c"
     },
     {
       "path": "docs/images/review-workspace.png",
@@ -4632,8 +4662,8 @@
     },
     {
       "path": "scripts/build_facts.py",
-      "bytes": 201638,
-      "sha256": "5dd85786ed038787ed9dac88820757ab0413197ac78d3db4b9ddd3d4e75d1d4a"
+      "bytes": 204152,
+      "sha256": "40c5673ad735e4c77c151ddbe283fc7214f19992ffe4851dcb2988db3bbc7104"
     },
     {
       "path": "scripts/build_source_release.py",
@@ -5202,8 +5232,8 @@
     },
     {
       "path": "weights/README.md",
-      "bytes": 2257,
-      "sha256": "4bf5dacb3e338d8648ebeefc51efd21cc106d2a471c35f484145316313be4e28"
+      "bytes": 2336,
+      "sha256": "1bda7adb87bfa573cfb655177e18c652a3ac408c21cd4cdd801d1b53e820f064"
     },
     {
       "path": "weights/yolox-s-warehouse-v4.onnx",
