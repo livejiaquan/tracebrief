@@ -1,0 +1,149 @@
+{
+ "source": "MEVA, Kitware Inc. and IARPA, CC BY 4.0; videos are not redistributed here",
+ "clips": [
+  {
+   "size_bytes": 176357252,
+   "sha256": "e7bf6fc473613e3987305462216186454661e66db3ebda90cb4e50cfd40bea9f",
+   "site": "school",
+   "codec": "h264",
+   "fps": 30.0,
+   "duration_s": 300.0,
+   "person_tracks": 18,
+   "person_boxes": 6056,
+   "vehicle_tracks": 0,
+   "video": "2018-03-11.14-05-01.14-10-01.school.G339.r13.avi"
+  },
+  {
+   "size_bytes": 172762580,
+   "sha256": "413cf467fa7abbb5cc6f051ba589c15f2d9222f8ffa89ec0fcd5f76d0b99ac60",
+   "site": "school",
+   "codec": "h264",
+   "fps": 30.0,
+   "duration_s": 300.3,
+   "person_tracks": 308,
+   "person_boxes": 397951,
+   "vehicle_tracks": 0,
+   "video": "2018-03-11.14-10-00.14-15-00.school.G330.r13.avi"
+  },
+  {
+   "size_bytes": 222474982,
+   "sha256": "8fc613c9de1cda502f09a41db8bd466d5d383867afe198bb9ed2dc167ed39bf0",
+   "site": "bus",
+   "codec": "h264",
+   "fps": 30.0,
+   "duration_s": 300.033333,
+   "person_tracks": 2,
+   "person_boxes": 790,
+   "vehicle_tracks": 0,
+   "video": "2018-03-11.14-15-00.14-20-00.bus.G509.r13.avi"
+  },
+  {
+   "size_bytes": 108315070,
+   "sha256": "ff39d8971ad529f36c6b6a7a832f9223947316f1aa0962b13d3eaa3755474add",
+   "site": "bus",
+   "codec": "h264",
+   "fps": 30.0,
+   "duration_s": 300.066667,
+   "person_tracks": 4,
+   "person_boxes": 678,
+   "vehicle_tracks": 0,
+   "video": "2018-03-11.14-15-01.14-20-01.bus.G508.r13.avi"
+  },
+  {
+   "size_bytes": 94789142,
+   "sha256": "d83ba5bc0cafec449ad81fcc57eead0cbb0a3b5893f9b5ff8560738ec678d90a",
+   "site": "school",
+   "codec": "h264",
+   "fps": 30.0,
+   "duration_s": 300.0,
+   "person_tracks": 11,
+   "person_boxes": 758,
+   "vehicle_tracks": 1,
+   "video": "2018-03-11.14-15-01.14-20-01.school.G421.r13.avi"
+  },
+  {
+   "size_bytes": 155441032,
+   "sha256": "40f00da034f198ae40de170882478a402321b1ba63f2446848c243cfe71f4a39",
+   "site": "hospital",
+   "codec": "h264",
+   "fps": 30.0,
+   "duration_s": 300.0,
+   "person_tracks": 19,
+   "person_boxes": 18255,
+   "vehicle_tracks": 18,
+   "video": "2018-03-11.14-20-08.14-25-08.hospital.G436.r13.avi"
+  },
+  {
+   "size_bytes": 104122240,
+   "sha256": "6176ddcaf9d8eff33040311b6fda737859b6314de832b5080000e081f3e67d8b",
+   "site": "admin",
+   "codec": "h264",
+   "fps": 30.0,
+   "duration_s": 300.0,
+   "person_tracks": 8,
+   "person_boxes": 810,
+   "vehicle_tracks": 0,
+   "video": "2018-03-12.10-00-02.10-05-01.admin.G326.r13.avi"
+  },
+  {
+   "size_bytes": 106334486,
+   "sha256": "4134331915db59159fa14968d83670b17c464f010f0177224311bb47dc01381f",
+   "site": "hospital",
+   "codec": "h264",
+   "fps": 30.0,
+   "duration_s": 300.0,
+   "person_tracks": 30,
+   "person_boxes": 2685,
+   "vehicle_tracks": 32,
+   "video": "2018-03-12.10-15-00.10-20-00.hospital.G341.r13.avi"
+  },
+  {
+   "size_bytes": 159905066,
+   "sha256": "3c796ee6508e94c449f5e6787b958d4b8db3214e2808a5ad7b5cbcbf535625b4",
+   "site": "school",
+   "codec": "h264",
+   "fps": 30.0,
+   "duration_s": 300.033333,
+   "person_tracks": 8,
+   "person_boxes": 5300,
+   "vehicle_tracks": 1,
+   "video": "2018-03-12.10-20-01.10-25-01.school.G328.r13.avi"
+  },
+  {
+   "size_bytes": 76509922,
+   "sha256": "00ae43327b25f5ba16206263e2bb99eb9ded60910bdd2fb59a18abbc0538a82a",
+   "site": "school",
+   "codec": "h264",
+   "fps": 30.0,
+   "duration_s": 300.0,
+   "person_tracks": 56,
+   "person_boxes": 7709,
+   "vehicle_tracks": 0,
+   "video": "2018-03-12.10-25-00.10-30-00.school.G420.r13.avi"
+  },
+  {
+   "size_bytes": 74596370,
+   "sha256": "970ec9fa7fd00aa7fb5e207aa4e365b2cf5566343f1d681e9b5f6f6703177478",
+   "site": "school",
+   "codec": "h264",
+   "fps": 30.0,
+   "duration_s": 300.0,
+   "person_tracks": 169,
+   "person_boxes": 45817,
+   "vehicle_tracks": 0,
+   "video": "2018-03-12.10-25-01.10-30-01.school.G423.r13.avi"
+  },
+  {
+   "size_bytes": 121696882,
+   "sha256": "bdc4bd482a633aada188bec9d465979e53fb76b3eb044581579f89f51c3a60f6",
+   "site": "school",
+   "codec": "h264",
+   "fps": 30.0,
+   "duration_s": 300.066667,
+   "person_tracks": 35,
+   "person_boxes": 2466,
+   "vehicle_tracks": 0,
+   "video": "2018-03-12.10-25-01.10-30-01.school.G639.r13.avi"
+  }
+ ]
+}

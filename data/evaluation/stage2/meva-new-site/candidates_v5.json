@@ -1,0 +1,2100 @@
+[
+  {
+    "clip": "2018-03-11.14-05-01.14-10-01.school.G339",
+    "camera": "G339",
+    "events": []
+  },
+  {
+    "clip": "2018-03-11.14-10-00.14-15-00.school.G330",
+    "camera": "G330",
+    "events": []
+  },
+  {
+    "clip": "2018-03-11.14-15-00.14-20-00.bus.G509",
+    "camera": "G509",
+    "events": []
+  },
+  {
+    "clip": "2018-03-11.14-15-01.14-20-01.bus.G508",
+    "camera": "G508",
+    "events": [
+      {
+        "id": "candidate-001",
+        "kind": "person_forklift_proximity_candidate",
+        "start_s": 136.0,
+        "end_s": 141.0,
+        "peak_s": 140.0,
+        "evidence": [
+          {
+            "frame_index": 137,
+            "time_s": 137.0,
+            "image_path": "run/runtime/primary/v5/G508-sxh2gli6/vision/frame_000137.jpg",
+            "pairs": [
+              {
+                "person_bbox": [
+                  172.09,
+                  362.58,
+                  240.14,
+                  538.82
+                ],
+                "forklift_bbox": [
+                  247.67,
+                  173.79,
+                  419.78,
+                  553.21
+                ],
+                "gap_px": 7.53,
+                "gap_person_height_ratio": 0.0427,
+                "confidence": 0.442
+              }
+            ],
+            "fact": "Predicted person and forklift boxes are close in image space.",
+            "source_image": "run/runtime/primary/v5/G508-sxh2gli6/vision/source_000137.jpg",
+            "detections": [
+              {
+                "class_name": "person",
+                "confidence": 0.8533,
+                "bbox_xyxy": [
+                  172.09,
+                  362.58,
+                  240.14,
+                  538.82
+                ]
+              },
+              {
+                "class_name": "forklift",
+                "confidence": 0.442,
+                "bbox_xyxy": [
+                  247.67,
+                  173.79,
+                  419.78,
+                  553.21
+                ]
+              }
+            ]
+          },
+          {
+            "frame_index": 139,
+            "time_s": 139.0,
+            "image_path": "run/runtime/primary/v5/G508-sxh2gli6/vision/frame_000139.jpg",
+            "pairs": [
+              {
+                "person_bbox": [
+                  158.54,
+                  408.8,
+                  230.19,
+                  609.76
+                ],
+                "forklift_bbox": [
+                  235.84,
+                  173.81,
+                  423.35,
+                  548.4
+                ],
+                "gap_px": 5.65,
+                "gap_person_height_ratio": 0.0281,
+                "confidence": 0.4634
+              }
+            ],
+            "fact": "Predicted person and forklift boxes are close in image space.",
+            "source_image": "run/runtime/primary/v5/G508-sxh2gli6/vision/source_000139.jpg",
+            "detections": [
+              {
+                "class_name": "person",
+                "confidence": 0.8171,
+                "bbox_xyxy": [
+                  158.54,
+                  408.8,
+                  230.19,
+                  609.76
+                ]
+              },
+              {
+                "class_name": "forklift",
+                "confidence": 0.4634,
+                "bbox_xyxy": [
+                  235.84,
+                  173.81,
+                  423.35,
+                  548.4
+                ]
+              }
+            ]
+          },
+          {
+            "frame_index": 140,
+            "time_s": 140.0,
+            "image_path": "run/runtime/primary/v5/G508-sxh2gli6/vision/frame_000140.jpg",
+            "pairs": [
+              {
+                "person_bbox": [
+                  145.59,
+                  420.85,
+                  225.0,
+                  659.76
+                ],
+                "forklift_bbox": [
+                  224.19,
+                  167.6,
+                  429.38,
+                  583.72
+                ],
+                "gap_px": 0.0,
+                "gap_person_height_ratio": 0.0,
+                "confidence": 0.4422
+              }
+            ],
+            "fact": "Predicted person and forklift boxes are close in image space.",
+            "source_image": "run/runtime/primary/v5/G508-sxh2gli6/vision/source_000140.jpg",
+            "look_crop": {
+              "path": "run/runtime/primary/v5/G508-sxh2gli6/vision/look_000140.jpg",
+              "region": [
+                0,
+                0,
+                599,
+                955
+              ],
+              "time_s": 140.0
+            },
+            "detections": [
+              {
+                "class_name": "person",
+                "confidence": 0.8659,
+                "bbox_xyxy": [
+                  145.59,
+                  420.85,
+                  225.0,
+                  659.76
+                ]
+              },
+              {
+                "class_name": "forklift",
+                "confidence": 0.4422,
+                "bbox_xyxy": [
+                  224.19,
+                  167.6,
+                  429.38,
+                  583.72
+                ]
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "Image-space proximity does not establish physical distance, collision, near miss, or unsafe conduct.",
+          "Predicted object labels and boxes require visual verification."
+        ]
+      },
+      {
+        "id": "candidate-002",
+        "kind": "person_forklift_proximity_candidate",
+        "start_s": 263.0,
+        "end_s": 266.0,
+        "peak_s": 265.0,
+        "evidence": [
+          {
+            "frame_index": 264,
+            "time_s": 264.0,
+            "image_path": "run/runtime/primary/v5/G508-sxh2gli6/vision/frame_000264.jpg",
+            "pairs": [
+              {
+                "person_bbox": [
+                  150.36,
+                  349.4,
+                  208.32,
+                  541.98
+                ],
+                "forklift_bbox": [
+                  263.86,
+                  175.23,
+                  420.2,
+                  545.26
+                ],
+                "gap_px": 55.54,
+                "gap_person_height_ratio": 0.2884,
+                "confidence": 0.5632
+              }
+            ],
+            "fact": "Predicted person and forklift boxes are close in image space.",
+            "source_image": "run/runtime/primary/v5/G508-sxh2gli6/vision/source_000264.jpg",
+            "detections": [
+              {
+                "class_name": "person",
+                "confidence": 0.8375,
+                "bbox_xyxy": [
+                  150.36,
+                  349.4,
+                  208.32,
+                  541.98
+                ]
+              },
+              {
+                "class_name": "forklift",
+                "confidence": 0.5632,
+                "bbox_xyxy": [
+                  263.86,
+                  175.23,
+                  420.2,
+                  545.26
+                ]
+              }
+            ]
+          },
+          {
+            "frame_index": 265,
+            "time_s": 265.0,
+            "image_path": "run/runtime/primary/v5/G508-sxh2gli6/vision/frame_000265.jpg",
+            "pairs": [
+              {
+                "person_bbox": [
+                  140.77,
+                  368.62,
+                  207.8,
+                  575.32
+                ],
+                "forklift_bbox": [
+                  250.64,
+                  173.02,
+                  416.11,
+                  561.78
+                ],
+                "gap_px": 42.84,
+                "gap_person_height_ratio": 0.2073,
+                "confidence": 0.4868
+              }
+            ],
+            "fact": "Predicted person and forklift boxes are close in image space.",
+            "source_image": "run/runtime/primary/v5/G508-sxh2gli6/vision/source_000265.jpg",
+            "look_crop": {
+              "path": "run/runtime/primary/v5/G508-sxh2gli6/vision/look_000265.jpg",
+              "region": [
+                0,
+                0,
+                581,
+                816
+              ],
+              "time_s": 265.0
+            },
+            "detections": [
+              {
+                "class_name": "person",
+                "confidence": 0.8273,
+                "bbox_xyxy": [
+                  140.77,
+                  368.62,
+                  207.8,
+                  575.32
+                ]
+              },
+              {
+                "class_name": "forklift",
+                "confidence": 0.4868,
+                "bbox_xyxy": [
+                  250.64,
+                  173.02,
+                  416.11,
+                  561.78
+                ]
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "Image-space proximity does not establish physical distance, collision, near miss, or unsafe conduct.",
+          "Predicted object labels and boxes require visual verification."
+        ]
+      }
+    ]
+  },
+  {
+    "clip": "2018-03-11.14-15-01.14-20-01.school.G421",
+    "camera": "G421",
+    "events": []
+  },
+  {
+    "clip": "2018-03-11.14-20-08.14-25-08.hospital.G436",
+    "camera": "G436",
+    "events": []
+  },
+  {
+    "clip": "2018-03-12.10-00-02.10-05-01.admin.G326",
+    "camera": "G326",
+    "events": []
+  },
+  {
+    "clip": "2018-03-12.10-15-00.10-20-00.hospital.G341",
+    "camera": "G341",
+    "events": []
+  },
+  {
+    "clip": "2018-03-12.10-20-01.10-25-01.school.G328",
+    "camera": "G328",
+    "events": []
+  },
+  {
+    "clip": "2018-03-12.10-25-00.10-30-00.school.G420",
+    "camera": "G420",
+    "events": [
+      {
+        "id": "candidate-001",
+        "kind": "person_forklift_proximity_candidate",
+        "start_s": 220.0,
+        "end_s": 224.0,
+        "peak_s": 221.0,
+        "evidence": [
+          {
+            "frame_index": 221,
+            "time_s": 221.0,
+            "image_path": "run/runtime/primary/v5/G420-5re3xr2x/vision/frame_000221.jpg",
+            "pairs": [
+              {
+                "person_bbox": [
+                  321.57,
+                  593.46,
+                  557.8,
+                  1010.81
+                ],
+                "forklift_bbox": [
+                  451.09,
+                  190.52,
+                  1624.98,
+                  1027.64
+                ],
+                "gap_px": 0.0,
+                "gap_person_height_ratio": 0.0,
+                "confidence": 0.454
+              },
+              {
+                "person_bbox": [
+                  861.72,
+                  701.83,
+                  1026.27,
+                  1060.11
+                ],
+                "forklift_bbox": [
+                  451.09,
+                  190.52,
+                  1624.98,
+                  1027.64
+                ],
+                "gap_px": 0.0,
+                "gap_person_height_ratio": 0.0,
+                "confidence": 0.454
+              }
+            ],
+            "fact": "Predicted person and forklift boxes are close in image space.",
+            "source_image": "run/runtime/primary/v5/G420-5re3xr2x/vision/source_000221.jpg",
+            "look_crop": {
+              "path": "run/runtime/primary/v5/G420-5re3xr2x/vision/look_000221.jpg",
+              "region": [
+                0,
+                0,
+                1920,
+                1072
+              ],
+              "time_s": 221.0
+            },
+            "detections": [
+              {
+                "class_name": "person",
+                "confidence": 0.8523,
+                "bbox_xyxy": [
+                  0,
+                  490.98,
+                  162.25,
+                  1072
+                ]
+              },
+              {
+                "class_name": "person",
+                "confidence": 0.7682,
+                "bbox_xyxy": [
+                  321.57,
+                  593.46,
+                  557.8,
+                  1010.81
+                ]
+              },
+              {
+                "class_name": "person",
+                "confidence": 0.6287,
+                "bbox_xyxy": [
+                  861.72,
+                  701.83,
+                  1026.27,
+                  1060.11
+                ]
+              },
+              {
+                "class_name": "forklift",
+                "confidence": 0.454,
+                "bbox_xyxy": [
+                  451.09,
+                  190.52,
+                  1624.98,
+                  1027.64
+                ]
+              }
+            ]
+          },
+          {
+            "frame_index": 222,
+            "time_s": 222.0,
+            "image_path": "run/runtime/primary/v5/G420-5re3xr2x/vision/frame_000222.jpg",
+            "pairs": [
+              {
+                "person_bbox": [
+                  213.97,
+                  596.96,
+                  519.78,
+                  1067.01
+                ],
+                "forklift_bbox": [
+                  590.57,
+                  6.25,
+                  1628.84,
+                  1022.6
+                ],
+                "gap_px": 70.79,
+                "gap_person_height_ratio": 0.1506,
+                "confidence": 0.6373
+              },
+              {
+                "person_bbox": [
+                  466.88,
+                  614.23,
+                  592.1,
+                  915.73
+                ],
+                "forklift_bbox": [
+                  590.57,
+                  6.25,
+                  1628.84,
+                  1022.6
+                ],
+                "gap_px": 0.0,
+                "gap_person_height_ratio": 0.0,
+                "confidence": 0.5104
+              }
+            ],
+            "fact": "Predicted person and forklift boxes are close in image space.",
+            "source_image": "run/runtime/primary/v5/G420-5re3xr2x/vision/source_000222.jpg",
+            "detections": [
+              {
+                "class_name": "person",
+                "confidence": 0.759,
+                "bbox_xyxy": [
+                  4.46,
+                  531.65,
+                  241.82,
+                  1057.05
+                ]
+              },
+              {
+                "class_name": "person",
+                "confidence": 0.6815,
+                "bbox_xyxy": [
+                  213.97,
+                  596.96,
+                  519.78,
+                  1067.01
+                ]
+              },
+              {
+                "class_name": "forklift",
+                "confidence": 0.6373,
+                "bbox_xyxy": [
+                  590.57,
+                  6.25,
+                  1628.84,
+                  1022.6
+                ]
+              },
+              {
+                "class_name": "person",
+                "confidence": 0.5104,
+                "bbox_xyxy": [
+                  466.88,
+                  614.23,
+                  592.1,
+                  915.73
+                ]
+              }
+            ]
+          },
+          {
+            "frame_index": 223,
+            "time_s": 223.0,
+            "image_path": "run/runtime/primary/v5/G420-5re3xr2x/vision/frame_000223.jpg",
+            "pairs": [
+              {
+                "person_bbox": [
+                  474.9,
+                  654.28,
+                  685.99,
+                  1066.08
+                ],
+                "forklift_bbox": [
+                  653.05,
+                  193.93,
+                  1626.02,
+                  1023.83
+                ],
+                "gap_px": 0.0,
+                "gap_person_height_ratio": 0.0,
+                "confidence": 0.4921
+              },
+              {
+                "person_bbox": [
+                  1039.29,
+                  638.0,
+                  1182.68,
+                  984.46
+                ],
+                "forklift_bbox": [
+                  653.05,
+                  193.93,
+                  1626.02,
+                  1023.83
+                ],
+                "gap_px": 0.0,
+                "gap_person_height_ratio": 0.0,
+                "confidence": 0.4921
+              }
+            ],
+            "fact": "Predicted person and forklift boxes are close in image space.",
+            "source_image": "run/runtime/primary/v5/G420-5re3xr2x/vision/source_000223.jpg",
+            "detections": [
+              {
+                "class_name": "person",
+                "confidence": 0.866,
+                "bbox_xyxy": [
+                  474.9,
+                  654.28,
+                  685.99,
+                  1066.08
+                ]
+              },
+              {
+                "class_name": "person",
+                "confidence": 0.776,
+                "bbox_xyxy": [
+                  55.68,
+                  544.62,
+                  377.8,
+                  1067.26
+                ]
+              },
+              {
+                "class_name": "person",
+                "confidence": 0.7408,
+                "bbox_xyxy": [
+                  1039.29,
+                  638.0,
+                  1182.68,
+                  984.46
+                ]
+              },
+              {
+                "class_name": "forklift",
+                "confidence": 0.4921,
+                "bbox_xyxy": [
+                  653.05,
+                  193.93,
+                  1626.02,
+                  1023.83
+                ]
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "Image-space proximity does not establish physical distance, collision, near miss, or unsafe conduct.",
+          "Predicted object labels and boxes require visual verification."
+        ]
+      },
+      {
+        "id": "candidate-002",
+        "kind": "person_forklift_proximity_candidate",
+        "start_s": 227.0,
+        "end_s": 231.0,
+        "peak_s": 229.0,
+        "evidence": [
+          {
+            "frame_index": 228,
+            "time_s": 228.0,
+            "image_path": "run/runtime/primary/v5/G420-5re3xr2x/vision/frame_000228.jpg",
+            "pairs": [
+              {
+                "person_bbox": [
+                  447.22,
+                  572.72,
+                  592.84,
+                  922.71
+                ],
+                "forklift_bbox": [
+                  616.9,
+                  143.71,
+                  1632.34,
+                  1052.64
+                ],
+                "gap_px": 24.06,
+                "gap_person_height_ratio": 0.0687,
+                "confidence": 0.628
+              }
+            ],
+            "fact": "Predicted person and forklift boxes are close in image space.",
+            "source_image": "run/runtime/primary/v5/G420-5re3xr2x/vision/source_000228.jpg",
+            "detections": [
+              {
+                "class_name": "person",
+                "confidence": 0.8436,
+                "bbox_xyxy": [
+                  228.8,
+                  564.71,
+                  434.35,
+                  972.45
+                ]
+              },
+              {
+                "class_name": "forklift",
+                "confidence": 0.6315,
+                "bbox_xyxy": [
+                  616.9,
+                  143.71,
+                  1632.34,
+                  1052.64
+                ]
+              },
+              {
+                "class_name": "person",
+                "confidence": 0.628,
+                "bbox_xyxy": [
+                  447.22,
+                  572.72,
+                  592.84,
+                  922.71
+                ]
+              }
+            ]
+          },
+          {
+            "frame_index": 229,
+            "time_s": 229.0,
+            "image_path": "run/runtime/primary/v5/G420-5re3xr2x/vision/frame_000229.jpg",
+            "pairs": [
+              {
+                "person_bbox": [
+                  253.19,
+                  618.8,
+                  512.97,
+                  1070.48
+                ],
+                "forklift_bbox": [
+                  567.73,
+                  122.73,
+                  1631.85,
+                  1072
+                ],
+                "gap_px": 54.76,
+                "gap_person_height_ratio": 0.1212,
+                "confidence": 0.6368
+              },
+              {
+                "person_bbox": [
+                  1142.77,
+                  565.06,
+                  1247.81,
+                  785.13
+                ],
+                "forklift_bbox": [
+                  567.73,
+                  122.73,
+                  1631.85,
+                  1072
+                ],
+                "gap_px": 0.0,
+                "gap_person_height_ratio": 0.0,
+                "confidence": 0.6368
+              },
+              {
+                "person_bbox": [
+                  524.3,
+                  584.49,
+                  693.54,
+                  917.01
+                ],
+                "forklift_bbox": [
+                  567.73,
+                  122.73,
+                  1631.85,
+                  1072
+                ],
+                "gap_px": 0.0,
+                "gap_person_height_ratio": 0.0,
+                "confidence": 0.5417
+              }
+            ],
+            "fact": "Predicted person and forklift boxes are close in image space.",
+            "source_image": "run/runtime/primary/v5/G420-5re3xr2x/vision/source_000229.jpg",
+            "look_crop": {
+              "path": "run/runtime/primary/v5/G420-5re3xr2x/vision/look_000229.jpg",
+              "region": [
+                0,
+                0,
+                1920,
+                1072
+              ],
+              "time_s": 229.0
+            },
+            "detections": [
+              {
+                "class_name": "person",
+                "confidence": 0.8214,
+                "bbox_xyxy": [
+                  253.19,
+                  618.8,
+                  512.97,
+                  1070.48
+                ]
+              },
+              {
+                "class_name": "person",
+                "confidence": 0.672,
+                "bbox_xyxy": [
+                  1142.77,
+                  565.06,
+                  1247.81,
+                  785.13
+                ]
+              },
+              {
+                "class_name": "forklift",
+                "confidence": 0.6368,
+                "bbox_xyxy": [
+                  567.73,
+                  122.73,
+                  1631.85,
+                  1072
+                ]
+              },
+              {
+                "class_name": "person",
+                "confidence": 0.5417,
+                "bbox_xyxy": [
+                  524.3,
+                  584.49,
+                  693.54,
+                  917.01
+                ]
+              }
+            ]
+          },
+          {
+            "frame_index": 230,
+            "time_s": 230.0,
+            "image_path": "run/runtime/primary/v5/G420-5re3xr2x/vision/frame_000230.jpg",
+            "pairs": [
+              {
+                "person_bbox": [
+                  519.89,
+                  640.81,
+                  800.04,
+                  1072
+                ],
+                "forklift_bbox": [
+                  655.15,
+                  94.38,
+                  1623.55,
+                  1072
+                ],
+                "gap_px": 0.0,
+                "gap_person_height_ratio": 0.0,
+                "confidence": 0.6255
+              }
+            ],
+            "fact": "Predicted person and forklift boxes are close in image space.",
+            "source_image": "run/runtime/primary/v5/G420-5re3xr2x/vision/source_000230.jpg",
+            "detections": [
+              {
+                "class_name": "person",
+                "confidence": 0.6773,
+                "bbox_xyxy": [
+                  519.89,
+                  640.81,
+                  800.04,
+                  1072
+                ]
+              },
+              {
+                "class_name": "forklift",
+                "confidence": 0.6255,
+                "bbox_xyxy": [
+                  655.15,
+                  94.38,
+                  1623.55,
+                  1072
+                ]
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "Image-space proximity does not establish physical distance, collision, near miss, or unsafe conduct.",
+          "Predicted object labels and boxes require visual verification."
+        ]
+      },
+      {
+        "id": "candidate-003",
+        "kind": "person_forklift_proximity_candidate",
+        "start_s": 239.0,
+        "end_s": 245.0,
+        "peak_s": 240.0,
+        "evidence": [
+          {
+            "frame_index": 240,
+            "time_s": 240.0,
+            "image_path": "run/runtime/primary/v5/G420-5re3xr2x/vision/frame_000240.jpg",
+            "pairs": [
+              {
+                "person_bbox": [
+                  459.29,
+                  767.7,
+                  777.01,
+                  1069.66
+                ],
+                "forklift_bbox": [
+                  163.27,
+                  139.44,
+                  1651.83,
+                  1057.64
+                ],
+                "gap_px": 0.0,
+                "gap_person_height_ratio": 0.0,
+                "confidence": 0.409
+              },
+              {
+                "person_bbox": [
+                  823.76,
+                  778.9,
+                  1006.49,
+                  1072
+                ],
+                "forklift_bbox": [
+                  163.27,
+                  139.44,
+                  1651.83,
+                  1057.64
+                ],
+                "gap_px": 0.0,
+                "gap_person_height_ratio": 0.0,
+                "confidence": 0.409
+              }
+            ],
+            "fact": "Predicted person and forklift boxes are close in image space.",
+            "source_image": "run/runtime/primary/v5/G420-5re3xr2x/vision/source_000240.jpg",
+            "look_crop": {
+              "path": "run/runtime/primary/v5/G420-5re3xr2x/vision/look_000240.jpg",
+              "region": [
+                0,
+                0,
+                1920,
+                1072
+              ],
+              "time_s": 240.0
+            },
+            "detections": [
+              {
+                "class_name": "person",
+                "confidence": 0.7928,
+                "bbox_xyxy": [
+                  459.29,
+                  767.7,
+                  777.01,
+                  1069.66
+                ]
+              },
+              {
+                "class_name": "person",
+                "confidence": 0.4294,
+                "bbox_xyxy": [
+                  823.76,
+                  778.9,
+                  1006.49,
+                  1072
+                ]
+              },
+              {
+                "class_name": "forklift",
+                "confidence": 0.409,
+                "bbox_xyxy": [
+                  163.27,
+                  139.44,
+                  1651.83,
+                  1057.64
+                ]
+              }
+            ]
+          },
+          {
+            "frame_index": 242,
+            "time_s": 242.0,
+            "image_path": "",
+            "pairs": [
+              {
+                "person_bbox": [
+                  673.44,
+                  735.63,
+                  949.67,
+                  1072
+                ],
+                "forklift_bbox": [
+                  425.47,
+                  5.74,
+                  1645.19,
+                  1021.05
+                ],
+                "gap_px": 0.0,
+                "gap_person_height_ratio": 0.0,
+                "confidence": 0.4129
+              }
+            ],
+            "fact": "Predicted person and forklift boxes are close in image space.",
+            "detections": [
+              {
+                "class_name": "person",
+                "confidence": 0.5488,
+                "bbox_xyxy": [
+                  673.44,
+                  735.63,
+                  949.67,
+                  1072
+                ]
+              },
+              {
+                "class_name": "forklift",
+                "confidence": 0.4129,
+                "bbox_xyxy": [
+                  425.47,
+                  5.74,
+                  1645.19,
+                  1021.05
+                ]
+              }
+            ]
+          },
+          {
+            "frame_index": 243,
+            "time_s": 243.0,
+            "image_path": "",
+            "pairs": [
+              {
+                "person_bbox": [
+                  151.91,
+                  592.81,
+                  349.97,
+                  1059.46
+                ],
+                "forklift_bbox": [
+                  365.18,
+                  27.73,
+                  1640.27,
+                  1072
+                ],
+                "gap_px": 15.21,
+                "gap_person_height_ratio": 0.0326,
+                "confidence": 0.7155
+              }
+            ],
+            "fact": "Predicted person and forklift boxes are close in image space.",
+            "detections": [
+              {
+                "class_name": "person",
+                "confidence": 0.8115,
+                "bbox_xyxy": [
+                  151.91,
+                  592.81,
+                  349.97,
+                  1059.46
+                ]
+              },
+              {
+                "class_name": "forklift",
+                "confidence": 0.7155,
+                "bbox_xyxy": [
+                  365.18,
+                  27.73,
+                  1640.27,
+                  1072
+                ]
+              }
+            ]
+          },
+          {
+            "frame_index": 244,
+            "time_s": 244.0,
+            "image_path": "run/runtime/primary/v5/G420-5re3xr2x/vision/frame_000244.jpg",
+            "pairs": [
+              {
+                "person_bbox": [
+                  148.75,
+                  581.21,
+                  449.68,
+                  954.62
+                ],
+                "forklift_bbox": [
+                  387.0,
+                  157.21,
+                  1681.52,
+                  1003.74
+                ],
+                "gap_px": 0.0,
+                "gap_person_height_ratio": 0.0,
+                "confidence": 0.4328
+              },
+              {
+                "person_bbox": [
+                  830.43,
+                  802.05,
+                  1058.72,
+                  1070.87
+                ],
+                "forklift_bbox": [
+                  387.0,
+                  157.21,
+                  1681.52,
+                  1003.74
+                ],
+                "gap_px": 0.0,
+                "gap_person_height_ratio": 0.0,
+                "confidence": 0.4328
+              }
+            ],
+            "fact": "Predicted person and forklift boxes are close in image space.",
+            "source_image": "run/runtime/primary/v5/G420-5re3xr2x/vision/source_000244.jpg",
+            "detections": [
+              {
+                "class_name": "person",
+                "confidence": 0.866,
+                "bbox_xyxy": [
+                  148.75,
+                  581.21,
+                  449.68,
+                  954.62
+                ]
+              },
+              {
+                "class_name": "person",
+                "confidence": 0.7438,
+                "bbox_xyxy": [
+                  830.43,
+                  802.05,
+                  1058.72,
+                  1070.87
+                ]
+              },
+              {
+                "class_name": "forklift",
+                "confidence": 0.4328,
+                "bbox_xyxy": [
+                  387.0,
+                  157.21,
+                  1681.52,
+                  1003.74
+                ]
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "Image-space proximity does not establish physical distance, collision, near miss, or unsafe conduct.",
+          "Predicted object labels and boxes require visual verification."
+        ]
+      },
+      {
+        "id": "candidate-004",
+        "kind": "person_forklift_proximity_candidate",
+        "start_s": 280.0,
+        "end_s": 285.0,
+        "peak_s": 281.0,
+        "evidence": [
+          {
+            "frame_index": 281,
+            "time_s": 281.0,
+            "image_path": "run/runtime/primary/v5/G420-5re3xr2x/vision/frame_000281.jpg",
+            "pairs": [
+              {
+                "person_bbox": [
+                  494.39,
+                  730.3,
+                  764.77,
+                  1072
+                ],
+                "forklift_bbox": [
+                  173.59,
+                  1.16,
+                  1671.96,
+                  1068.24
+                ],
+                "gap_px": 0.0,
+                "gap_person_height_ratio": 0.0,
+                "confidence": 0.4481
+              },
+              {
+                "person_bbox": [
+                  150.01,
+                  920.33,
+                  380.49,
+                  1072
+                ],
+                "forklift_bbox": [
+                  173.59,
+                  1.16,
+                  1671.96,
+                  1068.24
+                ],
+                "gap_px": 0.0,
+                "gap_person_height_ratio": 0.0,
+                "confidence": 0.4481
+              }
+            ],
+            "fact": "Predicted person and forklift boxes are close in image space.",
+            "source_image": "run/runtime/primary/v5/G420-5re3xr2x/vision/source_000281.jpg",
+            "look_crop": {
+              "path": "run/runtime/primary/v5/G420-5re3xr2x/vision/look_000281.jpg",
+              "region": [
+                0,
+                0,
+                1920,
+                1072
+              ],
+              "time_s": 281.0
+            },
+            "detections": [
+              {
+                "class_name": "person",
+                "confidence": 0.861,
+                "bbox_xyxy": [
+                  494.39,
+                  730.3,
+                  764.77,
+                  1072
+                ]
+              },
+              {
+                "class_name": "person",
+                "confidence": 0.6731,
+                "bbox_xyxy": [
+                  150.01,
+                  920.33,
+                  380.49,
+                  1072
+                ]
+              },
+              {
+                "class_name": "forklift",
+                "confidence": 0.4481,
+                "bbox_xyxy": [
+                  173.59,
+                  1.16,
+                  1671.96,
+                  1068.24
+                ]
+              }
+            ]
+          },
+          {
+            "frame_index": 282,
+            "time_s": 282.0,
+            "image_path": "run/runtime/primary/v5/G420-5re3xr2x/vision/frame_000282.jpg",
+            "pairs": [
+              {
+                "person_bbox": [
+                  619.05,
+                  761.68,
+                  889.7,
+                  1072
+                ],
+                "forklift_bbox": [
+                  497.75,
+                  0,
+                  1630.35,
+                  1055.94
+                ],
+                "gap_px": 0.0,
+                "gap_person_height_ratio": 0.0,
+                "confidence": 0.4349
+              },
+              {
+                "person_bbox": [
+                  237.36,
+                  812.98,
+                  489.11,
+                  1071.27
+                ],
+                "forklift_bbox": [
+                  497.75,
+                  0,
+                  1630.35,
+                  1055.94
+                ],
+                "gap_px": 8.64,
+                "gap_person_height_ratio": 0.0335,
+                "confidence": 0.4349
+              }
+            ],
+            "fact": "Predicted person and forklift boxes are close in image space.",
+            "source_image": "run/runtime/primary/v5/G420-5re3xr2x/vision/source_000282.jpg",
+            "detections": [
+              {
+                "class_name": "person",
+                "confidence": 0.8378,
+                "bbox_xyxy": [
+                  619.05,
+                  761.68,
+                  889.7,
+                  1072
+                ]
+              },
+              {
+                "class_name": "person",
+                "confidence": 0.8302,
+                "bbox_xyxy": [
+                  237.36,
+                  812.98,
+                  489.11,
+                  1071.27
+                ]
+              },
+              {
+                "class_name": "forklift",
+                "confidence": 0.4349,
+                "bbox_xyxy": [
+                  497.75,
+                  0,
+                  1630.35,
+                  1055.94
+                ]
+              }
+            ]
+          },
+          {
+            "frame_index": 284,
+            "time_s": 284.0,
+            "image_path": "run/runtime/primary/v5/G420-5re3xr2x/vision/frame_000284.jpg",
+            "pairs": [
+              {
+                "person_bbox": [
+                  561.44,
+                  813.2,
+                  801.14,
+                  1071.44
+                ],
+                "forklift_bbox": [
+                  271.25,
+                  2.24,
+                  1657.98,
+                  1066.57
+                ],
+                "gap_px": 0.0,
+                "gap_person_height_ratio": 0.0,
+                "confidence": 0.5828
+              },
+              {
+                "person_bbox": [
+                  206.86,
+                  662.1,
+                  446.31,
+                  1065.21
+                ],
+                "forklift_bbox": [
+                  271.25,
+                  2.24,
+                  1657.98,
+                  1066.57
+                ],
+                "gap_px": 0.0,
+                "gap_person_height_ratio": 0.0,
+                "confidence": 0.5828
+              },
+              {
+                "person_bbox": [
+                  112.71,
+                  539.05,
+                  269.78,
+                  1006.86
+                ],
+                "forklift_bbox": [
+                  271.25,
+                  2.24,
+                  1657.98,
+                  1066.57
+                ],
+                "gap_px": 1.47,
+                "gap_person_height_ratio": 0.0031,
+                "confidence": 0.5828
+              },
+              {
+                "person_bbox": [
+                  658.36,
+                  746.71,
+                  1010.3,
+                  1072
+                ],
+                "forklift_bbox": [
+                  271.25,
+                  2.24,
+                  1657.98,
+                  1066.57
+                ],
+                "gap_px": 0.0,
+                "gap_person_height_ratio": 0.0,
+                "confidence": 0.4993
+              }
+            ],
+            "fact": "Predicted person and forklift boxes are close in image space.",
+            "source_image": "run/runtime/primary/v5/G420-5re3xr2x/vision/source_000284.jpg",
+            "detections": [
+              {
+                "class_name": "person",
+                "confidence": 0.7944,
+                "bbox_xyxy": [
+                  561.44,
+                  813.2,
+                  801.14,
+                  1071.44
+                ]
+              },
+              {
+                "class_name": "person",
+                "confidence": 0.7606,
+                "bbox_xyxy": [
+                  206.86,
+                  662.1,
+                  446.31,
+                  1065.21
+                ]
+              },
+              {
+                "class_name": "person",
+                "confidence": 0.6296,
+                "bbox_xyxy": [
+                  112.71,
+                  539.05,
+                  269.78,
+                  1006.86
+                ]
+              },
+              {
+                "class_name": "forklift",
+                "confidence": 0.5828,
+                "bbox_xyxy": [
+                  271.25,
+                  2.24,
+                  1657.98,
+                  1066.57
+                ]
+              },
+              {
+                "class_name": "person",
+                "confidence": 0.4993,
+                "bbox_xyxy": [
+                  658.36,
+                  746.71,
+                  1010.3,
+                  1072
+                ]
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "Image-space proximity does not establish physical distance, collision, near miss, or unsafe conduct.",
+          "Predicted object labels and boxes require visual verification."
+        ]
+      },
+      {
+        "id": "candidate-005",
+        "kind": "person_forklift_proximity_candidate",
+        "start_s": 286.0,
+        "end_s": 290.0,
+        "peak_s": 287.0,
+        "evidence": [
+          {
+            "frame_index": 287,
+            "time_s": 287.0,
+            "image_path": "run/runtime/primary/v5/G420-5re3xr2x/vision/frame_000287.jpg",
+            "pairs": [
+              {
+                "person_bbox": [
+                  520.67,
+                  721.5,
+                  844.76,
+                  1072
+                ],
+                "forklift_bbox": [
+                  518.84,
+                  107.56,
+                  1627.87,
+                  1017.9
+                ],
+                "gap_px": 0.0,
+                "gap_person_height_ratio": 0.0,
+                "confidence": 0.5669
+              },
+              {
+                "person_bbox": [
+                  946.9,
+                  756.8,
+                  1225.56,
+                  1067.19
+                ],
+                "forklift_bbox": [
+                  518.84,
+                  107.56,
+                  1627.87,
+                  1017.9
+                ],
+                "gap_px": 0.0,
+                "gap_person_height_ratio": 0.0,
+                "confidence": 0.5669
+              }
+            ],
+            "fact": "Predicted person and forklift boxes are close in image space.",
+            "source_image": "run/runtime/primary/v5/G420-5re3xr2x/vision/source_000287.jpg",
+            "look_crop": {
+              "path": "run/runtime/primary/v5/G420-5re3xr2x/vision/look_000287.jpg",
+              "region": [
+                0,
+                0,
+                1920,
+                1072
+              ],
+              "time_s": 287.0
+            },
+            "detections": [
+              {
+                "class_name": "person",
+                "confidence": 0.7906,
+                "bbox_xyxy": [
+                  520.67,
+                  721.5,
+                  844.76,
+                  1072
+                ]
+              },
+              {
+                "class_name": "person",
+                "confidence": 0.6703,
+                "bbox_xyxy": [
+                  946.9,
+                  756.8,
+                  1225.56,
+                  1067.19
+                ]
+              },
+              {
+                "class_name": "forklift",
+                "confidence": 0.5669,
+                "bbox_xyxy": [
+                  518.84,
+                  107.56,
+                  1627.87,
+                  1017.9
+                ]
+              }
+            ]
+          },
+          {
+            "frame_index": 288,
+            "time_s": 288.0,
+            "image_path": "run/runtime/primary/v5/G420-5re3xr2x/vision/frame_000288.jpg",
+            "pairs": [
+              {
+                "person_bbox": [
+                  608.37,
+                  766.3,
+                  957.05,
+                  1072
+                ],
+                "forklift_bbox": [
+                  542.72,
+                  44.79,
+                  1635.76,
+                  1036.93
+                ],
+                "gap_px": 0.0,
+                "gap_person_height_ratio": 0.0,
+                "confidence": 0.4109
+              },
+              {
+                "person_bbox": [
+                  581.23,
+                  697.75,
+                  740.78,
+                  1043.28
+                ],
+                "forklift_bbox": [
+                  542.72,
+                  44.79,
+                  1635.76,
+                  1036.93
+                ],
+                "gap_px": 0.0,
+                "gap_person_height_ratio": 0.0,
+                "confidence": 0.4109
+              }
+            ],
+            "fact": "Predicted person and forklift boxes are close in image space.",
+            "source_image": "run/runtime/primary/v5/G420-5re3xr2x/vision/source_000288.jpg",
+            "detections": [
+              {
+                "class_name": "person",
+                "confidence": 0.7631,
+                "bbox_xyxy": [
+                  608.37,
+                  766.3,
+                  957.05,
+                  1072
+                ]
+              },
+              {
+                "class_name": "person",
+                "confidence": 0.4588,
+                "bbox_xyxy": [
+                  581.23,
+                  697.75,
+                  740.78,
+                  1043.28
+                ]
+              },
+              {
+                "class_name": "forklift",
+                "confidence": 0.4109,
+                "bbox_xyxy": [
+                  542.72,
+                  44.79,
+                  1635.76,
+                  1036.93
+                ]
+              }
+            ]
+          },
+          {
+            "frame_index": 289,
+            "time_s": 289.0,
+            "image_path": "run/runtime/primary/v5/G420-5re3xr2x/vision/frame_000289.jpg",
+            "pairs": [
+              {
+                "person_bbox": [
+                  1166.34,
+                  564.05,
+                  1337.87,
+                  964.39
+                ],
+                "forklift_bbox": [
+                  480.85,
+                  141.35,
+                  1633.13,
+                  1049.68
+                ],
+                "gap_px": 0.0,
+                "gap_person_height_ratio": 0.0,
+                "confidence": 0.4237
+              },
+              {
+                "person_bbox": [
+                  691.53,
+                  793.84,
+                  1046.03,
+                  1068.4
+                ],
+                "forklift_bbox": [
+                  480.85,
+                  141.35,
+                  1633.13,
+                  1049.68
+                ],
+                "gap_px": 0.0,
+                "gap_person_height_ratio": 0.0,
+                "confidence": 0.4237
+              }
+            ],
+            "fact": "Predicted person and forklift boxes are close in image space.",
+            "source_image": "run/runtime/primary/v5/G420-5re3xr2x/vision/source_000289.jpg",
+            "detections": [
+              {
+                "class_name": "person",
+                "confidence": 0.8243,
+                "bbox_xyxy": [
+                  3.42,
+                  701.21,
+                  210.36,
+                  1071.89
+                ]
+              },
+              {
+                "class_name": "person",
+                "confidence": 0.7498,
+                "bbox_xyxy": [
+                  1166.34,
+                  564.05,
+                  1337.87,
+                  964.39
+                ]
+              },
+              {
+                "class_name": "person",
+                "confidence": 0.4258,
+                "bbox_xyxy": [
+                  691.53,
+                  793.84,
+                  1046.03,
+                  1068.4
+                ]
+              },
+              {
+                "class_name": "forklift",
+                "confidence": 0.4237,
+                "bbox_xyxy": [
+                  480.85,
+                  141.35,
+                  1633.13,
+                  1049.68
+                ]
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "Image-space proximity does not establish physical distance, collision, near miss, or unsafe conduct.",
+          "Predicted object labels and boxes require visual verification."
+        ]
+      },
+      {
+        "id": "candidate-006",
+        "kind": "person_forklift_proximity_candidate",
+        "start_s": 295.0,
+        "end_s": 298.0,
+        "peak_s": 296.0,
+        "evidence": [
+          {
+            "frame_index": 296,
+            "time_s": 296.0,
+            "image_path": "run/runtime/primary/v5/G420-5re3xr2x/vision/frame_000296.jpg",
+            "pairs": [
+              {
+                "person_bbox": [
+                  140.8,
+                  558.48,
+                  437.72,
+                  1072
+                ],
+                "forklift_bbox": [
+                  346.02,
+                  207.42,
+                  1667.41,
+                  1014.91
+                ],
+                "gap_px": 0.0,
+                "gap_person_height_ratio": 0.0,
+                "confidence": 0.414
+              },
+              {
+                "person_bbox": [
+                  1173.54,
+                  537.52,
+                  1279.16,
+                  751.49
+                ],
+                "forklift_bbox": [
+                  346.02,
+                  207.42,
+                  1667.41,
+                  1014.91
+                ],
+                "gap_px": 0.0,
+                "gap_person_height_ratio": 0.0,
+                "confidence": 0.414
+              },
+              {
+                "person_bbox": [
+                  1066.63,
+                  533.2,
+                  1183.74,
+                  827.5
+                ],
+                "forklift_bbox": [
+                  346.02,
+                  207.42,
+                  1667.41,
+                  1014.91
+                ],
+                "gap_px": 0.0,
+                "gap_person_height_ratio": 0.0,
+                "confidence": 0.414
+              }
+            ],
+            "fact": "Predicted person and forklift boxes are close in image space.",
+            "source_image": "run/runtime/primary/v5/G420-5re3xr2x/vision/source_000296.jpg",
+            "look_crop": {
+              "path": "run/runtime/primary/v5/G420-5re3xr2x/vision/look_000296.jpg",
+              "region": [
+                0,
+                0,
+                1920,
+                1072
+              ],
+              "time_s": 296.0
+            },
+            "detections": [
+              {
+                "class_name": "person",
+                "confidence": 0.9114,
+                "bbox_xyxy": [
+                  140.8,
+                  558.48,
+                  437.72,
+                  1072
+                ]
+              },
+              {
+                "class_name": "person",
+                "confidence": 0.5968,
+                "bbox_xyxy": [
+                  1173.54,
+                  537.52,
+                  1279.16,
+                  751.49
+                ]
+              },
+              {
+                "class_name": "person",
+                "confidence": 0.555,
+                "bbox_xyxy": [
+                  1066.63,
+                  533.2,
+                  1183.74,
+                  827.5
+                ]
+              },
+              {
+                "class_name": "forklift",
+                "confidence": 0.414,
+                "bbox_xyxy": [
+                  346.02,
+                  207.42,
+                  1667.41,
+                  1014.91
+                ]
+              }
+            ]
+          },
+          {
+            "frame_index": 297,
+            "time_s": 297.0,
+            "image_path": "run/runtime/primary/v5/G420-5re3xr2x/vision/frame_000297.jpg",
+            "pairs": [
+              {
+                "person_bbox": [
+                  452.39,
+                  592.39,
+                  675.37,
+                  1070.27
+                ],
+                "forklift_bbox": [
+                  663.3,
+                  221.33,
+                  1668.34,
+                  994.97
+                ],
+                "gap_px": 0.0,
+                "gap_person_height_ratio": 0.0,
+                "confidence": 0.4295
+              },
+              {
+                "person_bbox": [
+                  1146.74,
+                  502.75,
+                  1274.17,
+                  783.96
+                ],
+                "forklift_bbox": [
+                  663.3,
+                  221.33,
+                  1668.34,
+                  994.97
+                ],
+                "gap_px": 0.0,
+                "gap_person_height_ratio": 0.0,
+                "confidence": 0.4295
+              },
+              {
+                "person_bbox": [
+                  1274.15,
+                  567.25,
+                  1422.72,
+                  887.79
+                ],
+                "forklift_bbox": [
+                  663.3,
+                  221.33,
+                  1668.34,
+                  994.97
+                ],
+                "gap_px": 0.0,
+                "gap_person_height_ratio": 0.0,
+                "confidence": 0.4295
+              }
+            ],
+            "fact": "Predicted person and forklift boxes are close in image space.",
+            "source_image": "run/runtime/primary/v5/G420-5re3xr2x/vision/source_000297.jpg",
+            "detections": [
+              {
+                "class_name": "person",
+                "confidence": 0.8983,
+                "bbox_xyxy": [
+                  452.39,
+                  592.39,
+                  675.37,
+                  1070.27
+                ]
+              },
+              {
+                "class_name": "person",
+                "confidence": 0.7041,
+                "bbox_xyxy": [
+                  1146.74,
+                  502.75,
+                  1274.17,
+                  783.96
+                ]
+              },
+              {
+                "class_name": "person",
+                "confidence": 0.6723,
+                "bbox_xyxy": [
+                  1274.15,
+                  567.25,
+                  1422.72,
+                  887.79
+                ]
+              },
+              {
+                "class_name": "forklift",
+                "confidence": 0.4295,
+                "bbox_xyxy": [
+                  663.3,
+                  221.33,
+                  1668.34,
+                  994.97
+                ]
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "Image-space proximity does not establish physical distance, collision, near miss, or unsafe conduct.",
+          "Predicted object labels and boxes require visual verification."
+        ]
+      }
+    ]
+  },
+  {
+    "clip": "2018-03-12.10-25-01.10-30-01.school.G423",
+    "camera": "G423",
+    "events": [
+      {
+        "id": "candidate-001",
+        "kind": "person_forklift_proximity_candidate",
+        "start_s": 243.0,
+        "end_s": 247.0,
+        "peak_s": 244.0,
+        "evidence": [
+          {
+            "frame_index": 244,
+            "time_s": 244.0,
+            "image_path": "run/runtime/primary/v5/G423-iy39qubn/vision/frame_000244.jpg",
+            "pairs": [
+              {
+                "person_bbox": [
+                  1004.13,
+                  418.47,
+                  1064.92,
+                  571.8
+                ],
+                "forklift_bbox": [
+                  820.61,
+                  487.2,
+                  999.16,
+                  948.15
+                ],
+                "gap_px": 4.97,
+                "gap_person_height_ratio": 0.0324,
+                "confidence": 0.4282
+              },
+              {
+                "person_bbox": [
+                  826.19,
+                  479.96,
+                  1002.99,
+                  955.48
+                ],
+                "forklift_bbox": [
+                  820.61,
+                  487.2,
+                  999.16,
+                  948.15
+                ],
+                "gap_px": 0.0,
+                "gap_person_height_ratio": 0.0,
+                "confidence": 0.4205
+              }
+            ],
+            "fact": "Predicted person and forklift boxes are close in image space.",
+            "source_image": "run/runtime/primary/v5/G423-iy39qubn/vision/source_000244.jpg",
+            "look_crop": {
+              "path": "run/runtime/primary/v5/G423-iy39qubn/vision/look_000244.jpg",
+              "region": [
+                711,
+                194,
+                401,
+                878
+              ],
+              "time_s": 244.0
+            },
+            "detections": [
+              {
+                "class_name": "person",
+                "confidence": 0.8524,
+                "bbox_xyxy": [
+                  1144.77,
+                  411.8,
+                  1202.91,
+                  594.01
+                ]
+              },
+              {
+                "class_name": "person",
+                "confidence": 0.8461,
+                "bbox_xyxy": [
+                  1078.64,
+                  394.17,
+                  1144.3,
+                  593.88
+                ]
+              },
+              {
+                "class_name": "person",
+                "confidence": 0.7032,
+                "bbox_xyxy": [
+                  1004.13,
+                  418.47,
+                  1064.92,
+                  571.8
+                ]
+              },
+              {
+                "class_name": "forklift",
+                "confidence": 0.4282,
+                "bbox_xyxy": [
+                  820.61,
+                  487.2,
+                  999.16,
+                  948.15
+                ]
+              },
+              {
+                "class_name": "person",
+                "confidence": 0.4205,
+                "bbox_xyxy": [
+                  826.19,
+                  479.96,
+                  1002.99,
+                  955.48
+                ]
+              }
+            ]
+          },
+          {
+            "frame_index": 246,
+            "time_s": 246.0,
+            "image_path": "run/runtime/primary/v5/G423-iy39qubn/vision/frame_000246.jpg",
+            "pairs": [
+              {
+                "person_bbox": [
+                  1054.44,
+                  453.28,
+                  1131.68,
+                  667.63
+                ],
+                "forklift_bbox": [
+                  817.62,
+                  472.69,
+                  1000.47,
+                  952.11
+                ],
+                "gap_px": 53.97,
+                "gap_person_height_ratio": 0.2518,
+                "confidence": 0.4098
+              }
+            ],
+            "fact": "Predicted person and forklift boxes are close in image space.",
+            "source_image": "run/runtime/primary/v5/G423-iy39qubn/vision/source_000246.jpg",
+            "detections": [
+              {
+                "class_name": "person",
+                "confidence": 0.8549,
+                "bbox_xyxy": [
+                  1147.67,
+                  411.56,
+                  1205.37,
+                  597.65
+                ]
+              },
+              {
+                "class_name": "person",
+                "confidence": 0.8127,
+                "bbox_xyxy": [
+                  1054.44,
+                  453.28,
+                  1131.68,
+                  667.63
+                ]
+              },
+              {
+                "class_name": "person",
+                "confidence": 0.5811,
+                "bbox_xyxy": [
+                  1094.59,
+                  396.51,
+                  1140.77,
+                  503.64
+                ]
+              },
+              {
+                "class_name": "forklift",
+                "confidence": 0.4098,
+                "bbox_xyxy": [
+                  817.62,
+                  472.69,
+                  1000.47,
+                  952.11
+                ]
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "Image-space proximity does not establish physical distance, collision, near miss, or unsafe conduct.",
+          "Predicted object labels and boxes require visual verification."
+        ]
+      }
+    ]
+  },
+  {
+    "clip": "2018-03-12.10-25-01.10-30-01.school.G639",
+    "camera": "G639",
+    "events": []
+  }
+]

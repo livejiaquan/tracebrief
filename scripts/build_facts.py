@@ -1689,6 +1689,34 @@ def workflow_soak(root: Path) -> list:
     ]
 
 
+def meva_new_site(root: Path) -> list:
+    """False detections at 12 unseen non-warehouse cameras with no forklifts (MEVA, CC BY 4.0; stage2/meva-new-site)."""
+    base = f"{EVAL}/stage2/meva-new-site"
+    r = load(root, f"{base}/results.json")
+    v5, v4 = r["models"]["v5"], r["models"]["v4-S"]
+    if r["camera_minutes"] != 60 or v5["settings"]["confidence"] != 0.4 or r["ignore_zones"]:
+        raise FactError(f"{base}/results.json: not the registered 60 camera-minutes at v5's frozen 0.40 without ignore rules")
+    review, second = r["visual_review"], r["secondary"]
+    if review["status"] != "complete" or review["industrial_truck_boxes"] or second["status"] != "run":
+        raise FactError(f"{base}/results.json: box review incomplete, an industrial truck found, or the visual check did not run")
+    count = lambda m, k: m["totals"]["metrics"][k]["count"]
+    cameras = len(v5["cameras"])
+    source = f"`{base}/results.json`, `{base}/PREREG.md`"
+    setting = ("MEVA (Kitware Inc. and IARPA, CC BY 4.0): one five-minute daytime clip from each of 12 fixed cameras at a school, "
+               "bus station, hospital and admin building; TraceBrief's overnight detection stage on the host CPU at 1 frame/s, "
+               "no ignore rules; protocol written before the run")
+    return [
+        Fact("meva.false_rate", [Decimal(count(v5, "P3")), Decimal(count(v5, "P1")), Decimal(count(v4, "P3")), Decimal(count(v4, "P1"))],
+             f"{count(v5, 'P3')} false close-call candidates and {count(v5, 'P1')} false forklift boxes per camera-hour for detector v5 at "
+             f"unseen non-warehouse cameras with no forklifts ({'twelve' if cameras == 12 else cameras} cameras, one hour), against {count(v4, 'P3')} and {count(v4, 'P1')} for v4-S",
+             source, setting, f"All {review['reviewed_boxes']} boxes of both models were looked at; none showed a forklift or similar industrial truck. "
+             "A negative test: it says nothing about forklift recall at a new warehouse."),
+        Fact("meva.visual_check", [Decimal(second["forklift_no"]), Decimal(second["checked"])],
+             f"{second['forklift_no']} of {second['checked']} of those v5 candidates marked by the visual check (look-v2-fast, Qwen2-VL-2B on the CPU) "
+             "as showing no forklift, so each reaches the morning list flagged as doubted", source, setting, ""),
+    ]
+
+
 def device_v5_accuracy(root: Path) -> list:
     """Detector v5 HEF on the UGen300 at 3 A against v5 ONNX on the real-image test sets (data/evaluation/stage2/device/v5-o2s-max)."""
     base = f"{EVAL}/stage2/device/v5-o2s-max"
@@ -2123,6 +2151,7 @@ def collect(root: Path = ROOT, tests: int | None = None) -> Report:
         ("Scan throughput: parallel decode workers and the throughput fix (Stage II; Zenbook 14X, 3 A, synthetic footage)", capacity(root)),
         ("Several models resident on one UGen300, driven at once (Stage II; Zenbook 14X, 3 A, HailoRT 5.3.2)", concurrency(root)),
         ("Real factory CCTV through the overnight scan, with ignore zones and ignore objects (Stage II; Zenbook 14X, 3 A)", real_footage(root)),
+        ("New sites without forklifts: false detections on public CCTV (Stage II; host CPU, MEVA)", meva_new_site(root)),
         ("Settings, device manifest and tests", settings(root, configs, count_tests(root) if tests is None else tests)),
     ]
     report.checks = freeze_checks(root, configs)

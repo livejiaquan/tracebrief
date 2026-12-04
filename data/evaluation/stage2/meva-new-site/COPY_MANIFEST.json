@@ -1,0 +1,33 @@
+{
+  "note": "SHA-256 hashes cover the released copies listed here. Local paths were normalised. The MEVA videos and the contact sheets of every forklift box are not redistributed.",
+  "files": {
+    "PREREG.md": {
+      "sha256": "32a6729d4a454f0d20fc7708ffd20345f856fd8ec419b079fb43ed605a5ad4f6",
+      "change": "copied unchanged"
+    },
+    "README.md": {
+      "sha256": "fd0c2b87d21c39946f682604b5845f571eae3e754e100205c083a239ba81e342",
+      "change": "written here"
+    },
+    "candidates_v5.json": {
+      "sha256": "94a09a2f3c57893af8455199c83b3fb183b4c36d3e0f0395fd89c85e0f3633f1",
+      "change": "local paths removed"
+    },
+    "clips.json": {
+      "sha256": "193fa7f9cc2b0b852bad9f6c57367257d0bb49d4fe079f352c40c035022aa5c6",
+      "change": "clip list from the local manifest, local paths removed"
+    },
+    "per_frame_v5.jsonl": {
+      "sha256": "b7e01e2b335492d66e598d2f42f8fbd5c9ce95bab67e878c03d18a6fdb2d75b4",
+      "change": "local paths removed"
+    },
+    "results.json": {
+      "sha256": "c083625c0b4013f66c6bc52814993604da9fe3ad0dd42389e8237664899bd69f",
+      "change": "local paths and machine-specific install fields removed"
+    },
+    "run_meva.py": {
+      "sha256": "a6b4cc9202b68bd9cdd1e1f62985b43bb9dde5c0adc9158078a9c698428e3915",
+      "change": "local install paths replaced by environment variables; an accelerator-visibility variable that had no effect on this CPU-only run removed"
+    }
+  }
+}
