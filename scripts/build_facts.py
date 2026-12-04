@@ -1771,9 +1771,13 @@ def device_v5_accuracy(root: Path) -> list:
     md, mr = mend["models"]["v5-device"]["metrics"]["forklift"], mend["models"]["v5-onnx"]["metrics"]["forklift"]
     ci = loco["bootstrap"]["diff_vs_ref_ci95"]["forklift_ap50"]
     source = f"`{base}/loco_test_results.json`, `{base}/kb_test_results.json`, `{base}/mendeley_clean29_device_vs_onnx.json`"
-    setting = (f"HEF {Path(run['hef'].replace(chr(92), '/')).name} (SHA-256 {run['hef_sha256'][:12]}…, the default detector entry of the kit manifest); "
-               f"HailoRT {run['hailort_version']}; UGen300 at 3 A on a Zenbook 14X; TraceBrief's HailoDetector on the app's letterboxed frames; "
+    device = (f"HEF {Path(run['hef'].replace(chr(92), '/')).name} (SHA-256 {run['hef_sha256'][:12]}…, the default detector entry of the kit manifest); "
+              f"HailoRT {run['hailort_version']}; UGen300 at 3 A on a Zenbook 14X")
+    setting = (f"{device}; TraceBrief's HailoDetector on the app's letterboxed frames; "
                "scored with the same scorers and frozen confidence 0.40 as v5's ONNX results")
+    single_s, batch_s = sum(dec(e["batch1_s"]) for e in lines), sum(dec(e["batch8_s"]) for e in lines)
+    if any(e["batch8_frames_per_submission"] != 8 for e in lines):
+        raise FactError(f"{base}/device_detect.out: a set was not submitted in batches of eight")
     return [
         Fact("device5.real_ap", [dec(ld["ap50"]), dec(lr["ap50"]), dec(kd["ap50"]), dec(kr["ap50"]), dec(md["ap50"]), dec(mr["ap50"])],
              f"{show(ld['ap50'], 3)} against {show(lr['ap50'], 3)} forklift AP50 at the held-out real site (LOCO), {show(kd['ap50'], 3)} against "
@@ -1783,6 +1787,15 @@ def device_v5_accuracy(root: Path) -> list:
         Fact("device5.agreement", [Decimal(len(lines)), Decimal(len(lines)), Decimal(frames)],
              f"{len(lines)} of {len(lines)} test sets ({frames} frames) gave exactly the same detections in batches of eight as one frame at a time, "
              "and TraceBrief's NMS-buffer parser matched HailoRT's own conversion on every frame", f"`{base}/device_detect.out`", setting, ""),
+        Fact("device5.path_fps", [frames / single_s, frames / batch_s, Decimal(frames)],
+             f"{show(frames / single_s, 1)} FPS one frame at a time and {show(frames / batch_s, 1)} FPS in batches of eight through `HailoDetector` "
+             f"for the detector v5 HEF, over the {frames} frames of the five test sets of its accuracy run, host NMS included",
+             f"`{base}/device_detect.out`",
+             f"{device}; `{EVAL}/stage2/device/o2s-max/detect/device_detect.py` on pre-letterboxed frames, detections kept from confidence {show(run['confidence'])}, "
+             f"NMS IoU {show(run['nms_iou'])}; one pass per set",
+             f"All frames divided by the summed per-set times, which the record keeps to 0.01 s ({show(single_s)} s and {show(batch_s)} s). The "
+             "one-frame loop also compares the two NMS-buffer parsers on every frame inside the timed section. Other frames and a lower confidence "
+             "than the 256-frame benchmark of `device3a.max_path_fps` (v4 build), so the two are not a like-for-like comparison."),
     ]
 
 
