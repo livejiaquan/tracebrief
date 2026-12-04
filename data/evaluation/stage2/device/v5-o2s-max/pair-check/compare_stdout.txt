@@ -1,0 +1,4 @@
+HEF yolox_s_warehouse_v5_o2s_max.hef sha256=14296717d80dd5da06660a9726eba7975e0e02bcfdc6cbfcac531b20f6706013; ONNX weights/yolox-s-warehouse-v5.onnx; confidence 0.4
+onnx: pair precision 0.930, recall 0.898 (TP 53, FP 4, FN 6)
+hef: pair precision 0.946, recall 0.898 (TP 53, FP 3, FN 6)
+PASS: HEF pair precision and recall within 0.02 of ONNX

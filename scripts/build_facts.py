@@ -1786,6 +1786,33 @@ def device_v5_accuracy(root: Path) -> list:
     ]
 
 
+def device_v5_pair_check(root: Path) -> list:
+    """Detector v5 HEF on the UGen300 against v5 ONNX on the Stage I pair check, run by scripts/hailo/compare_hef_onnx.py."""
+    base = f"{EVAL}/stage2/device/v5-o2s-max/pair-check"
+    run, built = load(root, f"{base}/run.json"), load(root, f"{EVAL}/stage2/device/v5-o2s-max/device_run.json")
+    hef, onnx = load(root, f"{base}/hef_scores.json"), load(root, f"{base}/onnx_scores.json")
+    if run["hef"]["sha256"] != built["hef_sha256"]:
+        raise FactError(f"{base}/run.json: not the HEF of the accuracy records in the folder above")
+    if run["exit_code"] != 0 or any(scores["n_runs"] != run["videos"] or scores["n_frames"] != run["sampled_frames"] for scores in (hef, onnx)):
+        raise FactError(f"{base}: the comparison did not score every video on both halves")
+    h, o = hef["pair_evidence"], onnx["pair_evidence"]
+    if min(h["precision"] - o["precision"], h["recall"] - o["recall"]) < -0.02:
+        raise FactError(f"{base}: the HEF is more than two points below the ONNX model")
+    values = [dec(h["precision"]), dec(h["recall"]), Decimal(h["tp"]), Decimal(h["fp"]), Decimal(h["fn"]),
+              dec(o["precision"]), dec(o["recall"]), Decimal(o["tp"]), Decimal(o["fp"]), Decimal(o["fn"])]
+    return [
+        Fact("device5.pair_check", values,
+             f"{h['precision']:.3f} pair precision and {h['recall']:.3f} pair recall ({h['tp']} matched, {h['fp']} false and {h['fn']} missed pairs) "
+             f"for the detector v5 HEF on the UGen300, against {o['precision']:.3f} and {o['recall']:.3f} ({o['tp']}, {o['fp']} and {o['fn']}) "
+             "for the same model as ONNX on the CPU",
+             f"`{base}/hef_scores.json`, `{base}/onnx_scores.json`",
+             f"`scripts/hailo/compare_hef_onnx.py` at the search's frozen settings (confidence {show(run['confidence'])}) on the {run['videos']} "
+             f"scorable Stage I test runs ({run['sampled_frames']} sampled frames), both halves through the app's own detector paths; HEF "
+             f"{run['hef']['file']} (SHA-256 {run['hef']['sha256'][:12]}…); HailoRT {run['hailort_version']}; UGen300 on a Zenbook 14X, {run['date']}",
+             "The script's pass rule: neither HEF figure more than two points below the ONNX model's. The ONNX half repeats the pair counts of `v5.gate_n1a`."),
+    ]
+
+
 def detector_v5(root: Path) -> list:
     """Detector v5 (v4-S fine-tuned with real factory CCTV): the pre-registered gates it was held to (data/evaluation/stage2/detector-v5)."""
     base = f"{EVAL}/stage2/detector-v5"
@@ -2179,6 +2206,7 @@ def collect(root: Path = ROOT, tests: int | None = None) -> Report:
         ("Detector v5 against its pre-registered gates (Stage II; host CPU)", detector_v5(root)),
         ("UGen300 at 3 A: detector accuracy on the real-image test sets, against ONNX (Stage II; Zenbook 14X)", device_o2s_max_accuracy(root)),
         ("UGen300 at 3 A: detector v5 HEF accuracy on the real-image test sets, against v5 ONNX (Stage II; Zenbook 14X)", device_v5_accuracy(root)),
+        ("UGen300: detector v5 HEF against v5 ONNX on the Stage I pair check, through the app's detector paths (Stage II; Zenbook 14X)", device_v5_pair_check(root)),
         ("Full workflow soak on the UGen300 at 3 A: 86 nights back to back (Stage II; Zenbook 14X)", workflow_soak(root)),
         ("Host CPU package energy per analysed recording, host CPU against the UGen300 (Stage II; Zenbook UX5400ZF; excludes the UGen300's own draw)", power_rapl(root)),
         ("Voice-note transcription accuracy on synthetic speech, Whisper-Small on the UGen300 (Stage II; Zenbook 14X)", voice_accuracy(root)),

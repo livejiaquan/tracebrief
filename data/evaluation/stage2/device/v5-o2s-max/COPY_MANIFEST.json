@@ -2,7 +2,7 @@
   "note": "SHA-256 hashes cover the released copies listed here. Local paths were normalised. The device script is ../o2s-max/detect/device_detect.py, byte-identical.",
   "files": {
     "README.md": {
-      "sha256": "87cba1cfd87e5d08a7f17467a93d1b2aad179b0fc9ce9d207190c25542ef8c11",
+      "sha256": "59ec655f9cfe6ff477b6ac768029ad280413dfedd8188026698c6ed32a6d2021",
       "change": "written here"
     },
     "build-inputs.json": {
@@ -48,6 +48,22 @@
     "mendeley_test_device_dets.jsonl": {
       "sha256": "f993121de28e7fc1554d33ed0eed581bb1a9a8c9949bd520e7d42a4c127ec4d0",
       "change": "converted from the device output to the scorer format"
+    },
+    "pair-check/compare_stdout.txt": {
+      "sha256": "1db39b3ffc13156cdc50f1b0b215897643a4127215b3272d55d4641805e55eb8",
+      "change": "the comparison script's standard output, line endings normalised"
+    },
+    "pair-check/hef_scores.json": {
+      "sha256": "4a627d6df05bde763950df30b0229a6c62cdf3fd417bf2418c2b835ca7e8afd4",
+      "change": "copied unchanged from the comparison output"
+    },
+    "pair-check/onnx_scores.json": {
+      "sha256": "019a856245f8ac562f486a42964103fa7c34363724207afddd52c4d23343a22d",
+      "change": "copied unchanged from the comparison output"
+    },
+    "pair-check/run.json": {
+      "sha256": "3c4db7ae4e0f499e8d3e7c45ac24451a73a2afe00b9bcebff345e568cfe4beb7",
+      "change": "written here from the run log and the per-video analysis records; local paths left out"
     }
   }
 }

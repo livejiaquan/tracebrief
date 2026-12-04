@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-04",
+  "started_local": "17:54:00",
+  "finished_local": "17:54:53",
+  "utc_offset": "+08:00",
+  "command": "python scripts/hailo/compare_hef_onnx.py --videos data/phase2-primary --output build/parity",
+  "environment": {
+    "TRACEBRIEF_BACKEND": "hailo",
+    "TRACEBRIEF_HAILO_MANIFEST": "local manifest with the detector HEF pinned"
+  },
+  "source_commit": "c39138ef406023f8de36017df5b1d1e09acf5adb",
+  "exit_code": 0,
+  "host": "ASUS Zenbook 14X (i7-1260P), Windows 11, AC power; UGen300 on the Thunderbolt 4 USB-C port",
+  "hailort_version": "5.3.2",
+  "devices": [
+    {
+      "id": "usb/001:011",
+      "architecture": "HAILO10H",
+      "firmware": "5.3.2 (release,app)",
+      "serial_number": null,
+      "part_number": null,
+      "product_name": null
+    }
+  ],
+  "hef": {
+    "file": "yolox_s_warehouse_v5_o2s_max.hef",
+    "sha256": "14296717d80dd5da06660a9726eba7975e0e02bcfdc6cbfcac531b20f6706013"
+  },
+  "onnx": {
+    "file": "weights/yolox-s-warehouse-v5.onnx",
+    "sha256": "35981c6de5815c824c328b397d368b0d84633fa34599ba271ef4b945d56b2f07"
+  },
+  "confidence": 0.4,
+  "videos": 9,
+  "sampled_frames": 90,
+  "hef_backend_recorded": "YOLOX HEF on Hailo-10H (HailoRT 5.3.2)",
+  "note": "Per-video analysis files and evidence frames of both halves are not copied here; hef_scores.json and onnx_scores.json hold the per-run scores."
+}

@@ -15,3 +15,14 @@
 Batch 8 returned exactly the batch-1 detections on every frame of all five sets, and TraceBrief's raw NMS-buffer parser agreed with HailoRT's own conversion on every frame (`device_detect.out`).
 
 All five sets were written before the process ended. When the process then closed its device session, HailoRT reported a USB control-transfer failure, and the next process (the v4 HEF on the Mendeley frames, not used) found no UGen300; ten minutes later Windows still listed the UGen300 as not present (`device_close_error.txt`, kept unedited apart from the install path). This is the failure mode the app's replug message describes. The app keeps one device session open for the life of the process (`src/tracebrief/device_guard.py`), so a demo does not open and close sessions between clips.
+
+## Stage I pair check on the device (2026-12-04)
+
+`scripts/hailo/compare_hef_onnx.py`, the check a rebuilt HEF is held to ([HARDWARE_PLAN](../../../../../docs/HARDWARE_PLAN.md#check-the-hef-against-the-onnx-model)), run on the same laptop and UGen300 with this HEF: the nine scorable Stage I test runs (90 sampled frames) through the app's own detector paths, the HEF on the UGen300 and the same model's ONNX on the CPU, both scored by `scripts/vision_evaluate.py` against the same simulator boxes at confidence 0.40.
+
+| | Pair precision | Pair recall | Matched / false / missed pairs |
+|---|---|---|---|
+| v5 HEF on the UGen300 | 0.946 | 0.898 | 53 / 3 / 6 |
+| v5 ONNX on the CPU | 0.930 | 0.898 | 53 / 4 / 6 |
+
+The script printed `PASS` and exited 0 (`pair-check/compare_stdout.txt`). The ONNX half repeats the pair counts recorded for gate N1a. `pair-check/run.json` has the command, the commit, the device and the HEF hash; `hef_scores.json` and `onnx_scores.json` have the per-run scores. The test videos were fetched with `scripts/vision_fetch_eval.py` as the documented steps say. The run used the host's existing Python 3.10 environment and manifest, not a fresh `.venv-hailo`.

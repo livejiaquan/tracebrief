@@ -17,3 +17,5 @@ dist/
 build/
 pycache/
 .DS_Store
+hailort.log
+data/phase2-*/
