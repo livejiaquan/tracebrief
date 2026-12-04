@@ -28,14 +28,14 @@ Fewer contexts means fewer reconfigurations and less DDR traffic per frame, whic
 
 | | o2s | **o2s_max** |
 |---|---|---|
-| Detector through `HailoDetector` (256 frames of `warehouse-1`, host NMS), batch 1 / 8 | 97.75 / 321.29 FPS | **115.4 / 392.73 FPS** |
+| Detector v4 through `HailoDetector` (256 pre-letterboxed frames of `warehouse-1`, host NMS and box mapping), batch 1 / 8 | 97.75 / 321.29 FPS | **115.4 / 392.73 FPS** |
 | Detections on those frames (batch 1 = batch 8) | 486 | 486 |
 | Detections on 1,079 letterboxed test frames (`detect/`) | 1,045 boxes | the same 1,045 boxes on every frame, byte-identical files |
 | VLM load; visual check time to first token, tokens/s | 10.4 s; 1.37 s, 7.13 | 9.97 s; 1.39 s, 6.84 (the detector HEF plays no part here) |
 | Device alone, `hailortcli run2` (`run2/`), batch 1 / 8, mean of two rounds | 216.32 / 345.28 FPS | **283.49 / 479.50 FPS** |
 | Demo night of `../zenbook-3a/` (`night/`): detection; visual checks; drafts; start to finish | 12.2 s; 19.6 s; 259.3 s; 294.7 s | **8.4 s**; 18.8 s; 247.3 s; **277.8 s** |
 
-The benchmark ran o2s_max first, then o2s, in one session. The gain through TraceBrief's detector path (+18% at batch 1, +22% at batch 8) is smaller than the device-only gain (+31% at batch 1, +39% at batch 8 in `run2`), because letterboxing, HailoRT's host-side NMS and the box mapping in Python cost the same per frame with either HEF.
+The benchmark ran o2s_max first, then o2s, in one session. The gain through TraceBrief's detector path (+18% at batch 1, +22% at batch 8) is smaller than the device-only gain (+31% at batch 1, +39% at batch 8 in `run2`). The frames are letterboxed before the TraceBrief timer starts; the timer includes HailoRT's host-side NMS and the box mapping in Python, which cost the same per frame with either HEF, while `run2` times the device alone.
 
 Accuracy needs no new scoring: o2s_max returned exactly o2s's detections on every frame of the 64 acceptance, 100 Stage I, 42 keremberke and 873 LOCO test frames, so every score of o2s in `../hef-o2s/` ([device records](../README.md)) holds for it. `detect/scores/summary.json` is the scoring script's output for o2s_max all the same (Stage I pair evidence 52 / 2 / 7; keremberke forklift / person AP50 0.891 / 0.481). `detect/device_agreement_o2s_max.json` compares the o2s_max boxes with Hailo's emulators and ONNX on the same frames.
 

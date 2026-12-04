@@ -1,0 +1,15 @@
+[HailoRT] [error] CHECK failed - Control transfer failed or partial LIBUSB_ERROR_IO: expected 4 bytes, got -1 (id: 0x02)
+[HailoRT] [error] CHECK_SUCCESS failed with status=HAILO_LIBUSB_FAILURE(98) - 
+[HailoRT] [error] Failed to send close message: HAILO_LIBUSB_FAILURE(98)
+[HailoRT] [error] Failed to close session, status = HAILO_LIBUSB_FAILURE(98)
+Traceback (most recent call last):
+  File "C:\tracebrief\abcheck\device_detect.py", line 82, in <module>
+    main()
+  File "C:\tracebrief\abcheck\device_detect.py", line 33, in main
+    report = {"hailort_version": hailo.__version__, "identity": hb.identify(hailo), "hef": str(a.hef), "hef_sha256": hb.sha256(a.hef),
+  File "C:\tracebrief\src\tracebrief\hailo_backend.py", line 378, in identify
+    ids = scan_devices(hailo, sleep=sleep)
+  File "C:\tracebrief\src\tracebrief\hailo_backend.py", line 368, in scan_devices
+    raise DeviceError(NOT_FOUND.format(tries=tries, seconds=gap_s * (tries - 1)))
+tracebrief.hailo_backend.DeviceError: UGen300 not found: replug the USB-C cable. Device.scan() found no Hailo device in 3 tries over 2 s. After a crash the device can stay off the USB bus until its cable is unplugged and plugged back in; restarting Windows does not cut the USB-C power, so it does not bring the device back. Use a USB-C 10 Gbps port directly on the computer, then check `hailortcli scan`.
+ALL-DONE 

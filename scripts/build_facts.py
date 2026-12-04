@@ -1625,6 +1625,15 @@ def ground_distance(root: Path) -> list:
     ]
 
 
+def vlm_start_failure(night: dict, where: str) -> str:
+    """The HailoRT status of a failed night's VLM creation, read from the night's recorded error tail."""
+    found = re.search(r"Failed to create VLM with status (HAILO_\w+\(\d+\))", "\n".join(night.get("err_tail") or []))
+    if not found:
+        raise FactError(f"{where}: night {night['night']} failed without a recorded VLM creation error")
+    return (f"The night's recorded error tail shows HailoRT failing to create the visual-check model at startup with {found[1]}, "
+            "before any job ran. The same night's runtime was kept for diagnosis.")
+
+
 def workflow_soak(root: Path) -> list:
     """86 back-to-back full-workflow nights on the UGen300 at 3 A, as the harness recorded them (data/evaluation/stage2/workflow-soak)."""
     base = f"{EVAL}/stage2/workflow-soak"
@@ -1665,9 +1674,7 @@ def workflow_soak(root: Path) -> list:
         Fact("workflow.failed_night", [Decimal(bad["night"]), Decimal(bad["exit"]), Decimal(len(after))],
              f"Night {bad['night']} ended with exit {bad['exit']} and no jobs. All {len(after)} subsequent nights passed. The harness flagged a device error "
              f"and recorded a new UGen300 USB address ({bad['device_before']} to {bad['device_after']}). The next night passed with no replug request logged.",
-             source, setting,
-             "The harness record shows the device error and the changed address; the failing call (the visual-check model's load) is in the HailoRT log, which is not copied here. "
-             "The same night's runtime was kept for diagnosis."),
+             source, setting, vlm_start_failure(bad, f"{base}/nights.ndjson")),
         Fact("workflow.hours", [hours, Decimal(len(nights)), Decimal(stalls), Decimal(replugs)],
              f"{show(hours, 2)} hours of back-to-back full-workflow nights ({len(nights)} nights, first start to last end); {stalls} hangs or kills and "
              f"{replugs} replug requests", source, setting,
@@ -1679,6 +1686,39 @@ def workflow_soak(root: Path) -> list:
         Fact("workflow.temperature", [hottest, start, end],
              f"{show(hottest, 1)} °C highest chip temperature (sensor ts0, read between nights), from {show(start, 1)} °C before the first night; "
              f"{show(end, 1)} °C after the last", f"`{base}/temps.ndjson`", setting, f"{len(readings)} readings, one every sixth night, taken between nights, not during them."),
+    ]
+
+
+def device_v5_accuracy(root: Path) -> list:
+    """Detector v5 HEF on the UGen300 at 3 A against v5 ONNX on the real-image test sets (data/evaluation/stage2/device/v5-o2s-max)."""
+    base = f"{EVAL}/stage2/device/v5-o2s-max"
+    run = load(root, f"{base}/device_run.json")
+    loco, kb = load(root, f"{base}/loco_test_results.json"), load(root, f"{base}/kb_test_results.json")
+    mend = load(root, f"{base}/mendeley_clean29_device_vs_onnx.json")
+    for name, r in (("loco_test", loco), ("kb_test", kb)):
+        if r["confidence"] != 0.4 or r["reference"]["confidence"] != 0.4:
+            raise FactError(f"{base}/{name}_results.json: not scored at v5's frozen confidence 0.40")
+    lines = [json.loads(line.split(" ", 1)[1]) for line in (root / base / "device_detect.out").read_text().splitlines() if line.strip()]
+    if len(lines) != 5 or any(e["raw_parser_mismatching_frames"] or not e["batch8_equals_batch1"] for e in lines):
+        raise FactError(f"{base}/device_detect.out: expected five sets with batch 8 = batch 1 and no parser mismatch")
+    frames = sum(e["frames"] for e in lines)
+    ld, lr = loco["summary"]["forklift"], loco["reference"]["summary"]["forklift"]
+    kd, kr = kb["summary"]["forklift"], kb["reference"]["summary"]["forklift"]
+    md, mr = mend["models"]["v5-device"]["metrics"]["forklift"], mend["models"]["v5-onnx"]["metrics"]["forklift"]
+    ci = loco["bootstrap"]["diff_vs_ref_ci95"]["forklift_ap50"]
+    source = f"`{base}/loco_test_results.json`, `{base}/kb_test_results.json`, `{base}/mendeley_clean29_device_vs_onnx.json`"
+    setting = (f"HEF {Path(run['hef'].replace(chr(92), '/')).name} (SHA-256 {run['hef_sha256'][:12]}…, the default detector entry of the kit manifest); "
+               f"HailoRT {run['hailort_version']}; UGen300 at 3 A on a Zenbook 14X; TraceBrief's HailoDetector on the app's letterboxed frames; "
+               "scored with the same scorers and frozen confidence 0.40 as v5's ONNX results")
+    return [
+        Fact("device5.real_ap", [dec(ld["ap50"]), dec(lr["ap50"]), dec(kd["ap50"]), dec(kr["ap50"]), dec(md["ap50"]), dec(mr["ap50"])],
+             f"{show(ld['ap50'], 3)} against {show(lr['ap50'], 3)} forklift AP50 at the held-out real site (LOCO), {show(kd['ap50'], 3)} against "
+             f"{show(kr['ap50'], 3)} on keremberke and {show(md['ap50'], 3)} against {show(mr['ap50'], 3)} on the Mendeley factory CCTV test, "
+             "detector v5 on the UGen300 against the same model as ONNX on the CPU", source, setting,
+             f"Paired bootstrap 95% interval of the LOCO AP50 difference {show(ci[0], 3)} to {show(ci[1], 3)}; the keremberke interval also includes zero."),
+        Fact("device5.agreement", [Decimal(len(lines)), Decimal(len(lines)), Decimal(frames)],
+             f"{len(lines)} of {len(lines)} test sets ({frames} frames) gave exactly the same detections in batches of eight as one frame at a time, "
+             "and TraceBrief's NMS-buffer parser matched HailoRT's own conversion on every frame", f"`{base}/device_detect.out`", setting, ""),
     ]
 
 
@@ -1722,6 +1762,10 @@ def detector_v5(root: Path) -> list:
     vm, sm = mv["metrics"], ms["metrics"]
     audit = report["audit_round1"]
     checked = len(report["hard_selected"]) + len(audit["ids"])
+    labels = load(root, f"{mbase}/labels_clean29.json")
+    clips = len({frame.rsplit("_", 1)[0] for frame in labels["frames"]})
+    if clips != 29:
+        raise FactError(f"{mbase}/labels_clean29.json: frames from {clips} clips, not the 29 clean test clips")
     msource = f"`{mbase}/results_clean29.json`, `{mbase}/results_all32.json`, `{mbase}/labels_clean29.json`"
     msetting = (f"{vm['frames_scored']} frames at 1 fps from 29 held-out test clips of the Mendeley CCTV dataset (one factory, three fixed cameras); "
                 "the 3 test clips byte-identical to training clips are excluded; v5 was fine-tuned on other clips of the same three cameras, so this "
@@ -1731,6 +1775,9 @@ def detector_v5(root: Path) -> list:
                f"the project owner checked {checked} frames (the {len(report['hard_selected'])} hardest and {len(audit['ids'])} drawn at random); "
                f"{audit['changed_scoring_relevant']} of the {len(audit['ids'])} random frames needed a scoring-relevant change.")
     return [
+        Fact("v5.cctv_scope", [Decimal(clips), Decimal(checked)],
+             f"{clips} deduplicated test clips of known cameras at one factory, forklift detection scored on CPU ONNX; test labels checked "
+             f"by a person on {checked} frames", msource, msetting, mlabels),
         Fact("v5.mendeley_test", [Decimal(mt_passed), Decimal(len(mt)), dec(vm["forklift"]["ap50"]), dec(sm["forklift"]["ap50"]),
                                   Decimal(vm["events_detected"]), Decimal(vm["event_clips"]), Decimal(sm["events_detected"]), Decimal(checked)],
              f"{mt_passed} of {len(mt)} pre-registered criteria passed by v5: forklift AP50 {show(vm['forklift']['ap50'], 3)} against "
@@ -1982,6 +2029,12 @@ def workflow_soak_1202(root: Path) -> list:
     coolest, hottest = dec(min(readings)), dec(max(readings))
     foreign = sorted({e["data"]["night"] for e in events if e["kind"] == "foreign-python-during-night"})
     earlier_passed = [n for n in earlier if n["ok"]]
+    draft_counts = {tuple(sorted(n["methods"].items())) for n in passed + earlier_passed}
+    if len(draft_counts) != 1:
+        raise FactError(f"{base}/nights.ndjson: the passing nights of both soaks do not share one count per draft method")
+    methods = dict(next(iter(draft_counts)))
+    if set(methods) != {"ugen300-qwen2-vl-draft", "fixed-template-after-local-rejection"}:
+        raise FactError(f"{base}/nights.ndjson: unexpected draft methods {sorted(methods)}")
     prints = {key: {n[key] for n in passed + earlier_passed} for key in ("det_fp", "draft_fp")}
     if any(len({n[key] for n in passed}) != 1 for key in prints) or any(len(v) != 1 for v in prints.values()):
         raise FactError(f"{base}/nights.ndjson: the passing nights do not share one detection and one draft fingerprint with the 11-28 soak")
@@ -2003,7 +2056,7 @@ def workflow_soak_1202(root: Path) -> list:
         Fact("workflow2.failed_night", [Decimal(bad["night"]), Decimal(bad["exit"]), Decimal(len(after))],
              f"Night {bad['night']} ended with exit {bad['exit']} and no jobs. All {len(after)} subsequent nights passed. The harness flagged a device error "
              f"and recorded a new UGen300 USB address ({bad['device_before']} to {bad['device_after']}). The next night passed with no replug request logged.",
-             source, setting, "Described only from the harness record. The failing call is not in the copied files. The same night's runtime was kept for diagnosis."),
+             source, setting, vlm_start_failure(bad, f"{base}/nights.ndjson")),
         Fact("workflow2.hours", [hours, Decimal(len(nights)), Decimal(stalls), Decimal(replugs)],
              f"{show(hours, 2)} hours of back-to-back full-workflow nights ({len(nights)} nights, first start to last end); {stalls} hangs or kills and "
              f"{replugs} replug requests", source, setting, f"A hang is a night folder with no new file for 10 minutes. The failed night (night {bad['night']}) is included in the hours."),
@@ -2025,6 +2078,12 @@ def workflow_soak_1202(root: Path) -> list:
              f"{ZENBOOK_3A}; HailoRT 5.3.2, firmware 5.3.2; detector `yolox_s_warehouse_v5_o2s_max.hef` and Qwen2-VL-2B HEF; "
              "Fast search profile; both soaks used one demo site and a fresh analysis process per night.",
              f"{len(earlier)} nights on 11-28 ({len(earlier_passed)} passed) and {len(nights)} on 12-02 ({len(passed)} passed). The soaks used different application builds."),
+        Fact("workflow2.draft_methods", [Decimal(methods["ugen300-qwen2-vl-draft"]), Decimal(methods["fixed-template-after-local-rejection"]),
+                                         Decimal(len(passed) + len(earlier_passed))],
+             f"{methods['ugen300-qwen2-vl-draft']} device drafts accepted and {methods['fixed-template-after-local-rejection']} template fallbacks "
+             f"after the source checks on each of the {len(passed) + len(earlier_passed)} passing nights of both soaks",
+             f"{source}, `{first_base}/nights.ndjson`", setting,
+             "Counted from the draft methods in every passing night's record; the same nine candidates are drafted every night."),
     ]
 
 
@@ -2055,6 +2114,7 @@ def collect(root: Path = ROOT, tests: int | None = None) -> Report:
         ("Floor-plane distance prototype on synthetic scenes (Stage II; host CPU; not a shipped rule)", ground_distance(root)),
         ("Detector v5 against its pre-registered gates (Stage II; host CPU)", detector_v5(root)),
         ("UGen300 at 3 A: detector accuracy on the real-image test sets, against ONNX (Stage II; Zenbook 14X)", device_o2s_max_accuracy(root)),
+        ("UGen300 at 3 A: detector v5 HEF accuracy on the real-image test sets, against v5 ONNX (Stage II; Zenbook 14X)", device_v5_accuracy(root)),
         ("Full workflow soak on the UGen300 at 3 A: 86 nights back to back (Stage II; Zenbook 14X)", workflow_soak(root)),
         ("Host CPU package energy per analysed recording, host CPU against the UGen300 (Stage II; Zenbook UX5400ZF; excludes the UGen300's own draw)", power_rapl(root)),
         ("Voice-note transcription accuracy on synthetic speech, Whisper-Small on the UGen300 (Stage II; Zenbook 14X)", voice_accuracy(root)),

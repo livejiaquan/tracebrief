@@ -1,0 +1,5671 @@
+{
+  "build": "o2s_max",
+  "onnx": "weights/yolox-s-warehouse-v5.onnx",
+  "onnx_sha256": "35981c6de5815c824c328b397d368b0d84633fa34599ba271ef4b945d56b2f07",
+  "dfc": "5.3.0",
+  "architecture": "hailo10h",
+  "nms_config": "scripts/hailo/nms_yolox_warehouse.json",
+  "analyze_mode": "simple",
+  "quantization_fine_tuning_epochs": 4,
+  "compiler_optimization_level": "max",
+  "hef_sha256": "14296717d80dd5da06660a9726eba7975e0e02bcfdc6cbfcac531b20f6706013",
+  "calibration_selection_seed": 20261114,
+  "calibration_counts": {
+    "sdg": 287,
+    "ss": 209,
+    "loco": 279,
+    "kb": 82,
+    "mend": 167
+  },
+  "min_observed_acceptance_snr_db": 21.09,
+  "min_snr_db": 10.0,
+  "held_out_frames": 80,
+  "optimization_level": 2,
+  "compression_level": null,
+  "calibration_frames": 1024,
+  "calibration_seed": 20261105,
+  "calibset_size": "DFC default (64)",
+  "calibration_order_sha256": "4cc26d57a283f11b65ccdc7542d133a6417c293f08770ea443ddd1fe2ad74ca5",
+  "calibration_content_sha256": "2a295b6ea8ee18db2ef014786247dd4f8f5105bddb483a9b5b4acbd133e2a3cb",
+  "calibration_content_rule": "\"<name> <SHA-256 of the file>\\n\" per frame, in calibration order",
+  "outputs": [
+    {
+      "layer": "conv56",
+      "stride": 8,
+      "role": "reg_layer",
+      "shape": [
+        80,
+        52,
+        52,
+        4
+      ],
+      "snr_db": 24.56
+    },
+    {
+      "layer": "conv55",
+      "stride": 8,
+      "role": "objectness_layer",
+      "shape": [
+        80,
+        52,
+        52,
+        1
+      ],
+      "snr_db": 21.14
+    },
+    {
+      "layer": "conv54",
+      "stride": 8,
+      "role": "cls_layer",
+      "shape": [
+        80,
+        52,
+        52,
+        2
+      ],
+      "snr_db": 21.09
+    },
+    {
+      "layer": "conv70",
+      "stride": 16,
+      "role": "reg_layer",
+      "shape": [
+        80,
+        26,
+        26,
+        4
+      ],
+      "snr_db": 29.0
+    },
+    {
+      "layer": "conv69",
+      "stride": 16,
+      "role": "objectness_layer",
+      "shape": [
+        80,
+        26,
+        26,
+        1
+      ],
+      "snr_db": 23.34
+    },
+    {
+      "layer": "conv68",
+      "stride": 16,
+      "role": "cls_layer",
+      "shape": [
+        80,
+        26,
+        26,
+        2
+      ],
+      "snr_db": 21.51
+    },
+    {
+      "layer": "conv83",
+      "stride": 32,
+      "role": "reg_layer",
+      "shape": [
+        80,
+        13,
+        13,
+        4
+      ],
+      "snr_db": 33.64
+    },
+    {
+      "layer": "conv82",
+      "stride": 32,
+      "role": "objectness_layer",
+      "shape": [
+        80,
+        13,
+        13,
+        1
+      ],
+      "snr_db": 23.92
+    },
+    {
+      "layer": "conv81",
+      "stride": 32,
+      "role": "cls_layer",
+      "shape": [
+        80,
+        13,
+        13,
+        2
+      ],
+      "snr_db": 23.9
+    }
+  ],
+  "calibration": {
+    "role": "train",
+    "frames": [
+      {
+        "name": "sdg_0000.jpg",
+        "source": "sdg",
+        "dataset_selector": "0816bfeaaed9574d1675_run_1_seed_571015984.ceiling_00_000210.jpg"
+      },
+      {
+        "name": "sdg_0001.jpg",
+        "source": "sdg",
+        "dataset_selector": "0816bfeaaed9574d1675_run_1_seed_571015984.eye_00_000060.jpg"
+      },
+      {
+        "name": "sdg_0002.jpg",
+        "source": "sdg",
+        "dataset_selector": "0816bfeaaed9574d1675_run_1_seed_571015984.eye_03_000000.jpg"
+      },
+      {
+        "name": "sdg_0003.jpg",
+        "source": "sdg",
+        "dataset_selector": "0816bfeaaed9574d1675_run_1_seed_571015984.eye_03_000150.jpg"
+      },
+      {
+        "name": "sdg_0004.jpg",
+        "source": "sdg",
+        "dataset_selector": "0816bfeaaed9574d1675_run_1_seed_571015984.eye_03_000210.jpg"
+      },
+      {
+        "name": "sdg_0005.jpg",
+        "source": "sdg",
+        "dataset_selector": "0816bfeaaed9574d1675_run_1_seed_571015984.eye_03_000255.jpg"
+      },
+      {
+        "name": "sdg_0006.jpg",
+        "source": "sdg",
+        "dataset_selector": "0816bfeaaed9574d1675_run_1_seed_571015984.eye_03_000270.jpg"
+      },
+      {
+        "name": "sdg_0007.jpg",
+        "source": "sdg",
+        "dataset_selector": "0835bfb509452f1cd65f_run_12_seed_1723709528.ceiling_00_000030.jpg"
+      },
+      {
+        "name": "sdg_0008.jpg",
+        "source": "sdg",
+        "dataset_selector": "0835bfb509452f1cd65f_run_12_seed_1723709528.ceiling_00_000150.jpg"
+      },
+      {
+        "name": "sdg_0009.jpg",
+        "source": "sdg",
+        "dataset_selector": "0835bfb509452f1cd65f_run_12_seed_1723709528.ceiling_00_000255.jpg"
+      },
+      {
+        "name": "sdg_0010.jpg",
+        "source": "sdg",
+        "dataset_selector": "0835bfb509452f1cd65f_run_12_seed_1723709528.eye_01_000000.jpg"
+      },
+      {
+        "name": "sdg_0011.jpg",
+        "source": "sdg",
+        "dataset_selector": "0835bfb509452f1cd65f_run_12_seed_1723709528.eye_01_000180.jpg"
+      },
+      {
+        "name": "sdg_0012.jpg",
+        "source": "sdg",
+        "dataset_selector": "0835bfb509452f1cd65f_run_12_seed_1723709528.eye_04_000225.jpg"
+      },
+      {
+        "name": "sdg_0013.jpg",
+        "source": "sdg",
+        "dataset_selector": "0835bfb509452f1cd65f_run_12_seed_1723709528.eye_04_000255.jpg"
+      },
+      {
+        "name": "sdg_0014.jpg",
+        "source": "sdg",
+        "dataset_selector": "084d41bb17513777f1ef_run_3_seed_359316568.ceiling_00_000060.jpg"
+      },
+      {
+        "name": "sdg_0015.jpg",
+        "source": "sdg",
+        "dataset_selector": "084d41bb17513777f1ef_run_3_seed_359316568.ceiling_00_000165.jpg"
+      },
+      {
+        "name": "sdg_0016.jpg",
+        "source": "sdg",
+        "dataset_selector": "084d41bb17513777f1ef_run_3_seed_359316568.eye_00_000135.jpg"
+      },
+      {
+        "name": "sdg_0017.jpg",
+        "source": "sdg",
+        "dataset_selector": "084d41bb17513777f1ef_run_3_seed_359316568.eye_00_000165.jpg"
+      },
+      {
+        "name": "sdg_0018.jpg",
+        "source": "sdg",
+        "dataset_selector": "08aacd4feb1789b1557d_run_52_seed_1415789552.ceiling_00_000015.jpg"
+      },
+      {
+        "name": "sdg_0019.jpg",
+        "source": "sdg",
+        "dataset_selector": "08aacd4feb1789b1557d_run_52_seed_1415789552.eye_00_000135.jpg"
+      },
+      {
+        "name": "sdg_0020.jpg",
+        "source": "sdg",
+        "dataset_selector": "08aacd4feb1789b1557d_run_52_seed_1415789552.eye_00_000285.jpg"
+      },
+      {
+        "name": "sdg_0021.jpg",
+        "source": "sdg",
+        "dataset_selector": "08aacd4feb1789b1557d_run_52_seed_1415789552.eye_04_000060.jpg"
+      },
+      {
+        "name": "sdg_0022.jpg",
+        "source": "sdg",
+        "dataset_selector": "08aacd4feb1789b1557d_run_52_seed_1415789552.eye_04_000165.jpg"
+      },
+      {
+        "name": "sdg_0023.jpg",
+        "source": "sdg",
+        "dataset_selector": "08aacd4feb1789b1557d_run_52_seed_1415789552.eye_04_000285.jpg"
+      },
+      {
+        "name": "sdg_0024.jpg",
+        "source": "sdg",
+        "dataset_selector": "0910eda00930019b1eb8_run_17_seed_1092435159.ceiling_00_000180.jpg"
+      },
+      {
+        "name": "sdg_0025.jpg",
+        "source": "sdg",
+        "dataset_selector": "0910eda00930019b1eb8_run_17_seed_1092435159.ceiling_00_000225.jpg"
+      },
+      {
+        "name": "sdg_0026.jpg",
+        "source": "sdg",
+        "dataset_selector": "0910eda00930019b1eb8_run_17_seed_1092435159.eye_00_000060.jpg"
+      },
+      {
+        "name": "sdg_0027.jpg",
+        "source": "sdg",
+        "dataset_selector": "0910eda00930019b1eb8_run_17_seed_1092435159.eye_03_000090.jpg"
+      },
+      {
+        "name": "sdg_0028.jpg",
+        "source": "sdg",
+        "dataset_selector": "0910eda00930019b1eb8_run_17_seed_1092435159.eye_03_000120.jpg"
+      },
+      {
+        "name": "sdg_0029.jpg",
+        "source": "sdg",
+        "dataset_selector": "0910eda00930019b1eb8_run_17_seed_1092435159.eye_03_000150.jpg"
+      },
+      {
+        "name": "sdg_0030.jpg",
+        "source": "sdg",
+        "dataset_selector": "091f8de8d792a2075597_run_3_seed_1842183564.ceiling_00_000000.jpg"
+      },
+      {
+        "name": "sdg_0031.jpg",
+        "source": "sdg",
+        "dataset_selector": "091f8de8d792a2075597_run_3_seed_1842183564.ceiling_00_000030.jpg"
+      },
+      {
+        "name": "sdg_0032.jpg",
+        "source": "sdg",
+        "dataset_selector": "091f8de8d792a2075597_run_3_seed_1842183564.ceiling_00_000045.jpg"
+      },
+      {
+        "name": "sdg_0033.jpg",
+        "source": "sdg",
+        "dataset_selector": "091f8de8d792a2075597_run_3_seed_1842183564.ceiling_00_000075.jpg"
+      },
+      {
+        "name": "sdg_0034.jpg",
+        "source": "sdg",
+        "dataset_selector": "091f8de8d792a2075597_run_3_seed_1842183564.ceiling_00_000090.jpg"
+      },
+      {
+        "name": "sdg_0035.jpg",
+        "source": "sdg",
+        "dataset_selector": "091f8de8d792a2075597_run_3_seed_1842183564.ceiling_00_000105.jpg"
+      },
+      {
+        "name": "sdg_0036.jpg",
+        "source": "sdg",
+        "dataset_selector": "091f8de8d792a2075597_run_3_seed_1842183564.ceiling_00_000120.jpg"
+      },
+      {
+        "name": "sdg_0037.jpg",
+        "source": "sdg",
+        "dataset_selector": "091f8de8d792a2075597_run_3_seed_1842183564.ceiling_00_000210.jpg"
+      },
+      {
+        "name": "sdg_0038.jpg",
+        "source": "sdg",
+        "dataset_selector": "091f8de8d792a2075597_run_3_seed_1842183564.ceiling_00_000240.jpg"
+      },
+      {
+        "name": "sdg_0039.jpg",
+        "source": "sdg",
+        "dataset_selector": "091f8de8d792a2075597_run_3_seed_1842183564.eye_01_000225.jpg"
+      },
+      {
+        "name": "sdg_0040.jpg",
+        "source": "sdg",
+        "dataset_selector": "091f8de8d792a2075597_run_3_seed_1842183564.eye_02_000075.jpg"
+      },
+      {
+        "name": "sdg_0041.jpg",
+        "source": "sdg",
+        "dataset_selector": "091f8de8d792a2075597_run_3_seed_1842183564.eye_02_000090.jpg"
+      },
+      {
+        "name": "sdg_0042.jpg",
+        "source": "sdg",
+        "dataset_selector": "091f8de8d792a2075597_run_3_seed_1842183564.eye_02_000180.jpg"
+      },
+      {
+        "name": "sdg_0043.jpg",
+        "source": "sdg",
+        "dataset_selector": "091f8de8d792a2075597_run_3_seed_1842183564.eye_02_000270.jpg"
+      },
+      {
+        "name": "sdg_0044.jpg",
+        "source": "sdg",
+        "dataset_selector": "0975c6c641d54dc09004_run_7_seed_573112048.ceiling_00_000000.jpg"
+      },
+      {
+        "name": "sdg_0045.jpg",
+        "source": "sdg",
+        "dataset_selector": "0975c6c641d54dc09004_run_7_seed_573112048.ceiling_00_000015.jpg"
+      },
+      {
+        "name": "sdg_0046.jpg",
+        "source": "sdg",
+        "dataset_selector": "0975c6c641d54dc09004_run_7_seed_573112048.ceiling_00_000045.jpg"
+      },
+      {
+        "name": "sdg_0047.jpg",
+        "source": "sdg",
+        "dataset_selector": "0975c6c641d54dc09004_run_7_seed_573112048.ceiling_00_000075.jpg"
+      },
+      {
+        "name": "sdg_0048.jpg",
+        "source": "sdg",
+        "dataset_selector": "0975c6c641d54dc09004_run_7_seed_573112048.ceiling_00_000120.jpg"
+      },
+      {
+        "name": "sdg_0049.jpg",
+        "source": "sdg",
+        "dataset_selector": "0975c6c641d54dc09004_run_7_seed_573112048.ceiling_00_000225.jpg"
+      },
+      {
+        "name": "sdg_0050.jpg",
+        "source": "sdg",
+        "dataset_selector": "0975c6c641d54dc09004_run_7_seed_573112048.ceiling_00_000255.jpg"
+      },
+      {
+        "name": "sdg_0051.jpg",
+        "source": "sdg",
+        "dataset_selector": "0975c6c641d54dc09004_run_7_seed_573112048.eye_00_000165.jpg"
+      },
+      {
+        "name": "sdg_0052.jpg",
+        "source": "sdg",
+        "dataset_selector": "0975c6c641d54dc09004_run_7_seed_573112048.eye_00_000225.jpg"
+      },
+      {
+        "name": "sdg_0053.jpg",
+        "source": "sdg",
+        "dataset_selector": "0975c6c641d54dc09004_run_7_seed_573112048.eye_04_000000.jpg"
+      },
+      {
+        "name": "sdg_0054.jpg",
+        "source": "sdg",
+        "dataset_selector": "0975c6c641d54dc09004_run_7_seed_573112048.eye_04_000090.jpg"
+      },
+      {
+        "name": "sdg_0055.jpg",
+        "source": "sdg",
+        "dataset_selector": "0975c6c641d54dc09004_run_7_seed_573112048.eye_04_000240.jpg"
+      },
+      {
+        "name": "sdg_0056.jpg",
+        "source": "sdg",
+        "dataset_selector": "0975c6c641d54dc09004_run_7_seed_573112048.eye_04_000285.jpg"
+      },
+      {
+        "name": "sdg_0057.jpg",
+        "source": "sdg",
+        "dataset_selector": "0a11e2e6527d066a1166_run_1_seed_1023987708.ceiling_00_000000.jpg"
+      },
+      {
+        "name": "sdg_0058.jpg",
+        "source": "sdg",
+        "dataset_selector": "0a11e2e6527d066a1166_run_1_seed_1023987708.ceiling_00_000030.jpg"
+      },
+      {
+        "name": "sdg_0059.jpg",
+        "source": "sdg",
+        "dataset_selector": "0a11e2e6527d066a1166_run_1_seed_1023987708.ceiling_00_000180.jpg"
+      },
+      {
+        "name": "sdg_0060.jpg",
+        "source": "sdg",
+        "dataset_selector": "0a11e2e6527d066a1166_run_1_seed_1023987708.eye_00_000135.jpg"
+      },
+      {
+        "name": "sdg_0061.jpg",
+        "source": "sdg",
+        "dataset_selector": "0a11e2e6527d066a1166_run_1_seed_1023987708.eye_00_000165.jpg"
+      },
+      {
+        "name": "sdg_0062.jpg",
+        "source": "sdg",
+        "dataset_selector": "0a11e2e6527d066a1166_run_1_seed_1023987708.eye_03_000030.jpg"
+      },
+      {
+        "name": "sdg_0063.jpg",
+        "source": "sdg",
+        "dataset_selector": "0a1e12e729d2066572a0_run_16_seed_1252955059.ceiling_00_000030.jpg"
+      },
+      {
+        "name": "sdg_0064.jpg",
+        "source": "sdg",
+        "dataset_selector": "0a1e12e729d2066572a0_run_16_seed_1252955059.ceiling_00_000045.jpg"
+      },
+      {
+        "name": "sdg_0065.jpg",
+        "source": "sdg",
+        "dataset_selector": "0a1e12e729d2066572a0_run_16_seed_1252955059.ceiling_00_000060.jpg"
+      },
+      {
+        "name": "sdg_0066.jpg",
+        "source": "sdg",
+        "dataset_selector": "0a1e12e729d2066572a0_run_16_seed_1252955059.ceiling_00_000135.jpg"
+      },
+      {
+        "name": "sdg_0067.jpg",
+        "source": "sdg",
+        "dataset_selector": "0a1e12e729d2066572a0_run_16_seed_1252955059.ceiling_00_000195.jpg"
+      },
+      {
+        "name": "sdg_0068.jpg",
+        "source": "sdg",
+        "dataset_selector": "0a1e12e729d2066572a0_run_16_seed_1252955059.ceiling_00_000255.jpg"
+      },
+      {
+        "name": "sdg_0069.jpg",
+        "source": "sdg",
+        "dataset_selector": "0a1e12e729d2066572a0_run_16_seed_1252955059.eye_01_000210.jpg"
+      },
+      {
+        "name": "sdg_0070.jpg",
+        "source": "sdg",
+        "dataset_selector": "0a1e12e729d2066572a0_run_16_seed_1252955059.eye_01_000270.jpg"
+      },
+      {
+        "name": "sdg_0071.jpg",
+        "source": "sdg",
+        "dataset_selector": "0a1e12e729d2066572a0_run_16_seed_1252955059.eye_04_000000.jpg"
+      },
+      {
+        "name": "sdg_0072.jpg",
+        "source": "sdg",
+        "dataset_selector": "0a1e12e729d2066572a0_run_16_seed_1252955059.eye_04_000090.jpg"
+      },
+      {
+        "name": "sdg_0073.jpg",
+        "source": "sdg",
+        "dataset_selector": "0a1e12e729d2066572a0_run_16_seed_1252955059.eye_04_000105.jpg"
+      },
+      {
+        "name": "sdg_0074.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b1485eba45e63b0f299_run_7_seed_2068441751.ceiling_00_000030.jpg"
+      },
+      {
+        "name": "sdg_0075.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b1485eba45e63b0f299_run_7_seed_2068441751.ceiling_00_000060.jpg"
+      },
+      {
+        "name": "sdg_0076.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b1485eba45e63b0f299_run_7_seed_2068441751.ceiling_00_000180.jpg"
+      },
+      {
+        "name": "sdg_0077.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b1485eba45e63b0f299_run_7_seed_2068441751.ceiling_00_000225.jpg"
+      },
+      {
+        "name": "sdg_0078.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b1485eba45e63b0f299_run_7_seed_2068441751.ceiling_00_000240.jpg"
+      },
+      {
+        "name": "sdg_0079.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b1485eba45e63b0f299_run_7_seed_2068441751.ceiling_00_000270.jpg"
+      },
+      {
+        "name": "sdg_0080.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b1485eba45e63b0f299_run_7_seed_2068441751.eye_00_000180.jpg"
+      },
+      {
+        "name": "sdg_0081.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b1485eba45e63b0f299_run_7_seed_2068441751.eye_00_000240.jpg"
+      },
+      {
+        "name": "sdg_0082.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b1485eba45e63b0f299_run_7_seed_2068441751.eye_03_000210.jpg"
+      },
+      {
+        "name": "sdg_0083.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b1485eba45e63b0f299_run_7_seed_2068441751.eye_03_000240.jpg"
+      },
+      {
+        "name": "sdg_0084.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b1485eba45e63b0f299_run_7_seed_2068441751.eye_03_000285.jpg"
+      },
+      {
+        "name": "sdg_0085.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b434eb2cf5281d4df05_run_12_seed_1881395145.ceiling_00_000015.jpg"
+      },
+      {
+        "name": "sdg_0086.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b434eb2cf5281d4df05_run_12_seed_1881395145.ceiling_00_000075.jpg"
+      },
+      {
+        "name": "sdg_0087.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b434eb2cf5281d4df05_run_12_seed_1881395145.ceiling_00_000210.jpg"
+      },
+      {
+        "name": "sdg_0088.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b434eb2cf5281d4df05_run_12_seed_1881395145.eye_00_000000.jpg"
+      },
+      {
+        "name": "sdg_0089.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b434eb2cf5281d4df05_run_12_seed_1881395145.eye_00_000090.jpg"
+      },
+      {
+        "name": "sdg_0090.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b434eb2cf5281d4df05_run_12_seed_1881395145.eye_04_000270.jpg"
+      },
+      {
+        "name": "sdg_0091.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b6821590953b3df1958_run_13_seed_1172407334.ceiling_00_000030.jpg"
+      },
+      {
+        "name": "sdg_0092.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b6821590953b3df1958_run_13_seed_1172407334.ceiling_00_000105.jpg"
+      },
+      {
+        "name": "sdg_0093.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b6821590953b3df1958_run_13_seed_1172407334.eye_00_000015.jpg"
+      },
+      {
+        "name": "sdg_0094.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b6821590953b3df1958_run_13_seed_1172407334.eye_00_000060.jpg"
+      },
+      {
+        "name": "sdg_0095.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b6821590953b3df1958_run_13_seed_1172407334.eye_01_000255.jpg"
+      },
+      {
+        "name": "sdg_0096.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b7c5e635d2f2b9e4a7b_run_4_seed_1921451373.ceiling_00_000045.jpg"
+      },
+      {
+        "name": "sdg_0097.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b7c5e635d2f2b9e4a7b_run_4_seed_1921451373.ceiling_00_000150.jpg"
+      },
+      {
+        "name": "sdg_0098.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b7c5e635d2f2b9e4a7b_run_4_seed_1921451373.ceiling_00_000165.jpg"
+      },
+      {
+        "name": "sdg_0099.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b7c5e635d2f2b9e4a7b_run_4_seed_1921451373.eye_00_000015.jpg"
+      },
+      {
+        "name": "sdg_0100.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b7c5e635d2f2b9e4a7b_run_4_seed_1921451373.eye_00_000060.jpg"
+      },
+      {
+        "name": "sdg_0101.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b7c5e635d2f2b9e4a7b_run_4_seed_1921451373.eye_00_000090.jpg"
+      },
+      {
+        "name": "sdg_0102.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b7c5e635d2f2b9e4a7b_run_4_seed_1921451373.eye_00_000135.jpg"
+      },
+      {
+        "name": "sdg_0103.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b7c5e635d2f2b9e4a7b_run_4_seed_1921451373.eye_00_000180.jpg"
+      },
+      {
+        "name": "sdg_0104.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b7c5e635d2f2b9e4a7b_run_4_seed_1921451373.eye_00_000270.jpg"
+      },
+      {
+        "name": "sdg_0105.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b7c5e635d2f2b9e4a7b_run_4_seed_1921451373.eye_01_000000.jpg"
+      },
+      {
+        "name": "sdg_0106.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b7c5e635d2f2b9e4a7b_run_4_seed_1921451373.eye_01_000075.jpg"
+      },
+      {
+        "name": "sdg_0107.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b7c5e635d2f2b9e4a7b_run_4_seed_1921451373.eye_01_000135.jpg"
+      },
+      {
+        "name": "sdg_0108.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b7c5e635d2f2b9e4a7b_run_4_seed_1921451373.eye_01_000180.jpg"
+      },
+      {
+        "name": "sdg_0109.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b7c5e635d2f2b9e4a7b_run_4_seed_1921451373.eye_01_000240.jpg"
+      },
+      {
+        "name": "sdg_0110.jpg",
+        "source": "sdg",
+        "dataset_selector": "0bba20b83c6dfdbdef84_run_4_seed_582800176.ceiling_00_000090.jpg"
+      },
+      {
+        "name": "sdg_0111.jpg",
+        "source": "sdg",
+        "dataset_selector": "0bba20b83c6dfdbdef84_run_4_seed_582800176.eye_00_000000.jpg"
+      },
+      {
+        "name": "sdg_0112.jpg",
+        "source": "sdg",
+        "dataset_selector": "0bba20b83c6dfdbdef84_run_4_seed_582800176.eye_00_000120.jpg"
+      },
+      {
+        "name": "sdg_0113.jpg",
+        "source": "sdg",
+        "dataset_selector": "0bba20b83c6dfdbdef84_run_4_seed_582800176.eye_00_000195.jpg"
+      },
+      {
+        "name": "sdg_0114.jpg",
+        "source": "sdg",
+        "dataset_selector": "0bba20b83c6dfdbdef84_run_4_seed_582800176.eye_03_000075.jpg"
+      },
+      {
+        "name": "sdg_0115.jpg",
+        "source": "sdg",
+        "dataset_selector": "0bba20b83c6dfdbdef84_run_4_seed_582800176.eye_03_000135.jpg"
+      },
+      {
+        "name": "sdg_0116.jpg",
+        "source": "sdg",
+        "dataset_selector": "0bc572e92ad209793c51_run_5_seed_1298508328.ceiling_00_000285.jpg"
+      },
+      {
+        "name": "sdg_0117.jpg",
+        "source": "sdg",
+        "dataset_selector": "0bc572e92ad209793c51_run_5_seed_1298508328.eye_03_000015.jpg"
+      },
+      {
+        "name": "sdg_0118.jpg",
+        "source": "sdg",
+        "dataset_selector": "0bc572e92ad209793c51_run_5_seed_1298508328.eye_03_000075.jpg"
+      },
+      {
+        "name": "sdg_0119.jpg",
+        "source": "sdg",
+        "dataset_selector": "0bc572e92ad209793c51_run_5_seed_1298508328.eye_03_000135.jpg"
+      },
+      {
+        "name": "sdg_0120.jpg",
+        "source": "sdg",
+        "dataset_selector": "0bc572e92ad209793c51_run_5_seed_1298508328.eye_04_000000.jpg"
+      },
+      {
+        "name": "sdg_0121.jpg",
+        "source": "sdg",
+        "dataset_selector": "0bc572e92ad209793c51_run_5_seed_1298508328.eye_04_000075.jpg"
+      },
+      {
+        "name": "sdg_0122.jpg",
+        "source": "sdg",
+        "dataset_selector": "0bc572e92ad209793c51_run_5_seed_1298508328.eye_04_000090.jpg"
+      },
+      {
+        "name": "sdg_0123.jpg",
+        "source": "sdg",
+        "dataset_selector": "0bc572e92ad209793c51_run_5_seed_1298508328.eye_04_000105.jpg"
+      },
+      {
+        "name": "sdg_0124.jpg",
+        "source": "sdg",
+        "dataset_selector": "0bc572e92ad209793c51_run_5_seed_1298508328.eye_04_000240.jpg"
+      },
+      {
+        "name": "sdg_0125.jpg",
+        "source": "sdg",
+        "dataset_selector": "0bc572e92ad209793c51_run_5_seed_1298508328.eye_04_000255.jpg"
+      },
+      {
+        "name": "sdg_0126.jpg",
+        "source": "sdg",
+        "dataset_selector": "0bc572e92ad209793c51_run_5_seed_1298508328.eye_04_000270.jpg"
+      },
+      {
+        "name": "sdg_0127.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c00e6ffeb3267817b17_run_14_seed_370889604.ceiling_00_000015.jpg"
+      },
+      {
+        "name": "sdg_0128.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c00e6ffeb3267817b17_run_14_seed_370889604.ceiling_00_000120.jpg"
+      },
+      {
+        "name": "sdg_0129.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c00e6ffeb3267817b17_run_14_seed_370889604.eye_00_000015.jpg"
+      },
+      {
+        "name": "sdg_0130.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c00e6ffeb3267817b17_run_14_seed_370889604.eye_00_000105.jpg"
+      },
+      {
+        "name": "sdg_0131.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c00e6ffeb3267817b17_run_14_seed_370889604.eye_00_000165.jpg"
+      },
+      {
+        "name": "sdg_0132.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c00e6ffeb3267817b17_run_14_seed_370889604.eye_00_000180.jpg"
+      },
+      {
+        "name": "sdg_0133.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c00e6ffeb3267817b17_run_14_seed_370889604.eye_00_000240.jpg"
+      },
+      {
+        "name": "sdg_0134.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c00e6ffeb3267817b17_run_14_seed_370889604.eye_04_000030.jpg"
+      },
+      {
+        "name": "sdg_0135.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c0ccd297b197eae156e_run_9_seed_100341715.ceiling_00_000255.jpg"
+      },
+      {
+        "name": "sdg_0136.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c0ccd297b197eae156e_run_9_seed_100341715.eye_00_000060.jpg"
+      },
+      {
+        "name": "sdg_0137.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c0ccd297b197eae156e_run_9_seed_100341715.eye_00_000075.jpg"
+      },
+      {
+        "name": "sdg_0138.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c0ccd297b197eae156e_run_9_seed_100341715.eye_00_000165.jpg"
+      },
+      {
+        "name": "sdg_0139.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c0ccd297b197eae156e_run_9_seed_100341715.eye_00_000255.jpg"
+      },
+      {
+        "name": "sdg_0140.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c0ccd297b197eae156e_run_9_seed_100341715.eye_00_000270.jpg"
+      },
+      {
+        "name": "sdg_0141.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c0ccd297b197eae156e_run_9_seed_100341715.eye_03_000135.jpg"
+      },
+      {
+        "name": "sdg_0142.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c0ccd297b197eae156e_run_9_seed_100341715.eye_03_000150.jpg"
+      },
+      {
+        "name": "sdg_0143.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c0ccd297b197eae156e_run_9_seed_100341715.eye_03_000195.jpg"
+      },
+      {
+        "name": "sdg_0144.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c0ccd297b197eae156e_run_9_seed_100341715.eye_03_000270.jpg"
+      },
+      {
+        "name": "sdg_0145.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c1aef216ec5fd0e8b68_run_37_seed_525185096.ceiling_00_000060.jpg"
+      },
+      {
+        "name": "sdg_0146.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c1aef216ec5fd0e8b68_run_37_seed_525185096.ceiling_00_000210.jpg"
+      },
+      {
+        "name": "sdg_0147.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c1aef216ec5fd0e8b68_run_37_seed_525185096.ceiling_00_000225.jpg"
+      },
+      {
+        "name": "sdg_0148.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c1aef216ec5fd0e8b68_run_37_seed_525185096.eye_00_000000.jpg"
+      },
+      {
+        "name": "sdg_0149.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c1aef216ec5fd0e8b68_run_37_seed_525185096.eye_00_000090.jpg"
+      },
+      {
+        "name": "sdg_0150.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c1aef216ec5fd0e8b68_run_37_seed_525185096.eye_00_000135.jpg"
+      },
+      {
+        "name": "sdg_0151.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c1aef216ec5fd0e8b68_run_37_seed_525185096.eye_01_000015.jpg"
+      },
+      {
+        "name": "sdg_0152.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c1aef216ec5fd0e8b68_run_37_seed_525185096.eye_01_000030.jpg"
+      },
+      {
+        "name": "sdg_0153.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c1aef216ec5fd0e8b68_run_37_seed_525185096.eye_01_000150.jpg"
+      },
+      {
+        "name": "sdg_0154.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c1aef216ec5fd0e8b68_run_37_seed_525185096.eye_01_000270.jpg"
+      },
+      {
+        "name": "sdg_0155.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c240296e83b03e72fda_run_3_seed_535489503.ceiling_00_000045.jpg"
+      },
+      {
+        "name": "sdg_0156.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c240296e83b03e72fda_run_3_seed_535489503.ceiling_00_000225.jpg"
+      },
+      {
+        "name": "sdg_0157.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c240296e83b03e72fda_run_3_seed_535489503.eye_00_000090.jpg"
+      },
+      {
+        "name": "sdg_0158.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c240296e83b03e72fda_run_3_seed_535489503.eye_04_000195.jpg"
+      },
+      {
+        "name": "sdg_0159.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c240296e83b03e72fda_run_3_seed_535489503.eye_04_000270.jpg"
+      },
+      {
+        "name": "sdg_0160.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c5adf753ae085bda990_run_57_seed_63362865.ceiling_00_000000.jpg"
+      },
+      {
+        "name": "sdg_0161.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c5adf753ae085bda990_run_57_seed_63362865.ceiling_00_000210.jpg"
+      },
+      {
+        "name": "sdg_0162.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c5adf753ae085bda990_run_57_seed_63362865.ceiling_00_000255.jpg"
+      },
+      {
+        "name": "sdg_0163.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c5adf753ae085bda990_run_57_seed_63362865.ceiling_00_000285.jpg"
+      },
+      {
+        "name": "sdg_0164.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c5adf753ae085bda990_run_57_seed_63362865.eye_01_000015.jpg"
+      },
+      {
+        "name": "sdg_0165.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c5adf753ae085bda990_run_57_seed_63362865.eye_03_000045.jpg"
+      },
+      {
+        "name": "sdg_0166.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c5adf753ae085bda990_run_57_seed_63362865.eye_03_000150.jpg"
+      },
+      {
+        "name": "sdg_0167.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c8732e40ee289c0268c_run_4_seed_1752850249.ceiling_00_000030.jpg"
+      },
+      {
+        "name": "sdg_0168.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c8732e40ee289c0268c_run_4_seed_1752850249.eye_00_000015.jpg"
+      },
+      {
+        "name": "sdg_0169.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c8732e40ee289c0268c_run_4_seed_1752850249.eye_00_000060.jpg"
+      },
+      {
+        "name": "sdg_0170.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c8732e40ee289c0268c_run_4_seed_1752850249.eye_00_000255.jpg"
+      },
+      {
+        "name": "sdg_0171.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c8732e40ee289c0268c_run_4_seed_1752850249.eye_04_000000.jpg"
+      },
+      {
+        "name": "sdg_0172.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c8732e40ee289c0268c_run_4_seed_1752850249.eye_04_000060.jpg"
+      },
+      {
+        "name": "sdg_0173.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c8732e40ee289c0268c_run_4_seed_1752850249.eye_04_000135.jpg"
+      },
+      {
+        "name": "sdg_0174.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c8732e40ee289c0268c_run_4_seed_1752850249.eye_04_000240.jpg"
+      },
+      {
+        "name": "sdg_0175.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c8732e40ee289c0268c_run_4_seed_1752850249.eye_04_000255.jpg"
+      },
+      {
+        "name": "sdg_0176.jpg",
+        "source": "sdg",
+        "dataset_selector": "0c8732e40ee289c0268c_run_4_seed_1752850249.eye_04_000285.jpg"
+      },
+      {
+        "name": "sdg_0177.jpg",
+        "source": "sdg",
+        "dataset_selector": "0cb68fc045c6fd8ca9c5_run_15_seed_356596785.eye_00_000120.jpg"
+      },
+      {
+        "name": "sdg_0178.jpg",
+        "source": "sdg",
+        "dataset_selector": "0cb68fc045c6fd8ca9c5_run_15_seed_356596785.eye_00_000135.jpg"
+      },
+      {
+        "name": "sdg_0179.jpg",
+        "source": "sdg",
+        "dataset_selector": "0cb68fc045c6fd8ca9c5_run_15_seed_356596785.eye_00_000285.jpg"
+      },
+      {
+        "name": "sdg_0180.jpg",
+        "source": "sdg",
+        "dataset_selector": "0cb68fc045c6fd8ca9c5_run_15_seed_356596785.eye_04_000000.jpg"
+      },
+      {
+        "name": "sdg_0181.jpg",
+        "source": "sdg",
+        "dataset_selector": "0cb68fc045c6fd8ca9c5_run_15_seed_356596785.eye_04_000135.jpg"
+      },
+      {
+        "name": "sdg_0182.jpg",
+        "source": "sdg",
+        "dataset_selector": "0cb68fc045c6fd8ca9c5_run_15_seed_356596785.eye_04_000165.jpg"
+      },
+      {
+        "name": "sdg_0183.jpg",
+        "source": "sdg",
+        "dataset_selector": "0cb68fc045c6fd8ca9c5_run_15_seed_356596785.eye_04_000195.jpg"
+      },
+      {
+        "name": "sdg_0184.jpg",
+        "source": "sdg",
+        "dataset_selector": "0cb68fc045c6fd8ca9c5_run_15_seed_356596785.eye_04_000210.jpg"
+      },
+      {
+        "name": "sdg_0185.jpg",
+        "source": "sdg",
+        "dataset_selector": "0cf209b8477ddd9c3dd4_run_8_seed_1351242215.ceiling_00_000255.jpg"
+      },
+      {
+        "name": "sdg_0186.jpg",
+        "source": "sdg",
+        "dataset_selector": "0cf209b8477ddd9c3dd4_run_8_seed_1351242215.ceiling_00_000270.jpg"
+      },
+      {
+        "name": "sdg_0187.jpg",
+        "source": "sdg",
+        "dataset_selector": "0cf209b8477ddd9c3dd4_run_8_seed_1351242215.eye_00_000000.jpg"
+      },
+      {
+        "name": "sdg_0188.jpg",
+        "source": "sdg",
+        "dataset_selector": "0cf209b8477ddd9c3dd4_run_8_seed_1351242215.eye_00_000090.jpg"
+      },
+      {
+        "name": "sdg_0189.jpg",
+        "source": "sdg",
+        "dataset_selector": "0cf209b8477ddd9c3dd4_run_8_seed_1351242215.eye_00_000105.jpg"
+      },
+      {
+        "name": "sdg_0190.jpg",
+        "source": "sdg",
+        "dataset_selector": "0cf209b8477ddd9c3dd4_run_8_seed_1351242215.eye_00_000165.jpg"
+      },
+      {
+        "name": "sdg_0191.jpg",
+        "source": "sdg",
+        "dataset_selector": "0cf209b8477ddd9c3dd4_run_8_seed_1351242215.eye_00_000255.jpg"
+      },
+      {
+        "name": "sdg_0192.jpg",
+        "source": "sdg",
+        "dataset_selector": "0cf209b8477ddd9c3dd4_run_8_seed_1351242215.eye_01_000045.jpg"
+      },
+      {
+        "name": "sdg_0193.jpg",
+        "source": "sdg",
+        "dataset_selector": "0cf209b8477ddd9c3dd4_run_8_seed_1351242215.eye_01_000090.jpg"
+      },
+      {
+        "name": "sdg_0194.jpg",
+        "source": "sdg",
+        "dataset_selector": "0d23e2e65d926789901d_run_7_seed_532635653.ceiling_00_000015.jpg"
+      },
+      {
+        "name": "sdg_0195.jpg",
+        "source": "sdg",
+        "dataset_selector": "0d23e2e65d926789901d_run_7_seed_532635653.ceiling_00_000090.jpg"
+      },
+      {
+        "name": "sdg_0196.jpg",
+        "source": "sdg",
+        "dataset_selector": "0d23e2e65d926789901d_run_7_seed_532635653.ceiling_00_000180.jpg"
+      },
+      {
+        "name": "sdg_0197.jpg",
+        "source": "sdg",
+        "dataset_selector": "0d23e2e65d926789901d_run_7_seed_532635653.eye_01_000015.jpg"
+      },
+      {
+        "name": "sdg_0198.jpg",
+        "source": "sdg",
+        "dataset_selector": "0d23e2e65d926789901d_run_7_seed_532635653.eye_01_000075.jpg"
+      },
+      {
+        "name": "sdg_0199.jpg",
+        "source": "sdg",
+        "dataset_selector": "0d23e2e65d926789901d_run_7_seed_532635653.eye_01_000180.jpg"
+      },
+      {
+        "name": "sdg_0200.jpg",
+        "source": "sdg",
+        "dataset_selector": "0d23e2e65d926789901d_run_7_seed_532635653.eye_01_000240.jpg"
+      },
+      {
+        "name": "sdg_0201.jpg",
+        "source": "sdg",
+        "dataset_selector": "0d91190f3f7ee9f5c091_run_7_seed_1616153258.ceiling_00_000015.jpg"
+      },
+      {
+        "name": "sdg_0202.jpg",
+        "source": "sdg",
+        "dataset_selector": "0d91190f3f7ee9f5c091_run_7_seed_1616153258.ceiling_00_000195.jpg"
+      },
+      {
+        "name": "sdg_0203.jpg",
+        "source": "sdg",
+        "dataset_selector": "0d91190f3f7ee9f5c091_run_7_seed_1616153258.ceiling_00_000210.jpg"
+      },
+      {
+        "name": "sdg_0204.jpg",
+        "source": "sdg",
+        "dataset_selector": "0d91190f3f7ee9f5c091_run_7_seed_1616153258.eye_00_000195.jpg"
+      },
+      {
+        "name": "sdg_0205.jpg",
+        "source": "sdg",
+        "dataset_selector": "0d91190f3f7ee9f5c091_run_7_seed_1616153258.eye_00_000255.jpg"
+      },
+      {
+        "name": "sdg_0206.jpg",
+        "source": "sdg",
+        "dataset_selector": "0d91190f3f7ee9f5c091_run_7_seed_1616153258.eye_04_000030.jpg"
+      },
+      {
+        "name": "sdg_0207.jpg",
+        "source": "sdg",
+        "dataset_selector": "0d91190f3f7ee9f5c091_run_7_seed_1616153258.eye_04_000060.jpg"
+      },
+      {
+        "name": "sdg_0208.jpg",
+        "source": "sdg",
+        "dataset_selector": "0da71e07a0d4f15c8a93_run_4_seed_308771981.ceiling_00_000030.jpg"
+      },
+      {
+        "name": "sdg_0209.jpg",
+        "source": "sdg",
+        "dataset_selector": "0da71e07a0d4f15c8a93_run_4_seed_308771981.ceiling_00_000060.jpg"
+      },
+      {
+        "name": "sdg_0210.jpg",
+        "source": "sdg",
+        "dataset_selector": "0da71e07a0d4f15c8a93_run_4_seed_308771981.ceiling_00_000120.jpg"
+      },
+      {
+        "name": "sdg_0211.jpg",
+        "source": "sdg",
+        "dataset_selector": "0da71e07a0d4f15c8a93_run_4_seed_308771981.ceiling_00_000225.jpg"
+      },
+      {
+        "name": "sdg_0212.jpg",
+        "source": "sdg",
+        "dataset_selector": "0da71e07a0d4f15c8a93_run_4_seed_308771981.ceiling_00_000240.jpg"
+      },
+      {
+        "name": "sdg_0213.jpg",
+        "source": "sdg",
+        "dataset_selector": "0da71e07a0d4f15c8a93_run_4_seed_308771981.eye_02_000165.jpg"
+      },
+      {
+        "name": "sdg_0214.jpg",
+        "source": "sdg",
+        "dataset_selector": "0da71e07a0d4f15c8a93_run_4_seed_308771981.eye_02_000240.jpg"
+      },
+      {
+        "name": "sdg_0215.jpg",
+        "source": "sdg",
+        "dataset_selector": "0da71e07a0d4f15c8a93_run_4_seed_308771981.eye_03_000270.jpg"
+      },
+      {
+        "name": "sdg_0216.jpg",
+        "source": "sdg",
+        "dataset_selector": "0dddad851ec6279631a3_run_30_seed_1396237978.ceiling_00_000030.jpg"
+      },
+      {
+        "name": "sdg_0217.jpg",
+        "source": "sdg",
+        "dataset_selector": "0dddad851ec6279631a3_run_30_seed_1396237978.ceiling_00_000060.jpg"
+      },
+      {
+        "name": "sdg_0218.jpg",
+        "source": "sdg",
+        "dataset_selector": "0dddad851ec6279631a3_run_30_seed_1396237978.ceiling_00_000075.jpg"
+      },
+      {
+        "name": "sdg_0219.jpg",
+        "source": "sdg",
+        "dataset_selector": "0dddad851ec6279631a3_run_30_seed_1396237978.ceiling_00_000105.jpg"
+      },
+      {
+        "name": "sdg_0220.jpg",
+        "source": "sdg",
+        "dataset_selector": "0dddad851ec6279631a3_run_30_seed_1396237978.ceiling_00_000120.jpg"
+      },
+      {
+        "name": "sdg_0221.jpg",
+        "source": "sdg",
+        "dataset_selector": "0dddad851ec6279631a3_run_30_seed_1396237978.ceiling_00_000135.jpg"
+      },
+      {
+        "name": "sdg_0222.jpg",
+        "source": "sdg",
+        "dataset_selector": "0dddad851ec6279631a3_run_30_seed_1396237978.ceiling_00_000255.jpg"
+      },
+      {
+        "name": "sdg_0223.jpg",
+        "source": "sdg",
+        "dataset_selector": "0dddad851ec6279631a3_run_30_seed_1396237978.ceiling_00_000270.jpg"
+      },
+      {
+        "name": "sdg_0224.jpg",
+        "source": "sdg",
+        "dataset_selector": "0dddad851ec6279631a3_run_30_seed_1396237978.eye_00_000135.jpg"
+      },
+      {
+        "name": "sdg_0225.jpg",
+        "source": "sdg",
+        "dataset_selector": "0dddad851ec6279631a3_run_30_seed_1396237978.eye_01_000060.jpg"
+      },
+      {
+        "name": "sdg_0226.jpg",
+        "source": "sdg",
+        "dataset_selector": "0dddad851ec6279631a3_run_30_seed_1396237978.eye_01_000105.jpg"
+      },
+      {
+        "name": "sdg_0227.jpg",
+        "source": "sdg",
+        "dataset_selector": "0dddad851ec6279631a3_run_30_seed_1396237978.eye_01_000180.jpg"
+      },
+      {
+        "name": "sdg_0228.jpg",
+        "source": "sdg",
+        "dataset_selector": "0dddad851ec6279631a3_run_30_seed_1396237978.eye_01_000195.jpg"
+      },
+      {
+        "name": "sdg_0229.jpg",
+        "source": "sdg",
+        "dataset_selector": "0e64266429f3dd5bfd9d_run_4_seed_1346356842.eye_01_000000.jpg"
+      },
+      {
+        "name": "sdg_0230.jpg",
+        "source": "sdg",
+        "dataset_selector": "0e64266429f3dd5bfd9d_run_4_seed_1346356842.eye_01_000045.jpg"
+      },
+      {
+        "name": "sdg_0231.jpg",
+        "source": "sdg",
+        "dataset_selector": "0e64266429f3dd5bfd9d_run_4_seed_1346356842.eye_01_000165.jpg"
+      },
+      {
+        "name": "sdg_0232.jpg",
+        "source": "sdg",
+        "dataset_selector": "0e64266429f3dd5bfd9d_run_4_seed_1346356842.eye_01_000180.jpg"
+      },
+      {
+        "name": "sdg_0233.jpg",
+        "source": "sdg",
+        "dataset_selector": "0e64266429f3dd5bfd9d_run_4_seed_1346356842.eye_01_000210.jpg"
+      },
+      {
+        "name": "sdg_0234.jpg",
+        "source": "sdg",
+        "dataset_selector": "0e64266429f3dd5bfd9d_run_4_seed_1346356842.eye_04_000105.jpg"
+      },
+      {
+        "name": "sdg_0235.jpg",
+        "source": "sdg",
+        "dataset_selector": "0e64266429f3dd5bfd9d_run_4_seed_1346356842.eye_04_000135.jpg"
+      },
+      {
+        "name": "sdg_0236.jpg",
+        "source": "sdg",
+        "dataset_selector": "0e64266429f3dd5bfd9d_run_4_seed_1346356842.eye_04_000150.jpg"
+      },
+      {
+        "name": "sdg_0237.jpg",
+        "source": "sdg",
+        "dataset_selector": "0e64266429f3dd5bfd9d_run_4_seed_1346356842.eye_04_000240.jpg"
+      },
+      {
+        "name": "sdg_0238.jpg",
+        "source": "sdg",
+        "dataset_selector": "0ed5a06d770847733684_run_24_seed_1673229932.ceiling_00_000090.jpg"
+      },
+      {
+        "name": "sdg_0239.jpg",
+        "source": "sdg",
+        "dataset_selector": "0ed5a06d770847733684_run_24_seed_1673229932.ceiling_00_000105.jpg"
+      },
+      {
+        "name": "sdg_0240.jpg",
+        "source": "sdg",
+        "dataset_selector": "0ed5a06d770847733684_run_24_seed_1673229932.ceiling_00_000120.jpg"
+      },
+      {
+        "name": "sdg_0241.jpg",
+        "source": "sdg",
+        "dataset_selector": "0ed5a06d770847733684_run_24_seed_1673229932.eye_01_000060.jpg"
+      },
+      {
+        "name": "sdg_0242.jpg",
+        "source": "sdg",
+        "dataset_selector": "0ed5a06d770847733684_run_24_seed_1673229932.eye_03_000135.jpg"
+      },
+      {
+        "name": "sdg_0243.jpg",
+        "source": "sdg",
+        "dataset_selector": "0ed5a06d770847733684_run_24_seed_1673229932.eye_03_000150.jpg"
+      },
+      {
+        "name": "sdg_0244.jpg",
+        "source": "sdg",
+        "dataset_selector": "0ed5a06d770847733684_run_24_seed_1673229932.eye_03_000165.jpg"
+      },
+      {
+        "name": "sdg_0245.jpg",
+        "source": "sdg",
+        "dataset_selector": "0ed5a06d770847733684_run_24_seed_1673229932.eye_03_000210.jpg"
+      },
+      {
+        "name": "sdg_0246.jpg",
+        "source": "sdg",
+        "dataset_selector": "0ed5a06d770847733684_run_24_seed_1673229932.eye_03_000270.jpg"
+      },
+      {
+        "name": "sdg_0247.jpg",
+        "source": "sdg",
+        "dataset_selector": "0ed5a06d770847733684_run_24_seed_1673229932.eye_03_000285.jpg"
+      },
+      {
+        "name": "sdg_0248.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f05d52d60a337528b7b_run_17_seed_1910672968.ceiling_00_000135.jpg"
+      },
+      {
+        "name": "sdg_0249.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f05d52d60a337528b7b_run_17_seed_1910672968.eye_00_000000.jpg"
+      },
+      {
+        "name": "sdg_0250.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f05d52d60a337528b7b_run_17_seed_1910672968.eye_00_000060.jpg"
+      },
+      {
+        "name": "sdg_0251.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f05d52d60a337528b7b_run_17_seed_1910672968.eye_00_000090.jpg"
+      },
+      {
+        "name": "sdg_0252.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f05d52d60a337528b7b_run_17_seed_1910672968.eye_00_000255.jpg"
+      },
+      {
+        "name": "sdg_0253.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f05d52d60a337528b7b_run_17_seed_1910672968.eye_04_000150.jpg"
+      },
+      {
+        "name": "sdg_0254.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f788233c15247e76f60_run_2_seed_934395929.ceiling_00_000045.jpg"
+      },
+      {
+        "name": "sdg_0255.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f788233c15247e76f60_run_2_seed_934395929.ceiling_00_000060.jpg"
+      },
+      {
+        "name": "sdg_0256.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f788233c15247e76f60_run_2_seed_934395929.ceiling_00_000075.jpg"
+      },
+      {
+        "name": "sdg_0257.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f788233c15247e76f60_run_2_seed_934395929.ceiling_00_000180.jpg"
+      },
+      {
+        "name": "sdg_0258.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f788233c15247e76f60_run_2_seed_934395929.ceiling_00_000255.jpg"
+      },
+      {
+        "name": "sdg_0259.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f788233c15247e76f60_run_2_seed_934395929.eye_00_000015.jpg"
+      },
+      {
+        "name": "sdg_0260.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f788233c15247e76f60_run_2_seed_934395929.eye_00_000240.jpg"
+      },
+      {
+        "name": "sdg_0261.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f788233c15247e76f60_run_2_seed_934395929.eye_04_000060.jpg"
+      },
+      {
+        "name": "sdg_0262.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f788233c15247e76f60_run_2_seed_934395929.eye_04_000210.jpg"
+      },
+      {
+        "name": "sdg_0263.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f788233c15247e76f60_run_2_seed_934395929.eye_04_000240.jpg"
+      },
+      {
+        "name": "sdg_0264.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f8152cfbf95a8bce1c2_run_5_seed_2057856093.ceiling_00_000285.jpg"
+      },
+      {
+        "name": "sdg_0265.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f8152cfbf95a8bce1c2_run_5_seed_2057856093.eye_00_000105.jpg"
+      },
+      {
+        "name": "sdg_0266.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f8152cfbf95a8bce1c2_run_5_seed_2057856093.eye_00_000195.jpg"
+      },
+      {
+        "name": "sdg_0267.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f8152cfbf95a8bce1c2_run_5_seed_2057856093.eye_00_000270.jpg"
+      },
+      {
+        "name": "sdg_0268.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f8152cfbf95a8bce1c2_run_5_seed_2057856093.eye_01_000030.jpg"
+      },
+      {
+        "name": "sdg_0269.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f8152cfbf95a8bce1c2_run_5_seed_2057856093.eye_01_000045.jpg"
+      },
+      {
+        "name": "sdg_0270.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f8152cfbf95a8bce1c2_run_5_seed_2057856093.eye_01_000270.jpg"
+      },
+      {
+        "name": "sdg_0271.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f85d9f2f8bf32a79461_run_4_seed_911620014.ceiling_00_000000.jpg"
+      },
+      {
+        "name": "sdg_0272.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f85d9f2f8bf32a79461_run_4_seed_911620014.ceiling_00_000105.jpg"
+      },
+      {
+        "name": "sdg_0273.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f85d9f2f8bf32a79461_run_4_seed_911620014.eye_03_000165.jpg"
+      },
+      {
+        "name": "sdg_0274.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f85d9f2f8bf32a79461_run_4_seed_911620014.eye_04_000000.jpg"
+      },
+      {
+        "name": "sdg_0275.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f85d9f2f8bf32a79461_run_4_seed_911620014.eye_04_000150.jpg"
+      },
+      {
+        "name": "sdg_0276.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f85d9f2f8bf32a79461_run_4_seed_911620014.eye_04_000165.jpg"
+      },
+      {
+        "name": "sdg_0277.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f85d9f2f8bf32a79461_run_4_seed_911620014.eye_04_000195.jpg"
+      },
+      {
+        "name": "sdg_0278.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f85d9f2f8bf32a79461_run_4_seed_911620014.eye_04_000225.jpg"
+      },
+      {
+        "name": "sdg_0279.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f9d28ada0d36d94a4e3_run_12_seed_38433030.ceiling_00_000090.jpg"
+      },
+      {
+        "name": "sdg_0280.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f9d28ada0d36d94a4e3_run_12_seed_38433030.ceiling_00_000120.jpg"
+      },
+      {
+        "name": "sdg_0281.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f9d28ada0d36d94a4e3_run_12_seed_38433030.ceiling_00_000135.jpg"
+      },
+      {
+        "name": "sdg_0282.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f9d28ada0d36d94a4e3_run_12_seed_38433030.ceiling_00_000150.jpg"
+      },
+      {
+        "name": "sdg_0283.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f9d28ada0d36d94a4e3_run_12_seed_38433030.eye_03_000000.jpg"
+      },
+      {
+        "name": "sdg_0284.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f9d28ada0d36d94a4e3_run_12_seed_38433030.eye_03_000165.jpg"
+      },
+      {
+        "name": "sdg_0285.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f9d28ada0d36d94a4e3_run_12_seed_38433030.eye_03_000210.jpg"
+      },
+      {
+        "name": "sdg_0286.jpg",
+        "source": "sdg",
+        "dataset_selector": "0f9d28ada0d36d94a4e3_run_12_seed_38433030.eye_04_000150.jpg"
+      },
+      {
+        "name": "ss_0000.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0000_000090.jpg"
+      },
+      {
+        "name": "ss_0001.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0000_005040.jpg"
+      },
+      {
+        "name": "ss_0002.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0002_002700.jpg"
+      },
+      {
+        "name": "ss_0003.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0002_008370.jpg"
+      },
+      {
+        "name": "ss_0004.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0004_001440.jpg"
+      },
+      {
+        "name": "ss_0005.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0006_002070.jpg"
+      },
+      {
+        "name": "ss_0006.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0006_006030.jpg"
+      },
+      {
+        "name": "ss_0007.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0006_006570.jpg"
+      },
+      {
+        "name": "ss_0008.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0008_004050.jpg"
+      },
+      {
+        "name": "ss_0009.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0008_007560.jpg"
+      },
+      {
+        "name": "ss_0010.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0010_001530.jpg"
+      },
+      {
+        "name": "ss_0011.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0010_003150.jpg"
+      },
+      {
+        "name": "ss_0012.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0010_004410.jpg"
+      },
+      {
+        "name": "ss_0013.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0010_004950.jpg"
+      },
+      {
+        "name": "ss_0014.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0010_008010.jpg"
+      },
+      {
+        "name": "ss_0015.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0010_008100.jpg"
+      },
+      {
+        "name": "ss_0016.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0012_000000.jpg"
+      },
+      {
+        "name": "ss_0017.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0012_004320.jpg"
+      },
+      {
+        "name": "ss_0018.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0012_004860.jpg"
+      },
+      {
+        "name": "ss_0019.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0012_007650.jpg"
+      },
+      {
+        "name": "ss_0020.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0014_000630.jpg"
+      },
+      {
+        "name": "ss_0021.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0014_000900.jpg"
+      },
+      {
+        "name": "ss_0022.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0014_001800.jpg"
+      },
+      {
+        "name": "ss_0023.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0014_004140.jpg"
+      },
+      {
+        "name": "ss_0024.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0014_008010.jpg"
+      },
+      {
+        "name": "ss_0025.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0016_000450.jpg"
+      },
+      {
+        "name": "ss_0026.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0016_001350.jpg"
+      },
+      {
+        "name": "ss_0027.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0016_003150.jpg"
+      },
+      {
+        "name": "ss_0028.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0016_003600.jpg"
+      },
+      {
+        "name": "ss_0029.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0019_000450.jpg"
+      },
+      {
+        "name": "ss_0030.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0019_001260.jpg"
+      },
+      {
+        "name": "ss_0031.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0019_002070.jpg"
+      },
+      {
+        "name": "ss_0032.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0019_007290.jpg"
+      },
+      {
+        "name": "ss_0033.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_000_Camera_0019_008730.jpg"
+      },
+      {
+        "name": "ss_0034.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_002_Camera_0000_001080.jpg"
+      },
+      {
+        "name": "ss_0035.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_002_Camera_0000_001890.jpg"
+      },
+      {
+        "name": "ss_0036.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_002_Camera_0000_002070.jpg"
+      },
+      {
+        "name": "ss_0037.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_002_Camera_0002_001170.jpg"
+      },
+      {
+        "name": "ss_0038.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_002_Camera_0004_000270.jpg"
+      },
+      {
+        "name": "ss_0039.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_002_Camera_0004_004410.jpg"
+      },
+      {
+        "name": "ss_0040.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_002_Camera_0004_004950.jpg"
+      },
+      {
+        "name": "ss_0041.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_002_Camera_0006_000540.jpg"
+      },
+      {
+        "name": "ss_0042.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_002_Camera_0006_000630.jpg"
+      },
+      {
+        "name": "ss_0043.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_002_Camera_0006_002340.jpg"
+      },
+      {
+        "name": "ss_0044.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_002_Camera_0006_006120.jpg"
+      },
+      {
+        "name": "ss_0045.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_002_Camera_0006_007740.jpg"
+      },
+      {
+        "name": "ss_0046.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_002_Camera_0006_008910.jpg"
+      },
+      {
+        "name": "ss_0047.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_002_Camera_0008_001260.jpg"
+      },
+      {
+        "name": "ss_0048.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_002_Camera_0008_007200.jpg"
+      },
+      {
+        "name": "ss_0049.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_002_Camera_0008_008730.jpg"
+      },
+      {
+        "name": "ss_0050.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_002_Camera_0012_002700.jpg"
+      },
+      {
+        "name": "ss_0051.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_002_Camera_0012_002880.jpg"
+      },
+      {
+        "name": "ss_0052.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_002_Camera_0012_003960.jpg"
+      },
+      {
+        "name": "ss_0053.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_002_Camera_0012_006030.jpg"
+      },
+      {
+        "name": "ss_0054.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_002_Camera_0014_005220.jpg"
+      },
+      {
+        "name": "ss_0055.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_002_Camera_0016_001800.jpg"
+      },
+      {
+        "name": "ss_0056.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_002_Camera_0016_003240.jpg"
+      },
+      {
+        "name": "ss_0057.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_002_Camera_0016_004770.jpg"
+      },
+      {
+        "name": "ss_0058.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_002_Camera_0016_006210.jpg"
+      },
+      {
+        "name": "ss_0059.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_002_Camera_0016_007380.jpg"
+      },
+      {
+        "name": "ss_0060.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_002_Camera_0018_006210.jpg"
+      },
+      {
+        "name": "ss_0061.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_002_Camera_0018_008640.jpg"
+      },
+      {
+        "name": "ss_0062.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0000_001170.jpg"
+      },
+      {
+        "name": "ss_0063.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0000_003780.jpg"
+      },
+      {
+        "name": "ss_0064.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0000_007110.jpg"
+      },
+      {
+        "name": "ss_0065.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0000_007290.jpg"
+      },
+      {
+        "name": "ss_0066.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0002_002160.jpg"
+      },
+      {
+        "name": "ss_0067.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0002_003960.jpg"
+      },
+      {
+        "name": "ss_0068.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0002_004590.jpg"
+      },
+      {
+        "name": "ss_0069.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0002_005400.jpg"
+      },
+      {
+        "name": "ss_0070.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0004_003240.jpg"
+      },
+      {
+        "name": "ss_0071.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0004_004410.jpg"
+      },
+      {
+        "name": "ss_0072.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0004_004770.jpg"
+      },
+      {
+        "name": "ss_0073.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0007_000810.jpg"
+      },
+      {
+        "name": "ss_0074.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0007_004590.jpg"
+      },
+      {
+        "name": "ss_0075.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0009_003060.jpg"
+      },
+      {
+        "name": "ss_0076.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0009_003420.jpg"
+      },
+      {
+        "name": "ss_0077.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0009_004770.jpg"
+      },
+      {
+        "name": "ss_0078.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0009_006030.jpg"
+      },
+      {
+        "name": "ss_0079.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0009_008280.jpg"
+      },
+      {
+        "name": "ss_0080.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0009_008370.jpg"
+      },
+      {
+        "name": "ss_0081.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0011_000540.jpg"
+      },
+      {
+        "name": "ss_0082.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0011_002880.jpg"
+      },
+      {
+        "name": "ss_0083.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0011_007650.jpg"
+      },
+      {
+        "name": "ss_0084.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0011_007920.jpg"
+      },
+      {
+        "name": "ss_0085.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0013_001080.jpg"
+      },
+      {
+        "name": "ss_0086.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0015_001530.jpg"
+      },
+      {
+        "name": "ss_0087.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0015_007200.jpg"
+      },
+      {
+        "name": "ss_0088.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0015_008010.jpg"
+      },
+      {
+        "name": "ss_0089.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0017_000000.jpg"
+      },
+      {
+        "name": "ss_0090.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0017_000450.jpg"
+      },
+      {
+        "name": "ss_0091.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0017_001260.jpg"
+      },
+      {
+        "name": "ss_0092.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0017_003150.jpg"
+      },
+      {
+        "name": "ss_0093.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0017_004590.jpg"
+      },
+      {
+        "name": "ss_0094.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0017_005400.jpg"
+      },
+      {
+        "name": "ss_0095.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0017_007110.jpg"
+      },
+      {
+        "name": "ss_0096.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_004_Camera_0019_004950.jpg"
+      },
+      {
+        "name": "ss_0097.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0000_002520.jpg"
+      },
+      {
+        "name": "ss_0098.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0000_003330.jpg"
+      },
+      {
+        "name": "ss_0099.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0000_004950.jpg"
+      },
+      {
+        "name": "ss_0100.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0000_005040.jpg"
+      },
+      {
+        "name": "ss_0101.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0000_007650.jpg"
+      },
+      {
+        "name": "ss_0102.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0002_002790.jpg"
+      },
+      {
+        "name": "ss_0103.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0002_005040.jpg"
+      },
+      {
+        "name": "ss_0104.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0002_005850.jpg"
+      },
+      {
+        "name": "ss_0105.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0002_005940.jpg"
+      },
+      {
+        "name": "ss_0106.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0002_007020.jpg"
+      },
+      {
+        "name": "ss_0107.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0002_007830.jpg"
+      },
+      {
+        "name": "ss_0108.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0004_001260.jpg"
+      },
+      {
+        "name": "ss_0109.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0004_002160.jpg"
+      },
+      {
+        "name": "ss_0110.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0004_004950.jpg"
+      },
+      {
+        "name": "ss_0111.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0004_006210.jpg"
+      },
+      {
+        "name": "ss_0112.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0006_002250.jpg"
+      },
+      {
+        "name": "ss_0113.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0006_003420.jpg"
+      },
+      {
+        "name": "ss_0114.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0006_005040.jpg"
+      },
+      {
+        "name": "ss_0115.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0006_005760.jpg"
+      },
+      {
+        "name": "ss_0116.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0006_008190.jpg"
+      },
+      {
+        "name": "ss_0117.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0009_000180.jpg"
+      },
+      {
+        "name": "ss_0118.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0009_003600.jpg"
+      },
+      {
+        "name": "ss_0119.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0009_006300.jpg"
+      },
+      {
+        "name": "ss_0120.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0012_001710.jpg"
+      },
+      {
+        "name": "ss_0121.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0012_003870.jpg"
+      },
+      {
+        "name": "ss_0122.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0012_005040.jpg"
+      },
+      {
+        "name": "ss_0123.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0012_008460.jpg"
+      },
+      {
+        "name": "ss_0124.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0012_008820.jpg"
+      },
+      {
+        "name": "ss_0125.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0014_000090.jpg"
+      },
+      {
+        "name": "ss_0126.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0014_002520.jpg"
+      },
+      {
+        "name": "ss_0127.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0014_005130.jpg"
+      },
+      {
+        "name": "ss_0128.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0014_005310.jpg"
+      },
+      {
+        "name": "ss_0129.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0016_002880.jpg"
+      },
+      {
+        "name": "ss_0130.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0016_004320.jpg"
+      },
+      {
+        "name": "ss_0131.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0016_005400.jpg"
+      },
+      {
+        "name": "ss_0132.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0016_006480.jpg"
+      },
+      {
+        "name": "ss_0133.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0016_006840.jpg"
+      },
+      {
+        "name": "ss_0134.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0016_007290.jpg"
+      },
+      {
+        "name": "ss_0135.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0018_002160.jpg"
+      },
+      {
+        "name": "ss_0136.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0018_002610.jpg"
+      },
+      {
+        "name": "ss_0137.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0018_005220.jpg"
+      },
+      {
+        "name": "ss_0138.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_familyA_train/Warehouse_006_Camera_0018_007740.jpg"
+      },
+      {
+        "name": "ss_0139.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_008_Camera_0000_000180.jpg"
+      },
+      {
+        "name": "ss_0140.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_008_Camera_0000_004500.jpg"
+      },
+      {
+        "name": "ss_0141.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_008_Camera_0000_004770.jpg"
+      },
+      {
+        "name": "ss_0142.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_008_Camera_0000_007920.jpg"
+      },
+      {
+        "name": "ss_0143.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_008_Camera_0001_008910.jpg"
+      },
+      {
+        "name": "ss_0144.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_008_Camera_0002_001350.jpg"
+      },
+      {
+        "name": "ss_0145.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_008_Camera_0002_006750.jpg"
+      },
+      {
+        "name": "ss_0146.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_008_Camera_0002_007200.jpg"
+      },
+      {
+        "name": "ss_0147.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_008_Camera_0003_003420.jpg"
+      },
+      {
+        "name": "ss_0148.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_008_Camera_0003_006660.jpg"
+      },
+      {
+        "name": "ss_0149.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_008_Camera_0003_006840.jpg"
+      },
+      {
+        "name": "ss_0150.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_008_Camera_0004_001530.jpg"
+      },
+      {
+        "name": "ss_0151.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_008_Camera_0004_005130.jpg"
+      },
+      {
+        "name": "ss_0152.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_008_Camera_0004_006480.jpg"
+      },
+      {
+        "name": "ss_0153.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_008_Camera_0005_004410.jpg"
+      },
+      {
+        "name": "ss_0154.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_008_Camera_0005_004500.jpg"
+      },
+      {
+        "name": "ss_0155.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_008_Camera_0006_008910.jpg"
+      },
+      {
+        "name": "ss_0156.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_008_Camera_0007_002970.jpg"
+      },
+      {
+        "name": "ss_0157.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_008_Camera_0007_003780.jpg"
+      },
+      {
+        "name": "ss_0158.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_008_Camera_0007_007560.jpg"
+      },
+      {
+        "name": "ss_0159.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_008_Camera_0008_001170.jpg"
+      },
+      {
+        "name": "ss_0160.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_008_Camera_0008_003870.jpg"
+      },
+      {
+        "name": "ss_0161.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_008_Camera_0009_005400.jpg"
+      },
+      {
+        "name": "ss_0162.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_008_Camera_0010_001260.jpg"
+      },
+      {
+        "name": "ss_0163.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_008_Camera_0010_001800.jpg"
+      },
+      {
+        "name": "ss_0164.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_008_Camera_0010_007650.jpg"
+      },
+      {
+        "name": "ss_0165.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_008_Camera_0010_008100.jpg"
+      },
+      {
+        "name": "ss_0166.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_008_Camera_0011_000720.jpg"
+      },
+      {
+        "name": "ss_0167.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_008_Camera_0011_002340.jpg"
+      },
+      {
+        "name": "ss_0168.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_008_Camera_0011_002610.jpg"
+      },
+      {
+        "name": "ss_0169.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_008_Camera_0011_005130.jpg"
+      },
+      {
+        "name": "ss_0170.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_008_Camera_0011_005490.jpg"
+      },
+      {
+        "name": "ss_0171.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0000_001350.jpg"
+      },
+      {
+        "name": "ss_0172.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0000_002250.jpg"
+      },
+      {
+        "name": "ss_0173.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0000_002610.jpg"
+      },
+      {
+        "name": "ss_0174.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0000_004770.jpg"
+      },
+      {
+        "name": "ss_0175.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0000_006120.jpg"
+      },
+      {
+        "name": "ss_0176.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0000_008010.jpg"
+      },
+      {
+        "name": "ss_0177.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0001_006120.jpg"
+      },
+      {
+        "name": "ss_0178.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0001_008010.jpg"
+      },
+      {
+        "name": "ss_0179.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0002_004500.jpg"
+      },
+      {
+        "name": "ss_0180.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0003_001350.jpg"
+      },
+      {
+        "name": "ss_0181.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0003_002700.jpg"
+      },
+      {
+        "name": "ss_0182.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0003_006930.jpg"
+      },
+      {
+        "name": "ss_0183.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0004_000900.jpg"
+      },
+      {
+        "name": "ss_0184.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0004_002250.jpg"
+      },
+      {
+        "name": "ss_0185.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0004_003330.jpg"
+      },
+      {
+        "name": "ss_0186.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0004_007290.jpg"
+      },
+      {
+        "name": "ss_0187.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0004_007920.jpg"
+      },
+      {
+        "name": "ss_0188.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0005_001080.jpg"
+      },
+      {
+        "name": "ss_0189.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0005_004500.jpg"
+      },
+      {
+        "name": "ss_0190.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0005_007830.jpg"
+      },
+      {
+        "name": "ss_0191.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0005_008910.jpg"
+      },
+      {
+        "name": "ss_0192.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0006_007200.jpg"
+      },
+      {
+        "name": "ss_0193.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0007_004050.jpg"
+      },
+      {
+        "name": "ss_0194.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0008_002970.jpg"
+      },
+      {
+        "name": "ss_0195.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0008_003060.jpg"
+      },
+      {
+        "name": "ss_0196.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0008_006480.jpg"
+      },
+      {
+        "name": "ss_0197.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0009_000900.jpg"
+      },
+      {
+        "name": "ss_0198.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0009_005490.jpg"
+      },
+      {
+        "name": "ss_0199.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0009_007020.jpg"
+      },
+      {
+        "name": "ss_0200.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0009_008370.jpg"
+      },
+      {
+        "name": "ss_0201.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0009_008730.jpg"
+      },
+      {
+        "name": "ss_0202.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0010_005850.jpg"
+      },
+      {
+        "name": "ss_0203.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0010_005940.jpg"
+      },
+      {
+        "name": "ss_0204.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0011_001080.jpg"
+      },
+      {
+        "name": "ss_0205.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0011_005130.jpg"
+      },
+      {
+        "name": "ss_0206.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0011_006210.jpg"
+      },
+      {
+        "name": "ss_0207.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0011_007110.jpg"
+      },
+      {
+        "name": "ss_0208.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_009_Camera_0011_007740.jpg"
+      },
+      {
+        "name": "loco_0000.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564562513447,27.jpg"
+      },
+      {
+        "name": "loco_0001.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564562558527,17.jpg"
+      },
+      {
+        "name": "loco_0002.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564562608.1862764.jpg"
+      },
+      {
+        "name": "loco_0003.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564562618.3326383.jpg"
+      },
+      {
+        "name": "loco_0004.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564562623.4396942.jpg"
+      },
+      {
+        "name": "loco_0005.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564562629.5272853.jpg"
+      },
+      {
+        "name": "loco_0006.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564562671.2745852.jpg"
+      },
+      {
+        "name": "loco_0007.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564562691.572583.jpg"
+      },
+      {
+        "name": "loco_0008.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564562701.7197752.jpg"
+      },
+      {
+        "name": "loco_0009.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564562812.4701054.jpg"
+      },
+      {
+        "name": "loco_0010.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564563115.6537952.jpg"
+      },
+      {
+        "name": "loco_0011.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564563180.5693018.jpg"
+      },
+      {
+        "name": "loco_0012.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564563186.646011.jpg"
+      },
+      {
+        "name": "loco_0013.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564563191.7328885.jpg"
+      },
+      {
+        "name": "loco_0014.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564563243.815982.jpg"
+      },
+      {
+        "name": "loco_0015.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564563290.5868642.jpg"
+      },
+      {
+        "name": "loco_0016.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564563333.1616638.jpg"
+      },
+      {
+        "name": "loco_0017.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564563358.5855904.jpg"
+      },
+      {
+        "name": "loco_0018.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564563411.5596118.jpg"
+      },
+      {
+        "name": "loco_0019.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564563523.2091477.jpg"
+      },
+      {
+        "name": "loco_0020.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564563528.2964163.jpg"
+      },
+      {
+        "name": "loco_0021.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564563589.2222664.jpg"
+      },
+      {
+        "name": "loco_0022.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564563613.5744898.jpg"
+      },
+      {
+        "name": "loco_0023.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564563684.9253035.jpg"
+      },
+      {
+        "name": "loco_0024.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564563691.0208569.jpg"
+      },
+      {
+        "name": "loco_0025.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564563776.390797.jpg"
+      },
+      {
+        "name": "loco_0026.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564563908.8196666.jpg"
+      },
+      {
+        "name": "loco_0027.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564563929.0914328.jpg"
+      },
+      {
+        "name": "loco_0028.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564563939.2498121.jpg"
+      },
+      {
+        "name": "loco_0029.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564563947.3462377.jpg"
+      },
+      {
+        "name": "loco_0030.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564009.4926183.jpg"
+      },
+      {
+        "name": "loco_0031.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564015.5765564.jpg"
+      },
+      {
+        "name": "loco_0032.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564037.9521294.jpg"
+      },
+      {
+        "name": "loco_0033.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564068.5203404.jpg"
+      },
+      {
+        "name": "loco_0034.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564083.7874556.jpg"
+      },
+      {
+        "name": "loco_0035.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564099.0056968.jpg"
+      },
+      {
+        "name": "loco_0036.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564118.259982.jpg"
+      },
+      {
+        "name": "loco_0037.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564124.3408117.jpg"
+      },
+      {
+        "name": "loco_0038.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564222.8376281.jpg"
+      },
+      {
+        "name": "loco_0039.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564253.26676.jpg"
+      },
+      {
+        "name": "loco_0040.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564258.3625827.jpg"
+      },
+      {
+        "name": "loco_0041.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564279.675509.jpg"
+      },
+      {
+        "name": "loco_0042.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564451.3647544.jpg"
+      },
+      {
+        "name": "loco_0043.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564460931,01.jpg"
+      },
+      {
+        "name": "loco_0044.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564492.0043027.jpg"
+      },
+      {
+        "name": "loco_0045.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564503.2571182.jpg"
+      },
+      {
+        "name": "loco_0046.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564506796,28.jpg"
+      },
+      {
+        "name": "loco_0047.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564513.4032369.jpg"
+      },
+      {
+        "name": "loco_0048.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564553.9296074.jpg"
+      },
+      {
+        "name": "loco_0049.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564650.3905826.jpg"
+      },
+      {
+        "name": "loco_0050.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564670.6490593.jpg"
+      },
+      {
+        "name": "loco_0051.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564688875,23.jpg"
+      },
+      {
+        "name": "loco_0052.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564705101,87.jpg"
+      },
+      {
+        "name": "loco_0053.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564707.2446892.jpg"
+      },
+      {
+        "name": "loco_0054.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564716092,9.jpg"
+      },
+      {
+        "name": "loco_0055.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564720831,92.jpg"
+      },
+      {
+        "name": "loco_0056.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564735.721143.jpg"
+      },
+      {
+        "name": "loco_0057.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564747.8801033.jpg"
+      },
+      {
+        "name": "loco_0058.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564781.4402657.jpg"
+      },
+      {
+        "name": "loco_0059.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564820243,56.jpg"
+      },
+      {
+        "name": "loco_0060.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564821.1629457.jpg"
+      },
+      {
+        "name": "loco_0061.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564910.6848016.jpg"
+      },
+      {
+        "name": "loco_0062.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564917.816702.jpg"
+      },
+      {
+        "name": "loco_0063.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564564955.43354.jpg"
+      },
+      {
+        "name": "loco_0064.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564565007123,02.jpg"
+      },
+      {
+        "name": "loco_0065.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564565020535,24.jpg"
+      },
+      {
+        "name": "loco_0066.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564565035.7585998.jpg"
+      },
+      {
+        "name": "loco_0067.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564565046.854829.jpg"
+      },
+      {
+        "name": "loco_0068.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564565076.154249.jpg"
+      },
+      {
+        "name": "loco_0069.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564565082.2342525.jpg"
+      },
+      {
+        "name": "loco_0070.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564565108.6632493.jpg"
+      },
+      {
+        "name": "loco_0071.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564565127.9521158.jpg"
+      },
+      {
+        "name": "loco_0072.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564565135283,48.jpg"
+      },
+      {
+        "name": "loco_0073.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564565147040,12.jpg"
+      },
+      {
+        "name": "loco_0074.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564565158631,29.jpg"
+      },
+      {
+        "name": "loco_0075.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564565182647,3.jpg"
+      },
+      {
+        "name": "loco_0076.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/1564565227.4867318.jpg"
+      },
+      {
+        "name": "loco_0077.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/453290,3112.jpg"
+      },
+      {
+        "name": "loco_0078.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/514489,8072.jpg"
+      },
+      {
+        "name": "loco_0079.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/539689,9136.jpg"
+      },
+      {
+        "name": "loco_0080.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-1/554689,8458.jpg"
+      },
+      {
+        "name": "loco_0081.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_1/Kinect/color/510832110,5755.jpg"
+      },
+      {
+        "name": "loco_0082.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_1/Kinect/color/510834310,0876.jpg"
+      },
+      {
+        "name": "loco_0083.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_1/Kinect/color/510835344,0511.jpg"
+      },
+      {
+        "name": "loco_0084.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_1/Kinect/color/510873777,0469.jpg"
+      },
+      {
+        "name": "loco_0085.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_1/RealSense/color/0/1574676168686,21.jpg"
+      },
+      {
+        "name": "loco_0086.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_1/RealSense/color/0/1574676285253,04.jpg"
+      },
+      {
+        "name": "loco_0087.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_1/RealSense/color/0/1574676580650,82.jpg"
+      },
+      {
+        "name": "loco_0088.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_3/Kinect/color/515183555,4109.jpg"
+      },
+      {
+        "name": "loco_0089.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_3/Kinect/color/515228155,4611.jpg"
+      },
+      {
+        "name": "loco_0090.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_3/Kinect/color/515910813,4289.jpg"
+      },
+      {
+        "name": "loco_0091.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_3/Kinect/color/516138600,9432.jpg"
+      },
+      {
+        "name": "loco_0092.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_5/Kinect/color/516522667,9887.jpg"
+      },
+      {
+        "name": "loco_0093.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_5/RealSense/color/0/1574681735890,33.jpg"
+      },
+      {
+        "name": "loco_0094.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_5/RealSense/color/0/1574681870328,67.jpg"
+      },
+      {
+        "name": "loco_0095.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/logitech/1574675042.2189085.jpg"
+      },
+      {
+        "name": "loco_0096.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/logitech/1574675097.4492683.jpg"
+      },
+      {
+        "name": "loco_0097.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/logitech/1574675156.020139.jpg"
+      },
+      {
+        "name": "loco_0098.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/logitech/1574675200.2644172.jpg"
+      },
+      {
+        "name": "loco_0099.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/logitech/1574675466.2696414.jpg"
+      },
+      {
+        "name": "loco_0100.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/logitech/1574675676.0295355.jpg"
+      },
+      {
+        "name": "loco_0101.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/logitech/1574675750.0515597.jpg"
+      },
+      {
+        "name": "loco_0102.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/logitech/1574675999.8716264.jpg"
+      },
+      {
+        "name": "loco_0103.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/logitech/1574676030.8411345.jpg"
+      },
+      {
+        "name": "loco_0104.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/logitech/1574676138.997051.jpg"
+      },
+      {
+        "name": "loco_0105.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/logitech/1574679334.6145582.jpg"
+      },
+      {
+        "name": "loco_0106.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/microsoft/1574674985.1563985.jpg"
+      },
+      {
+        "name": "loco_0107.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/microsoft/1574675742.673086.jpg"
+      },
+      {
+        "name": "loco_0108.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/microsoft/1574675904.1031811.jpg"
+      },
+      {
+        "name": "loco_0109.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/microsoft/1574676019.045351.jpg"
+      },
+      {
+        "name": "loco_0110.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/microsoft/1574676169.2062895.jpg"
+      },
+      {
+        "name": "loco_0111.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/microsoft/1574676173.617917.jpg"
+      },
+      {
+        "name": "loco_0112.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/microsoft/1574676400.3884115.jpg"
+      },
+      {
+        "name": "loco_0113.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/microsoft/1574676443.5072865.jpg"
+      },
+      {
+        "name": "loco_0114.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574674831.9381368.jpg"
+      },
+      {
+        "name": "loco_0115.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574674863.9510927.jpg"
+      },
+      {
+        "name": "loco_0116.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574674988.8533869.jpg"
+      },
+      {
+        "name": "loco_0117.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574675049.5847309.jpg"
+      },
+      {
+        "name": "loco_0118.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574675133.5692773.jpg"
+      },
+      {
+        "name": "loco_0119.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574675170.038134.jpg"
+      },
+      {
+        "name": "loco_0120.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574675213.1575463.jpg"
+      },
+      {
+        "name": "loco_0121.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574675262.9073915.jpg"
+      },
+      {
+        "name": "loco_0122.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574675379.8566904.jpg"
+      },
+      {
+        "name": "loco_0123.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574675392.0061612.jpg"
+      },
+      {
+        "name": "loco_0124.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574675489.0733635.jpg"
+      },
+      {
+        "name": "loco_0125.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574675525.4580567.jpg"
+      },
+      {
+        "name": "loco_0126.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574675540.8733444.jpg"
+      },
+      {
+        "name": "loco_0127.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574675593.8838139.jpg"
+      },
+      {
+        "name": "loco_0128.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574675651.3744588.jpg"
+      },
+      {
+        "name": "loco_0129.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574675671.2557874.jpg"
+      },
+      {
+        "name": "loco_0130.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574675697.7382686.jpg"
+      },
+      {
+        "name": "loco_0131.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574675775.1426258.jpg"
+      },
+      {
+        "name": "loco_0132.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574675876.8521795.jpg"
+      },
+      {
+        "name": "loco_0133.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574675885.6910937.jpg"
+      },
+      {
+        "name": "loco_0134.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574675902.268406.jpg"
+      },
+      {
+        "name": "loco_0135.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574675984.0526953.jpg"
+      },
+      {
+        "name": "loco_0136.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574676154.1100602.jpg"
+      },
+      {
+        "name": "loco_0137.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574676210.4821746.jpg"
+      },
+      {
+        "name": "loco_0138.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574676238.0701184.jpg"
+      },
+      {
+        "name": "loco_0139.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574676242.4845655.jpg"
+      },
+      {
+        "name": "loco_0140.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574676243.592742.jpg"
+      },
+      {
+        "name": "loco_0141.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574676401.8777366.jpg"
+      },
+      {
+        "name": "loco_0142.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574676405.192456.jpg"
+      },
+      {
+        "name": "loco_0143.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574676410.7232263.jpg"
+      },
+      {
+        "name": "loco_0144.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574678474.5365646.jpg"
+      },
+      {
+        "name": "loco_0145.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574679060.4934604.jpg"
+      },
+      {
+        "name": "loco_0146.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574679188.6949215.jpg"
+      },
+      {
+        "name": "loco_0147.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574679194.2192037.jpg"
+      },
+      {
+        "name": "loco_0148.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574679356.2534244.jpg"
+      },
+      {
+        "name": "loco_0149.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574679669.7166386.jpg"
+      },
+      {
+        "name": "loco_0150.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574679688.4414806.jpg"
+      },
+      {
+        "name": "loco_0151.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574679714.8445683.jpg"
+      },
+      {
+        "name": "loco_0152.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574679718.1555758.jpg"
+      },
+      {
+        "name": "loco_0153.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574680161.3460944.jpg"
+      },
+      {
+        "name": "loco_0154.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574680265.0315537.jpg"
+      },
+      {
+        "name": "loco_0155.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574680843.6045542.jpg"
+      },
+      {
+        "name": "loco_0156.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574680857.7970467.jpg"
+      },
+      {
+        "name": "loco_0157.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574680939.0240667.jpg"
+      },
+      {
+        "name": "loco_0158.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574680961.2388635.jpg"
+      },
+      {
+        "name": "loco_0159.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574681264.3792586.jpg"
+      },
+      {
+        "name": "loco_0160.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574681320.6051145.jpg"
+      },
+      {
+        "name": "loco_0161.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574681664.0883641.jpg"
+      },
+      {
+        "name": "loco_0162.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574681746.621312.jpg"
+      },
+      {
+        "name": "loco_0163.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_6/sjcam/1574681753.213479.jpg"
+      },
+      {
+        "name": "loco_0164.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_15/Kinect/color/1685227,7348.jpg"
+      },
+      {
+        "name": "loco_0165.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_15/Kinect/color/1860993,3637.jpg"
+      },
+      {
+        "name": "loco_0166.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_15/Kinect/color/2173290,9346.jpg"
+      },
+      {
+        "name": "loco_0167.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_15/Kinect/color/2375456,4422.jpg"
+      },
+      {
+        "name": "loco_0168.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_15/Kinect/color/2421189,0882.jpg"
+      },
+      {
+        "name": "loco_0169.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_15/Kinect/color/2479421,5515.jpg"
+      },
+      {
+        "name": "loco_0170.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_15/Kinect/color/563402,562.jpg"
+      },
+      {
+        "name": "loco_0171.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_15/Kinect/color/793333,6865.jpg"
+      },
+      {
+        "name": "loco_0172.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_15/Kinect/color/879266,0893.jpg"
+      },
+      {
+        "name": "loco_0173.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_15/RealSense/color/0/1579163573783,13.jpg"
+      },
+      {
+        "name": "loco_0174.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_15/RealSense/color/0/1579163694820,13.jpg"
+      },
+      {
+        "name": "loco_0175.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_15/RealSense/color/0/1579163855598,39.jpg"
+      },
+      {
+        "name": "loco_0176.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_15/RealSense/color/0/1579163981274,1.jpg"
+      },
+      {
+        "name": "loco_0177.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_15/RealSense/color/0/1579164022339,63.jpg"
+      },
+      {
+        "name": "loco_0178.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_15/RealSense/color/0/1579164246203.jpg"
+      },
+      {
+        "name": "loco_0179.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_15/RealSense/color/0/1579164452682,64.jpg"
+      },
+      {
+        "name": "loco_0180.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_15/RealSense/color/0/1579164536466,04.jpg"
+      },
+      {
+        "name": "loco_0181.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_15/RealSense/color/0/1579164561468,78.jpg"
+      },
+      {
+        "name": "loco_0182.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_15/RealSense/color/0/1579164596240,92.jpg"
+      },
+      {
+        "name": "loco_0183.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_15/RealSense/color/0/1579164607997,49.jpg"
+      },
+      {
+        "name": "loco_0184.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_15/RealSense/color/0/1579164712975,02.jpg"
+      },
+      {
+        "name": "loco_0185.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_15/RealSense/color/0/1579164749237,37.jpg"
+      },
+      {
+        "name": "loco_0186.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_15/RealSense/color/0/1579164854713,25.jpg"
+      },
+      {
+        "name": "loco_0187.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_15/RealSense/color/0/1579164961677,73.jpg"
+      },
+      {
+        "name": "loco_0188.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_15/RealSense/color/0/1579165008536,55.jpg"
+      },
+      {
+        "name": "loco_0189.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_15/RealSense/color/0/1579165061853,37.jpg"
+      },
+      {
+        "name": "loco_0190.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_15/RealSense/color/0/1579165228759,64.jpg"
+      },
+      {
+        "name": "loco_0191.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_15/RealSense/color/0/1579165321318,64.jpg"
+      },
+      {
+        "name": "loco_0192.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam1/1579163519.5602694.jpg"
+      },
+      {
+        "name": "loco_0193.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam1/1579163829.322713.jpg"
+      },
+      {
+        "name": "loco_0194.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam1/1579163920.6674142.jpg"
+      },
+      {
+        "name": "loco_0195.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam1/1579164088.1169596.jpg"
+      },
+      {
+        "name": "loco_0196.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam1/1579164109.8390017.jpg"
+      },
+      {
+        "name": "loco_0197.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam1/1579165146.19246.jpg"
+      },
+      {
+        "name": "loco_0198.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam1/1579165450.9802601.jpg"
+      },
+      {
+        "name": "loco_0199.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam1/1579165575.8740602.jpg"
+      },
+      {
+        "name": "loco_0200.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam1/1579165736.6329772.jpg"
+      },
+      {
+        "name": "loco_0201.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam1/1579165988.5395288.jpg"
+      },
+      {
+        "name": "loco_0202.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam1/1579166106.9474947.jpg"
+      },
+      {
+        "name": "loco_0203.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam1/1579166130.8034198.jpg"
+      },
+      {
+        "name": "loco_0204.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam1/1579166374.0146897.jpg"
+      },
+      {
+        "name": "loco_0205.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam1/1579166396.8342812.jpg"
+      },
+      {
+        "name": "loco_0206.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam2/1579163367.861837.jpg"
+      },
+      {
+        "name": "loco_0207.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam2/1579163763.3305254.jpg"
+      },
+      {
+        "name": "loco_0208.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam2/1579163867.7163732.jpg"
+      },
+      {
+        "name": "loco_0209.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam2/1579164034.1178365.jpg"
+      },
+      {
+        "name": "loco_0210.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam2/1579164221.1017954.jpg"
+      },
+      {
+        "name": "loco_0211.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam2/1579164614.7752345.jpg"
+      },
+      {
+        "name": "loco_0212.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam2/1579164639.7853227.jpg"
+      },
+      {
+        "name": "loco_0213.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam2/1579165137.8626938.jpg"
+      },
+      {
+        "name": "loco_0214.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam2/1579165336.830513.jpg"
+      },
+      {
+        "name": "loco_0215.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam2/1579165650.1501215.jpg"
+      },
+      {
+        "name": "loco_0216.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam2/1579165792.3319645.jpg"
+      },
+      {
+        "name": "loco_0217.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam2/1579165880.2577164.jpg"
+      },
+      {
+        "name": "loco_0218.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam2/1579166111.642389.jpg"
+      },
+      {
+        "name": "loco_0219.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam2/1579166243.0086539.jpg"
+      },
+      {
+        "name": "loco_0220.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam2/1579166403.692885.jpg"
+      },
+      {
+        "name": "loco_0221.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam3/1579163511.604608.jpg"
+      },
+      {
+        "name": "loco_0222.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam3/1579163518.1176226.jpg"
+      },
+      {
+        "name": "loco_0223.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam3/1579163820.2578418.jpg"
+      },
+      {
+        "name": "loco_0224.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam3/1579163873.5286279.jpg"
+      },
+      {
+        "name": "loco_0225.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam3/1579163983.42728.jpg"
+      },
+      {
+        "name": "loco_0226.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam3/1579164107.3101907.jpg"
+      },
+      {
+        "name": "loco_0227.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam3/1579164403.0734448.jpg"
+      },
+      {
+        "name": "loco_0228.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam3/1579164506.322568.jpg"
+      },
+      {
+        "name": "loco_0229.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam3/1579164612.9711554.jpg"
+      },
+      {
+        "name": "loco_0230.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam3/1579165273.0942872.jpg"
+      },
+      {
+        "name": "loco_0231.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam3/1579165741.7105403.jpg"
+      },
+      {
+        "name": "loco_0232.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam3/1579165877.368735.jpg"
+      },
+      {
+        "name": "loco_0233.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam3/1579165882.7939787.jpg"
+      },
+      {
+        "name": "loco_0234.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam3/1579166060.967354.jpg"
+      },
+      {
+        "name": "loco_0235.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam3/1579166063.1319065.jpg"
+      },
+      {
+        "name": "loco_0236.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam3/1579166088.1308033.jpg"
+      },
+      {
+        "name": "loco_0237.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam3/1579166234.6828074.jpg"
+      },
+      {
+        "name": "loco_0238.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_17/cam3/1579166315.0304408.jpg"
+      },
+      {
+        "name": "loco_0239.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_2/Kinect/color/2483708,4275.jpg"
+      },
+      {
+        "name": "loco_0240.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_2/Kinect/color/2714822,9329.jpg"
+      },
+      {
+        "name": "loco_0241.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_2/Kinect/color/2750622,676.jpg"
+      },
+      {
+        "name": "loco_0242.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_2/Kinect/color/2767356,4952.jpg"
+      },
+      {
+        "name": "loco_0243.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/logitech/1583416064.9547558.jpg"
+      },
+      {
+        "name": "loco_0244.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/logitech/1583416876.1338558.jpg"
+      },
+      {
+        "name": "loco_0245.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/logitech/1583417094.7899199.jpg"
+      },
+      {
+        "name": "loco_0246.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/logitech/1583417734.1294172.jpg"
+      },
+      {
+        "name": "loco_0247.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/microsoft/1583416122.7375638.jpg"
+      },
+      {
+        "name": "loco_0248.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/microsoft/1583417594.1782532.jpg"
+      },
+      {
+        "name": "loco_0249.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/sjcam/1583415805.0030196.jpg"
+      },
+      {
+        "name": "loco_0250.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/sjcam/1583415813.8361888.jpg"
+      },
+      {
+        "name": "loco_0251.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/sjcam/1583415829.3020675.jpg"
+      },
+      {
+        "name": "loco_0252.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/sjcam/1583415894.3994503.jpg"
+      },
+      {
+        "name": "loco_0253.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/sjcam/1583415966.2451158.jpg"
+      },
+      {
+        "name": "loco_0254.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/sjcam/1583416001.6336293.jpg"
+      },
+      {
+        "name": "loco_0255.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/sjcam/1583416174.8793688.jpg"
+      },
+      {
+        "name": "loco_0256.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/sjcam/1583416195.8483224.jpg"
+      },
+      {
+        "name": "loco_0257.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/sjcam/1583416231.1933184.jpg"
+      },
+      {
+        "name": "loco_0258.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/sjcam/1583416561.1362293.jpg"
+      },
+      {
+        "name": "loco_0259.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/sjcam/1583416604.167413.jpg"
+      },
+      {
+        "name": "loco_0260.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/sjcam/1583416642.810261.jpg"
+      },
+      {
+        "name": "loco_0261.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/sjcam/1583416775.121308.jpg"
+      },
+      {
+        "name": "loco_0262.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/sjcam/1583416838.1239007.jpg"
+      },
+      {
+        "name": "loco_0263.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/sjcam/1583416884.6169527.jpg"
+      },
+      {
+        "name": "loco_0264.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/sjcam/1583416937.5598807.jpg"
+      },
+      {
+        "name": "loco_0265.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/sjcam/1583417031.84576.jpg"
+      },
+      {
+        "name": "loco_0266.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/sjcam/1583417086.667609.jpg"
+      },
+      {
+        "name": "loco_0267.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/sjcam/1583417200.191599.jpg"
+      },
+      {
+        "name": "loco_0268.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/sjcam/1583417206.832211.jpg"
+      },
+      {
+        "name": "loco_0269.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/sjcam/1583417305.085621.jpg"
+      },
+      {
+        "name": "loco_0270.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/sjcam/1583417327.1596847.jpg"
+      },
+      {
+        "name": "loco_0271.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/sjcam/1583417483.8849545.jpg"
+      },
+      {
+        "name": "loco_0272.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/sjcam/1583417488.28835.jpg"
+      },
+      {
+        "name": "loco_0273.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/sjcam/1583417577.9526622.jpg"
+      },
+      {
+        "name": "loco_0274.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/sjcam/1583417632.1473486.jpg"
+      },
+      {
+        "name": "loco_0275.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/sjcam/1583417716.0721693.jpg"
+      },
+      {
+        "name": "loco_0276.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/sjcam/1583417737.0920286.jpg"
+      },
+      {
+        "name": "loco_0277.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/sjcam/1583417824.2828984.jpg"
+      },
+      {
+        "name": "loco_0278.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_3/sjcam/1583417866.222574.jpg"
+      },
+      {
+        "name": "kb_0000.jpg",
+        "source": "kb",
+        "dataset_selector": "train/0R4V5100QSN6_jpg.rf.25313596875a8780852383090b176212.jpg"
+      },
+      {
+        "name": "kb_0001.jpg",
+        "source": "kb",
+        "dataset_selector": "train/159NHJ4X1O6C_jpg.rf.f9368d111407fbcdb7a8a5701482fce6.jpg"
+      },
+      {
+        "name": "kb_0002.jpg",
+        "source": "kb",
+        "dataset_selector": "train/1JR7XIDE4BF5_jpg.rf.474256f377911cb4ad555cf10f0bbfed.jpg"
+      },
+      {
+        "name": "kb_0003.jpg",
+        "source": "kb",
+        "dataset_selector": "train/1KILJRO4UDBB_jpg.rf.cd8d721dabf39a247ac44d2518a1dfc0.jpg"
+      },
+      {
+        "name": "kb_0004.jpg",
+        "source": "kb",
+        "dataset_selector": "train/1KXGJDQVOGTU_jpg.rf.15b09883a1a931d6de8b40029cef47f6.jpg"
+      },
+      {
+        "name": "kb_0005.jpg",
+        "source": "kb",
+        "dataset_selector": "train/39CTE9EAHXHY_jpg.rf.764c2e1e2a180c457e902bee4f2e37a2.jpg"
+      },
+      {
+        "name": "kb_0006.jpg",
+        "source": "kb",
+        "dataset_selector": "train/3PDJJJC5A6WD_jpg.rf.a7c1be380430d5f0b800254844aadd3e.jpg"
+      },
+      {
+        "name": "kb_0007.jpg",
+        "source": "kb",
+        "dataset_selector": "train/4YADSLP6QWWA_jpg.rf.adfc3c0489075fc8c84bbc2479b6aa37.jpg"
+      },
+      {
+        "name": "kb_0008.jpg",
+        "source": "kb",
+        "dataset_selector": "train/5WHXJUOX6BH2_jpg.rf.4be681875b71f3b27ebd458625d8482b.jpg"
+      },
+      {
+        "name": "kb_0009.jpg",
+        "source": "kb",
+        "dataset_selector": "train/62LQY0VI1CKT_jpg.rf.76dbe484ee46acd3389ffd48fbdce9d6.jpg"
+      },
+      {
+        "name": "kb_0010.jpg",
+        "source": "kb",
+        "dataset_selector": "train/678D6SF75N64_jpg.rf.0671093665f19a427d2730af8a62000f.jpg"
+      },
+      {
+        "name": "kb_0011.jpg",
+        "source": "kb",
+        "dataset_selector": "train/763BMAGH3BSH_jpg.rf.1c2a64bdc3f648c1605bc534b8dda1bb.jpg"
+      },
+      {
+        "name": "kb_0012.jpg",
+        "source": "kb",
+        "dataset_selector": "train/7B57Z09MAMWO_jpg.rf.62fea6f17201a316f767c90d5f252ebf.jpg"
+      },
+      {
+        "name": "kb_0013.jpg",
+        "source": "kb",
+        "dataset_selector": "train/7NM9XVI2RLDJ_jpg.rf.18df9ad2a6cf2c281769ae99451cd097.jpg"
+      },
+      {
+        "name": "kb_0014.jpg",
+        "source": "kb",
+        "dataset_selector": "train/836G7KZ7KH4P_jpg.rf.3407fa94db0bf485a20475f960ea4402.jpg"
+      },
+      {
+        "name": "kb_0015.jpg",
+        "source": "kb",
+        "dataset_selector": "train/8GJBGVEOJD8P_jpg.rf.4e2219e7dd7b0ce993d448ad0895ac21.jpg"
+      },
+      {
+        "name": "kb_0016.jpg",
+        "source": "kb",
+        "dataset_selector": "train/8YVPWMG6TN0R_jpg.rf.bd4c56428686f49a204ecde8af10340b.jpg"
+      },
+      {
+        "name": "kb_0017.jpg",
+        "source": "kb",
+        "dataset_selector": "train/9KJVN6G84JL2_jpg.rf.8d8220a48ca73186b8bd441bbe62ff77.jpg"
+      },
+      {
+        "name": "kb_0018.jpg",
+        "source": "kb",
+        "dataset_selector": "train/A7LYTN2N8DZQ_jpg.rf.ddae6349fa54cc7209d7cf406f099631.jpg"
+      },
+      {
+        "name": "kb_0019.jpg",
+        "source": "kb",
+        "dataset_selector": "train/ABAXLJ1PL1LK_jpg.rf.9a9b2db2ce81f0ba48c66dc2213fed20.jpg"
+      },
+      {
+        "name": "kb_0020.jpg",
+        "source": "kb",
+        "dataset_selector": "train/AEDEGSL64GH9_jpg.rf.e1cc57977017392b97b1c2f6e6775d39.jpg"
+      },
+      {
+        "name": "kb_0021.jpg",
+        "source": "kb",
+        "dataset_selector": "train/BEH607T8L0CW_jpg.rf.7522102c57b594081f21b0bb2cb3fd92.jpg"
+      },
+      {
+        "name": "kb_0022.jpg",
+        "source": "kb",
+        "dataset_selector": "train/BFDH7R1MHSA3_jpg.rf.8a5daa9f6b4119a24d1b28d9c5427109.jpg"
+      },
+      {
+        "name": "kb_0023.jpg",
+        "source": "kb",
+        "dataset_selector": "train/BFZKH8ZQMQXT_jpg.rf.6680a4038c815ac500b5ed4930ad8af4.jpg"
+      },
+      {
+        "name": "kb_0024.jpg",
+        "source": "kb",
+        "dataset_selector": "train/BO40JH95XNW3_jpg.rf.86d3e71c2020e4ca945899b764d4d5e0.jpg"
+      },
+      {
+        "name": "kb_0025.jpg",
+        "source": "kb",
+        "dataset_selector": "train/CYSZU4EXSO3X_jpg.rf.09d459df973aeb29d1303a5ea6244d8d.jpg"
+      },
+      {
+        "name": "kb_0026.jpg",
+        "source": "kb",
+        "dataset_selector": "train/D8MXVDW1HP24_jpg.rf.f0846facc9f4fc97b4d0c36e09b9a83e.jpg"
+      },
+      {
+        "name": "kb_0027.jpg",
+        "source": "kb",
+        "dataset_selector": "train/DTL2QW4REEMH_jpg.rf.ce54c8a5bdcd9c2776a5459dd8944e6f.jpg"
+      },
+      {
+        "name": "kb_0028.jpg",
+        "source": "kb",
+        "dataset_selector": "train/DWGGM031MW2M_jpg.rf.2e47fd5320ad4825516e146d5590ae63.jpg"
+      },
+      {
+        "name": "kb_0029.jpg",
+        "source": "kb",
+        "dataset_selector": "train/ED0QGZ9QBCIJ_jpg.rf.12c14230a0a1c92a5e9e0141a98aa32a.jpg"
+      },
+      {
+        "name": "kb_0030.jpg",
+        "source": "kb",
+        "dataset_selector": "train/EEUZ7IX7JX98_jpg.rf.c88403399901721018ae59b3e5237633.jpg"
+      },
+      {
+        "name": "kb_0031.jpg",
+        "source": "kb",
+        "dataset_selector": "train/ET54G43B0F92_jpg.rf.f68ae7f92dabc3dcc4345b0f381adecf.jpg"
+      },
+      {
+        "name": "kb_0032.jpg",
+        "source": "kb",
+        "dataset_selector": "train/F3H1FDT1AIMA_jpg.rf.441b4b7f6f8e332ab049ad88a8563644.jpg"
+      },
+      {
+        "name": "kb_0033.jpg",
+        "source": "kb",
+        "dataset_selector": "train/GGHN7T2R5XQG_jpg.rf.47daca3a922667f14f4ddc3857121a25.jpg"
+      },
+      {
+        "name": "kb_0034.jpg",
+        "source": "kb",
+        "dataset_selector": "train/GHK3D16K1LR4_jpg.rf.ce3bea80aea54e97a00f2e496f10c9c5.jpg"
+      },
+      {
+        "name": "kb_0035.jpg",
+        "source": "kb",
+        "dataset_selector": "train/GHRMLV7CGPRQ_jpg.rf.6256b704b1b803014fbf92519a0df5ff.jpg"
+      },
+      {
+        "name": "kb_0036.jpg",
+        "source": "kb",
+        "dataset_selector": "train/HLHO9S5T01KM_jpg.rf.4c7fd0a8705316493f84ea0632e66954.jpg"
+      },
+      {
+        "name": "kb_0037.jpg",
+        "source": "kb",
+        "dataset_selector": "train/HM5MUXJZWV0G_jpg.rf.0eb977e4840822e0cd9ba158ed5a5acb.jpg"
+      },
+      {
+        "name": "kb_0038.jpg",
+        "source": "kb",
+        "dataset_selector": "train/HTIB1XCJVBEW_jpg.rf.511db9336b1e473fd431d86ff928d630.jpg"
+      },
+      {
+        "name": "kb_0039.jpg",
+        "source": "kb",
+        "dataset_selector": "train/I2THEGI0PUST_jpg.rf.310d716f79969dd052f5b46efbf2904d.jpg"
+      },
+      {
+        "name": "kb_0040.jpg",
+        "source": "kb",
+        "dataset_selector": "train/IFJXK18NO1FX_jpg.rf.2cb979f456d5228c99f2b9b8e0fd9385.jpg"
+      },
+      {
+        "name": "kb_0041.jpg",
+        "source": "kb",
+        "dataset_selector": "train/IUHQCQKA445T_jpg.rf.c4e1ae1e1ac2ab1f30452e19bbe4d261.jpg"
+      },
+      {
+        "name": "kb_0042.jpg",
+        "source": "kb",
+        "dataset_selector": "train/J1BZ0B2GOWUK_jpg.rf.25599dbf0147dfe469f0b2f84462afab.jpg"
+      },
+      {
+        "name": "kb_0043.jpg",
+        "source": "kb",
+        "dataset_selector": "train/JTBIAXQ7ML1C_jpg.rf.e4ab1405ed1a1b0b7399890239290275.jpg"
+      },
+      {
+        "name": "kb_0044.jpg",
+        "source": "kb",
+        "dataset_selector": "train/JXFPTRHR122O_jpg.rf.a8ffd7b5721b67ff3f5543782042a408.jpg"
+      },
+      {
+        "name": "kb_0045.jpg",
+        "source": "kb",
+        "dataset_selector": "train/KDX23LXHAQVK_jpg.rf.48e5134149e0774486f5cf31414b2e8d.jpg"
+      },
+      {
+        "name": "kb_0046.jpg",
+        "source": "kb",
+        "dataset_selector": "train/KN5F7C3Q15A9_jpg.rf.8b64fe6c6d9101e80be64db5d9996637.jpg"
+      },
+      {
+        "name": "kb_0047.jpg",
+        "source": "kb",
+        "dataset_selector": "train/KVTAIUOFGV35_jpg.rf.ca3e30ffb3d04f52d3abdd3a300f5c73.jpg"
+      },
+      {
+        "name": "kb_0048.jpg",
+        "source": "kb",
+        "dataset_selector": "train/LHZFP7ZD002E_jpg.rf.42e1944f3b6db5d402836fbcbba9630c.jpg"
+      },
+      {
+        "name": "kb_0049.jpg",
+        "source": "kb",
+        "dataset_selector": "train/LM7V587BDJ37_jpg.rf.2fca458aa485655d62ef513f78955b20.jpg"
+      },
+      {
+        "name": "kb_0050.jpg",
+        "source": "kb",
+        "dataset_selector": "train/M9BJHHMZ7WTZ_jpg.rf.fb297f9ca9422f881c15e792c1dfe88e.jpg"
+      },
+      {
+        "name": "kb_0051.jpg",
+        "source": "kb",
+        "dataset_selector": "train/MV9PL3LER0UU_jpg.rf.1cd4eac99e5a0c019f182c4e86ba430f.jpg"
+      },
+      {
+        "name": "kb_0052.jpg",
+        "source": "kb",
+        "dataset_selector": "train/MW7788LHNP9N_jpg.rf.82735c44e6856cf341915ffd2d6dcca3.jpg"
+      },
+      {
+        "name": "kb_0053.jpg",
+        "source": "kb",
+        "dataset_selector": "train/N8G06BFROO8O_jpg.rf.e1739061c6edd3f0e3d4a2a259b253ae.jpg"
+      },
+      {
+        "name": "kb_0054.jpg",
+        "source": "kb",
+        "dataset_selector": "train/NU2QXBMCMT62_jpg.rf.ffdda94abfb227112ff9893e60d4fd0a.jpg"
+      },
+      {
+        "name": "kb_0055.jpg",
+        "source": "kb",
+        "dataset_selector": "train/NVL8YR7VSQ04_jpg.rf.5d32a227590c79db13af3f53bb45f5ae.jpg"
+      },
+      {
+        "name": "kb_0056.jpg",
+        "source": "kb",
+        "dataset_selector": "train/O54VSCTXSW3J_jpg.rf.2d825228547c8e29409f694fe94f5871.jpg"
+      },
+      {
+        "name": "kb_0057.jpg",
+        "source": "kb",
+        "dataset_selector": "train/O8OEYK11CI5G_jpg.rf.4edf386c5b8c63559371fcd403096012.jpg"
+      },
+      {
+        "name": "kb_0058.jpg",
+        "source": "kb",
+        "dataset_selector": "train/P08XRYYM03NL_jpg.rf.b20f7e8b74cfd7b004abe80dee17785c.jpg"
+      },
+      {
+        "name": "kb_0059.jpg",
+        "source": "kb",
+        "dataset_selector": "train/PR3NBPY5W1U3_jpg.rf.bec18ee4171299b41b5f3375d772b4ea.jpg"
+      },
+      {
+        "name": "kb_0060.jpg",
+        "source": "kb",
+        "dataset_selector": "train/Q4BPRQXQNGI5_jpg.rf.6e6625449ee084c6a86c6584cab08ff4.jpg"
+      },
+      {
+        "name": "kb_0061.jpg",
+        "source": "kb",
+        "dataset_selector": "train/QHT3U4AXROLF_jpg.rf.bb82c62b3582f0f8ec25a3a7939904cd.jpg"
+      },
+      {
+        "name": "kb_0062.jpg",
+        "source": "kb",
+        "dataset_selector": "train/QT10A4SD4PBY_jpg.rf.940a189a7bc52b2a24fbd5c12edc53ff.jpg"
+      },
+      {
+        "name": "kb_0063.jpg",
+        "source": "kb",
+        "dataset_selector": "train/QWXLQOR02ED4_jpg.rf.a9dc7d9c036524c5d704a09ce8bf1494.jpg"
+      },
+      {
+        "name": "kb_0064.jpg",
+        "source": "kb",
+        "dataset_selector": "train/RPUBT6GIO2GC_jpg.rf.693e39193fcfdad3e2840d515bb5604e.jpg"
+      },
+      {
+        "name": "kb_0065.jpg",
+        "source": "kb",
+        "dataset_selector": "train/S3NEX3WGG1T5_jpg.rf.69ff78a1d474ce84f363f597d6d28352.jpg"
+      },
+      {
+        "name": "kb_0066.jpg",
+        "source": "kb",
+        "dataset_selector": "train/S6A3DS0KYLLO_jpg.rf.9910bf2382a3e6ded3177a2e30f1bab1.jpg"
+      },
+      {
+        "name": "kb_0067.jpg",
+        "source": "kb",
+        "dataset_selector": "train/TGXQXDIUNCIH_jpg.rf.b2439424403676e32e9dae367a2ffa2f.jpg"
+      },
+      {
+        "name": "kb_0068.jpg",
+        "source": "kb",
+        "dataset_selector": "train/TV64DR0YEUCU_jpg.rf.f3eccd12a819546f86812268a9a848c0.jpg"
+      },
+      {
+        "name": "kb_0069.jpg",
+        "source": "kb",
+        "dataset_selector": "train/TZ3Y2NSQILO2_jpg.rf.250d2addaf05568356f1f57ab6228297.jpg"
+      },
+      {
+        "name": "kb_0070.jpg",
+        "source": "kb",
+        "dataset_selector": "train/VL70S53JI8ZM_jpg.rf.60d8f42954f5cca69581736f82ea5de9.jpg"
+      },
+      {
+        "name": "kb_0071.jpg",
+        "source": "kb",
+        "dataset_selector": "train/VMHRC1AX0XUM_jpg.rf.a21e66e89f1c670fae27f928c6e4416d.jpg"
+      },
+      {
+        "name": "kb_0072.jpg",
+        "source": "kb",
+        "dataset_selector": "train/WIIG5IL08DRO_jpg.rf.dd5cde8a727a00daaec4a5a51e1bee4c.jpg"
+      },
+      {
+        "name": "kb_0073.jpg",
+        "source": "kb",
+        "dataset_selector": "train/WN3IK0S4ULLL_jpg.rf.97c513dac8f0b6c24cc89587613b7be7.jpg"
+      },
+      {
+        "name": "kb_0074.jpg",
+        "source": "kb",
+        "dataset_selector": "train/XAJ6ZAC975XQ_jpg.rf.62c3f8b8f1ecb3977a1665b258be0542.jpg"
+      },
+      {
+        "name": "kb_0075.jpg",
+        "source": "kb",
+        "dataset_selector": "train/XDWZW1MYORCB_jpg.rf.f61632f88d98f9db6a23656110ed93e4.jpg"
+      },
+      {
+        "name": "kb_0076.jpg",
+        "source": "kb",
+        "dataset_selector": "train/YE5E5VJUJ61O_jpg.rf.c30a778caf181048980d339e21e8f37f.jpg"
+      },
+      {
+        "name": "kb_0077.jpg",
+        "source": "kb",
+        "dataset_selector": "train/YTH1IVYI6136_jpg.rf.e882632ea58c7f6d1aa713701684eea3.jpg"
+      },
+      {
+        "name": "kb_0078.jpg",
+        "source": "kb",
+        "dataset_selector": "train/ZBSHFC3OHSL5_jpg.rf.2d0351e8d6b3cd6cb45d75679f20b908.jpg"
+      },
+      {
+        "name": "kb_0079.jpg",
+        "source": "kb",
+        "dataset_selector": "train/ZCDXKH9FT9KV_jpg.rf.8c30705ef07c39a11d4691f2e6165b5a.jpg"
+      },
+      {
+        "name": "kb_0080.jpg",
+        "source": "kb",
+        "dataset_selector": "train/ZNIMO19IHZOK_jpg.rf.d8a1bdb45a2cf0f9ee41cfe6679130a0.jpg"
+      },
+      {
+        "name": "kb_0081.jpg",
+        "source": "kb",
+        "dataset_selector": "train/ZOS2FGOQVQTY_jpg.rf.d8390bad94bff4affb56eab8d95606d9.jpg"
+      },
+      {
+        "name": "mend_0000.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr10/004500.jpg"
+      },
+      {
+        "name": "mend_0001.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr10/007500.jpg"
+      },
+      {
+        "name": "mend_0002.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr100/007500.jpg"
+      },
+      {
+        "name": "mend_0003.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr101/004500.jpg"
+      },
+      {
+        "name": "mend_0004.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr101/007500.jpg"
+      },
+      {
+        "name": "mend_0005.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr102/004500.jpg"
+      },
+      {
+        "name": "mend_0006.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr102/007500.jpg"
+      },
+      {
+        "name": "mend_0007.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr103/007500.jpg"
+      },
+      {
+        "name": "mend_0008.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr104/004500.jpg"
+      },
+      {
+        "name": "mend_0009.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr105/001500.jpg"
+      },
+      {
+        "name": "mend_0010.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr106/001500.jpg"
+      },
+      {
+        "name": "mend_0011.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr109/004500.jpg"
+      },
+      {
+        "name": "mend_0012.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr113/001500.jpg"
+      },
+      {
+        "name": "mend_0013.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr116/001500.jpg"
+      },
+      {
+        "name": "mend_0014.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr116/004500.jpg"
+      },
+      {
+        "name": "mend_0015.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr117/001500.jpg"
+      },
+      {
+        "name": "mend_0016.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr119/007500.jpg"
+      },
+      {
+        "name": "mend_0017.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr122/004500.jpg"
+      },
+      {
+        "name": "mend_0018.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr13/001500.jpg"
+      },
+      {
+        "name": "mend_0019.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr13/013500.jpg"
+      },
+      {
+        "name": "mend_0020.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr136/004500.jpg"
+      },
+      {
+        "name": "mend_0021.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr145/001500.jpg"
+      },
+      {
+        "name": "mend_0022.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr15/007500.jpg"
+      },
+      {
+        "name": "mend_0023.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr152/007500.jpg"
+      },
+      {
+        "name": "mend_0024.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr152/010500.jpg"
+      },
+      {
+        "name": "mend_0025.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr156/004500.jpg"
+      },
+      {
+        "name": "mend_0026.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr158/007500.jpg"
+      },
+      {
+        "name": "mend_0027.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr16/010500.jpg"
+      },
+      {
+        "name": "mend_0028.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr161/007500.jpg"
+      },
+      {
+        "name": "mend_0029.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr165/004500.jpg"
+      },
+      {
+        "name": "mend_0030.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr169/010500.jpg"
+      },
+      {
+        "name": "mend_0031.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr173/010500.jpg"
+      },
+      {
+        "name": "mend_0032.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr176/004500.jpg"
+      },
+      {
+        "name": "mend_0033.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr176/007500.jpg"
+      },
+      {
+        "name": "mend_0034.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr178/004500.jpg"
+      },
+      {
+        "name": "mend_0035.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr178/013500.jpg"
+      },
+      {
+        "name": "mend_0036.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr18/007500.jpg"
+      },
+      {
+        "name": "mend_0037.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr21/004500.jpg"
+      },
+      {
+        "name": "mend_0038.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr24/001500.jpg"
+      },
+      {
+        "name": "mend_0039.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr32/001500.jpg"
+      },
+      {
+        "name": "mend_0040.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr37/001500.jpg"
+      },
+      {
+        "name": "mend_0041.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr4/001500.jpg"
+      },
+      {
+        "name": "mend_0042.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr4/004500.jpg"
+      },
+      {
+        "name": "mend_0043.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr43/004500.jpg"
+      },
+      {
+        "name": "mend_0044.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr49/004500.jpg"
+      },
+      {
+        "name": "mend_0045.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr5/004500.jpg"
+      },
+      {
+        "name": "mend_0046.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr51/004500.jpg"
+      },
+      {
+        "name": "mend_0047.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr56/004500.jpg"
+      },
+      {
+        "name": "mend_0048.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr59/004500.jpg"
+      },
+      {
+        "name": "mend_0049.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr64/001500.jpg"
+      },
+      {
+        "name": "mend_0050.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr66/001500.jpg"
+      },
+      {
+        "name": "mend_0051.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr67/001500.jpg"
+      },
+      {
+        "name": "mend_0052.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr68/001500.jpg"
+      },
+      {
+        "name": "mend_0053.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr7/001500.jpg"
+      },
+      {
+        "name": "mend_0054.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr7/004500.jpg"
+      },
+      {
+        "name": "mend_0055.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr72/001500.jpg"
+      },
+      {
+        "name": "mend_0056.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr78/001500.jpg"
+      },
+      {
+        "name": "mend_0057.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr8/004500.jpg"
+      },
+      {
+        "name": "mend_0058.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr85/004500.jpg"
+      },
+      {
+        "name": "mend_0059.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr92/004500.jpg"
+      },
+      {
+        "name": "mend_0060.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr93/007500.jpg"
+      },
+      {
+        "name": "mend_0061.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr95/007500.jpg"
+      },
+      {
+        "name": "mend_0062.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr96/004500.jpg"
+      },
+      {
+        "name": "mend_0063.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr97/004500.jpg"
+      },
+      {
+        "name": "mend_0064.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr97/007500.jpg"
+      },
+      {
+        "name": "mend_0065.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr99/007500.jpg"
+      },
+      {
+        "name": "mend_0066.jpg",
+        "source": "mend",
+        "dataset_selector": "1_tr15/005000.jpg"
+      },
+      {
+        "name": "mend_0067.jpg",
+        "source": "mend",
+        "dataset_selector": "1_tr16/005000.jpg"
+      },
+      {
+        "name": "mend_0068.jpg",
+        "source": "mend",
+        "dataset_selector": "1_tr19/015000.jpg"
+      },
+      {
+        "name": "mend_0069.jpg",
+        "source": "mend",
+        "dataset_selector": "1_tr29/005000.jpg"
+      },
+      {
+        "name": "mend_0070.jpg",
+        "source": "mend",
+        "dataset_selector": "1_tr33/005000.jpg"
+      },
+      {
+        "name": "mend_0071.jpg",
+        "source": "mend",
+        "dataset_selector": "1_tr44/005000.jpg"
+      },
+      {
+        "name": "mend_0072.jpg",
+        "source": "mend",
+        "dataset_selector": "1_tr47/005000.jpg"
+      },
+      {
+        "name": "mend_0073.jpg",
+        "source": "mend",
+        "dataset_selector": "1_tr57/005000.jpg"
+      },
+      {
+        "name": "mend_0074.jpg",
+        "source": "mend",
+        "dataset_selector": "1_tr60/005000.jpg"
+      },
+      {
+        "name": "mend_0075.jpg",
+        "source": "mend",
+        "dataset_selector": "1_tr65/005000.jpg"
+      },
+      {
+        "name": "mend_0076.jpg",
+        "source": "mend",
+        "dataset_selector": "1_tr76/005000.jpg"
+      },
+      {
+        "name": "mend_0077.jpg",
+        "source": "mend",
+        "dataset_selector": "1_tr81/005000.jpg"
+      },
+      {
+        "name": "mend_0078.jpg",
+        "source": "mend",
+        "dataset_selector": "2_tr113/005000.jpg"
+      },
+      {
+        "name": "mend_0079.jpg",
+        "source": "mend",
+        "dataset_selector": "2_tr48/005000.jpg"
+      },
+      {
+        "name": "mend_0080.jpg",
+        "source": "mend",
+        "dataset_selector": "2_tr58/005000.jpg"
+      },
+      {
+        "name": "mend_0081.jpg",
+        "source": "mend",
+        "dataset_selector": "2_tr63/005000.jpg"
+      },
+      {
+        "name": "mend_0082.jpg",
+        "source": "mend",
+        "dataset_selector": "2_tr81/005000.jpg"
+      },
+      {
+        "name": "mend_0083.jpg",
+        "source": "mend",
+        "dataset_selector": "2_tr82/005000.jpg"
+      },
+      {
+        "name": "mend_0084.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr10/000500.jpg"
+      },
+      {
+        "name": "mend_0085.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr11/009500.jpg"
+      },
+      {
+        "name": "mend_0086.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr12/006500.jpg"
+      },
+      {
+        "name": "mend_0087.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr12/009500.jpg"
+      },
+      {
+        "name": "mend_0088.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr15/006500.jpg"
+      },
+      {
+        "name": "mend_0089.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr16/006500.jpg"
+      },
+      {
+        "name": "mend_0090.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr16/008500.jpg"
+      },
+      {
+        "name": "mend_0091.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr16/009500.jpg"
+      },
+      {
+        "name": "mend_0092.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr17/002500.jpg"
+      },
+      {
+        "name": "mend_0093.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr19/002500.jpg"
+      },
+      {
+        "name": "mend_0094.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr2/003500.jpg"
+      },
+      {
+        "name": "mend_0095.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr2/004500.jpg"
+      },
+      {
+        "name": "mend_0096.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr2/006500.jpg"
+      },
+      {
+        "name": "mend_0097.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr22/000500.jpg"
+      },
+      {
+        "name": "mend_0098.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr22/003500.jpg"
+      },
+      {
+        "name": "mend_0099.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr22/005500.jpg"
+      },
+      {
+        "name": "mend_0100.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr25/003500.jpg"
+      },
+      {
+        "name": "mend_0101.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr26/002500.jpg"
+      },
+      {
+        "name": "mend_0102.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr27/002500.jpg"
+      },
+      {
+        "name": "mend_0103.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr28/001500.jpg"
+      },
+      {
+        "name": "mend_0104.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr3/005500.jpg"
+      },
+      {
+        "name": "mend_0105.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr30/002500.jpg"
+      },
+      {
+        "name": "mend_0106.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr32/003500.jpg"
+      },
+      {
+        "name": "mend_0107.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr35/000500.jpg"
+      },
+      {
+        "name": "mend_0108.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr37/000500.jpg"
+      },
+      {
+        "name": "mend_0109.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr37/002500.jpg"
+      },
+      {
+        "name": "mend_0110.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr39/000500.jpg"
+      },
+      {
+        "name": "mend_0111.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr39/001500.jpg"
+      },
+      {
+        "name": "mend_0112.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr4/000500.jpg"
+      },
+      {
+        "name": "mend_0113.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr4/004500.jpg"
+      },
+      {
+        "name": "mend_0114.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr4/007500.jpg"
+      },
+      {
+        "name": "mend_0115.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr41/001500.jpg"
+      },
+      {
+        "name": "mend_0116.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr42/002500.jpg"
+      },
+      {
+        "name": "mend_0117.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr42/003500.jpg"
+      },
+      {
+        "name": "mend_0118.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr48/000500.jpg"
+      },
+      {
+        "name": "mend_0119.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr5/000500.jpg"
+      },
+      {
+        "name": "mend_0120.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr5/004500.jpg"
+      },
+      {
+        "name": "mend_0121.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr5/008500.jpg"
+      },
+      {
+        "name": "mend_0122.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr6/003500.jpg"
+      },
+      {
+        "name": "mend_0123.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr6/004500.jpg"
+      },
+      {
+        "name": "mend_0124.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr8/003500.jpg"
+      },
+      {
+        "name": "mend_0125.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr8/010500.jpg"
+      },
+      {
+        "name": "mend_0126.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr9/000500.jpg"
+      },
+      {
+        "name": "mend_0127.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr9/005500.jpg"
+      },
+      {
+        "name": "mend_0128.jpg",
+        "source": "mend",
+        "dataset_selector": "4_tr1/007500.jpg"
+      },
+      {
+        "name": "mend_0129.jpg",
+        "source": "mend",
+        "dataset_selector": "4_tr10/007500.jpg"
+      },
+      {
+        "name": "mend_0130.jpg",
+        "source": "mend",
+        "dataset_selector": "4_tr11/007500.jpg"
+      },
+      {
+        "name": "mend_0131.jpg",
+        "source": "mend",
+        "dataset_selector": "4_tr20/004500.jpg"
+      },
+      {
+        "name": "mend_0132.jpg",
+        "source": "mend",
+        "dataset_selector": "4_tr25/007500.jpg"
+      },
+      {
+        "name": "mend_0133.jpg",
+        "source": "mend",
+        "dataset_selector": "4_tr28/001500.jpg"
+      },
+      {
+        "name": "mend_0134.jpg",
+        "source": "mend",
+        "dataset_selector": "4_tr28/007500.jpg"
+      },
+      {
+        "name": "mend_0135.jpg",
+        "source": "mend",
+        "dataset_selector": "4_tr30/001500.jpg"
+      },
+      {
+        "name": "mend_0136.jpg",
+        "source": "mend",
+        "dataset_selector": "4_tr36/001500.jpg"
+      },
+      {
+        "name": "mend_0137.jpg",
+        "source": "mend",
+        "dataset_selector": "4_tr39/010500.jpg"
+      },
+      {
+        "name": "mend_0138.jpg",
+        "source": "mend",
+        "dataset_selector": "4_tr46/007500.jpg"
+      },
+      {
+        "name": "mend_0139.jpg",
+        "source": "mend",
+        "dataset_selector": "4_tr5/001500.jpg"
+      },
+      {
+        "name": "mend_0140.jpg",
+        "source": "mend",
+        "dataset_selector": "4_tr50/001500.jpg"
+      },
+      {
+        "name": "mend_0141.jpg",
+        "source": "mend",
+        "dataset_selector": "4_tr6/001500.jpg"
+      },
+      {
+        "name": "mend_0142.jpg",
+        "source": "mend",
+        "dataset_selector": "4_tr6/004500.jpg"
+      },
+      {
+        "name": "mend_0143.jpg",
+        "source": "mend",
+        "dataset_selector": "4_tr6/007500.jpg"
+      },
+      {
+        "name": "mend_0144.jpg",
+        "source": "mend",
+        "dataset_selector": "4_tr9/001500.jpg"
+      },
+      {
+        "name": "mend_0145.jpg",
+        "source": "mend",
+        "dataset_selector": "5_tr5/005000.jpg"
+      },
+      {
+        "name": "mend_0146.jpg",
+        "source": "mend",
+        "dataset_selector": "5_tr8/005000.jpg"
+      },
+      {
+        "name": "mend_0147.jpg",
+        "source": "mend",
+        "dataset_selector": "7_tr17/002500.jpg"
+      },
+      {
+        "name": "mend_0148.jpg",
+        "source": "mend",
+        "dataset_selector": "7_tr17/003500.jpg"
+      },
+      {
+        "name": "mend_0149.jpg",
+        "source": "mend",
+        "dataset_selector": "7_tr19/003500.jpg"
+      },
+      {
+        "name": "mend_0150.jpg",
+        "source": "mend",
+        "dataset_selector": "7_tr2/001500.jpg"
+      },
+      {
+        "name": "mend_0151.jpg",
+        "source": "mend",
+        "dataset_selector": "7_tr2/004500.jpg"
+      },
+      {
+        "name": "mend_0152.jpg",
+        "source": "mend",
+        "dataset_selector": "7_tr2/006500.jpg"
+      },
+      {
+        "name": "mend_0153.jpg",
+        "source": "mend",
+        "dataset_selector": "7_tr20/008500.jpg"
+      },
+      {
+        "name": "mend_0154.jpg",
+        "source": "mend",
+        "dataset_selector": "7_tr21/001500.jpg"
+      },
+      {
+        "name": "mend_0155.jpg",
+        "source": "mend",
+        "dataset_selector": "7_tr21/007500.jpg"
+      },
+      {
+        "name": "mend_0156.jpg",
+        "source": "mend",
+        "dataset_selector": "7_tr3/008500.jpg"
+      },
+      {
+        "name": "mend_0157.jpg",
+        "source": "mend",
+        "dataset_selector": "7_tr4/005500.jpg"
+      },
+      {
+        "name": "mend_0158.jpg",
+        "source": "mend",
+        "dataset_selector": "7_tr5/001500.jpg"
+      },
+      {
+        "name": "mend_0159.jpg",
+        "source": "mend",
+        "dataset_selector": "7_tr6/001500.jpg"
+      },
+      {
+        "name": "mend_0160.jpg",
+        "source": "mend",
+        "dataset_selector": "7_tr6/004500.jpg"
+      },
+      {
+        "name": "mend_0161.jpg",
+        "source": "mend",
+        "dataset_selector": "7_tr7/003500.jpg"
+      },
+      {
+        "name": "mend_0162.jpg",
+        "source": "mend",
+        "dataset_selector": "7_tr8/001500.jpg"
+      },
+      {
+        "name": "mend_0163.jpg",
+        "source": "mend",
+        "dataset_selector": "7_tr8/005500.jpg"
+      },
+      {
+        "name": "mend_0164.jpg",
+        "source": "mend",
+        "dataset_selector": "7_tr9/003500.jpg"
+      },
+      {
+        "name": "mend_0165.jpg",
+        "source": "mend",
+        "dataset_selector": "7_tr9/004500.jpg"
+      },
+      {
+        "name": "mend_0166.jpg",
+        "source": "mend",
+        "dataset_selector": "7_tr9/005500.jpg"
+      }
+    ]
+  },
+  "acceptance": {
+    "role": "validation",
+    "frames": [
+      {
+        "name": "sdg_0000.jpg",
+        "source": "sdg",
+        "dataset_selector": "07759db658ac227f273c_run_7_seed_75976945.eye_00_000090.jpg"
+      },
+      {
+        "name": "sdg_0001.jpg",
+        "source": "sdg",
+        "dataset_selector": "07759db658ac227f273c_run_7_seed_75976945.eye_00_000210.jpg"
+      },
+      {
+        "name": "sdg_0002.jpg",
+        "source": "sdg",
+        "dataset_selector": "07759db658ac227f273c_run_7_seed_75976945.eye_00_000285.jpg"
+      },
+      {
+        "name": "sdg_0003.jpg",
+        "source": "sdg",
+        "dataset_selector": "07759db658ac227f273c_run_7_seed_75976945.eye_04_000015.jpg"
+      },
+      {
+        "name": "sdg_0004.jpg",
+        "source": "sdg",
+        "dataset_selector": "081ed27cb4c69e6595a2_run_2_seed_48263299.eye_00_000030.jpg"
+      },
+      {
+        "name": "sdg_0005.jpg",
+        "source": "sdg",
+        "dataset_selector": "081ed27cb4c69e6595a2_run_2_seed_48263299.eye_00_000210.jpg"
+      },
+      {
+        "name": "sdg_0006.jpg",
+        "source": "sdg",
+        "dataset_selector": "081ed27cb4c69e6595a2_run_2_seed_48263299.eye_01_000225.jpg"
+      },
+      {
+        "name": "sdg_0007.jpg",
+        "source": "sdg",
+        "dataset_selector": "09789d1476cddc454371_run_1_seed_584839674.ceiling_00_000075.jpg"
+      },
+      {
+        "name": "sdg_0008.jpg",
+        "source": "sdg",
+        "dataset_selector": "0b3cfb70346b22cfaf53_run_3_seed_938904625.eye_03_000210.jpg"
+      },
+      {
+        "name": "sdg_0009.jpg",
+        "source": "sdg",
+        "dataset_selector": "0cad76ba1af41a051c1d_run_1_seed_2075437586.eye_01_000180.jpg"
+      },
+      {
+        "name": "sdg_0010.jpg",
+        "source": "sdg",
+        "dataset_selector": "0cad76ba1af41a051c1d_run_1_seed_2075437586.eye_01_000210.jpg"
+      },
+      {
+        "name": "sdg_0011.jpg",
+        "source": "sdg",
+        "dataset_selector": "0d3bcadc238d9f6ce222_run_42_seed_1439785142.eye_00_000120.jpg"
+      },
+      {
+        "name": "sdg_0012.jpg",
+        "source": "sdg",
+        "dataset_selector": "0d3bcadc238d9f6ce222_run_42_seed_1439785142.eye_04_000000.jpg"
+      },
+      {
+        "name": "sdg_0013.jpg",
+        "source": "sdg",
+        "dataset_selector": "0ef77f474925ee75eab1_run_27_seed_1731001393.eye_03_000015.jpg"
+      },
+      {
+        "name": "sdg_0014.jpg",
+        "source": "sdg",
+        "dataset_selector": "0fc4477f0a60eb75f9b6_run_4_seed_506670939.eye_01_000165.jpg"
+      },
+      {
+        "name": "sdg_0015.jpg",
+        "source": "sdg",
+        "dataset_selector": "0fc4477f0a60eb75f9b6_run_4_seed_506670939.eye_04_000225.jpg"
+      },
+      {
+        "name": "ss_0000.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_012_Camera_0002_000000.jpg"
+      },
+      {
+        "name": "ss_0001.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_012_Camera_0003_005850.jpg"
+      },
+      {
+        "name": "ss_0002.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_012_Camera_0006_000000.jpg"
+      },
+      {
+        "name": "ss_0003.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_013_Camera_0003_005850.jpg"
+      },
+      {
+        "name": "ss_0004.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_013_Camera_0004_004500.jpg"
+      },
+      {
+        "name": "ss_0005.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_013_Camera_0005_007200.jpg"
+      },
+      {
+        "name": "ss_0006.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_013_Camera_0009_002700.jpg"
+      },
+      {
+        "name": "ss_0007.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_014_Camera_0000_003150.jpg"
+      },
+      {
+        "name": "ss_0008.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_014_Camera_0001_005850.jpg"
+      },
+      {
+        "name": "ss_0009.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_014_Camera_0006_004950.jpg"
+      },
+      {
+        "name": "ss_0010.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_014_Camera_0010_000450.jpg"
+      },
+      {
+        "name": "ss_0011.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_015_Camera_0001_007200.jpg"
+      },
+      {
+        "name": "ss_0012.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_015_Camera_0003_001800.jpg"
+      },
+      {
+        "name": "ss_0013.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_015_Camera_0007_000450.jpg"
+      },
+      {
+        "name": "ss_0014.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_015_Camera_0007_000900.jpg"
+      },
+      {
+        "name": "ss_0015.jpg",
+        "source": "ss",
+        "dataset_selector": "ss_strict_train/Warehouse_016_Camera_0004_006300.jpg"
+      },
+      {
+        "name": "loco_0000.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_0/Kinect/color/509847709,8914.jpg"
+      },
+      {
+        "name": "loco_0001.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_0/Kinect/color/510246510,0395.jpg"
+      },
+      {
+        "name": "loco_0002.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_0/Kinect/color/510303044,0293.jpg"
+      },
+      {
+        "name": "loco_0003.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_0/RealSense/color/0/1574675166778,39.jpg"
+      },
+      {
+        "name": "loco_0004.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_0/RealSense/color/0/1574675242449,03.jpg"
+      },
+      {
+        "name": "loco_0005.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_0/RealSense/color/0/1574675381871,65.jpg"
+      },
+      {
+        "name": "loco_0006.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_0/RealSense/color/0/1574675476084,64.jpg"
+      },
+      {
+        "name": "loco_0007.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-2/2019-11-25_0/RealSense/color/0/1574675578579,96.jpg"
+      },
+      {
+        "name": "loco_0008.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_16/Kinect/color/3311434,148.jpg"
+      },
+      {
+        "name": "loco_0009.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_16/Kinect/color/3404766,3362.jpg"
+      },
+      {
+        "name": "loco_0010.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-4/2020-01-16_16/RealSense/color/0/1579166283566,19.jpg"
+      },
+      {
+        "name": "loco_0011.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_1/Kinect/color/1184268,6294.jpg"
+      },
+      {
+        "name": "loco_0012.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_1/Kinect/color/1367600,0502.jpg"
+      },
+      {
+        "name": "loco_0013.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_1/Kinect/color/1611232,4691.jpg"
+      },
+      {
+        "name": "loco_0014.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_1/Kinect/color/1899696,4252.jpg"
+      },
+      {
+        "name": "loco_0015.jpg",
+        "source": "loco",
+        "dataset_selector": "subset-5/2020-03-05_1/Kinect/color/909037,26.jpg"
+      },
+      {
+        "name": "kb_0000.jpg",
+        "source": "kb",
+        "dataset_selector": "valid/0VRAH2MNY02C_jpg.rf.dcec62cc98a22ac942b575eb533e17a0.jpg"
+      },
+      {
+        "name": "kb_0001.jpg",
+        "source": "kb",
+        "dataset_selector": "valid/0W368NPVUK77_jpg.rf.c8d0f89a721a0c9dee623a6f8fb3dc6a.jpg"
+      },
+      {
+        "name": "kb_0002.jpg",
+        "source": "kb",
+        "dataset_selector": "valid/9W6A2ENWXZV8_jpg.rf.cfd050f20bb3f0fe3791baa1a2154f86.jpg"
+      },
+      {
+        "name": "kb_0003.jpg",
+        "source": "kb",
+        "dataset_selector": "valid/BFTGOY0P9VQS_jpg.rf.7ce63b46c47276fbb10a35310437eee3.jpg"
+      },
+      {
+        "name": "kb_0004.jpg",
+        "source": "kb",
+        "dataset_selector": "valid/DM1I9F8O7010_jpg.rf.8d3f3418b7be89d0360bb93a0fd13069.jpg"
+      },
+      {
+        "name": "kb_0005.jpg",
+        "source": "kb",
+        "dataset_selector": "valid/GSR5ST6L46ZL_jpg.rf.40c8acf22ec46b8a3250a9ff5b805be2.jpg"
+      },
+      {
+        "name": "kb_0006.jpg",
+        "source": "kb",
+        "dataset_selector": "valid/GXUR0YEBFNJI_jpg.rf.614a18e648203bf74a1c5d04526848a8.jpg"
+      },
+      {
+        "name": "kb_0007.jpg",
+        "source": "kb",
+        "dataset_selector": "valid/KI0O8NRWVWKI_jpg.rf.ddf5ac7f001bc6bad9e0359c72f39d22.jpg"
+      },
+      {
+        "name": "kb_0008.jpg",
+        "source": "kb",
+        "dataset_selector": "valid/KSMNQ3RHUAOC_jpg.rf.5a2a1a2608d0deb57438e04f91035754.jpg"
+      },
+      {
+        "name": "kb_0009.jpg",
+        "source": "kb",
+        "dataset_selector": "valid/LO17PCAEHOJ8_jpg.rf.9ad6bd688b040c4d7e37abfd65cab453.jpg"
+      },
+      {
+        "name": "kb_0010.jpg",
+        "source": "kb",
+        "dataset_selector": "valid/LTZNGXB3PQ2T_jpg.rf.5c1ee437bd523659a404fb6737919f60.jpg"
+      },
+      {
+        "name": "kb_0011.jpg",
+        "source": "kb",
+        "dataset_selector": "valid/NN2ZFZ6CEOWY_jpg.rf.c19693001e6b039e1dad2f6160471e0b.jpg"
+      },
+      {
+        "name": "kb_0012.jpg",
+        "source": "kb",
+        "dataset_selector": "valid/RCBM89WFN1YZ_jpg.rf.685df3660f71c437d475bd1ea06b81b1.jpg"
+      },
+      {
+        "name": "kb_0013.jpg",
+        "source": "kb",
+        "dataset_selector": "valid/YWDJNT1PJYWG_jpg.rf.7a79bed2ee6ddb50d92899c707b381e8.jpg"
+      },
+      {
+        "name": "kb_0014.jpg",
+        "source": "kb",
+        "dataset_selector": "valid/Z003TF03UTK1_jpg.rf.8f4812cfbf2044da7dafb51f0b1bc91f.jpg"
+      },
+      {
+        "name": "kb_0015.jpg",
+        "source": "kb",
+        "dataset_selector": "valid/Z0EE18H9T356_jpg.rf.f2fb93d2972c25bd78d2764939229643.jpg"
+      },
+      {
+        "name": "mend_0000.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr107/004500.jpg"
+      },
+      {
+        "name": "mend_0001.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr168/001500.jpg"
+      },
+      {
+        "name": "mend_0002.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr19/001500.jpg"
+      },
+      {
+        "name": "mend_0003.jpg",
+        "source": "mend",
+        "dataset_selector": "0_tr87/004500.jpg"
+      },
+      {
+        "name": "mend_0004.jpg",
+        "source": "mend",
+        "dataset_selector": "1_tr56/005000.jpg"
+      },
+      {
+        "name": "mend_0005.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr1/007500.jpg"
+      },
+      {
+        "name": "mend_0006.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr14/000500.jpg"
+      },
+      {
+        "name": "mend_0007.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr23/006500.jpg"
+      },
+      {
+        "name": "mend_0008.jpg",
+        "source": "mend",
+        "dataset_selector": "3_tr33/000500.jpg"
+      },
+      {
+        "name": "mend_0009.jpg",
+        "source": "mend",
+        "dataset_selector": "4_tr2/004500.jpg"
+      },
+      {
+        "name": "mend_0010.jpg",
+        "source": "mend",
+        "dataset_selector": "4_tr29/007500.jpg"
+      },
+      {
+        "name": "mend_0011.jpg",
+        "source": "mend",
+        "dataset_selector": "4_tr35/001500.jpg"
+      },
+      {
+        "name": "mend_0012.jpg",
+        "source": "mend",
+        "dataset_selector": "4_tr37/004500.jpg"
+      },
+      {
+        "name": "mend_0013.jpg",
+        "source": "mend",
+        "dataset_selector": "7_tr16/000500.jpg"
+      },
+      {
+        "name": "mend_0014.jpg",
+        "source": "mend",
+        "dataset_selector": "7_tr22/001500.jpg"
+      },
+      {
+        "name": "mend_0015.jpg",
+        "source": "mend",
+        "dataset_selector": "7_tr22/006500.jpg"
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "note": "SHA-256 hashes cover the released copies listed here. Local paths were normalised. The device script is ../o2s-max/detect/device_detect.py, byte-identical.",
+  "files": {
+    "README.md": {
+      "sha256": "87cba1cfd87e5d08a7f17467a93d1b2aad179b0fc9ce9d207190c25542ef8c11",
+      "change": "written here"
+    },
+    "build-inputs.json": {
+      "sha256": "704b524bdf144bde7d7230c75d8d27fc315e19b361eaacc6866959207e99a4ae",
+      "change": "written here from the build's frame lists, acceptance record and compile record; local frame paths reduced to dataset selectors"
+    },
+    "device_close_error.txt": {
+      "sha256": "17236c48500426a11de8559e8b56ee6a40cdf5f90eccdc53e8ee6f70045a6818",
+      "change": "lines after the five set summaries of the same output; local paths normalised"
+    },
+    "device_detect.out": {
+      "sha256": "2fd52cc4e8427f5741f4a392abb615e3efa8a06c86e7c8a41232f331c58b679c",
+      "change": "the five set summaries of the run; local paths normalised"
+    },
+    "device_run.json": {
+      "sha256": "e647fe7d668c6512f1b02f6725badc33c72f5b33fb592c46a69dee95ece5baa7",
+      "change": "local HEF path normalised"
+    },
+    "kb_test_device_dets.jsonl": {
+      "sha256": "ce260a9329503f1120a63780cbc2492418ea823d4c4e2f9a0fb29ea8e18e06d6",
+      "change": "converted from the device output to the scorer format"
+    },
+    "kb_test_results.json": {
+      "sha256": "e592c320418ab141e5165097b45aeab50199ad5a25abc93f934395e8c322382e",
+      "change": "detection path shortened to the file name here"
+    },
+    "loco_test_device_dets.jsonl": {
+      "sha256": "5e8c832e27dbd5e636187ff75459e792b22401256ec57f64df8d9b87bbb503fa",
+      "change": "converted from the device output to the scorer format"
+    },
+    "loco_test_results.json": {
+      "sha256": "bfe5cc58fdbaebf9ffbcd4fb9f0487b968375a9d7fce7dfbdec531401a815a33",
+      "change": "detection path shortened to the file name here"
+    },
+    "make_mendeley_npz.py": {
+      "sha256": "66923edd9e1b77538a20fc53cc04f6c54ca6102ac1a94efb35bf0073ce8ea228",
+      "change": "input paths made relative"
+    },
+    "mendeley_clean29_device_vs_onnx.json": {
+      "sha256": "ef92fe8f40876081ac1b3f0b3a3cb5d1049eba1dba0ddbf2f29f1e28e85e1d70",
+      "change": "scorer output as written"
+    },
+    "mendeley_test_device_dets.jsonl": {
+      "sha256": "f993121de28e7fc1554d33ed0eed581bb1a9a8c9949bd520e7d42a4c127ec4d0",
+      "change": "converted from the device output to the scorer format"
+    }
+  }
+}

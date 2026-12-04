@@ -1,0 +1,70 @@
+{
+ "labels": "label-test/returned/mendeley_test_labels_dev3_clean29.json",
+ "labeller": "Deviation 3 (\u6797\u5609\u6cc9)",
+ "models": {
+  "v5-onnx": {
+   "confidence": 0.4,
+   "metrics": {
+    "frames_scored": 258,
+    "minutes": 4.3,
+    "person": {
+     "gt": 517,
+     "ap50": 0.9191589829018341,
+     "tp": 446,
+     "fp": 14,
+     "precision": 0.9695652173913043,
+     "recall": 0.8626692456479691,
+     "fixed_fp": 0,
+     "fixed_fp_per_min": 0.0
+    },
+    "forklift": {
+     "gt": 74,
+     "ap50": 0.6816894407857728,
+     "tp": 61,
+     "fp": 23,
+     "precision": 0.7261904761904762,
+     "recall": 0.8243243243243243,
+     "fixed_fp": 10,
+     "fixed_fp_per_min": 2.3255813953488373
+    },
+    "event_clips": 14,
+    "event_recall": 0.8571428571428571,
+    "events_detected": 12,
+    "negative_clips": 14,
+    "negative_false_forklift_frames_per_min": 2.978723404255319
+   }
+  },
+  "v5-device": {
+   "confidence": 0.4,
+   "metrics": {
+    "frames_scored": 258,
+    "minutes": 4.3,
+    "person": {
+     "gt": 517,
+     "ap50": 0.9158154692018462,
+     "tp": 446,
+     "fp": 16,
+     "precision": 0.9653679653679653,
+     "recall": 0.8626692456479691,
+     "fixed_fp": 0,
+     "fixed_fp_per_min": 0.0
+    },
+    "forklift": {
+     "gt": 74,
+     "ap50": 0.687980371693032,
+     "tp": 61,
+     "fp": 23,
+     "precision": 0.7261904761904762,
+     "recall": 0.8243243243243243,
+     "fixed_fp": 10,
+     "fixed_fp_per_min": 2.3255813953488373
+    },
+    "event_clips": 14,
+    "event_recall": 0.8571428571428571,
+    "events_detected": 12,
+    "negative_clips": 14,
+    "negative_false_forklift_frames_per_min": 2.978723404255319
+   }
+  }
+ }
+}
