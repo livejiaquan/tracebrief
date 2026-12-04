@@ -22,8 +22,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 21269,
-      "sha256": "e92313041044594fc28cb5c465bdd7fedc7b6b88f7bfc4d13830a8a1c3daa0fd"
+      "bytes": 21243,
+      "sha256": "8e0997fb5a9912777dbd3aa604a91d4523138705384fae3671731d613540798c"
     },
     {
       "path": "config/hailo-manifest.json",
