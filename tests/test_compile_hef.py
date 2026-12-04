@@ -211,3 +211,41 @@ def test_calibration_frames_are_shuffled_so_the_first_calibset_mixes_every_sourc
     assert again == paths  # reproducible
     sorted_paths, _ = compile_script.frames_in(tmp_path, 160, "held-out")
     assert sorted_paths == sorted(paths)  # held-out frames keep their names' order
+
+
+def test_compiler_optimization_level_max_recompiles_the_optimized_har(compile_script, monkeypatch, tmp_path):
+    """--compiler-optimization-level max reloads the accepted optimized HAR and appends the allocator setting before
+    compiling, as the measured o2s_max builds were made (same quantized weights, a different allocation)."""
+    import sys
+    from types import SimpleNamespace
+    from unittest.mock import Mock
+
+    np = pytest.importorskip("numpy")
+    frame = tmp_path / "frame.jpg"
+    frame.write_bytes(b"test frame")
+    optimized = Mock()
+    optimized.get_hn.return_value = {"name": "net"}
+    allocator = Mock()
+    allocator.compile.return_value = b"test HEF"
+    client_runner = Mock(side_effect=[optimized, allocator])
+    monkeypatch.setitem(sys.modules, "hailo_sdk_client", SimpleNamespace(ClientRunner=client_runner))
+    monkeypatch.setattr(compile_script, "check_dfc", Mock())
+    monkeypatch.setattr(compile_script, "onnx_shapes", Mock())
+    monkeypatch.setattr(compile_script, "check_onnx_end_nodes", lambda _: [])
+    monkeypatch.setattr(compile_script, "hn_outputs", lambda _: dfc_outputs())
+    monkeypatch.setattr(compile_script, "frames_in", lambda *args: ([frame], np.zeros((1, 1, 1, 3))))
+    emulated = {"nms": np.empty(0), "heads": []}
+    monkeypatch.setattr(compile_script, "emulate", lambda *args: {"fp": emulated, "int8": emulated})
+    monkeypatch.setattr(compile_script, "snr_report", lambda *args: [])
+    monkeypatch.setattr(sys, "argv", [
+        "compile_yolox_hef.py", "--calibration-dir", str(tmp_path), "--eval-dir", str(tmp_path),
+        "--output", str(tmp_path), "--name", "net", "--compiler-optimization-level", "max",
+    ])
+
+    compile_script.main()
+
+    client_runner.assert_called_with(har=str(tmp_path / "net_optimized.har"))
+    allocator.load_model_script.assert_called_once_with("performance_param(compiler_optimization_level=max)", append=True)
+    allocator.compile.assert_called_once_with()
+    optimized.compile.assert_not_called()
+    assert (tmp_path / "net.hef").read_bytes() == b"test HEF"

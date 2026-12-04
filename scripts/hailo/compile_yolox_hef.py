@@ -15,6 +15,8 @@ one the DFC picks level 0 when no level is given, and an explicit level runs on 
 
     python scripts/hailo/compile_yolox_hef.py --check-only
     python scripts/hailo/compile_yolox_hef.py --calibration-dir CALIB/ --eval-dir HELDOUT/ --output build/hailo
+    # the measured v5 build (o2s_max): see docs/HARDWARE_PLAN.md, "Rebuild detector v5"
+    python scripts/hailo/compile_yolox_hef.py --calibration-dir CALIB/ --eval-dir HELDOUT/ --eval-count 80 --compiler-optimization-level max
 
 CALIB/ holds at least 1,024 JPEG frames sampled only from the training data of the model being
 compiled, never from a test set (detector v4: the S9 and S21 training runs, LOCO and
@@ -242,6 +244,9 @@ def main():
                         help="Dataflow Compiler optimization level; levels above 0 want 1,024+ calibration frames and a GPU "
                              "(an explicit level also runs on a CPU-only host, much more slowly; only an unset level falls back to 0)")
     parser.add_argument("--compression-level", type=int, choices=range(0, 6), help="omit to keep the compiler default")
+    parser.add_argument("--compiler-optimization-level", choices=("max",),
+                        help="allocator setting applied to the optimized HAR before compiling (the measured o2s_max builds); "
+                             "omit for the compiler default")
     parser.add_argument("--min-snr", type=float, default=10.0)
     parser.add_argument("--dfc", default="5.3", help="Dataflow Compiler release expected (match the device's HailoRT)")
     parser.add_argument("--check-only", action="store_true", help="parse and verify the end nodes, then stop")
@@ -304,13 +309,14 @@ def main():
     # The names alone do not say which images were used; this digest also covers each file's bytes, in order.
     content = "".join(f"{p.name} {hashlib.sha256(p.read_bytes()).hexdigest()}\n" for p in calibration_paths)
     runner.optimize(calibration)
-    runner.save_har(str(args.output / f"{args.name}_optimized.har"))
+    optimized_har = args.output / f"{args.name}_optimized.har"
+    runner.save_har(str(optimized_har))
 
     # Acceptance before compiling: Hailo's per-layer noise report, then our FP vs INT8 emulator check
     # on each of the nine decode-head outputs (not on the NMS box list, whose SNR means little).
     if not args.skip_noise_analysis:
         runner.analyze_noise(held_out, batch_size=2, data_count=len(held_out), analyze_mode=args.analyze_mode)
-        runner.save_har(str(args.output / f"{args.name}_optimized.har"))  # view with `hailo profiler`
+        runner.save_har(str(optimized_har))  # view with `hailo profiler`
     layers = [f"{runner.get_hn()['name']}/{output['layer']}" for output in outputs]
     emulated = emulate(runner, held_out, layers)
     for name in ("fp", "int8"):
@@ -333,9 +339,13 @@ def main():
     if low:
         raise SystemExit(f"{len(low)} output(s) below {args.min_snr} dB; not compiling. See {args.output / 'acceptance.json'}.")
     if args.no_compile:
-        print(f"Acceptance passed; --no-compile given, so {args.output / (args.name + '_optimized.har')} is the result.")
+        print(f"Acceptance passed; --no-compile given, so {optimized_har} is the result.")
         return
 
+    if args.compiler_optimization_level:
+        # The optimized HAR is reloaded so that only the allocation changes; the quantized weights stay as accepted above.
+        runner = ClientRunner(har=str(optimized_har))
+        runner.load_model_script(f"performance_param(compiler_optimization_level={args.compiler_optimization_level})", append=True)
     hef = args.output / f"{args.name}.hef"
     hef.write_bytes(runner.compile())
     print(f"{hef} sha256={hashlib.sha256(hef.read_bytes()).hexdigest()}")
