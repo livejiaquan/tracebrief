@@ -424,6 +424,39 @@ def test_every_evidence_image_is_hashed_into_its_candidate(runtime, tmp_path):
     assert "is missing" in record_chain.verify(record)["broken"]["reason"]
 
 
+def test_a_live_review_whose_frames_folder_is_missing_does_not_verify(runtime):
+    frames = with_frame(runtime)
+    request = handler(f"/api/jobs/{JOB}/verify")
+    request.do_GET()
+    assert request.responses[0][1]["ok"] and request.responses[0][1]["images_checked"] == 3
+    record = exported()
+    for image in frames.iterdir():
+        image.unlink()
+    frames.rmdir()  # an incomplete copy of the runtime folder: the job record without its frames
+    request = handler(f"/api/jobs/{JOB}/verify")
+    request.do_GET()
+    status, report = request.responses[0]
+    assert status == 200 and not report["ok"] and report["images_checked"] == 3
+    assert all("of candidate event-001 is missing" in p["reason"] for p in report["problems"]) and len(report["problems"]) == 3
+    # An exported record checked on its own still verifies its hashes; only the images it can find are compared.
+    request = handler("/api/verify", record, "POST")
+    request.do_POST()
+    assert request.responses[0][1]["ok"] and request.responses[0][1]["images_checked"] == 0
+
+
+
+def test_a_review_made_before_chains_whose_frames_are_missing_does_not_verify(runtime):
+    result = completed(runtime, chain=False)  # a record from before hash chains, copied without its frames folder
+    observation = result["events"][0]["observations"][0]
+    observation["original_frame_url"] = f"/media/jobs/{JOB}/frames/event-001-1.jpg"
+    observation["frame_url"] = f"/media/jobs/{JOB}/frames/event-001-1-predicted.jpg"
+    server.write_json(server.job_path(JOB), {"id": JOB, "status": "completed", "source": result["source"], "result": result})
+    request = handler(f"/api/jobs/{JOB}/verify")
+    request.do_GET()
+    status, report = request.responses[0]
+    assert status == 200 and not report["ok"] and report["images_checked"] == 2
+    assert all("of candidate event-001 is missing" in p["reason"] for p in report["problems"]) and len(report["problems"]) == 2
+
 def test_the_review_status_follows_from_the_hashed_candidate_statuses(runtime):
     completed(runtime)
     patch("event-001", {"status": "reviewed", "summary": "The person steps back from the forks [obs-1]."})

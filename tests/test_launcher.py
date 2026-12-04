@@ -68,6 +68,13 @@ def test_config_file_paths_are_read_from_its_folder_and_set_overrides(launcher, 
     assert env["TRACEBRIEF_LLM_PYTHON"] == str(folder.resolve() / ".venv-llm" / "bin" / "python")
 
 
+def test_config_file_saved_with_a_byte_order_mark_is_read(launcher, tmp_path):
+    config = tmp_path / "tracebrief.json"  # Windows editors can save UTF-8 with a BOM
+    config.write_bytes(b"\xef\xbb\xbf" + json.dumps({"port": 9001}).encode("utf-8"))
+    command, _, _ = launcher.plan(launcher.parse_args(["--config", str(config)]), base={}, windows=False)
+    assert command[-1] == "9001"
+
+
 def test_inherited_variables_are_kept_when_nothing_overrides_them(launcher, tmp_path):
     install(tmp_path, windows=False)
     args = launcher.parse_args(["--install", str(tmp_path / "install")])

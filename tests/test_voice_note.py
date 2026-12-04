@@ -349,7 +349,7 @@ def test_characters_the_device_could_not_decode_are_counted_for_the_supervisor(d
 
 @needs_ffmpeg
 @pytest.mark.parametrize("stage", ["load", "transcribe"])
-def test_voice_failures_keep_baseline_fault_handling(device, stage):
+def test_voice_failures_on_the_device_take_the_device_fault_path(device, stage):
     fake, runtime = device
     failure = RuntimeError("libhailort failed with error: 98 (HAILO_LIBUSB_FAILURE)")
     if stage == "load":
@@ -360,13 +360,11 @@ def test_voice_failures_keep_baseline_fault_handling(device, stage):
         fake.transcript = fail_transcription
     status, answer = send(tone(1.0), "zh")
     assert status == 503 and answer["status"] == "failed" and str(failure) in answer["error"]
-    if stage == "load":
-        assert server.device_health()["last_fault"]["message"] == answer["error"]
-        assert server.DEVICE["runtime"] is None and fake.vdevices[0].released
-    else:
-        assert answer["error"] == f"Transcription failed: RuntimeError: {failure}"
-        assert server.device_health()["last_fault"] is None
-        assert server.DEVICE["runtime"] is runtime and not fake.vdevices[0].released
+    assert "replug the USB-C cable" in answer["error"]
+    if stage == "transcribe":
+        assert answer["error"].startswith("UGen300 transcription failed: RuntimeError: ")
+    assert server.device_health()["last_fault"]["message"] == answer["error"]  # the badge shows the fault
+    assert server.DEVICE["runtime"] is None and fake.vdevices[0].released  # unguarded: the next note reloads
 
 
 @needs_ffmpeg
@@ -573,7 +571,9 @@ def test_the_verifier_checks_the_files_and_chain_head_from_the_form(scanned_note
 
     job_id, event_id, video, edited = scanned_note
     form = download(job_id, "form").decode("utf-8")
-    video_hash, head = re.findall(r"<code>([0-9a-f]{64})</code>", form)
+    footer = form[form.rindex("<footer>"):]  # the document's hashes; each candidate's page prints the same two
+    video_hash, head = re.findall(r"<code>([0-9a-f]{64})</code>", footer)
+    assert set(re.findall(r"<code>([0-9a-f]{64})</code>", form)) == {video_hash, head}
     assert hashlib.sha256(video.read_bytes()).hexdigest() == video_hash
     frames = server.job_path(job_id).parent / "frames"
     embedded = re.search(r"src='data:image/jpeg;base64,([^']+)'", form)

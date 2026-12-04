@@ -899,8 +899,12 @@ class HailoSpeech:
         from hailo_platform.genai import Speech2TextTask
         with self.turns.hold("speech"):
             started = time.perf_counter()
-            segments = self.s2t.generate_all_segments(audio_data=audio, task=Speech2TextTask.TRANSCRIBE, language=language,
-                                                      timeout_ms=int(timeout_ms))
+            try:
+                segments = self.s2t.generate_all_segments(audio_data=audio, task=Speech2TextTask.TRANSCRIBE, language=language,
+                                                          timeout_ms=int(timeout_ms))
+            except Exception as exc:  # a failure inside the device call is a device fault, as for the detector and the VLM
+                raise DeviceError(f"UGen300 transcription failed: {type(exc).__name__}: {exc}. Restart TraceBrief to try again; "
+                                  "if `hailortcli scan` lists no device, replug the USB-C cable first.") from exc
             seconds = round(time.perf_counter() - started, 3)
         rows = [{"start": round(float(getattr(s, "start_sec", 0.0)), 2), "end": round(float(getattr(s, "end_sec", 0.0)), 2),
                  "text": str(s.text)} for s in segments]

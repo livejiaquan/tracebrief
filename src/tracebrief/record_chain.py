@@ -453,7 +453,7 @@ def verify(record: dict, video_sha256: str | None = None, expected_head: str | N
             for name, recorded in sorted(event[IMAGES].items()):
                 checked += 1
                 actual = file_sha256(images / name) if isinstance(name, str) and IMAGE_NAME.fullmatch(name) else None
-                if actual != recorded:
+                if actual is None or actual != recorded:  # a missing image fails even where the chain recorded no digest
                     problem("candidate", index, f"Evidence image {name} of candidate {event_id} "
                                                 f"{'is missing' if actual is None else 'differs from the one hashed into the record'}: "
                                                 "it was replaced or edited after the record was made.")

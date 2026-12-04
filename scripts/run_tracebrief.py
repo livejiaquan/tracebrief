@@ -77,7 +77,7 @@ def plan(args, base=None, windows: bool = os.name == "nt"):
     base = dict(os.environ if base is None else base)
     config, folder = {}, ROOT
     if args.config:
-        config = json.loads(Path(args.config).read_text(encoding="utf-8"))
+        config = json.loads(Path(args.config).read_text(encoding="utf-8-sig"))  # Windows editors may add a BOM
         folder = Path(args.config).resolve().parent
     install = Path(args.install or from_folder(str(config.get("install") or ROOT), folder)).resolve()
     settings = {key: str(value) for key, value in (config.get("env") or {}).items()}

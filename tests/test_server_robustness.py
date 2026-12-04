@@ -1,9 +1,12 @@
 """Server robustness: atomic job writes, errors, served types, time limits, progress and configurable ffmpeg."""
+import errno
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
+import sys
 import time
 
 import pytest
@@ -281,3 +284,90 @@ def test_real_server_errors_still_log_a_traceback_and_answer_500(capsys, error):
         value.internal_error(exc)
     assert "Traceback" in capsys.readouterr().err
     assert value.responses[0][0] == 500
+
+
+def running_job(runtime, job_id="0123456789abcdef"):
+    path = runtime / "jobs" / job_id / "job.json"
+    server.write_json(path, {"id": job_id, "status": "running", "message": "Detecting candidates"})
+    return path
+
+
+def start_server(monkeypatch, runtime, listen):
+    """server.main with this runtime folder; listen stands in for the HTTP server constructor."""
+    monkeypatch.setattr(server, "RUNTIME", runtime)
+    monkeypatch.setattr(server.sys, "argv", ["tracebrief", "--port", "8765"])
+    monkeypatch.setattr(server, "ThreadingHTTPServer", listen)
+    monkeypatch.setenv("TRACEBRIEF_BACKEND", "cpu")
+    monkeypatch.delenv("TRACEBRIEF_SITE", raising=False)
+    return server.main()
+
+
+def must_not_listen(*args):
+    pytest.fail("the second server bound its port")
+
+
+def test_a_second_server_on_the_same_runtime_exits_and_leaves_the_first_ones_jobs_alone(tmp_path, monkeypatch, capsys):
+    runtime = tmp_path / "runtime"
+    record = running_job(runtime)
+    before = record.read_bytes()
+    first = subprocess.Popen([sys.executable, "-c", "import sys; from pathlib import Path; from tracebrief import server; "
+                              "assert server.hold_runtime(Path(sys.argv[1])) is not None; print('held', flush=True); "
+                              "sys.stdin.read()", str(runtime)],
+                             stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True,
+                             env={**os.environ, "PYTHONPATH": str(ROOT / "src")})
+    try:
+        assert first.stdout.readline().strip() == "held"
+        assert start_server(monkeypatch, runtime, must_not_listen) == 1
+        assert "already running" in capsys.readouterr().err
+        assert record.read_bytes() == before  # the first server's job is still running
+    finally:
+        first.kill()
+        first.wait()
+    # The operating system drops the lock of a process that ended, however it ended.
+    held = server.hold_runtime(runtime)
+    assert held is not None
+    server.release_runtime(held)
+
+
+def test_a_server_that_cannot_listen_exits_before_recovering_records(tmp_path, monkeypatch, capsys):
+    runtime = tmp_path / "runtime"
+    record = running_job(runtime)
+    before = record.read_bytes()
+
+    def occupied(*args):
+        raise OSError(errno.EADDRINUSE, "Address already in use")
+    assert start_server(monkeypatch, runtime, occupied) == 1
+    assert "cannot listen on 127.0.0.1:8765" in capsys.readouterr().err
+    assert record.read_bytes() == before
+    held = server.hold_runtime(runtime)  # released on the way out
+    assert held is not None
+    server.release_runtime(held)
+
+
+def test_a_server_that_starts_recovers_the_interrupted_job_and_releases_the_runtime(tmp_path, monkeypatch):
+    runtime = tmp_path / "runtime"
+    record = running_job(runtime)
+    monkeypatch.setattr(server, "POOL", type("Pool", (), {"submit": lambda *a: None, "shutdown": lambda *a, **k: None})())
+    monkeypatch.setattr(server.workers, "close_all", lambda: None)
+    monkeypatch.setattr(server.signal, "signal", lambda *args: None)
+    seen = []
+
+    def listen(*args):
+        seen.append(server.load_json(record)["status"])  # bound before any record is rewritten
+        return type("Listening", (), {"serve_forever": lambda self: None, "server_close": lambda self: None})()
+    assert start_server(monkeypatch, runtime, listen) is None
+    assert seen == ["running"] and server.load_json(record)["status"] == "failed"
+    held = server.hold_runtime(runtime)
+    assert held is not None
+    server.release_runtime(held)
+
+
+def test_a_second_server_cannot_bind_a_port_that_is_already_listening():
+    first = server.ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
+    try:
+        port = first.server_address[1]
+        with pytest.raises(OSError):
+            second = server.ThreadingHTTPServer(("127.0.0.1", port), server.Handler)
+            second.server_close()
+    finally:
+        first.server_close()

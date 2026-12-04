@@ -11,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
 from contextlib import contextmanager, nullcontext
 from datetime import datetime, timezone
 import hashlib
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer as _ThreadingHTTPServer
 import html
 import ipaddress
 import json
@@ -22,6 +22,7 @@ from pathlib import Path
 import re
 import shutil
 import signal
+import socket
 import subprocess
 import sys
 import threading
@@ -34,6 +35,23 @@ from . import cpu_pipeline, device_guard, evidence, media, near_miss, pdf, recor
 from .cpu_pipeline import generate, visual_check
 from .hailo_backend import DeviceError, OptionalModelConfigError
 from .look import configured as look_configured, key_pair
+
+
+class ThreadingHTTPServer(_ThreadingHTTPServer):
+    """The standard threading server, but on Windows a port that is already listening cannot be bound again.
+
+    http.server sets SO_REUSEADDR, which on Windows lets a second process bind the same listening port, so a second
+    launch would share the port instead of failing. SO_EXCLUSIVEADDRUSE makes that bind fail; elsewhere SO_REUSEADDR
+    only allows reuse after close and is kept.
+    """
+
+    if os.name == "nt":
+        allow_reuse_address = False
+
+        def server_bind(self):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+            super().server_bind()
+
 
 ROOT = Path(__file__).resolve().parents[2]
 RUNTIME = Path(os.environ.get("TRACEBRIEF_RUNTIME", ROOT / ".runtime")).resolve()
@@ -1044,6 +1062,26 @@ def source_video(job):
     return scanned if scanned.suffix.lower() in MIME and scanned.is_file() else None
 
 
+def scanned_video(record) -> Path | None:
+    """The recording a scan job reviewed, while it is a video file inside the watch folder it was found in.
+
+    record: the job's scan record, whose path is that folder joined with its file. A link (or Windows junction) that
+    now leads outside the folder is not followed.
+    """
+    record = record if isinstance(record, dict) else {}
+    path, relative = record.get("path"), record.get("file")
+    if not (isinstance(path, str) and path and isinstance(relative, str) and relative):
+        return None
+    video, tail = Path(path), Path(relative).parts
+    if video.suffix.lower() not in MIME or not 0 < len(tail) < len(video.parts) or video.parts[-len(tail):] != tail:
+        return None
+    try:
+        inside = video.resolve().is_relative_to(Path(*video.parts[:-len(tail)]).resolve())
+    except (OSError, RuntimeError):  # an unreadable link or a link loop
+        return None
+    return video if inside and video.is_file() else None
+
+
 METHOD_LABELS = {
     "local-qwen-draft": "Local Qwen draft",
     "fixed-template": "Fixed template",
@@ -1433,7 +1471,10 @@ class Handler(BaseHTTPRequestHandler):
                 if match[2] == "/verify":
                     video = source_video(job) if query.get("video", [""])[0] == "1" else None
                     record = export_record(job["result"])
-                    report = record_chain.verify(record, workers.sha256(video) if video else None)
+                    # This job's own frames folder, named even when it is missing: its images then count as missing,
+                    # rather than skipped. POST /api/verify keeps checking an exported record on its own.
+                    report = record_chain.verify(record, workers.sha256(video) if video else None,
+                                                 frames=job_path(match[1]).parent / "frames")
                     if report["ok"]:
                         notes = {event["id"]: note["text"] for event in record["events"]
                                  if isinstance(note := event.get("supervisor_note"), dict) and note.get("text")}
@@ -1469,8 +1510,8 @@ class Handler(BaseHTTPRequestHandler):
             match = re.fullmatch(r"/media/scan/([a-f0-9]{16})", path)
             if match:
                 # The NVR file a scan job reviewed; its path was recorded by the scanner, never taken from the request.
-                video = Path((read_job(match[1]).get("scan") or {}).get("path", ""))
-                if video.suffix.lower() not in MIME or not video.is_file(): raise FileNotFoundError(path)
+                video = scanned_video(read_job(match[1]).get("scan"))
+                if video is None: raise FileNotFoundError(path)
                 return self.send_file(video)
             if path.startswith("/media/jobs/"):
                 relative = path.removeprefix("/media/jobs/")
@@ -1717,6 +1758,33 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as exc: self.internal_error(exc)
 
 
+def hold_runtime(runtime: Path):
+    """Lock the runtime folder for this process: an open descriptor, or None while another live process holds it.
+
+    The operating system drops the lock when the holding process ends, however it ends, so a server that crashed or
+    was killed never blocks the next start. Keep the descriptor open until the process ends (release_runtime).
+    """
+    fd = os.open(runtime / "server.lock", os.O_RDWR | os.O_CREAT, 0o644)
+    try:
+        if os.name == "nt":
+            import msvcrt
+            msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except (BlockingIOError, PermissionError):  # EAGAIN or EACCES: another process holds it
+        os.close(fd)
+        return None
+    except BaseException:
+        os.close(fd)
+        raise
+    return fd
+
+
+def release_runtime(fd):
+    os.close(fd)  # closing the descriptor drops the lock
+
+
 def recover_interrupted(resuming=()):
     """Restore queued scans and mark other unfinished work interrupted."""
     for path in (RUNTIME / "jobs").glob("*/job.json"):
@@ -1757,6 +1825,12 @@ def main():
     # Child interpreters, the frozen per-call scripts included, read the UTF-8 files this server writes.
     os.environ.setdefault("PYTHONUTF8", "1")
     RUNTIME.mkdir(parents=True, exist_ok=True)
+    # Startup recovery rewrites unfinished records, so it waits until this process owns the runtime folder and its port.
+    held = hold_runtime(RUNTIME)
+    if held is None:
+        print(f"TraceBrief: another TraceBrief server is already running with the runtime folder {RUNTIME}. "
+              "Use that server, or stop it before starting again. Nothing was changed.", file=sys.stderr, flush=True)
+        return 1
     scanner, resuming = None, set()
     if args.site:
         # Scan jobs take turns with uploads on the one analysis pool; an interrupted scan job resumes.
@@ -1765,8 +1839,14 @@ def main():
         scanner = scan.Scanner(site_config.load(args.site), RUNTIME, submit=POOL.submit, device_state=state)
         resuming = {row["job_id"] for row in scanner.rows(
             "state IN ('queued', 'processing') AND job_id IS NOT NULL AND (backend = ? OR backend IS NULL)", selected)}
+    try:
+        server = ThreadingHTTPServer((args.host, args.port), Handler)
+    except OSError as exc:
+        release_runtime(held)
+        print(f"TraceBrief: cannot listen on {args.host}:{args.port} ({exc.strerror or exc}). Another program may be "
+              "using the port; stop it or choose another port. Nothing was changed.", file=sys.stderr, flush=True)
+        return 1
     recover_interrupted(resuming)
-    server = ThreadingHTTPServer((args.host, args.port), Handler)
     if scanner is not None:
         SCAN["scanner"] = scanner
         scanner.start()
@@ -1798,6 +1878,7 @@ def main():
         if selected == "hailo":
             close_device()
         workers.close_all()  # the resident CPU workers; they also exit on their own when this process's pipes close
+        release_runtime(held)
 
 
 if __name__ == "__main__": sys.exit(device_guard.run(main))
