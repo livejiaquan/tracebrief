@@ -64,6 +64,8 @@ All paths are under `data/evaluation/stage2/`. FACTS.md gives the full condition
 | Short visual checks between detector batches | <!-- fact: remedy.short_calls -->78.0–78.1 FPS effective, longest pause 2.1 s | `remedy.short_calls` | `remedy-1208/device/collected/quick01/short-calls/arm-*.json` |
 | First 12-hour soak attempt | <!-- fact: remedy.soak01_partial -->30 of 30 nights passed in 2.74 h, then the test harness stopped on its own error | `remedy.soak01_partial` | `remedy-1208/device/collected/soak01-partial/events.ndjson` |
 | Network connections held by Python or FFmpeg during that soak | <!-- fact: remedy.offline_soak01 -->0 in 2115 samples | `remedy.offline_soak01` | `remedy-1208/device/collected/netwatch-soak01/samples.ndjson` |
+| 12-hour full-workflow soak, rerun | <!-- fact: remedy.soak02 -->132 of 133 nights passed on the first attempt and 133 of 133 after at most one automatic retry, over 12.09 h; the pre-registered raw gate was missed (one model-load failure on the USB link, no job started) and the retry-policy gate passed | `remedy.soak02` | `remedy-1208/soak02/events.ndjson`, `result.json` |
+| Network connections held by Python or FFmpeg during the rerun | <!-- fact: remedy.offline_soak02 -->0 in 8348 samples | `remedy.offline_soak02` | `remedy-1208/soak02/netwatch/samples.ndjson` |
 | False candidates at new sites (detector on the chip; on-chip check flagged) | <!-- fact: meva.device_check -->3, 0 flagged | `meva.device_check` | `meva-new-site/device/device_jobs.json` |
 
 The 12-08 runs follow a protocol written before them: [remedy-1208/README.md](../data/evaluation/stage2/remedy-1208/README.md). Every Stage II record folder is listed in the [evidence index](../data/evaluation/stage2/README.md).

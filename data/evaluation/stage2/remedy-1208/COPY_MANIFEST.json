@@ -270,6 +270,24 @@
       "source": "<study>/device/collected/quick01/capacity/events.ndjson",
       "source_sha256": "2c00a66496178f8293da6e6d69b56395424ef69fbc7a850821ffa9eaa8400424",
       "change": "copied unchanged"
+    },
+    "soak02/events.ndjson": {
+      "sha256": "c91f870de0515a043ab5e1e15c01b158db641af73ff1a3c2a61f6410246f127a",
+      "source": "<study>/device/collected/soak02/events.ndjson",
+      "source_sha256": "11fd8a934d8069fe0a7323060c3054e41e1a86ec0eb0556ce19391b78da77b5d",
+      "change": "local device workspace (C:\\ folder) replaced by <TB_HOME>"
+    },
+    "soak02/result.json": {
+      "sha256": "9dae8785e6353e3f7de0c8434c10edaca87d6ea86bc8bbbd3e192965b83c220c",
+      "source": "<study>/device/collected/soak02/result.json",
+      "source_sha256": "9dae8785e6353e3f7de0c8434c10edaca87d6ea86bc8bbbd3e192965b83c220c",
+      "change": "copied unchanged"
+    },
+    "soak02/netwatch/samples.ndjson": {
+      "sha256": "b5152bed2c4508f3b5529f9c3f301da38e3703eeb5b52e2744161f5aa8a20e49",
+      "source": "<study>/device/collected/netwatch-soak02/samples.ndjson",
+      "source_sha256": "b5152bed2c4508f3b5529f9c3f301da38e3703eeb5b52e2744161f5aa8a20e49",
+      "change": "copied unchanged"
     }
   }
 }

@@ -15,8 +15,10 @@ Earlier records missed two Stage I device targets: at least 40 FPS for the detec
 | E4 smoke `collected/smoke01` | 13:48–13:54 | One demo night through the new soak controller, retries off | Night passed; flag false, see below | `remedy.smoke` |
 | E4 soak `collected/soak01-partial` | 14:06–16:55 | Back-to-back full-workflow nights toward 12 hours, first attempt and at most one retry recorded separately | Stopped by the controller's own error | `remedy.soak01_partial` |
 | Offline check `collected/netwatch-soak01` | 14:06–17:14 | Network connections held by Python and FFmpeg processes during soak01 | (not a gate) | `remedy.offline_soak01` |
+| E4 soak `soak02` | 17:14–05:20 (to 12-09) | The 12-hour rerun with the fixed controller: 133 logical nights back to back, first attempt and at most one retry recorded separately | Raw missed (one first-attempt failure); policy passed | `remedy.soak02` |
+| Offline check `soak02/netwatch` | 17:14–05:41 (to 12-09) | Network connections held by Python and FFmpeg processes during soak02 | (not a gate) | `remedy.offline_soak02` |
 
-The restarted 12-hour soak (soak02) began at 17:14 with the fixed controller. When it ends, copy its `events.ndjson` and `result.json` into `soak02/` here, with `<TB_HOME>` in place of the local workspace path, and the netwatch samples into `soak02/netwatch/samples.ndjson`; `scripts/build_facts.py` then adds `remedy.soak02` and `remedy.offline_soak02`.
+The 12-hour rerun (soak02) ran from 17:14 on 12-08 to 05:20 on 12-09 with the fixed controller and ended on its schedule. Of 133 logical nights, 132 passed on the first attempt. In night 51 (21:45) the first attempt failed while loading Qwen2-VL-2B: a USB control transfer failed (`LIBUSB_ERROR_IO`, then `HAILO_COMMUNICATION_CLOSED(62)`) before any job started, and the UGen300 enumerated again at a new USB address (`usb/001:011` to `usb/001:012`). That matched the pre-registered retry rule; the one retry in a fresh process passed (8 of 8 records verified). Under PREREG.md the raw gate is therefore missed, because a first-attempt failure counts even when its retry succeeds, and the policy gate (every logical night served after at most one retry) passed. The tracked inputs kept their hashes. `soak02/` holds the controller's `events.ndjson` and `result.json` (workspace path replaced by `<TB_HOME>`) and the offline check's samples in `soak02/netwatch/samples.ndjson`.
 
 ## What each experiment does
 
@@ -61,4 +63,4 @@ The fix (in `device/workflow.py`) also catches `FileNotFoundError` and `NotADire
 
 ## Files
 
-`device/` holds PREREG.md, WHY.md (trimmed to the measured records), the scripts (`device_calls.py`, `workflow.py`, `run_remedy.ps1`, `netwatch.ps1`; the local workspace is the `TB_HOME` environment variable) and `collected/`, the run records. Native HailoRT logs, stdout and stderr captures, per-night file lists and retained runtimes were not copied. [COPY_MANIFEST.json](COPY_MANIFEST.json) lists every copied file with its hash and what was changed.
+`soak02/` holds the 12-hour rerun's controller record, result and offline-check samples. `device/` holds PREREG.md, WHY.md (trimmed to the measured records), the scripts (`device_calls.py`, `workflow.py`, `run_remedy.ps1`, `netwatch.ps1`; the local workspace is the `TB_HOME` environment variable) and `collected/`, the run records. Native HailoRT logs, stdout and stderr captures, per-night file lists and retained runtimes were not copied. [COPY_MANIFEST.json](COPY_MANIFEST.json) lists every copied file with its hash and what was changed.

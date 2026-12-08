@@ -68,6 +68,13 @@ def test_the_restarted_soak_is_optional_and_counted_once_copied(build, tmp_path)
         (tmp_path / relative).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / relative, tmp_path / relative)
     shutil.copytree(ROOT / build.REMEDY, tmp_path / build.REMEDY)
+    real = {fact.key: fact for fact in build.remedy(tmp_path)}
+    # The copied 12-hour rerun: one first-attempt failure recovered by its retry misses the raw gate and passes the policy gate.
+    assert real["remedy.soak02"].values[:4] == [132, 133, 133, 133]
+    assert "raw gate missed and policy gate passed" in real["remedy.soak02"].text
+    assert "Night 51's first attempt counts as a raw failure" in real["remedy.soak02"].note
+    assert real["remedy.offline_soak02"].values[0] == 0 and "2 s before" in real["remedy.offline_soak02"].note
+    shutil.rmtree(tmp_path / build.REMEDY / "soak02")
     without = [fact.key for fact in build.remedy(tmp_path)]
     assert without == ["remedy.overlap_fps", "remedy.short_calls", "remedy.capacity", "remedy.smoke", "remedy.soak01_partial",
                        "remedy.offline_soak01"]

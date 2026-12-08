@@ -2483,15 +2483,17 @@ def netwatch(root: Path, relative: str, key: str, label: str, window: tuple) -> 
         raise FactError(f"{relative}: the samples do not cover the end of {label}")
     lead = (times[0] - begin).total_seconds()
     first, last = times[0].astimezone(TAIPEI), times[-1].astimezone(TAIPEI)
+    span = (f"{first:%H:%M:%S} to {last:%H:%M:%S} on {first:%Y-%m-%d}" if first.date() == last.date()
+            else f"{first:%Y-%m-%d %H:%M:%S} to {last:%Y-%m-%d %H:%M:%S}")
     return Fact(key, [Decimal(connections), Decimal(len(rows)), Decimal(active), min(gaps), max(gaps)],
                 f"{connections} TCP connections or UDP endpoints owned by a python, pythonw, ffmpeg or ffprobe process in {len(rows)} samples, "
                 f"{active} of them with such a process running, taken every {fixed(min(gaps), 1)}–{fixed(max(gaps), 1)} s from "
-                f"{first:%H:%M:%S} to {last:%H:%M:%S} on {first:%Y-%m-%d} (+08:00), covering {label} ({begin:%H:%M} to {end:%H:%M})",
+                f"{span} (+08:00), covering {label} ({begin:%H:%M} to {end:%H:%M})",
                 f"`{relative}`, `{REMEDY}/device/netwatch.ps1`",
                 "The same laptop as the soak; `netwatch.ps1` in a separate PowerShell process, Get-NetTCPConnection and Get-NetUDPEndpoint "
                 "without admin rights, the soak's own Python included",
                 "Wi-Fi stayed on for remote access, so the laptop had a network throughout. A connection opened and closed between two samples "
-                f"would not be seen. The first sample came {lead:.0f} s after the soak's first night started"
+                f"would not be seen. The first sample came {abs(lead):.0f} s {'after' if lead >= 0 else 'before'} the soak's first night started"
                 f"{'; sampling continued after the soak stopped' if last > end + timedelta(seconds=60) else ''}.")
 
 
@@ -2526,6 +2528,20 @@ def remedy_soak02(root: Path, prints: set) -> list:
         outcome = f"the run stopped before its scheduled end ({result.get('error', 'no error recorded')})"
     else:
         outcome = "the run had not ended when the records were copied"
+    passed = [n["first"]["seconds"] for n in nights if n["raw_ok"]]
+    notes = [f"The {len(passed)} first attempts that passed took {fixed(median(passed), 0)} s each at the median "
+             f"({fixed(min(passed), 0)}–{fixed(max(passed), 0)} s) from launch to exit."] if passed else []
+    for n in nights:
+        if n["raw_ok"]:
+            continue
+        first, retry = n["first"], n["retry"]
+        moved = (f"; the UGen300 then enumerated at a new USB address ({first['device_before']} to {first['device_after']})"
+                 if first["device_before"] != first["device_after"] else "")
+        after = ("It was not retried." if retry is None else
+                 f"Its retry {'passed' if n['policy_ok'] else 'failed'} in {fixed(retry['seconds'], 0)} s"
+                 + (f" and added {fixed(n['retry_added_s'], 0)} s to the run." if n.get("retry_added_s") is not None else "."))
+        notes.append(f"Night {n['night']}'s first attempt counts as a raw failure: it exited {first['exit']} after "
+                     f"{fixed(first['seconds'], 0)} s with {first['jobs']} jobs started{moved}. {after}")
     facts = [Fact("remedy.soak02", [Decimal(raw), Decimal(len(nights)), Decimal(policy), Decimal(len(nights)), hours],
                   f"{raw} of {len(nights)} logical nights passed on the first attempt and {policy} of {len(nights)} after at most one retry, "
                   f"over {fixed(hours, 2)} h (first start to the last first attempt's end); {len(retried)} retried, {recovered} recovered; {outcome}",
@@ -2533,7 +2549,8 @@ def remedy_soak02(root: Path, prints: set) -> list:
                   f"{ZENBOOK_3A}; HailoRT 5.3.2; the fixed soak controller `{REMEDY}/device/workflow.py soak`, otherwise as "
                   f"`remedy.soak01_partial`; {begin:%Y-%m-%d %H:%M} to {end:%Y-%m-%d %H:%M} +08:00",
                   "Counted from the controller's record of every logical night; a passing night has 9 candidates, 8 of 8 event records "
-                  "verified and the 12-02 soak's fingerprints. A retry follows only a VLM start-up failure, once, in a fresh process (PREREG.md).")]
+                  "verified and the 12-02 soak's fingerprints. A retry follows only a VLM start-up failure, once, in a fresh process (PREREG.md)."
+                  + "".join(" " + note for note in notes))]
     if (root / base / "netwatch" / "samples.ndjson").is_file():
         facts.append(netwatch(root, f"{base}/netwatch/samples.ndjson", "remedy.offline_soak02", "soak02", (begin, end)))
     return facts
