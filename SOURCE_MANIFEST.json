@@ -23,7 +23,7 @@
     {
       "path": "README.md",
       "bytes": 21769,
-      "sha256": "9d9af7af11108f475943f12d8132c8d582829cc82b4683827494579171d1529c"
+      "sha256": "32b87b783ba6971285a8e20770827e9945f6bd75e3a48df7a169e4b175e496d2"
     },
     {
       "path": "config/hailo-manifest.json",
@@ -3286,6 +3286,11 @@
       "sha256": "17236c48500426a11de8559e8b56ee6a40cdf5f90eccdc53e8ee6f70045a6818"
     },
     {
+      "path": "data/evaluation/stage2/device/v5-o2s-max/device_detect.out",
+      "bytes": 1443,
+      "sha256": "2fd52cc4e8427f5741f4a392abb615e3efa8a06c86e7c8a41232f331c58b679c"
+    },
+    {
       "path": "data/evaluation/stage2/device/v5-o2s-max/device_run.json",
       "bytes": 2197,
       "sha256": "e647fe7d668c6512f1b02f6725badc33c72f5b33fb592c46a69dee95ece5baa7"
@@ -3884,6 +3889,16 @@
       "path": "data/evaluation/stage2/meva-new-site/device/device_result.json",
       "bytes": 4875,
       "sha256": "8f5f0ebc6528857b44fb6cb8318d5d931742e12f2e42f344a8fb07d173f536fa"
+    },
+    {
+      "path": "data/evaluation/stage2/meva-new-site/device/device_scan.log",
+      "bytes": 1143,
+      "sha256": "5fdc798984f60df6ae9339cc752456a5e04e77fd52bd95e48074cabaf73553ec"
+    },
+    {
+      "path": "data/evaluation/stage2/meva-new-site/device/run_meva_device.cmd",
+      "bytes": 1292,
+      "sha256": "651d4c7b573ef51c089c347f154d08960c44e378b7f95b00e7e131d0339cf5c6"
     },
     {
       "path": "data/evaluation/stage2/meva-new-site/device/site-meva.json",
@@ -4538,7 +4553,7 @@
     {
       "path": "docs/FACTS.md",
       "bytes": 143746,
-      "sha256": "5e00fd164f9cfd8be5c87f20a03f42d5855b43d4a183bbda384019d09a3dc9cd"
+      "sha256": "73e5050f078b1aa3a3c215f5019a83f18bce343034d25be27666fef95b845de7"
     },
     {
       "path": "docs/FAQ.md",
@@ -4667,8 +4682,8 @@
     },
     {
       "path": "scripts/build_source_release.py",
-      "bytes": 7975,
-      "sha256": "23e7778a274a88bbe03eb1b519fe2d0a36a611276974e76a01ddd9bde8b52233"
+      "bytes": 8233,
+      "sha256": "b0240ea50c78dcefb64a5c8be0dddae56bae420adbd319f07f3da19a3291d544"
     },
     {
       "path": "scripts/check_setup.py",
@@ -5187,8 +5202,8 @@
     },
     {
       "path": "tests/test_source_release.py",
-      "bytes": 1892,
-      "sha256": "932f9b03464da6ad26c9d19ea2ebe0ed547c8dec0f224927ffc0c8b39965a450"
+      "bytes": 4086,
+      "sha256": "cee3842ab53a8314b100269eb0c8c85823960498ff5d6f043a4066fc2fd493c4"
     },
     {
       "path": "tests/test_visual_check.py",

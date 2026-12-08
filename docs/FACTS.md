@@ -390,7 +390,7 @@ The original accuracy figures are from a public synthetic warehouse dataset (S9)
 | `config.threads` | 4 CPU threads for the detectors | `config/vision-broader.json`, `config/vision-compact-v4.json`, `config/vision-compact-v5.json`, `config/vision-compact.json`, `config/vision-stricter.json`, `config/vision.json` | As frozen |  |
 | `hailo.hailort` | HailoRT 5.3 (any 5.3.x is accepted) | `config/hailo-manifest.json` | The release ASUS ships for the UGen300 | The device code's HailoRT calls were checked against the 5.3, 5.4 and 5.5 Python API sources and ran on a UGen300 with HailoRT 5.3.2 (UGen300 section). |
 | `hailo.hef_hashes` | 3 of 5 HEF SHA-256 values recorded | `config/hailo-manifest.json` | Device mode refuses a HEF without a recorded hash | The detector HEFs (detector v5, the default, and the optional detector v4) are built from calibration frames outside the repository, so this manifest records no hash for them; the device runs used a local manifest (`data/evaluation/stage2/device/README.md`). |
-| `tests.collected` | 904 test cases | `python -m pytest --collect-only -q tests` | Current `tests/` | Collected count; tests that need a UGen300, the real models (`TRACEBRIEF_TEST_MODELS=1`), a real browser (`TRACEBRIEF_TEST_BROWSER=1`), Python 3.11 or a recorded device buffer skip themselves. |
+| `tests.collected` | 906 test cases | `python -m pytest --collect-only -q tests` | Current `tests/` | Collected count; tests that need a UGen300, the real models (`TRACEBRIEF_TEST_MODELS=1`), a real browser (`TRACEBRIEF_TEST_BROWSER=1`), Python 3.11 or a recorded device buffer skip themselves. |
 
 ## Frozen records and the current code
 

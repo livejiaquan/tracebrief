@@ -60,8 +60,10 @@ def allowed(path, root=ROOT):
     if relative.parts[:3] == ('data', 'evaluation', 'look'):
         return path.suffix in {'.json', '.md', '.jpg'}
     if relative.parts[:3] == ('data', 'evaluation', 'stage2'):
-        # Device and host-load records ship with the scripts that drove the device (host paths are arguments).
-        return path.suffix in {'.json', '.jsonl', '.ndjson', '.md', '.csv', '.txt', '.py'}
+        # Device and host-load records ship with the scripts that drove the device (host paths are arguments),
+        # their raw output and logs (.out, .log) and the Windows launchers (.cmd, .ps1): scripts/build_facts.py
+        # reads some of them, and tests/test_source_release.py checks that the release holds every file it reads.
+        return path.suffix in {'.json', '.jsonl', '.ndjson', '.md', '.csv', '.txt', '.py', '.out', '.log', '.cmd', '.ps1'}
     if relative.parts[:2] == ('data', 'evaluation'):
         return path.suffix in {'.json', '.jsonl', '.md', '.csv', '.txt'}
     if relative.parts[:2] == ('data', 'samples'):
