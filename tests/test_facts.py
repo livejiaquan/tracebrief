@@ -4,7 +4,9 @@ scripts/build_facts.py recomputes the facts from data/evaluation/, config/ and a
 changed record, a stale FACTS.md or an edited number fails here with the file, line and expected value.
 """
 import importlib.util
+import json
 from pathlib import Path
+import shutil
 import sys
 
 import pytest
@@ -58,6 +60,42 @@ def test_settings_in_use_are_the_frozen_ones(report):
 def test_a_marked_number_must_round_to_the_fact(build, report, quote, ok):
     problems, checked = build.check_text("doc.md", f"Fast: <!-- fact: fast.pair_precision -->{quote}\n", report.facts())
     assert checked == 1 and (not problems) == ok, problems
+
+
+def test_the_restarted_soak_is_optional_and_counted_once_copied(build, tmp_path):
+    for relative in ("config/hailo-manifest.json", f"{build.EVAL}/stage2/meva-new-site/clips.json",
+                     f"{build.EVAL}/stage2/workflow-soak-1202/nights.ndjson"):
+        (tmp_path / relative).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(ROOT / relative, tmp_path / relative)
+    shutil.copytree(ROOT / build.REMEDY, tmp_path / build.REMEDY)
+    without = [fact.key for fact in build.remedy(tmp_path)]
+    assert without == ["remedy.overlap_fps", "remedy.short_calls", "remedy.capacity", "remedy.smoke", "remedy.soak01_partial",
+                       "remedy.offline_soak01"]
+
+    # A soak02 folder as the controller writes it; here soak01's 30 nights, as if an operator had stopped the run.
+    lines = (tmp_path / build.REMEDY_RUNS / "soak01-partial" / "events.ndjson").read_text(encoding="utf-8").splitlines()
+    events = [json.loads(line) for line in lines if line.strip()]
+    last = max(i for i, e in enumerate(events) if e["kind"] == "logical-night")
+    soak02 = tmp_path / build.REMEDY / "soak02"
+    (soak02 / "netwatch").mkdir(parents=True)
+    write = lambda rows: (soak02 / "events.ndjson").write_text("".join(json.dumps(e) + "\n" for e in rows), encoding="utf-8")
+    write(events[:last + 1])
+    shutil.copy(tmp_path / build.REMEDY_RUNS / "netwatch-soak01" / "samples.ndjson", soak02 / "netwatch" / "samples.ndjson")
+    (soak02 / "result.json").write_text(json.dumps({"mode": "soak", "logical_nights": 30, "raw_successes": 30, "policy_successes": 30,
+                                                    "retried": 0, "raw_pass": False, "policy_pass": False, "reason": "operator stop"}))
+    facts = {fact.key: fact for fact in build.remedy(tmp_path)}
+    assert facts["remedy.soak02"].text.startswith("30 of 30 logical nights passed on the first attempt and 30 of 30 after at most one "
+                                                  "retry, over 2.74 h") and "raw gate missed" in facts["remedy.soak02"].text
+    assert facts["remedy.offline_soak02"].values[0] == 0
+
+    (soak02 / "result.json").unlink()  # copied while the run was still going
+    assert "had not ended" in {fact.key: fact for fact in build.remedy(tmp_path)}["remedy.soak02"].text
+
+    nights = [e for e in events[:last + 1] if e["kind"] == "logical-night"]
+    nights[-3]["first"]["det_fp"] = "0" * 64  # a night counted as passing with another detection fingerprint
+    write(events[:last + 1])
+    with pytest.raises(build.FactError, match="lacks 8 verified records"):
+        build.remedy(tmp_path)
 
 
 def test_unknown_keys_and_marks_without_a_number_are_reported(build, report):

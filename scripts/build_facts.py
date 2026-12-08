@@ -21,7 +21,7 @@ import argparse
 import ast
 import csv
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from decimal import ROUND_HALF_UP, Decimal
 import hashlib
 import json
@@ -2191,6 +2191,363 @@ def workflow_soak_1202(root: Path) -> list:
     ]
 
 
+REMEDY = f"{EVAL}/stage2/remedy-1208"
+REMEDY_RUNS = f"{REMEDY}/device/collected"
+TAIPEI = timezone(timedelta(hours=8))
+
+
+def fixed(value, places: int) -> str:
+    """A value rounded half-up to exactly `places` decimals, trailing zeros kept (78.0, not 78)."""
+    return format(dec(value).quantize(Decimal(1).scaleb(-places), ROUND_HALF_UP), "f")
+
+
+def iso_time(text: str) -> datetime:
+    """An ISO 8601 time; PowerShell writes seven fractional digits, which Python 3.10 does not parse."""
+    return datetime.fromisoformat(re.sub(r"(\.\d{6})\d+", r"\1", text))
+
+
+def verdict_key(reply: dict):
+    answer = reply.get("answer")
+    return [answer["forklift"], answer["person"]] if answer else None
+
+
+def remedy_models(root: Path, record: dict, where: str) -> str:
+    """The pre-registered HEFs, the VLM pinned as in config/hailo-manifest.json; returns the detector's short hash."""
+    models, pinned = record["models"], load(root, "config/hailo-manifest.json")["models"]
+    if (record["hailort"] != "5.3.2" or not models["detector"]["sha256"].startswith("14296717d80d")
+            or models["vlm"]["sha256"] != pinned["vlm"]["sha256"]):
+        raise FactError(f"{where}: not HailoRT 5.3.2 with the pre-registered detector v5 and Qwen2-VL-2B HEFs")
+    return models["detector"]["sha256"][:12]
+
+
+def soak_fingerprints(root: Path) -> set:
+    """The one detection and one draft fingerprint of every passing night of the 12-02 workflow soak."""
+    passed = [n for n in jsonl(root, f"{EVAL}/stage2/workflow-soak-1202/nights.ndjson") if n["ok"]]
+    prints = {(n["det_fp"], n["draft_fp"]) for n in passed}
+    if len(prints) != 1:
+        raise FactError(f"{EVAL}/stage2/workflow-soak-1202/nights.ndjson: the passing nights do not share one pair of fingerprints")
+    return prints
+
+
+def good_night(attempt: dict, prints: set) -> bool:
+    """A first attempt that passed the soak harness's checks: the demo site's 8 events verified, the soaks' fingerprints."""
+    totals = attempt["totals"]
+    return bool(attempt["ok"] and attempt["exit"] == 0 and not attempt["hang"] and not attempt["killed"]
+                and attempt["files_done"] == attempt["jobs"] == 8 and attempt["candidates"] == 9
+                and totals["events"] == totals["records"] == totals["verified_ok"] == 8 and totals["layer_problems"] == 0
+                and (attempt["det_fp"], attempt["draft_fp"]) in prints)
+
+
+def remedy_scheduler(root: Path) -> list:
+    """E1: detector frames inside each Qwen2-VL-2B verdict call, four arms with scheduler priority 16, 31, 31, 16."""
+    base = f"{REMEDY_RUNS}/quick01/scheduler"
+    result, controls, runtime = load(root, f"{base}/result.json"), load(root, f"{base}/controls.json"), load(root, f"{base}/runtime.json")
+    capabilities = load(root, f"{base}/capabilities.json")
+    detector = remedy_models(root, runtime, f"{base}/runtime.json")
+    arms = [load(root, f"{base}/arm-{index}.json") for index in range(1, 5)]
+    if [arm["priority"] for arm in arms] != [16, 31, 31, 16]:
+        raise FactError(f"{base}: the arms did not run at priority 16, 31, 31 and 16")
+    solo = [verdict_key(reply) for reply in controls["vlm_alone"]]
+    if len(solo) != 8 or not all(solo) or any([verdict_key(reply) for reply in arm["verdicts"]] != solo for arm in arms):
+        raise FactError(f"{base}: an arm's verdicts differ from the VLM-only run")
+    batch = Decimal(runtime["batch_size"])
+    rates, calls = [], []
+    for index, arm in enumerate(arms, 1):
+        inside = sum(reply["start"] <= end < reply["end"] for reply in arm["verdicts"] for _, end, _ in arm["batches"])
+        seconds = sum(dec(reply["end"]) - dec(reply["start"]) for reply in arm["verdicts"])
+        rate = batch * inside / seconds
+        if abs(rate - dec(result["fps"][str(index)])) > Decimal("1e-6"):
+            raise FactError(f"{base}/arm-{index}.json: in-call detector rate {rate} differs from result.json")
+        rates.append(rate)
+        calls.append(median([dec(reply["end"]) - dec(reply["start"]) for reply in arm["verdicts"]]))
+    idle = dec(controls["detector_with_idle_vlm"]["wall_fps"])
+    if idle != dec(result["idle_detector_fps"]) or result["outcome"] != "miss" or min(rates[1:3]) >= 40:
+        raise FactError(f"{base}/result.json: the idle rate or the outcome does not follow from the arms")
+    if not capabilities["detector_methods"]["set_scheduler_priority"] or capabilities["vlm_scheduler_attributes"]:
+        raise FactError(f"{base}/capabilities.json: not a priority setter on the detector and none on the VLM")
+    return [
+        Fact("remedy.overlap_fps", [min(rates), max(rates), idle],
+             f"{fixed(min(rates), 2)}–{fixed(max(rates), 2)} FPS for the detector inside Qwen2-VL-2B verdict calls and {fixed(idle, 1)} FPS "
+             f"with the VLM loaded but idle; scheduler priority 16, 31, 31 and 16 in the four arms made no measurable difference, "
+             f"and all {sum(len(arm['verdicts']) for arm in arms)} verdicts matched the VLM-only run",
+             f"`{base}/arm-1.json` to `arm-4.json`, `{base}/controls.json`, `{base}/result.json`",
+             f"{ZENBOOK_3A}; HailoRT 5.3.2; detector v5 HEF ({detector}…) and Qwen2-VL-2B HEF in one process on one VDevice, "
+             f"each with its own turn lock; a second thread drove detector batches of {batch} back to back; verdicts on 8 fixed central "
+             f"crops of `warehouse-1.mp4` frames 30 to 240; `{REMEDY}/device/device_calls.py scheduler`; protocol written before the run",
+             f"Rate: {batch} frames per detector batch completed inside a verdict call, over the summed call time; median call "
+             f"{fixed(min(calls), 2)}–{fixed(max(calls), 2)} s per arm. The installed HailoRT exposes a priority setter on the detector "
+             "and no scheduler setting on the VLM (`capabilities.json`). Stage I target and pre-registered gate, at least 40 FPS in "
+             "both priority-31 arms: missed."),
+    ]
+
+
+def remedy_short_calls(root: Path) -> list:
+    """E2: detector batches between short verdict calls, six serial arms (long, split, short, short, split, long)."""
+    base = f"{REMEDY_RUNS}/quick01/short-calls"
+    result, runtime = load(root, f"{base}/result.json"), load(root, f"{base}/runtime.json")
+    remedy_models(root, runtime, f"{base}/runtime.json")
+    arms = [load(root, f"{base}/arm-{index}.json") for index in range(1, 7)]
+    if [arm["kind"] for arm in arms] != ["long", "split", "short", "short", "split", "long"]:
+        raise FactError(f"{base}: the arms did not run in the order long, split, short, short, split, long")
+    batch = Decimal(runtime["batch_size"])
+    answers = [[verdict_key(cycle["verdict"]) for cycle in arm["cycles"]] for arm in arms]
+    if len(answers[0]) != 8 or not all(answers[0]) or any(a != answers[0] for a in answers):
+        raise FactError(f"{base}: the verdict fields differ between arms")
+    measured = {}
+    for index, arm in enumerate(arms, 1):
+        times = [dec(t) for t in arm["completion_times"]]
+        if len(times) - 1 != 8 * 32:
+            raise FactError(f"{base}/arm-{index}.json: not 32 detector batches per crop")
+        rate = batch * (len(times) - 1) / (times[-1] - times[0])
+        gap = max(b - a for a, b in zip(times, times[1:]))
+        stored = result["arms"][str(index)]
+        if abs(rate - dec(stored["effective_fps"])) > Decimal("1e-6") or abs(gap - dec(stored["max_completion_gap_s"])) > Decimal("1e-6"):
+            raise FactError(f"{base}/arm-{index}.json: rate or gap differs from result.json")
+        measured.setdefault(arm["kind"], []).append((rate, gap))
+    if any(not (cycle["description"] or {}).get("description") or cycle["description"].get("context") != "follow-up"
+           for arm in arms if arm["kind"] == "split" for cycle in arm["cycles"]):
+        raise FactError(f"{base}: a split arm lacks a follow-up description")
+    limit = min(Decimal(5), min(gap for _, gap in measured["long"]) / 2)  # PREREG: 5 s and half the smaller long-arm maximum
+    met = {kind: all(rate >= Decimal("16.8") and gap <= limit for rate, gap in measured[kind]) for kind in ("split", "short")}
+    if not (met["split"] and met["short"] and result["outcome"] == "pass" and result["short_only_pass"]):
+        raise FactError(f"{base}/result.json: the gates do not follow from the arms")
+    values, parts = [], []
+    for kind, how in (("short", "with only the fast verdict before each crop's detector batches"),
+                      ("split", "with the verdict, then the description halfway through the batches"),
+                      ("long", "with verdict and description in one call before the batches")):
+        low, high = min(r for r, _ in measured[kind]), max(r for r, _ in measured[kind])
+        gap = max(g for _, g in measured[kind])
+        values += [low, high, gap]
+        parts.append(f"{fixed(low, 1)}–{fixed(high, 1)} FPS and {'at most ' if kind == 'short' else ''}{fixed(gap, 1)} s"
+                     f"{' between batch completions' if kind == 'short' else ''} {how}")
+    return [
+        Fact("remedy.short_calls", values,
+             f"{parts[0].replace(' FPS and', ' FPS effective detector rate and', 1)}; {parts[1]}; {parts[2]}; "
+             "the verdict fields matched in all six arms",
+             f"`{base}/arm-1.json` to `arm-6.json`, `{base}/result.json`",
+             f"{ZENBOOK_3A}; HailoRT 5.3.2; detector v5 HEF and Qwen2-VL-2B HEF in one process on one VDevice; the 8 crops of "
+             f"`remedy.overlap_fps`, each followed by 32 detector batches of {batch} frames ({8 * 32 * batch} frames per arm), one call at a time; "
+             f"arms in the order long, split, short, short, split, long; `{REMEDY}/device/device_calls.py short-calls`; protocol written before the run",
+             "Effective rate: detector frames over the arm's elapsed time, verdict and description calls included; a gap is the time "
+             "between consecutive batch completions, from the arm's start. Pre-registered gates for split and for short only "
+             f"(at least 16.8 FPS, gaps of at most {fixed(limit, 1)} s, verdicts equal to both long arms, follow-up descriptions for split): "
+             "both passed. The calls take turns: no detector frame runs during a VLM call."),
+    ]
+
+
+def remedy_capacity(root: Path) -> list:
+    """E3: the 12 MEVA clips of meva.device_rate replayed three times as a phased night, against an ideal-overlap bound."""
+    base = f"{REMEDY_RUNS}/cap02"
+    result, inputs, provenance = load(root, f"{base}/result.json"), load(root, f"{base}/meva-inputs.json"), load(root, f"{base}/provenance.json")
+    remedy_models(root, provenance, f"{base}/provenance.json")
+    clips = load(root, f"{EVAL}/stage2/meva-new-site/clips.json")["clips"]
+    if len(inputs) != 12 or sorted(inputs.values()) != sorted(clip["sha256"] for clip in clips) or not result["inputs_unchanged"]:
+        raise FactError(f"{base}/meva-inputs.json: not the 12 unchanged MEVA clips of meva-new-site/clips.json")
+    runs = result["runs"]
+    if len(runs) != 3 or result["outcome"] != "pass":
+        raise FactError(f"{base}/result.json: not three replays with a recorded outcome")
+    walls, ideals, footage, checks, phases = [], [], Decimal(0), set(), []
+    for index, run in enumerate(runs, 1):
+        night = load(root, f"{base}/meva-{index}/night-summary.json")
+        verdicts = night["verdicts"]
+        if not (run["valid"] and run["exit"] == 0 and night["exit_code"] == 0 and night["phases_never_interleaved"]
+                and night["files"] == night["files_done"] == 12 and night["drafts"] == "on-open" and not verdicts.get("unavailable")
+                and night["candidates"] == verdicts.get("confirmed", 0) + verdicts.get("check-suggested", 0)
+                and abs(dec(night["footage_s"]) - Decimal("3600.5")) <= 1 and "(3 A)" in night["conditions"]):
+            raise FactError(f"{base}/meva-{index}/night-summary.json: not a complete phased replay of the 12 clips at 3 A")
+        wall = dec(run["seconds"])
+        detection, visual = (dec(night["phase_totals"][phase]["seconds"]) for phase in ("detection", "visual_check"))
+        ideals.append(max(Decimal(0), wall - detection - visual) + max(detection, visual))
+        walls.append(wall)
+        footage += dec(night["footage_s"])
+        checks.add(night["candidates"])
+        phases.append((detection, visual))
+    pooled = footage / sum(walls)  # footage seconds per wall second = camera-hours per hour
+    if abs(pooled - dec(result["pooled_camera_hours_per_hour"])) > Decimal("1e-9") or len(checks) != 1:
+        raise FactError(f"{base}/result.json: the pooled rate does not follow from the replays")
+    if any(visual >= detection for detection, visual in phases):
+        raise FactError(f"{base}: the visual checks are not the shorter phase of every replay, as the note states")
+    workload = Decimal(14 * 12)
+    hours = workload / pooled
+    cut = [(wall - ideal) / wall * 100 for wall, ideal in zip(walls, ideals)]
+    shown = ", ".join(fixed(w, 1) for w in walls[:-1]) + f" and {fixed(walls[-1], 1)}"
+    return [
+        Fact("remedy.capacity", [pooled, Decimal(len(inputs)), *walls, workload, Decimal(14), Decimal(12), hours,
+                                 min(ideals), max(ideals), min(cut), max(cut)],
+             f"{fixed(pooled, 2)} camera-hours per hour pooled over three fresh replays of one camera-hour per replay from {len(inputs)} "
+             f"non-warehouse cameras ({shown} s), so {workload} camera-hours (14 cameras × 12 h) would take {fixed(hours, 2)} h; ideal overlap of "
+             f"detection and visual checks would give {fixed(min(ideals), 1)}–{fixed(max(ideals), 1)} s per replay, {fixed(min(cut), 1)}–{fixed(max(cut), 1)}% less",
+             f"`{base}/result.json`, `{base}/meva-1/night-summary.json` to `meva-3/night-summary.json`, `{base}/meva-inputs.json`",
+             f"{ZENBOOK_3A}; HailoRT 5.3.2; detector v5 HEF and Qwen2-VL-2B HEF; the 12 five-minute MEVA clips (CC BY 4.0) of `meva.device_rate`, "
+             "their hashes recorded before and checked after the runs; a phased night (detection, then visual checks) through the timing helper "
+             "of the workflow soaks, 1 frame/s, drafts on open, a fresh process and runtime per replay, timed from launch to exit; "
+             f"`{REMEDY}/device/workflow.py capacity`; protocol written before the run",
+             f"Pre-registered gate, at least 16.8 camera-hours per hour (168 camera-hours in 10 h): passed. Each replay checked its "
+             f"{checks.pop()} candidates. Ideal overlap keeps the rest of the wall time and removes the shorter phase, the visual checks "
+             f"({fixed(min(v for _, v in phases), 1)}–{fixed(max(v for _, v in phases), 1)} s against "
+             f"{fixed(min(d for d, _ in phases), 1)}–{fixed(max(d for d, _ in phases), 1)} s of detection). The released scan command "
+             "took 206 s on the same clips (`meva.device_rate`), a different harness."),
+    ]
+
+
+def remedy_smoke(root: Path, prints: set) -> list:
+    """E4 smoke: one demo night through the soak controller, retries off."""
+    base = f"{REMEDY_RUNS}/smoke01"
+    result, attempt = load(root, f"{base}/result.json"), load(root, f"{base}/n001-first/attempt.json")
+    verify, night = load(root, f"{base}/n001-first/out/verify.json"), load(root, f"{base}/n001-first/out/night-summary.json")
+    remedy_models(root, load(root, f"{base}/provenance.json"), f"{base}/provenance.json")
+    if (result["mode"] != "soak-smoke" or result["logical_nights"] != 1 or result["raw_successes"] != 1 or not good_night(attempt, prints)
+            or verify["totals"] != attempt["totals"] or not night["phases_never_interleaved"] or night["exit_code"] != 0
+            or "firmware 5.3.2" not in night["hardware"] or "HailoRT 5.3.2" not in night["hardware"]):
+        raise FactError(f"{base}: not one passing night with the soaks' fingerprints")
+    # The flag is false because the controller script changed during the run; every other tracked input kept its hash.
+    before = load(root, f"{base}/provenance.json")["files"]
+    after = load(root, f"{REMEDY_RUNS}/soak01-partial/provenance.json")["files"]
+    changed = sorted(name for name in before if before[name] != after.get(name))
+    if result["recorded_inputs_unchanged"] or [name.replace("\\", "/").rsplit("/", 1)[-1] for name in changed] != ["workflow.py"]:
+        raise FactError(f"{base}/provenance.json: changed inputs {changed}, expected only the controller script")
+    totals = attempt["totals"]
+    return [
+        Fact("remedy.smoke", [Decimal(1), dec(attempt["seconds"]), Decimal(night["files_done"]), Decimal(night["files"]),
+                              Decimal(attempt["candidates"]), Decimal(totals["events"]), Decimal(totals["verified_ok"]), Decimal(totals["records"])],
+             f"1 demo night in {fixed(attempt['seconds'], 0)} s from launch to exit: {night['files_done']} of {night['files']} recordings "
+             f"scanned (one lies outside the scan window), {attempt['candidates']} candidates, {totals['events']} events and "
+             f"{totals['verified_ok']} of {totals['records']} event records verified, with the detection and draft fingerprints of the 12-02 soak",
+             f"`{base}/n001-first/attempt.json`, `{base}/n001-first/out/verify.json`, `{base}/n001-first/out/night-summary.json`, `{base}/result.json`",
+             f"{ZENBOOK_3A}; HailoRT 5.3.2, firmware 5.3.2; detector v5 HEF and Qwen2-VL-2B HEF; the soak controller "
+             f"`{REMEDY}/device/workflow.py soak-smoke` around the inner night harness of the 11-28 and 12-02 soaks; retries off",
+             "The run's smoke_pass flag is false: its check that the tracked inputs stayed unchanged covers the controller script, which was "
+             "edited during the run (see the folder's README). Its recorded hash differs from soak01's; every other tracked input hash is the same."),
+    ]
+
+
+def soak_window(events: list) -> tuple:
+    """First night start and last event of a soak controller's events.ndjson, as +08:00 times."""
+    started = [e for e in events if e["kind"] == "started"] or events
+    return iso_time(started[0]["utc"]).astimezone(TAIPEI), iso_time(events[-1]["utc"]).astimezone(TAIPEI)
+
+
+def remedy_soak01(root: Path, prints: set) -> tuple:
+    """E4 first 12-hour attempt: stopped by the controller's own error after 30 passing nights."""
+    base = f"{REMEDY_RUNS}/soak01-partial"
+    events, result = jsonl(root, f"{base}/events.ndjson"), load(root, f"{base}/result.json")
+    remedy_models(root, load(root, f"{base}/provenance.json"), f"{base}/provenance.json")
+    nights = [e for e in events if e["kind"] == "logical-night"]
+    attempts = [e for e in events if e["kind"] == "attempt"]
+    errors = [e for e in events if e["kind"] == "experiment-error"]
+    started = [e for e in events if e["kind"] == "started"]
+    if ([n["night"] for n in nights] != list(range(1, len(nights) + 1)) or len(attempts) != len(nights)
+            or any(n["retry"] is not None or not n["raw_ok"] for n in nights) or not all(good_night(a, prints) for a in attempts)):
+        raise FactError(f"{base}/events.ndjson: not consecutive first-attempt nights that all passed")
+    if (len(started) != len(nights) + 1 or len(errors) != 1 or events[-1] is not errors[0]
+            or result.get("outcome") != "incomplete" or not result["error"].startswith("FileNotFoundError")):
+        raise FactError(f"{base}: not one more night started and then a FileNotFoundError in the controller")
+    last = len(nights) + 1
+    stages = read_text(root / f"{base}/n{last:03d}-first/stages.txt").splitlines()
+    console = read_text(root / f"{base}/n{last:03d}-first/console.log")
+    if not stages[-1].endswith(" end 0") or '"verified_ok": 8' not in console or "firmware 5.3.2" not in console:
+        raise FactError(f"{base}/n{last:03d}-first: the night did not end with exit 0 and 8 verified records")
+    lag = (iso_time(errors[0]["utc"]) - iso_time(stages[-1].split(" ", 1)[0])).total_seconds()
+    if not 0 <= lag < 5:
+        raise FactError(f"{base}: the controller error is not right after night {last} ended")
+    hours = (dec(nights[-1]["first"]["end_tick"]) - dec(nights[0]["first"]["start_tick"])) / 3600
+    addresses = {a["device_before"] for a in attempts} | {a["device_after"] for a in attempts}
+    if len(addresses) != 1:
+        raise FactError(f"{base}/events.ndjson: the UGen300 changed its USB address during the run")
+    begin, end = soak_window(events)
+    source = f"`{base}/events.ndjson`, `{base}/n{last:03d}-first/stages.txt`, `{base}/n{last:03d}-first/console.log`, `{base}/result.json`"
+    fact = Fact("remedy.soak01_partial", [Decimal(len(nights)), Decimal(len(nights)), hours],
+                f"{len(nights)} of {len(nights)} full-workflow nights passed on the first attempt in {fixed(hours, 2)} h (first start to the "
+                f"end of night {len(nights)}); night {last} also ended with exit 0 and 8 of 8 event records verified, then the experiment "
+                f"harness stopped {fixed(lag, 2)} s later on its own error while walking the folder the night had just deleted",
+                source,
+                f"{ZENBOOK_3A}; HailoRT 5.3.2, firmware 5.3.2; detector v5 HEF and Qwen2-VL-2B HEF; the inner night harness of the 11-28 "
+                f"and 12-02 soaks (demo site, fresh analysis process, event verification, fingerprints) under the soak controller "
+                f"`{REMEDY}/device/workflow.py soak`; {begin:%Y-%m-%d %H:%M} to {end:%H:%M} +08:00",
+                f"Each passing night: exit 0, 9 candidates, 8 of 8 event records verified, the 12-02 soak's fingerprints. No night needed "
+                f"a retry and the UGen300 kept one USB address ({addresses.pop()}). The controller's file-activity watcher walked the "
+                "night folder while the night harness's cleanup deleted it and raised FileNotFoundError; the fixed controller tolerates "
+                "a folder that vanishes mid-walk, and the 12-hour run restarted as soak02. A stopped run cannot pass the 12-hour gate.")
+    return fact, (begin, end)
+
+
+def netwatch(root: Path, relative: str, key: str, label: str, window: tuple) -> Fact:
+    """Offline check: TCP connections and UDP endpoints owned by python or ffmpeg processes, sampled during a soak."""
+    rows = jsonl(root, relative)
+    times = [iso_time(row["t"]) for row in rows]
+    connections = sum(len(row["conns"]) for row in rows)
+    active = sum(row["nproc"] > 0 for row in rows)
+    gaps = [Decimal(str((b - a).total_seconds())) for a, b in zip(times, times[1:])]
+    begin, end = window
+    if times != sorted(times) or times[0] > end or times[-1] < end:
+        raise FactError(f"{relative}: the samples do not cover the end of {label}")
+    lead = (times[0] - begin).total_seconds()
+    first, last = times[0].astimezone(TAIPEI), times[-1].astimezone(TAIPEI)
+    return Fact(key, [Decimal(connections), Decimal(len(rows)), Decimal(active), min(gaps), max(gaps)],
+                f"{connections} TCP connections or UDP endpoints owned by a python, pythonw, ffmpeg or ffprobe process in {len(rows)} samples, "
+                f"{active} of them with such a process running, taken every {fixed(min(gaps), 1)}–{fixed(max(gaps), 1)} s from "
+                f"{first:%H:%M:%S} to {last:%H:%M:%S} on {first:%Y-%m-%d} (+08:00), covering {label} ({begin:%H:%M} to {end:%H:%M})",
+                f"`{relative}`, `{REMEDY}/device/netwatch.ps1`",
+                "The same laptop as the soak; `netwatch.ps1` in a separate PowerShell process, Get-NetTCPConnection and Get-NetUDPEndpoint "
+                "without admin rights, the soak's own Python included",
+                "Wi-Fi stayed on for remote access, so the laptop had a network throughout. A connection opened and closed between two samples "
+                f"would not be seen. The first sample came {lead:.0f} s after the soak's first night started"
+                f"{'; sampling continued after the soak stopped' if last > end + timedelta(seconds=60) else ''}.")
+
+
+def remedy_soak02(root: Path, prints: set) -> list:
+    """The restarted 12-hour soak, once its records are copied to remedy-1208/soak02/ (events.ndjson and result.json as the
+    controller writes them, netwatch/samples.ndjson optional). No fact until then."""
+    base = f"{REMEDY}/soak02"
+    if not (root / base / "events.ndjson").is_file():
+        return []
+    events = jsonl(root, f"{base}/events.ndjson")
+    result = load(root, f"{base}/result.json") if (root / base / "result.json").is_file() else {}
+    nights = [e for e in events if e["kind"] == "logical-night"]
+    if not nights or [n["night"] for n in nights] != list(range(1, len(nights) + 1)):
+        raise FactError(f"{base}/events.ndjson: not logical nights 1 to {len(nights)} in order")
+    # Counted by the controller's own flags; a night it passed must also meet the demo site's checks.
+    if any(not good_night(n["retry"] or n["first"], prints) for n in nights if n["policy_ok"]) or \
+            any(not good_night(n["first"], prints) for n in nights if n["raw_ok"]):
+        raise FactError(f"{base}/events.ndjson: a night counted as passing lacks 8 verified records or the soaks' fingerprints")
+    raw, policy = sum(bool(n["raw_ok"]) for n in nights), sum(bool(n["policy_ok"]) for n in nights)
+    retried = [n for n in nights if n["retry"] is not None]
+    recovered = sum(bool(n["policy_ok"]) for n in retried)
+    hours = (dec(nights[-1]["first"]["end_tick"]) - dec(nights[0]["first"]["start_tick"])) / 3600
+    complete = result.get("mode") == "soak"
+    if complete and (result["logical_nights"] != len(nights) or result["raw_successes"] != raw
+                     or result["policy_successes"] != policy or result["retried"] != len(retried)):
+        raise FactError(f"{base}/result.json: the counts do not follow from events.ndjson")
+    begin, end = soak_window(events)
+    if complete:
+        outcome = (f"pre-registered raw gate {'passed' if result['raw_pass'] else 'missed'} and policy gate "
+                   f"{'passed' if result['policy_pass'] else 'missed'}; the controller ended on: {result['reason']}")
+    elif result:
+        outcome = f"the run stopped before its scheduled end ({result.get('error', 'no error recorded')})"
+    else:
+        outcome = "the run had not ended when the records were copied"
+    facts = [Fact("remedy.soak02", [Decimal(raw), Decimal(len(nights)), Decimal(policy), Decimal(len(nights)), hours],
+                  f"{raw} of {len(nights)} logical nights passed on the first attempt and {policy} of {len(nights)} after at most one retry, "
+                  f"over {fixed(hours, 2)} h (first start to the last first attempt's end); {len(retried)} retried, {recovered} recovered; {outcome}",
+                  f"`{base}/events.ndjson`" + (f", `{base}/result.json`" if result else ""),
+                  f"{ZENBOOK_3A}; HailoRT 5.3.2; the fixed soak controller `{REMEDY}/device/workflow.py soak`, otherwise as "
+                  f"`remedy.soak01_partial`; {begin:%Y-%m-%d %H:%M} to {end:%Y-%m-%d %H:%M} +08:00",
+                  "Counted from the controller's record of every logical night; a passing night has 9 candidates, 8 of 8 event records "
+                  "verified and the 12-02 soak's fingerprints. A retry follows only a VLM start-up failure, once, in a fresh process (PREREG.md).")]
+    if (root / base / "netwatch" / "samples.ndjson").is_file():
+        facts.append(netwatch(root, f"{base}/netwatch/samples.ndjson", "remedy.offline_soak02", "soak02", (begin, end)))
+    return facts
+
+
+def remedy(root: Path) -> list:
+    """Stage I device targets revisited on the UGen300 at 3 A, pre-registered 2026-12-08 (data/evaluation/stage2/remedy-1208)."""
+    prints = soak_fingerprints(root)
+    soak01, window = remedy_soak01(root, prints)
+    return (remedy_scheduler(root) + remedy_short_calls(root) + remedy_capacity(root) + remedy_smoke(root, prints) + [soak01]
+            + [netwatch(root, f"{REMEDY_RUNS}/netwatch-soak01/samples.ndjson", "remedy.offline_soak01", "soak01", window)]
+            + remedy_soak02(root, prints))
+
+
 def collect(root: Path = ROOT, tests: int | None = None) -> Report:
     root = Path(root)
     configs = {path.name: load(root, f"config/{path.name}") for path in sorted((root / "config").glob("vision*.json"))}
@@ -2229,6 +2586,7 @@ def collect(root: Path = ROOT, tests: int | None = None) -> Report:
         ("Several models resident on one UGen300, driven at once (Stage II; Zenbook 14X, 3 A, HailoRT 5.3.2)", concurrency(root)),
         ("Real factory CCTV through the overnight scan, with ignore zones and ignore objects (Stage II; Zenbook 14X, 3 A)", real_footage(root)),
         ("New sites without forklifts: false detections on public CCTV (Stage II; host CPU, MEVA)", meva_new_site(root)),
+        ("Stage I device targets revisited on the UGen300 at 3 A, pre-registered 2026-12-08 (Stage II; Zenbook 14X)", remedy(root)),
         ("Settings, device manifest and tests", settings(root, configs, count_tests(root) if tests is None else tests)),
     ]
     report.checks = freeze_checks(root, configs)

@@ -130,7 +130,7 @@ Open **Overnight**. The demo site uses the bundled clips. For your own recording
 | Host CPU package energy per recording | CPU-only used <!-- fact: power.ratio -->5.8× as much host package energy | One sample recording repeated on the same laptop. Intel RAPL excludes UGen300 draw, so total system energy was unmeasured. |
 | Full workflow soak | <!-- fact: workflow2.combined -->193 synthetic nights, 191 passed and 2 failed | One synthetic demo site, a fresh analysis process each night, two app builds. Each passing night had <!-- fact: workflow2.draft_methods -->7 accepted device drafts and 2 template fallbacks. Both failures were HailoRT errors while creating the visual-check model at startup, before any job. The next night passed in each case with no replug request logged. |
 | English voice notes | <!-- fact: voice.en_wer -->6.4% (4.8–8.2%) clean WER, 7.4% (5.6–9.9%) with added noise | Whisper-Small on UGen300, synthetic English speech, language selected explicitly. |
-| Automated tests | <!-- fact: tests.collected -->906 collected cases in this release | The development snapshot reported 873. Some public tests require hardware, local models or a browser and skip when unavailable. |
+| Automated tests | <!-- fact: tests.collected -->907 collected cases in this release | The development snapshot reported 873. Some public tests require hardware, local models or a browser and skip when unavailable. |
 
 [Generated facts and underlying records](docs/FACTS.md)
 
