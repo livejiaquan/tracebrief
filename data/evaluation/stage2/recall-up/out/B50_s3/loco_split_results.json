@@ -1,0 +1,601 @@
+{
+ "name": "B50_s3",
+ "dets": "out/B50_s3/loco_test_dets.jsonl",
+ "n": 50,
+ "seed": 3,
+ "train_keys": 50,
+ "calibration_images": 305,
+ "rule": {
+  "grid": [
+   0.05,
+   0.1,
+   0.15,
+   0.2,
+   0.25,
+   0.3,
+   0.35,
+   0.4
+  ],
+  "precision_floor": 0.75,
+  "min_detections": 10
+ },
+ "chosen_threshold": 0.1,
+ "calibration_sweep": [
+  {
+   "confidence": 0.05,
+   "images": 305,
+   "gt": 75,
+   "tp": 54,
+   "fp": 25,
+   "ap50": 0.7012714125942701,
+   "recall": 0.72,
+   "precision": 0.6835443037974683,
+   "pallet_truck_rate": 0.0,
+   "stillage_rate": 0.0,
+   "pallet_truck_hits": 0,
+   "stillage_hits": 0,
+   "class_totals": {
+    "pallet_truck": 110,
+    "stillage": 24
+   },
+   "person_detections_at_conf": 46,
+   "fp_confusion": {
+    "background": 25
+   },
+   "large_recall": 0.72,
+   "small_recall": null,
+   "large_gt": 75,
+   "small_gt": 0
+  },
+  {
+   "confidence": 0.1,
+   "images": 305,
+   "gt": 75,
+   "tp": 53,
+   "fp": 11,
+   "ap50": 0.7012714125942701,
+   "recall": 0.7066666666666667,
+   "precision": 0.828125,
+   "pallet_truck_rate": 0.0,
+   "stillage_rate": 0.0,
+   "pallet_truck_hits": 0,
+   "stillage_hits": 0,
+   "class_totals": {
+    "pallet_truck": 110,
+    "stillage": 24
+   },
+   "person_detections_at_conf": 31,
+   "fp_confusion": {
+    "background": 11
+   },
+   "large_recall": 0.7066666666666667,
+   "small_recall": null,
+   "large_gt": 75,
+   "small_gt": 0
+  },
+  {
+   "confidence": 0.15,
+   "images": 305,
+   "gt": 75,
+   "tp": 52,
+   "fp": 9,
+   "ap50": 0.7012714125942701,
+   "recall": 0.6933333333333334,
+   "precision": 0.8524590163934426,
+   "pallet_truck_rate": 0.0,
+   "stillage_rate": 0.0,
+   "pallet_truck_hits": 0,
+   "stillage_hits": 0,
+   "class_totals": {
+    "pallet_truck": 110,
+    "stillage": 24
+   },
+   "person_detections_at_conf": 27,
+   "fp_confusion": {
+    "background": 9
+   },
+   "large_recall": 0.6933333333333334,
+   "small_recall": null,
+   "large_gt": 75,
+   "small_gt": 0
+  },
+  {
+   "confidence": 0.2,
+   "images": 305,
+   "gt": 75,
+   "tp": 51,
+   "fp": 8,
+   "ap50": 0.7012714125942701,
+   "recall": 0.68,
+   "precision": 0.864406779661017,
+   "pallet_truck_rate": 0.0,
+   "stillage_rate": 0.0,
+   "pallet_truck_hits": 0,
+   "stillage_hits": 0,
+   "class_totals": {
+    "pallet_truck": 110,
+    "stillage": 24
+   },
+   "person_detections_at_conf": 24,
+   "fp_confusion": {
+    "background": 8
+   },
+   "large_recall": 0.68,
+   "small_recall": null,
+   "large_gt": 75,
+   "small_gt": 0
+  },
+  {
+   "confidence": 0.25,
+   "images": 305,
+   "gt": 75,
+   "tp": 48,
+   "fp": 7,
+   "ap50": 0.7012714125942701,
+   "recall": 0.64,
+   "precision": 0.8727272727272727,
+   "pallet_truck_rate": 0.0,
+   "stillage_rate": 0.0,
+   "pallet_truck_hits": 0,
+   "stillage_hits": 0,
+   "class_totals": {
+    "pallet_truck": 110,
+    "stillage": 24
+   },
+   "person_detections_at_conf": 21,
+   "fp_confusion": {
+    "background": 7
+   },
+   "large_recall": 0.64,
+   "small_recall": null,
+   "large_gt": 75,
+   "small_gt": 0
+  },
+  {
+   "confidence": 0.3,
+   "images": 305,
+   "gt": 75,
+   "tp": 47,
+   "fp": 6,
+   "ap50": 0.7012714125942701,
+   "recall": 0.6266666666666667,
+   "precision": 0.8867924528301887,
+   "pallet_truck_rate": 0.0,
+   "stillage_rate": 0.0,
+   "pallet_truck_hits": 0,
+   "stillage_hits": 0,
+   "class_totals": {
+    "pallet_truck": 110,
+    "stillage": 24
+   },
+   "person_detections_at_conf": 20,
+   "fp_confusion": {
+    "background": 6
+   },
+   "large_recall": 0.6266666666666667,
+   "small_recall": null,
+   "large_gt": 75,
+   "small_gt": 0
+  },
+  {
+   "confidence": 0.35,
+   "images": 305,
+   "gt": 75,
+   "tp": 47,
+   "fp": 6,
+   "ap50": 0.7012714125942701,
+   "recall": 0.6266666666666667,
+   "precision": 0.8867924528301887,
+   "pallet_truck_rate": 0.0,
+   "stillage_rate": 0.0,
+   "pallet_truck_hits": 0,
+   "stillage_hits": 0,
+   "class_totals": {
+    "pallet_truck": 110,
+    "stillage": 24
+   },
+   "person_detections_at_conf": 19,
+   "fp_confusion": {
+    "background": 6
+   },
+   "large_recall": 0.6266666666666667,
+   "small_recall": null,
+   "large_gt": 75,
+   "small_gt": 0
+  },
+  {
+   "confidence": 0.4,
+   "images": 305,
+   "gt": 75,
+   "tp": 45,
+   "fp": 4,
+   "ap50": 0.7012714125942701,
+   "recall": 0.6,
+   "precision": 0.9183673469387755,
+   "pallet_truck_rate": 0.0,
+   "stillage_rate": 0.0,
+   "pallet_truck_hits": 0,
+   "stillage_hits": 0,
+   "class_totals": {
+    "pallet_truck": 110,
+    "stillage": 24
+   },
+   "person_detections_at_conf": 16,
+   "fp_confusion": {
+    "background": 4
+   },
+   "large_recall": 0.6,
+   "small_recall": null,
+   "large_gt": 75,
+   "small_gt": 0
+  }
+ ],
+ "H_sweep": [
+  {
+   "confidence": 0.05,
+   "images": 435,
+   "gt": 86,
+   "tp": 63,
+   "fp": 47,
+   "ap50": 0.6475571573946693,
+   "recall": 0.7325581395348837,
+   "precision": 0.5727272727272728,
+   "pallet_truck_rate": 0.02,
+   "stillage_rate": 0.0,
+   "pallet_truck_hits": 3,
+   "stillage_hits": 0,
+   "class_totals": {
+    "pallet_truck": 150,
+    "stillage": 347
+   },
+   "person_detections_at_conf": 130,
+   "fp_confusion": {
+    "background": 44,
+    "pallet_truck": 2,
+    "small_load_carrier": 1
+   },
+   "large_recall": 0.7411764705882353,
+   "small_recall": 0.0,
+   "large_gt": 85,
+   "small_gt": 1
+  },
+  {
+   "confidence": 0.1,
+   "images": 435,
+   "gt": 86,
+   "tp": 60,
+   "fp": 29,
+   "ap50": 0.6475571573946693,
+   "recall": 0.6976744186046512,
+   "precision": 0.6741573033707865,
+   "pallet_truck_rate": 0.006666666666666667,
+   "stillage_rate": 0.0,
+   "pallet_truck_hits": 1,
+   "stillage_hits": 0,
+   "class_totals": {
+    "pallet_truck": 150,
+    "stillage": 347
+   },
+   "person_detections_at_conf": 94,
+   "fp_confusion": {
+    "background": 27,
+    "pallet_truck": 1,
+    "small_load_carrier": 1
+   },
+   "large_recall": 0.7058823529411765,
+   "small_recall": 0.0,
+   "large_gt": 85,
+   "small_gt": 1
+  },
+  {
+   "confidence": 0.15,
+   "images": 435,
+   "gt": 86,
+   "tp": 57,
+   "fp": 28,
+   "ap50": 0.6475571573946693,
+   "recall": 0.6627906976744186,
+   "precision": 0.6705882352941176,
+   "pallet_truck_rate": 0.006666666666666667,
+   "stillage_rate": 0.0,
+   "pallet_truck_hits": 1,
+   "stillage_hits": 0,
+   "class_totals": {
+    "pallet_truck": 150,
+    "stillage": 347
+   },
+   "person_detections_at_conf": 76,
+   "fp_confusion": {
+    "background": 26,
+    "pallet_truck": 1,
+    "small_load_carrier": 1
+   },
+   "large_recall": 0.6705882352941176,
+   "small_recall": 0.0,
+   "large_gt": 85,
+   "small_gt": 1
+  },
+  {
+   "confidence": 0.2,
+   "images": 435,
+   "gt": 86,
+   "tp": 55,
+   "fp": 23,
+   "ap50": 0.6475571573946693,
+   "recall": 0.6395348837209303,
+   "precision": 0.7051282051282052,
+   "pallet_truck_rate": 0.0,
+   "stillage_rate": 0.0,
+   "pallet_truck_hits": 0,
+   "stillage_hits": 0,
+   "class_totals": {
+    "pallet_truck": 150,
+    "stillage": 347
+   },
+   "person_detections_at_conf": 65,
+   "fp_confusion": {
+    "background": 22,
+    "small_load_carrier": 1
+   },
+   "large_recall": 0.6470588235294118,
+   "small_recall": 0.0,
+   "large_gt": 85,
+   "small_gt": 1
+  },
+  {
+   "confidence": 0.25,
+   "images": 435,
+   "gt": 86,
+   "tp": 55,
+   "fp": 17,
+   "ap50": 0.6475571573946693,
+   "recall": 0.6395348837209303,
+   "precision": 0.7638888888888888,
+   "pallet_truck_rate": 0.0,
+   "stillage_rate": 0.0,
+   "pallet_truck_hits": 0,
+   "stillage_hits": 0,
+   "class_totals": {
+    "pallet_truck": 150,
+    "stillage": 347
+   },
+   "person_detections_at_conf": 58,
+   "fp_confusion": {
+    "background": 16,
+    "small_load_carrier": 1
+   },
+   "large_recall": 0.6470588235294118,
+   "small_recall": 0.0,
+   "large_gt": 85,
+   "small_gt": 1
+  },
+  {
+   "confidence": 0.3,
+   "images": 435,
+   "gt": 86,
+   "tp": 52,
+   "fp": 13,
+   "ap50": 0.6475571573946693,
+   "recall": 0.6046511627906976,
+   "precision": 0.8,
+   "pallet_truck_rate": 0.0,
+   "stillage_rate": 0.0,
+   "pallet_truck_hits": 0,
+   "stillage_hits": 0,
+   "class_totals": {
+    "pallet_truck": 150,
+    "stillage": 347
+   },
+   "person_detections_at_conf": 52,
+   "fp_confusion": {
+    "background": 12,
+    "small_load_carrier": 1
+   },
+   "large_recall": 0.611764705882353,
+   "small_recall": 0.0,
+   "large_gt": 85,
+   "small_gt": 1
+  },
+  {
+   "confidence": 0.35,
+   "images": 435,
+   "gt": 86,
+   "tp": 48,
+   "fp": 13,
+   "ap50": 0.6475571573946693,
+   "recall": 0.5581395348837209,
+   "precision": 0.7868852459016393,
+   "pallet_truck_rate": 0.0,
+   "stillage_rate": 0.0,
+   "pallet_truck_hits": 0,
+   "stillage_hits": 0,
+   "class_totals": {
+    "pallet_truck": 150,
+    "stillage": 347
+   },
+   "person_detections_at_conf": 48,
+   "fp_confusion": {
+    "background": 12,
+    "small_load_carrier": 1
+   },
+   "large_recall": 0.5647058823529412,
+   "small_recall": 0.0,
+   "large_gt": 85,
+   "small_gt": 1
+  },
+  {
+   "confidence": 0.4,
+   "images": 435,
+   "gt": 86,
+   "tp": 46,
+   "fp": 11,
+   "ap50": 0.6475571573946693,
+   "recall": 0.5348837209302325,
+   "precision": 0.8070175438596491,
+   "pallet_truck_rate": 0.0,
+   "stillage_rate": 0.0,
+   "pallet_truck_hits": 0,
+   "stillage_hits": 0,
+   "class_totals": {
+    "pallet_truck": 150,
+    "stillage": 347
+   },
+   "person_detections_at_conf": 45,
+   "fp_confusion": {
+    "background": 10,
+    "small_load_carrier": 1
+   },
+   "large_recall": 0.5411764705882353,
+   "small_recall": 0.0,
+   "large_gt": 85,
+   "small_gt": 1
+  }
+ ],
+ "H_at_0.40": {
+  "confidence": 0.4,
+  "images": 435,
+  "gt": 86,
+  "tp": 46,
+  "fp": 11,
+  "ap50": 0.6475571573946693,
+  "recall": 0.5348837209302325,
+  "precision": 0.8070175438596491,
+  "pallet_truck_rate": 0.0,
+  "stillage_rate": 0.0,
+  "pallet_truck_hits": 0,
+  "stillage_hits": 0,
+  "class_totals": {
+   "pallet_truck": 150,
+   "stillage": 347
+  },
+  "person_detections_at_conf": 45,
+  "fp_confusion": {
+   "background": 10,
+   "small_load_carrier": 1
+  },
+  "large_recall": 0.5411764705882353,
+  "small_recall": 0.0,
+  "large_gt": 85,
+  "small_gt": 1
+ },
+ "H_at_chosen": {
+  "confidence": 0.1,
+  "images": 435,
+  "gt": 86,
+  "tp": 60,
+  "fp": 29,
+  "ap50": 0.6475571573946693,
+  "recall": 0.6976744186046512,
+  "precision": 0.6741573033707865,
+  "pallet_truck_rate": 0.006666666666666667,
+  "stillage_rate": 0.0,
+  "pallet_truck_hits": 1,
+  "stillage_hits": 0,
+  "class_totals": {
+   "pallet_truck": 150,
+   "stillage": 347
+  },
+  "person_detections_at_conf": 94,
+  "fp_confusion": {
+   "background": 27,
+   "pallet_truck": 1,
+   "small_load_carrier": 1
+  },
+  "large_recall": 0.7058823529411765,
+  "small_recall": 0.0,
+  "large_gt": 85,
+  "small_gt": 1
+ },
+ "reference": {
+  "dets": "out/v5/loco_test_dets.jsonl",
+  "chosen_threshold_on_all_A": 0.35,
+  "H_at_0.40": {
+   "confidence": 0.4,
+   "images": 435,
+   "gt": 86,
+   "tp": 30,
+   "fp": 13,
+   "ap50": 0.38366040956907344,
+   "recall": 0.3488372093023256,
+   "precision": 0.6976744186046512,
+   "pallet_truck_rate": 0.006666666666666667,
+   "stillage_rate": 0.0,
+   "pallet_truck_hits": 1,
+   "stillage_hits": 0,
+   "class_totals": {
+    "pallet_truck": 150,
+    "stillage": 347
+   },
+   "person_detections_at_conf": 58,
+   "fp_confusion": {
+    "background": 12,
+    "pallet_truck": 1
+   },
+   "large_recall": 0.35294117647058826,
+   "small_recall": 0.0,
+   "large_gt": 85,
+   "small_gt": 1
+  },
+  "H_at_chosen": {
+   "confidence": 0.35,
+   "images": 435,
+   "gt": 86,
+   "tp": 31,
+   "fp": 14,
+   "ap50": 0.38366040956907344,
+   "recall": 0.36046511627906974,
+   "precision": 0.6888888888888889,
+   "pallet_truck_rate": 0.006666666666666667,
+   "stillage_rate": 0.0,
+   "pallet_truck_hits": 1,
+   "stillage_hits": 0,
+   "class_totals": {
+    "pallet_truck": 150,
+    "stillage": 347
+   },
+   "person_detections_at_conf": 64,
+   "fp_confusion": {
+    "background": 13,
+    "pallet_truck": 1
+   },
+   "large_recall": 0.36470588235294116,
+   "small_recall": 0.0,
+   "large_gt": 85,
+   "small_gt": 1
+  }
+ },
+ "block_bootstrap_H": {
+  "blocks": 21,
+  "reps": 2000,
+  "seed": 20261209,
+  "block_min": 2.0,
+  "arm_ci95_at_0.40": {
+   "ap50": [
+    0.5089457929633027,
+    0.7521663728777309
+   ],
+   "recall": [
+    0.4,
+    0.6610299869621903
+   ],
+   "precision": [
+    0.7142857142857143,
+    0.8888888888888888
+   ]
+  },
+  "diff_vs_ref_ci95_at_0.40": {
+   "ap50": [
+    0.13799642250976815,
+    0.3903739989536278
+   ],
+   "recall": [
+    0.08450704225352118,
+    0.2941176470588235
+   ],
+   "precision": [
+    -0.025532847628897168,
+    0.26705035266457683
+   ]
+  }
+ }
+}

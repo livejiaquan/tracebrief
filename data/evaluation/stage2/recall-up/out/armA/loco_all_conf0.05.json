@@ -1,0 +1,40 @@
+{
+ "set": "loco_test",
+ "dets": "out/v5/loco_test_dets.jsonl",
+ "confidence": 0.05,
+ "summary": {
+  "images": 873,
+  "forklift": {
+   "gt": 188,
+   "ap50": 0.3619397525433999,
+   "tp": 79,
+   "fp": 153,
+   "precision": 0.34051724137931033,
+   "recall": 0.42021276595744683
+  },
+  "large_gt": 187,
+  "large_recall": 0.42245989304812837,
+  "small_gt": 1,
+  "small_recall": 0.0,
+  "false_forklift_rate": {
+   "pallet_truck": 0.012987012987012988,
+   "stillage": 0.0
+  },
+  "false_forklift_hits": {
+   "pallet_truck": 4,
+   "stillage": 0
+  },
+  "class_totals": {
+   "pallet_truck": 308,
+   "stillage": 402
+  },
+  "fp_per_100_images": 17.52577319587629,
+  "fp_confusion": {
+   "background": 144,
+   "small_load_carrier": 4,
+   "pallet_truck": 3,
+   "pallet": 2
+  },
+  "person_detections_at_conf": 359
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "set": "kb_test",
+ "dets": "out/v5/kb_test_dets.jsonl",
+ "confidence": 0.4,
+ "summary": {
+  "images": 42,
+  "forklift": {
+   "gt": 43,
+   "ap50": 0.859549045001937,
+   "tp": 37,
+   "fp": 7,
+   "precision": 0.8409090909090909,
+   "recall": 0.8604651162790697
+  },
+  "person": {
+   "gt": 44,
+   "ap50": 0.4830810498424135,
+   "tp": 20,
+   "fp": 7,
+   "precision": 0.7407407407407407,
+   "recall": 0.45454545454545453
+  },
+  "pair": {
+   "pair_images": 25,
+   "detected": 16,
+   "recall": 0.64,
+   "images_with_pair_output": 22,
+   "precision": 0.7272727272727273
+  }
+ }
+}

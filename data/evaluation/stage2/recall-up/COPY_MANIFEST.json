@@ -1,0 +1,689 @@
+{
+  "note": "SHA-256 hashes cover the released copies listed here; source_sha256 is the original in the study folder (<study>). The local workspace was replaced by <TB_HOME> (records) or the TB_HOME environment variable (scripts). Site images, the prepared training frames, model checkpoints, ONNX exports, training logs, the shell launchers and the LOCO, keremberke and Mendeley datasets were not copied. README.md is written here.",
+  "files": {
+    "PREREG.md": {
+      "sha256": "3733ef824019ecbdd0d708d885274c2a51714819200386a80fdd0dd8357787f4",
+      "source": "<study>/PREREG.md",
+      "source_sha256": "542600c33f7e564acbc1152b69f4fc648a18ce45359e8a66d0d7ec3adf6a9959",
+      "change": "local workspace replaced by <TB_HOME>"
+    },
+    "PREREG.sha256.txt": {
+      "sha256": "4cb3f7db24acd1c87d2aae01c268d0e3eb2fc9a8905a4ba3a8c390fe0ac5567a",
+      "source": "<study>/logs/PREREG.sha256.txt",
+      "source_sha256": "4cb3f7db24acd1c87d2aae01c268d0e3eb2fc9a8905a4ba3a8c390fe0ac5567a",
+      "change": "copied unchanged"
+    },
+    "meta/split.json": {
+      "sha256": "b6b07d9fb4aa14e869f6ba186a2ef0abf288e3c81a632150ed6bfd01f9cc923b",
+      "source": "<study>/meta/split.json",
+      "source_sha256": "b6b07d9fb4aa14e869f6ba186a2ef0abf288e3c81a632150ed6bfd01f9cc923b",
+      "change": "copied unchanged"
+    },
+    "code/split.py": {
+      "sha256": "421d90d9217832e71cbbfd5572f964ec85ff8b010baaddb84654674b3493ca7e",
+      "source": "<study>/code/split.py",
+      "source_sha256": "3555ddfa93eea31da1578e15e0cbebaf61f284d7fbdb196c417a892053e96a66",
+      "change": "local workspace replaced by the TB_HOME environment variable"
+    },
+    "code/score_split.py": {
+      "sha256": "5d5d665b05903a9962b82f99176ad160afd71551d188f649c26a542ab70ca42d",
+      "source": "<study>/code/score_split.py",
+      "source_sha256": "f4d693882e0ab596f8ef5beb245e57a3d3b0d50898472743fe8f8f84685f870a",
+      "change": "local workspace replaced by the TB_HOME environment variable"
+    },
+    "code/tables.py": {
+      "sha256": "fd9c80b3a560f78e160aacb466cf313b35719a280732cabb0c6e441a7ce06d29",
+      "source": "<study>/code/tables.py",
+      "source_sha256": "fd9c80b3a560f78e160aacb466cf313b35719a280732cabb0c6e441a7ce06d29",
+      "change": "copied unchanged"
+    },
+    "code/prep_site.py": {
+      "sha256": "2de5ced959f5c97720fab0173ec4f59fafdb8d86b2e92a1e9b6f662c4cfa2ae5",
+      "source": "<study>/code/prep_site.py",
+      "source_sha256": "9ca9c15a1332099ab35e03d4b911fbd9d1ceab989fc56df1852fe3e44c6481b5",
+      "change": "local workspace replaced by the TB_HOME environment variable"
+    },
+    "code/train_adapt.py": {
+      "sha256": "208191a395ffec5e27e1e87bd94de4831add46004a1432ac4566e3367804fc70",
+      "source": "<study>/code/train_adapt.py",
+      "source_sha256": "7de04d0cb10a13ed944ab1d122cd4ff19fed9543596c2e3ec4fa8e0f9ce5aa39",
+      "change": "local workspace replaced by the TB_HOME environment variable"
+    },
+    "code/export_onnx.py": {
+      "sha256": "25f6045953f436126ed3a0ac1fe183a0741293053a99e370a7b9ff97bcd9aedf",
+      "source": "<study>/code/export_onnx.py",
+      "source_sha256": "4dfa03bb15664f284c9057ff9776045c9d7952c4ed9c2c03ca7f4980cca2dc68",
+      "change": "local workspace replaced by the TB_HOME environment variable"
+    },
+    "out/tables.md": {
+      "sha256": "de439908f237a7109633c6616eb4df3f4af98c8858483052795309a4afda2fdd",
+      "source": "<study>/out/tables.md",
+      "source_sha256": "de439908f237a7109633c6616eb4df3f4af98c8858483052795309a4afda2fdd",
+      "change": "copied unchanged"
+    },
+    "out/summary.json": {
+      "sha256": "b309fb1225bcd41e30c82f7529c20d37634675493c63c29a140ab75b4c32ea1c",
+      "source": "<study>/out/summary.json",
+      "source_sha256": "b309fb1225bcd41e30c82f7529c20d37634675493c63c29a140ab75b4c32ea1c",
+      "change": "copied unchanged"
+    },
+    "out/armA/loco_all_conf0.05.json": {
+      "sha256": "8ed99dc09db21ef3afaafb1dcd3e2ff844c81b7b6856794b4a054de32775a2c3",
+      "source": "<study>/out/armA/loco_all_conf0.05.json",
+      "source_sha256": "8ed99dc09db21ef3afaafb1dcd3e2ff844c81b7b6856794b4a054de32775a2c3",
+      "change": "copied unchanged"
+    },
+    "out/armA/loco_all_conf0.10.json": {
+      "sha256": "ffef6fe87a7a7a388492920f789a2c1bad668ae8a1852e57b586d8753d9a5810",
+      "source": "<study>/out/armA/loco_all_conf0.10.json",
+      "source_sha256": "ffef6fe87a7a7a388492920f789a2c1bad668ae8a1852e57b586d8753d9a5810",
+      "change": "copied unchanged"
+    },
+    "out/armA/loco_all_conf0.15.json": {
+      "sha256": "47057387052b2d9cf0aff644f4fd8b7aaf41e58b654e1540afeda45d9e9a5c05",
+      "source": "<study>/out/armA/loco_all_conf0.15.json",
+      "source_sha256": "47057387052b2d9cf0aff644f4fd8b7aaf41e58b654e1540afeda45d9e9a5c05",
+      "change": "copied unchanged"
+    },
+    "out/armA/loco_all_conf0.20.json": {
+      "sha256": "98ddb0c4744a0767efe218e77f3eec100681ea912481a6f8e149e4cac3f5721c",
+      "source": "<study>/out/armA/loco_all_conf0.20.json",
+      "source_sha256": "98ddb0c4744a0767efe218e77f3eec100681ea912481a6f8e149e4cac3f5721c",
+      "change": "copied unchanged"
+    },
+    "out/armA/loco_all_conf0.25.json": {
+      "sha256": "3849d397e00dbd1a8cc557c546ab90f0b0f1b4d643d772626f0ebf994ba51eba",
+      "source": "<study>/out/armA/loco_all_conf0.25.json",
+      "source_sha256": "3849d397e00dbd1a8cc557c546ab90f0b0f1b4d643d772626f0ebf994ba51eba",
+      "change": "copied unchanged"
+    },
+    "out/armA/loco_all_conf0.30.json": {
+      "sha256": "06ed38c98d901e05aef6f4509605fa071e96afc4b07a2ef0579dce1eb8bbfab5",
+      "source": "<study>/out/armA/loco_all_conf0.30.json",
+      "source_sha256": "06ed38c98d901e05aef6f4509605fa071e96afc4b07a2ef0579dce1eb8bbfab5",
+      "change": "copied unchanged"
+    },
+    "out/armA/loco_all_conf0.40.json": {
+      "sha256": "096c1ef28a15028a3f9f335618dbfa0c451ac86de582e2358d312258a7297640",
+      "source": "<study>/out/armA/loco_all_conf0.40.json",
+      "source_sha256": "096c1ef28a15028a3f9f335618dbfa0c451ac86de582e2358d312258a7297640",
+      "change": "copied unchanged"
+    },
+    "out/v5/loco_split_results.json": {
+      "sha256": "d012394aebdbf98a668805ddeb6fa91a550cc25e1622f1e8ff91a8613f675b56",
+      "source": "<study>/out/v5/loco_split_results.json",
+      "source_sha256": "d012394aebdbf98a668805ddeb6fa91a550cc25e1622f1e8ff91a8613f675b56",
+      "change": "copied unchanged"
+    },
+    "out/v5/kb_test_results.json": {
+      "sha256": "5b0aed21f83a37e09cd8a87d7646a6e6a3895ab8eb8e8e50f213bb276f52f394",
+      "source": "<study>/out/v5/kb_test_results.json",
+      "source_sha256": "5b0aed21f83a37e09cd8a87d7646a6e6a3895ab8eb8e8e50f213bb276f52f394",
+      "change": "copied unchanged"
+    },
+    "out/v5/mendeley_clean29_results.json": {
+      "sha256": "7b93aae14156b0a94987b4fe833e033b484010a05f9a63be710a73f2633a41f9",
+      "source": "<study>/out/v5/mendeley_clean29_results.json",
+      "source_sha256": "5f1809adafe45b1e3e506d9cae1e4e30d4ae37aeb980790880f997d8bc21112f",
+      "change": "local workspace replaced by <TB_HOME>; labeller name replaced by 'project owner', as in detector-v5/mendeley-test/results_clean29.json"
+    },
+    "out/v5/loco_test_dets.jsonl": {
+      "sha256": "b2f0c28814d0f12db3fb4a173e9df1514ed31d2f8da64a04e200e11a7dd64721",
+      "source": "<study>/out/v5/loco_test_dets.jsonl",
+      "source_sha256": "b2f0c28814d0f12db3fb4a173e9df1514ed31d2f8da64a04e200e11a7dd64721",
+      "change": "copied unchanged"
+    },
+    "out/v5/kb_test_dets.jsonl": {
+      "sha256": "f9e460cd5bef6f4142e82e63b08f64996820c338e7c696affb61221162839624",
+      "source": "<study>/out/v5/kb_test_dets.jsonl",
+      "source_sha256": "f9e460cd5bef6f4142e82e63b08f64996820c338e7c696affb61221162839624",
+      "change": "copied unchanged"
+    },
+    "out/v5/mendeley_test_dets.jsonl": {
+      "sha256": "3c51ae3b54fd7e1eee1fc4020d34a8908d099843e32aea725981425472767b01",
+      "source": "<study>/out/v5/mendeley_test_dets.jsonl",
+      "source_sha256": "3c51ae3b54fd7e1eee1fc4020d34a8908d099843e32aea725981425472767b01",
+      "change": "copied unchanged"
+    },
+    "out/B50_s1/loco_split_results.json": {
+      "sha256": "fca70f471c620ea751f70778a082d68fedaf725c07f8e19c2ef515495d80b5ca",
+      "source": "<study>/out/B50_s1/loco_split_results.json",
+      "source_sha256": "fca70f471c620ea751f70778a082d68fedaf725c07f8e19c2ef515495d80b5ca",
+      "change": "copied unchanged"
+    },
+    "out/B50_s1/kb_test_results.json": {
+      "sha256": "3e3def60b7dbe9bc9a0816315428f46bb7b20d44f84c53f05dbbf6639dea3409",
+      "source": "<study>/out/B50_s1/kb_test_results.json",
+      "source_sha256": "3e3def60b7dbe9bc9a0816315428f46bb7b20d44f84c53f05dbbf6639dea3409",
+      "change": "copied unchanged"
+    },
+    "out/B50_s1/mendeley_clean29_results.json": {
+      "sha256": "448b8e0417cec2934f9a0732164a3d14afec88b3e6584b9e2f2ea8d1936a50bd",
+      "source": "<study>/out/B50_s1/mendeley_clean29_results.json",
+      "source_sha256": "3bb300edf2674be3e68bf1755099da83c5048744996d3bdbff342536a66e17bf",
+      "change": "local workspace replaced by <TB_HOME>; labeller name replaced by 'project owner', as in detector-v5/mendeley-test/results_clean29.json"
+    },
+    "out/B50_s1/loco_test_dets.jsonl": {
+      "sha256": "c071a7a2365743b38bf789427899192045036910a1ff836ea09c411d4de4ce5f",
+      "source": "<study>/out/B50_s1/loco_test_dets.jsonl",
+      "source_sha256": "c071a7a2365743b38bf789427899192045036910a1ff836ea09c411d4de4ce5f",
+      "change": "copied unchanged"
+    },
+    "out/B50_s1/kb_test_dets.jsonl": {
+      "sha256": "4b07f75dcd222f93e829b57c63ead318ae7d7b51c871a6ff6763be3c70881c5a",
+      "source": "<study>/out/B50_s1/kb_test_dets.jsonl",
+      "source_sha256": "4b07f75dcd222f93e829b57c63ead318ae7d7b51c871a6ff6763be3c70881c5a",
+      "change": "copied unchanged"
+    },
+    "out/B50_s1/mendeley_test_dets.jsonl": {
+      "sha256": "4aaec3a9262e5a1ca95dc7f9b7478b77d7ea8bb39ca51555b99d38997d0fe25a",
+      "source": "<study>/out/B50_s1/mendeley_test_dets.jsonl",
+      "source_sha256": "4aaec3a9262e5a1ca95dc7f9b7478b77d7ea8bb39ca51555b99d38997d0fe25a",
+      "change": "copied unchanged"
+    },
+    "out/B100_s1/loco_split_results.json": {
+      "sha256": "2003b6645a76a25cf1c696c4754b0302758cb3c2ee0466feb27bb856c55065a6",
+      "source": "<study>/out/B100_s1/loco_split_results.json",
+      "source_sha256": "2003b6645a76a25cf1c696c4754b0302758cb3c2ee0466feb27bb856c55065a6",
+      "change": "copied unchanged"
+    },
+    "out/B100_s1/kb_test_results.json": {
+      "sha256": "6e1aba5ab3642d49f7535c6241a57c7182b36aa38599f790c0bf81224782b07a",
+      "source": "<study>/out/B100_s1/kb_test_results.json",
+      "source_sha256": "6e1aba5ab3642d49f7535c6241a57c7182b36aa38599f790c0bf81224782b07a",
+      "change": "copied unchanged"
+    },
+    "out/B100_s1/mendeley_clean29_results.json": {
+      "sha256": "ea2d270bc5274cb15e19f1e7ff4d423950df47897db8299d0bdcf8c8a651ee15",
+      "source": "<study>/out/B100_s1/mendeley_clean29_results.json",
+      "source_sha256": "fcf772e6c063d517f9ae7575b79a11fe4d37735a5f6bff25864394c3319b5ca7",
+      "change": "local workspace replaced by <TB_HOME>; labeller name replaced by 'project owner', as in detector-v5/mendeley-test/results_clean29.json"
+    },
+    "out/B100_s1/loco_test_dets.jsonl": {
+      "sha256": "3ca1c2189918245b656749e5e1bc815f643f05e6c7bc0726ac1b293d1f2617c4",
+      "source": "<study>/out/B100_s1/loco_test_dets.jsonl",
+      "source_sha256": "3ca1c2189918245b656749e5e1bc815f643f05e6c7bc0726ac1b293d1f2617c4",
+      "change": "copied unchanged"
+    },
+    "out/B100_s1/kb_test_dets.jsonl": {
+      "sha256": "c68258ef780ecd6177d276212fb2969fbb971e987c6fc106627a6b55c2abfe8e",
+      "source": "<study>/out/B100_s1/kb_test_dets.jsonl",
+      "source_sha256": "c68258ef780ecd6177d276212fb2969fbb971e987c6fc106627a6b55c2abfe8e",
+      "change": "copied unchanged"
+    },
+    "out/B100_s1/mendeley_test_dets.jsonl": {
+      "sha256": "cc6d9c3b54c9635fcf74307ebd0c864219af40662378850f535e841bb99e4306",
+      "source": "<study>/out/B100_s1/mendeley_test_dets.jsonl",
+      "source_sha256": "cc6d9c3b54c9635fcf74307ebd0c864219af40662378850f535e841bb99e4306",
+      "change": "copied unchanged"
+    },
+    "out/B200_s1/loco_split_results.json": {
+      "sha256": "a51dbeb50e749eb753cea6391950ac690dfe30a956ef26eb713e3388c06698fc",
+      "source": "<study>/out/B200_s1/loco_split_results.json",
+      "source_sha256": "a51dbeb50e749eb753cea6391950ac690dfe30a956ef26eb713e3388c06698fc",
+      "change": "copied unchanged"
+    },
+    "out/B200_s1/kb_test_results.json": {
+      "sha256": "520f3f1fe2b9f3cde1fa43dc677f620652a5a74bdec560d29e03a5c26254c8b9",
+      "source": "<study>/out/B200_s1/kb_test_results.json",
+      "source_sha256": "520f3f1fe2b9f3cde1fa43dc677f620652a5a74bdec560d29e03a5c26254c8b9",
+      "change": "copied unchanged"
+    },
+    "out/B200_s1/mendeley_clean29_results.json": {
+      "sha256": "2dc7a4a06f6439818ce9122d42fd20b88e2c03e1533dabdcce97fd3ad7d3b121",
+      "source": "<study>/out/B200_s1/mendeley_clean29_results.json",
+      "source_sha256": "b82c9c15fc35a1f485592c32d22a987840f23799f96aa75e1c3e90de954615b2",
+      "change": "local workspace replaced by <TB_HOME>; labeller name replaced by 'project owner', as in detector-v5/mendeley-test/results_clean29.json"
+    },
+    "out/B200_s1/loco_test_dets.jsonl": {
+      "sha256": "a40381ca259bdde7f16d49d1b630bb6a552ab783f426200cd9fb7d30e5e9b17b",
+      "source": "<study>/out/B200_s1/loco_test_dets.jsonl",
+      "source_sha256": "a40381ca259bdde7f16d49d1b630bb6a552ab783f426200cd9fb7d30e5e9b17b",
+      "change": "copied unchanged"
+    },
+    "out/B200_s1/kb_test_dets.jsonl": {
+      "sha256": "f308b6422fc60ef1edea950e790835bc4910c1cfe05cb6caf31d91f2dfeb1cc3",
+      "source": "<study>/out/B200_s1/kb_test_dets.jsonl",
+      "source_sha256": "f308b6422fc60ef1edea950e790835bc4910c1cfe05cb6caf31d91f2dfeb1cc3",
+      "change": "copied unchanged"
+    },
+    "out/B200_s1/mendeley_test_dets.jsonl": {
+      "sha256": "48bbbd0c1b83326880b3815f1b6d5b3f43c41f9e86d71c5e76beaad78bc42f40",
+      "source": "<study>/out/B200_s1/mendeley_test_dets.jsonl",
+      "source_sha256": "48bbbd0c1b83326880b3815f1b6d5b3f43c41f9e86d71c5e76beaad78bc42f40",
+      "change": "copied unchanged"
+    },
+    "out/B50_s2/loco_split_results.json": {
+      "sha256": "e580d2fe28422007a8cb135f6c081ce94f6a5179bcb7424ca6e1ad6e199b4d5d",
+      "source": "<study>/out/B50_s2/loco_split_results.json",
+      "source_sha256": "e580d2fe28422007a8cb135f6c081ce94f6a5179bcb7424ca6e1ad6e199b4d5d",
+      "change": "copied unchanged"
+    },
+    "out/B50_s2/kb_test_results.json": {
+      "sha256": "17dc63100cb1a30938dfef2c7a77c29c3e6c76bdc030c95ae28d27acf081b98d",
+      "source": "<study>/out/B50_s2/kb_test_results.json",
+      "source_sha256": "17dc63100cb1a30938dfef2c7a77c29c3e6c76bdc030c95ae28d27acf081b98d",
+      "change": "copied unchanged"
+    },
+    "out/B50_s2/mendeley_clean29_results.json": {
+      "sha256": "00e033ece89dc0229b5f78e1e17276d93faa367d15efefa8a6fe9b93908e6af4",
+      "source": "<study>/out/B50_s2/mendeley_clean29_results.json",
+      "source_sha256": "d1f0c6ec50b9287ac833db5499b26fdde0f69edbe41aaf782fd22be6d8e7d0e7",
+      "change": "local workspace replaced by <TB_HOME>; labeller name replaced by 'project owner', as in detector-v5/mendeley-test/results_clean29.json"
+    },
+    "out/B50_s2/loco_test_dets.jsonl": {
+      "sha256": "749440ae434375619d9234cbdd105762b653c814c331bfb23d6b88b5d4b09fe0",
+      "source": "<study>/out/B50_s2/loco_test_dets.jsonl",
+      "source_sha256": "749440ae434375619d9234cbdd105762b653c814c331bfb23d6b88b5d4b09fe0",
+      "change": "copied unchanged"
+    },
+    "out/B50_s2/kb_test_dets.jsonl": {
+      "sha256": "ac5a6897fcc03ee038bfacb76d866179cfc9228cad99acbbfa7168a8884d654a",
+      "source": "<study>/out/B50_s2/kb_test_dets.jsonl",
+      "source_sha256": "ac5a6897fcc03ee038bfacb76d866179cfc9228cad99acbbfa7168a8884d654a",
+      "change": "copied unchanged"
+    },
+    "out/B50_s2/mendeley_test_dets.jsonl": {
+      "sha256": "9f31162570d7aa2f6abf9ef3e540f0744a41dff1f864c89dce97c868131c37d9",
+      "source": "<study>/out/B50_s2/mendeley_test_dets.jsonl",
+      "source_sha256": "9f31162570d7aa2f6abf9ef3e540f0744a41dff1f864c89dce97c868131c37d9",
+      "change": "copied unchanged"
+    },
+    "out/B100_s2/loco_split_results.json": {
+      "sha256": "7314a27829ce6b9a156dc72d5bccbef870a76ac5b4bf99f602de735ec7ec3d96",
+      "source": "<study>/out/B100_s2/loco_split_results.json",
+      "source_sha256": "7314a27829ce6b9a156dc72d5bccbef870a76ac5b4bf99f602de735ec7ec3d96",
+      "change": "copied unchanged"
+    },
+    "out/B100_s2/kb_test_results.json": {
+      "sha256": "1d961df162952b861314a6f1da1424394241fa4a876676db883fe8530a922305",
+      "source": "<study>/out/B100_s2/kb_test_results.json",
+      "source_sha256": "1d961df162952b861314a6f1da1424394241fa4a876676db883fe8530a922305",
+      "change": "copied unchanged"
+    },
+    "out/B100_s2/mendeley_clean29_results.json": {
+      "sha256": "9493777a7b82b638498d058dd71d025ef597be40230472d01db8f138984e58de",
+      "source": "<study>/out/B100_s2/mendeley_clean29_results.json",
+      "source_sha256": "2a47fc9af134171e23bbd0e214740fbaec2005b4e93c415a87a7d33c438f79a5",
+      "change": "local workspace replaced by <TB_HOME>; labeller name replaced by 'project owner', as in detector-v5/mendeley-test/results_clean29.json"
+    },
+    "out/B100_s2/loco_test_dets.jsonl": {
+      "sha256": "1f6f33a05142bea433882640291c823ae0f9552dc3ccc965f7f2451f1d4ab250",
+      "source": "<study>/out/B100_s2/loco_test_dets.jsonl",
+      "source_sha256": "1f6f33a05142bea433882640291c823ae0f9552dc3ccc965f7f2451f1d4ab250",
+      "change": "copied unchanged"
+    },
+    "out/B100_s2/kb_test_dets.jsonl": {
+      "sha256": "7166bb5a36f3c7421b50a252319f0fa4056890b05c7c534aff10c3abac9cfdb0",
+      "source": "<study>/out/B100_s2/kb_test_dets.jsonl",
+      "source_sha256": "7166bb5a36f3c7421b50a252319f0fa4056890b05c7c534aff10c3abac9cfdb0",
+      "change": "copied unchanged"
+    },
+    "out/B100_s2/mendeley_test_dets.jsonl": {
+      "sha256": "44d2c2d5b25474c479cbfb2c23ea659ae8c87fc62621fc53dd8a0ab4dfa90f03",
+      "source": "<study>/out/B100_s2/mendeley_test_dets.jsonl",
+      "source_sha256": "44d2c2d5b25474c479cbfb2c23ea659ae8c87fc62621fc53dd8a0ab4dfa90f03",
+      "change": "copied unchanged"
+    },
+    "out/B200_s2/loco_split_results.json": {
+      "sha256": "8053c5670ef4a9c1dac9104ac01bf6752b9a42a3b84a718e2a1b7f77088e71b3",
+      "source": "<study>/out/B200_s2/loco_split_results.json",
+      "source_sha256": "8053c5670ef4a9c1dac9104ac01bf6752b9a42a3b84a718e2a1b7f77088e71b3",
+      "change": "copied unchanged"
+    },
+    "out/B200_s2/kb_test_results.json": {
+      "sha256": "6347f04aea8d221bf8d532129847616cb8e29ed739bb63aa47fed431eed1860a",
+      "source": "<study>/out/B200_s2/kb_test_results.json",
+      "source_sha256": "6347f04aea8d221bf8d532129847616cb8e29ed739bb63aa47fed431eed1860a",
+      "change": "copied unchanged"
+    },
+    "out/B200_s2/mendeley_clean29_results.json": {
+      "sha256": "7fcae3938b26d2dd5c4c30a3e7a6c459a3b380e73784b26123efcca73180982b",
+      "source": "<study>/out/B200_s2/mendeley_clean29_results.json",
+      "source_sha256": "56efa5e5590516b9367af8e6136bc018f7d1a74d761c6bf2a3cc2cb849fbb3c4",
+      "change": "local workspace replaced by <TB_HOME>; labeller name replaced by 'project owner', as in detector-v5/mendeley-test/results_clean29.json"
+    },
+    "out/B200_s2/loco_test_dets.jsonl": {
+      "sha256": "038a566b7c3ebd99f978b68c58e330bb5aea3f19fbd468d4f0c68b7a89054996",
+      "source": "<study>/out/B200_s2/loco_test_dets.jsonl",
+      "source_sha256": "038a566b7c3ebd99f978b68c58e330bb5aea3f19fbd468d4f0c68b7a89054996",
+      "change": "copied unchanged"
+    },
+    "out/B200_s2/kb_test_dets.jsonl": {
+      "sha256": "792e9445997aaf82ff6baf6b54be2ddc0064561df1be8e3c8d4d087ce79403e3",
+      "source": "<study>/out/B200_s2/kb_test_dets.jsonl",
+      "source_sha256": "792e9445997aaf82ff6baf6b54be2ddc0064561df1be8e3c8d4d087ce79403e3",
+      "change": "copied unchanged"
+    },
+    "out/B200_s2/mendeley_test_dets.jsonl": {
+      "sha256": "83598434e485a9fface5ba90ec63e1fba443935ed15ae658b417eb046ad285f7",
+      "source": "<study>/out/B200_s2/mendeley_test_dets.jsonl",
+      "source_sha256": "83598434e485a9fface5ba90ec63e1fba443935ed15ae658b417eb046ad285f7",
+      "change": "copied unchanged"
+    },
+    "out/B50_s3/loco_split_results.json": {
+      "sha256": "17a1a21e659760ab9c4bd5cbc70f943c5de88002b938aad2b46d723d3a0ee2a5",
+      "source": "<study>/out/B50_s3/loco_split_results.json",
+      "source_sha256": "17a1a21e659760ab9c4bd5cbc70f943c5de88002b938aad2b46d723d3a0ee2a5",
+      "change": "copied unchanged"
+    },
+    "out/B50_s3/kb_test_results.json": {
+      "sha256": "1d355eb60c14e7d3c46ce34475121039c76a7c9d90ffd43a0f49b9d306a73082",
+      "source": "<study>/out/B50_s3/kb_test_results.json",
+      "source_sha256": "1d355eb60c14e7d3c46ce34475121039c76a7c9d90ffd43a0f49b9d306a73082",
+      "change": "copied unchanged"
+    },
+    "out/B50_s3/mendeley_clean29_results.json": {
+      "sha256": "cd88e210664b7cf95dfa23978feb09faa82015213a34e23f18d800c69c559356",
+      "source": "<study>/out/B50_s3/mendeley_clean29_results.json",
+      "source_sha256": "311c8db8f092bc8e539a34298d9367df825137bf535272ee8a730802005b0f50",
+      "change": "local workspace replaced by <TB_HOME>; labeller name replaced by 'project owner', as in detector-v5/mendeley-test/results_clean29.json"
+    },
+    "out/B50_s3/loco_test_dets.jsonl": {
+      "sha256": "bbefdc667486f31c8a15511127bfb247d1bac0814492dc459ec2c0469ebd1a56",
+      "source": "<study>/out/B50_s3/loco_test_dets.jsonl",
+      "source_sha256": "bbefdc667486f31c8a15511127bfb247d1bac0814492dc459ec2c0469ebd1a56",
+      "change": "copied unchanged"
+    },
+    "out/B50_s3/kb_test_dets.jsonl": {
+      "sha256": "6cc9c045222f165f1e69020032236b96d3614de4d6660e98a6f97ad5c9a3194f",
+      "source": "<study>/out/B50_s3/kb_test_dets.jsonl",
+      "source_sha256": "6cc9c045222f165f1e69020032236b96d3614de4d6660e98a6f97ad5c9a3194f",
+      "change": "copied unchanged"
+    },
+    "out/B50_s3/mendeley_test_dets.jsonl": {
+      "sha256": "dee1320c54e2bac223169d2e237cc39c9827a8cd0a7a8c684c7af1f4cd7bb5ae",
+      "source": "<study>/out/B50_s3/mendeley_test_dets.jsonl",
+      "source_sha256": "dee1320c54e2bac223169d2e237cc39c9827a8cd0a7a8c684c7af1f4cd7bb5ae",
+      "change": "copied unchanged"
+    },
+    "out/B100_s3/loco_split_results.json": {
+      "sha256": "16c74a3a690d10861f9c68d75f121974dcd5cb07cf00df304b022aad89aa640b",
+      "source": "<study>/out/B100_s3/loco_split_results.json",
+      "source_sha256": "16c74a3a690d10861f9c68d75f121974dcd5cb07cf00df304b022aad89aa640b",
+      "change": "copied unchanged"
+    },
+    "out/B100_s3/kb_test_results.json": {
+      "sha256": "e1d2fd013a52b9123aa677b552e279f01a7d147b5d5ba283a825bca08ebd9d3a",
+      "source": "<study>/out/B100_s3/kb_test_results.json",
+      "source_sha256": "e1d2fd013a52b9123aa677b552e279f01a7d147b5d5ba283a825bca08ebd9d3a",
+      "change": "copied unchanged"
+    },
+    "out/B100_s3/mendeley_clean29_results.json": {
+      "sha256": "f8df69237611e660e2c009de0defddff0f30ea2c98667b963bc9784bc41606e0",
+      "source": "<study>/out/B100_s3/mendeley_clean29_results.json",
+      "source_sha256": "164757b55c39a2f52585bb9152cc574b27906cbfb527826c8cd67847ec9a4a05",
+      "change": "local workspace replaced by <TB_HOME>; labeller name replaced by 'project owner', as in detector-v5/mendeley-test/results_clean29.json"
+    },
+    "out/B100_s3/loco_test_dets.jsonl": {
+      "sha256": "971d636864b3df5a4d5c4399ffdb246de4fd1eaee288eb0feaf036a7de689f41",
+      "source": "<study>/out/B100_s3/loco_test_dets.jsonl",
+      "source_sha256": "971d636864b3df5a4d5c4399ffdb246de4fd1eaee288eb0feaf036a7de689f41",
+      "change": "copied unchanged"
+    },
+    "out/B100_s3/kb_test_dets.jsonl": {
+      "sha256": "6739f11328262084582c97147f06a4e477546fee00ef08cd2a639844ba69c421",
+      "source": "<study>/out/B100_s3/kb_test_dets.jsonl",
+      "source_sha256": "6739f11328262084582c97147f06a4e477546fee00ef08cd2a639844ba69c421",
+      "change": "copied unchanged"
+    },
+    "out/B100_s3/mendeley_test_dets.jsonl": {
+      "sha256": "df25066d4b62d3c6bda96156b456fb50e0460050b5899af5697034765d10b005",
+      "source": "<study>/out/B100_s3/mendeley_test_dets.jsonl",
+      "source_sha256": "df25066d4b62d3c6bda96156b456fb50e0460050b5899af5697034765d10b005",
+      "change": "copied unchanged"
+    },
+    "out/B200_s3/loco_split_results.json": {
+      "sha256": "51ba0017799dc632888f0e07d1d2c1d11270ac1f48b8f235083c49ccf69c289f",
+      "source": "<study>/out/B200_s3/loco_split_results.json",
+      "source_sha256": "51ba0017799dc632888f0e07d1d2c1d11270ac1f48b8f235083c49ccf69c289f",
+      "change": "copied unchanged"
+    },
+    "out/B200_s3/kb_test_results.json": {
+      "sha256": "7441e06e860ef71e3b44bd2864a0c14df189fee1e36b36118da2a4fc0f790467",
+      "source": "<study>/out/B200_s3/kb_test_results.json",
+      "source_sha256": "7441e06e860ef71e3b44bd2864a0c14df189fee1e36b36118da2a4fc0f790467",
+      "change": "copied unchanged"
+    },
+    "out/B200_s3/mendeley_clean29_results.json": {
+      "sha256": "de7cc6269a34499ccdadfa5aa71ce688f7fc9b5c9e5f69f8b96661459fba1949",
+      "source": "<study>/out/B200_s3/mendeley_clean29_results.json",
+      "source_sha256": "1ffb6a2a5e5c29620eab0938a0cf4252f31fe779370dab2ca25e348719472e68",
+      "change": "local workspace replaced by <TB_HOME>; labeller name replaced by 'project owner', as in detector-v5/mendeley-test/results_clean29.json"
+    },
+    "out/B200_s3/loco_test_dets.jsonl": {
+      "sha256": "3f652f5709b777a20e55abf61bb1952757d44ea12097566644678516547ad516",
+      "source": "<study>/out/B200_s3/loco_test_dets.jsonl",
+      "source_sha256": "3f652f5709b777a20e55abf61bb1952757d44ea12097566644678516547ad516",
+      "change": "copied unchanged"
+    },
+    "out/B200_s3/kb_test_dets.jsonl": {
+      "sha256": "62b8b2b91267138c68f4cb7257a5ad64c04a003a8b3910aff0f2598c4c734808",
+      "source": "<study>/out/B200_s3/kb_test_dets.jsonl",
+      "source_sha256": "62b8b2b91267138c68f4cb7257a5ad64c04a003a8b3910aff0f2598c4c734808",
+      "change": "copied unchanged"
+    },
+    "out/B200_s3/mendeley_test_dets.jsonl": {
+      "sha256": "847fe64af991c4d0cbe599f1eb23d2c65314ee555b5d35640899374d10b2f04c",
+      "source": "<study>/out/B200_s3/mendeley_test_dets.jsonl",
+      "source_sha256": "847fe64af991c4d0cbe599f1eb23d2c65314ee555b5d35640899374d10b2f04c",
+      "change": "copied unchanged"
+    },
+    "out/B0_s1/loco_split_results.json": {
+      "sha256": "ab408c6103af82267a8b2f1589dccc64e67fe961c20828d09259f5a9b8568d63",
+      "source": "<study>/out/B0_s1/loco_split_results.json",
+      "source_sha256": "ab408c6103af82267a8b2f1589dccc64e67fe961c20828d09259f5a9b8568d63",
+      "change": "copied unchanged"
+    },
+    "out/B0_s1/kb_test_results.json": {
+      "sha256": "8a905c2f1a3f7457cb7c9b848ae32a3f1906c4f6b1e6c7abdac21ea26a0697f5",
+      "source": "<study>/out/B0_s1/kb_test_results.json",
+      "source_sha256": "8a905c2f1a3f7457cb7c9b848ae32a3f1906c4f6b1e6c7abdac21ea26a0697f5",
+      "change": "copied unchanged"
+    },
+    "out/B0_s1/mendeley_clean29_results.json": {
+      "sha256": "fe6a6d32fb51000ad725ad39b0146ab39036f2c35efd09f91c421ed5d54c0ca9",
+      "source": "<study>/out/B0_s1/mendeley_clean29_results.json",
+      "source_sha256": "36be366260506f94d1b93d84d3997267e3298af53e4bf091c58f2fd4084088db",
+      "change": "local workspace replaced by <TB_HOME>; labeller name replaced by 'project owner', as in detector-v5/mendeley-test/results_clean29.json"
+    },
+    "out/B0_s1/loco_test_dets.jsonl": {
+      "sha256": "78e03d9cd217f41adbab7c308547cc501993b234e7f04eba706182e12d47056b",
+      "source": "<study>/out/B0_s1/loco_test_dets.jsonl",
+      "source_sha256": "78e03d9cd217f41adbab7c308547cc501993b234e7f04eba706182e12d47056b",
+      "change": "copied unchanged"
+    },
+    "out/B0_s1/kb_test_dets.jsonl": {
+      "sha256": "cc0b93cdb47a5f708d214efdb9a2483b21eb041fe1e21d0477a444909ba3c668",
+      "source": "<study>/out/B0_s1/kb_test_dets.jsonl",
+      "source_sha256": "cc0b93cdb47a5f708d214efdb9a2483b21eb041fe1e21d0477a444909ba3c668",
+      "change": "copied unchanged"
+    },
+    "out/B0_s1/mendeley_test_dets.jsonl": {
+      "sha256": "26f816ebdc62eadbadb22682b619f0bce8c5bc72ba711b4cfe9d413f72fe2614",
+      "source": "<study>/out/B0_s1/mendeley_test_dets.jsonl",
+      "source_sha256": "26f816ebdc62eadbadb22682b619f0bce8c5bc72ba711b4cfe9d413f72fe2614",
+      "change": "copied unchanged"
+    },
+    "runs/B50_s1/training_config.json": {
+      "sha256": "88810b60f919457094441edd565fb70993bfe8c807884b4a0b4c804c9ca0a939",
+      "source": "<study>/runs/B50_s1/training_config.json",
+      "source_sha256": "8aa533d0c78a22b02db75901f0246b95b650f73636b92dc13cf5eed99623adee",
+      "change": "local workspace replaced by <TB_HOME>"
+    },
+    "runs/B50_s1/training_finished.json": {
+      "sha256": "01a8603e75a30180c5c79d88e7654ba28057360ddee2029fc38e24f79caaede7",
+      "source": "<study>/runs/B50_s1/TRAINING_FINISHED",
+      "source_sha256": "01a8603e75a30180c5c79d88e7654ba28057360ddee2029fc38e24f79caaede7",
+      "change": "renamed from TRAINING_FINISHED (a JSON file without a suffix)"
+    },
+    "runs/B50_s1/export.json": {
+      "sha256": "39ba57614d8956a8fa63bc73c3301011001debe81f49294736bf43406b03e495",
+      "source": "<study>/runs/B50_s1/onnx/export.json",
+      "source_sha256": "39ba57614d8956a8fa63bc73c3301011001debe81f49294736bf43406b03e495",
+      "change": "copied unchanged"
+    },
+    "runs/B100_s1/training_config.json": {
+      "sha256": "d247e6c7ed178a8e393a725ec3146b63d879d6ddc7e0824553372fd099c2cd71",
+      "source": "<study>/runs/B100_s1/training_config.json",
+      "source_sha256": "6100fe52dc7d8b92b2e35de16df1614ea387b6d4886caf7560c9d4aeefb3b58c",
+      "change": "local workspace replaced by <TB_HOME>"
+    },
+    "runs/B100_s1/training_finished.json": {
+      "sha256": "0363cec3ba3986dba8d0378aa0d991edbfe4d3f65ff01577432235b54c3ab7d6",
+      "source": "<study>/runs/B100_s1/TRAINING_FINISHED",
+      "source_sha256": "0363cec3ba3986dba8d0378aa0d991edbfe4d3f65ff01577432235b54c3ab7d6",
+      "change": "renamed from TRAINING_FINISHED (a JSON file without a suffix)"
+    },
+    "runs/B100_s1/export.json": {
+      "sha256": "ae0e7da04a164a49d533995352b901ad5f79048d985c3da851e6e68942cf6d90",
+      "source": "<study>/runs/B100_s1/onnx/export.json",
+      "source_sha256": "ae0e7da04a164a49d533995352b901ad5f79048d985c3da851e6e68942cf6d90",
+      "change": "copied unchanged"
+    },
+    "runs/B200_s1/training_config.json": {
+      "sha256": "7fdc84dfa151d2f5cae55d95c241de832acfb08f14a621dcc3ffd737b21cbe0e",
+      "source": "<study>/runs/B200_s1/training_config.json",
+      "source_sha256": "9c0bc7dd6da9fb991fe96c458a886910b51f128a1bc88b0d7bbf780e461ea7f3",
+      "change": "local workspace replaced by <TB_HOME>"
+    },
+    "runs/B200_s1/training_finished.json": {
+      "sha256": "443760c874b7f4f201d035f95bffec6e8e1043dead46a135fed7a2b9cd5cd909",
+      "source": "<study>/runs/B200_s1/TRAINING_FINISHED",
+      "source_sha256": "443760c874b7f4f201d035f95bffec6e8e1043dead46a135fed7a2b9cd5cd909",
+      "change": "renamed from TRAINING_FINISHED (a JSON file without a suffix)"
+    },
+    "runs/B200_s1/export.json": {
+      "sha256": "38a4b93d7a21ce54d650a2ce76c2e2dec81efd4ba314c7163d20382e7cdf5bfe",
+      "source": "<study>/runs/B200_s1/onnx/export.json",
+      "source_sha256": "38a4b93d7a21ce54d650a2ce76c2e2dec81efd4ba314c7163d20382e7cdf5bfe",
+      "change": "copied unchanged"
+    },
+    "runs/B50_s2/training_config.json": {
+      "sha256": "ea5c7b6b8f0f442260d1a2e5c03ad88a7e195dd406a3d58ab458bfa35ab7c92e",
+      "source": "<study>/runs/B50_s2/training_config.json",
+      "source_sha256": "63dd61df914d6fbc837554cae5187154d9cf897ef4c10df3bd25dddb1394f6d8",
+      "change": "local workspace replaced by <TB_HOME>"
+    },
+    "runs/B50_s2/training_finished.json": {
+      "sha256": "ce77be3c551135290deb8dfddba7d573ea3f43f0157cc8e5ee6ac276047c6cdb",
+      "source": "<study>/runs/B50_s2/TRAINING_FINISHED",
+      "source_sha256": "ce77be3c551135290deb8dfddba7d573ea3f43f0157cc8e5ee6ac276047c6cdb",
+      "change": "renamed from TRAINING_FINISHED (a JSON file without a suffix)"
+    },
+    "runs/B50_s2/export.json": {
+      "sha256": "48109ad1e4a0ed43d241bb4798e8bacccd266879841ff7b5285c5665cf68876e",
+      "source": "<study>/runs/B50_s2/onnx/export.json",
+      "source_sha256": "48109ad1e4a0ed43d241bb4798e8bacccd266879841ff7b5285c5665cf68876e",
+      "change": "copied unchanged"
+    },
+    "runs/B100_s2/training_config.json": {
+      "sha256": "30768128ba6185b78e9bf5a6406b9effaf04a5ccc32060edc3f866c0c3f69c7a",
+      "source": "<study>/runs/B100_s2/training_config.json",
+      "source_sha256": "6c6978257205969c2c80c61bcc3605975b7d7f8d167d88f42daec1d84f739081",
+      "change": "local workspace replaced by <TB_HOME>"
+    },
+    "runs/B100_s2/training_finished.json": {
+      "sha256": "a1ed77a1373d8ea095679564b5562c745f3adcb4f6831aa3e1e3483d6e23bb64",
+      "source": "<study>/runs/B100_s2/TRAINING_FINISHED",
+      "source_sha256": "a1ed77a1373d8ea095679564b5562c745f3adcb4f6831aa3e1e3483d6e23bb64",
+      "change": "renamed from TRAINING_FINISHED (a JSON file without a suffix)"
+    },
+    "runs/B100_s2/export.json": {
+      "sha256": "daa64013acc3b0ea70d9b46969c4a9cda28b02d7730ac4a79a10bf476921ab96",
+      "source": "<study>/runs/B100_s2/onnx/export.json",
+      "source_sha256": "daa64013acc3b0ea70d9b46969c4a9cda28b02d7730ac4a79a10bf476921ab96",
+      "change": "copied unchanged"
+    },
+    "runs/B200_s2/training_config.json": {
+      "sha256": "bee55edfc56a84f3df00c5de8296e237fbc6490e6d305baf1f5523da7b51a303",
+      "source": "<study>/runs/B200_s2/training_config.json",
+      "source_sha256": "2fe9c0ad80d472d64381d6b7da1277e3983f9c0d147cb17068e758ee2a9e5412",
+      "change": "local workspace replaced by <TB_HOME>"
+    },
+    "runs/B200_s2/training_finished.json": {
+      "sha256": "9224d5564a2d070cec7a240e1398aab821d8264f448609577dad70404a10a216",
+      "source": "<study>/runs/B200_s2/TRAINING_FINISHED",
+      "source_sha256": "9224d5564a2d070cec7a240e1398aab821d8264f448609577dad70404a10a216",
+      "change": "renamed from TRAINING_FINISHED (a JSON file without a suffix)"
+    },
+    "runs/B200_s2/export.json": {
+      "sha256": "bc8161258ef7df8b2e7e4c858532f337606b444bba40c1245a8e90b6ddb814c3",
+      "source": "<study>/runs/B200_s2/onnx/export.json",
+      "source_sha256": "bc8161258ef7df8b2e7e4c858532f337606b444bba40c1245a8e90b6ddb814c3",
+      "change": "copied unchanged"
+    },
+    "runs/B50_s3/training_config.json": {
+      "sha256": "570396d927e6aa5d578c712d3bbaeb14e4a05356b9792d52886e6b4ae310e494",
+      "source": "<study>/runs/B50_s3/training_config.json",
+      "source_sha256": "86bf66b98e61d2609c8bdb69a1b06aaf1db6b49448f6cdb4f297848e42a72150",
+      "change": "local workspace replaced by <TB_HOME>"
+    },
+    "runs/B50_s3/training_finished.json": {
+      "sha256": "2512833353f41a00ce57a3353549e3b45642d0d8587c76b46d3cab62a04fdffb",
+      "source": "<study>/runs/B50_s3/TRAINING_FINISHED",
+      "source_sha256": "2512833353f41a00ce57a3353549e3b45642d0d8587c76b46d3cab62a04fdffb",
+      "change": "renamed from TRAINING_FINISHED (a JSON file without a suffix)"
+    },
+    "runs/B50_s3/export.json": {
+      "sha256": "139e256ea52a428cdeb307b460891e0de359e24a1485ce4374e851d4dc675aa3",
+      "source": "<study>/runs/B50_s3/onnx/export.json",
+      "source_sha256": "139e256ea52a428cdeb307b460891e0de359e24a1485ce4374e851d4dc675aa3",
+      "change": "copied unchanged"
+    },
+    "runs/B100_s3/training_config.json": {
+      "sha256": "40f3171dced9b31d729659671f7585e58a40927b3e8df94c59035255fb9bba95",
+      "source": "<study>/runs/B100_s3/training_config.json",
+      "source_sha256": "47ec5679f09dfe60975e9e6bd34d3a98f14bec4a761ae931a9b772d19743f9a8",
+      "change": "local workspace replaced by <TB_HOME>"
+    },
+    "runs/B100_s3/training_finished.json": {
+      "sha256": "820d3b206f733cf78e855f3c4d88503950f9def2a5cdcddb55a47c2baf815cfc",
+      "source": "<study>/runs/B100_s3/TRAINING_FINISHED",
+      "source_sha256": "820d3b206f733cf78e855f3c4d88503950f9def2a5cdcddb55a47c2baf815cfc",
+      "change": "renamed from TRAINING_FINISHED (a JSON file without a suffix)"
+    },
+    "runs/B100_s3/export.json": {
+      "sha256": "611a976420ab40593d4d119271ed2093a8a09ba1b3378e3d3c875e5c3a3136d1",
+      "source": "<study>/runs/B100_s3/onnx/export.json",
+      "source_sha256": "611a976420ab40593d4d119271ed2093a8a09ba1b3378e3d3c875e5c3a3136d1",
+      "change": "copied unchanged"
+    },
+    "runs/B200_s3/training_config.json": {
+      "sha256": "a7446c8f310d6b8b3b7155e98060f2b01272e0dbc9ae31492acd9c0aac1b83ca",
+      "source": "<study>/runs/B200_s3/training_config.json",
+      "source_sha256": "d6828d04c494405249835e6ab8e9a015a6366011c915558425ca150b56df6290",
+      "change": "local workspace replaced by <TB_HOME>"
+    },
+    "runs/B200_s3/training_finished.json": {
+      "sha256": "f5c450dc4bfb23229ce694efbfcaff6ac5bc7578718ed8cb4e3ceaf5ecafecae",
+      "source": "<study>/runs/B200_s3/TRAINING_FINISHED",
+      "source_sha256": "f5c450dc4bfb23229ce694efbfcaff6ac5bc7578718ed8cb4e3ceaf5ecafecae",
+      "change": "renamed from TRAINING_FINISHED (a JSON file without a suffix)"
+    },
+    "runs/B200_s3/export.json": {
+      "sha256": "b03aa2b70f799b6911c31e47956ef1fb15977e017a2dac11863d982f8aaf4ace",
+      "source": "<study>/runs/B200_s3/onnx/export.json",
+      "source_sha256": "b03aa2b70f799b6911c31e47956ef1fb15977e017a2dac11863d982f8aaf4ace",
+      "change": "copied unchanged"
+    },
+    "runs/B0_s1/training_config.json": {
+      "sha256": "1cdabcb6594d47058a59c840314e8ff8973254bda1358b4a1a33f238f47ec0e5",
+      "source": "<study>/runs/B0_s1/training_config.json",
+      "source_sha256": "9267b6c1d565baa30c107d9ccaa1f3d9afbde097f5fb2aadedf12e212dd842e1",
+      "change": "local workspace replaced by <TB_HOME>"
+    },
+    "runs/B0_s1/training_finished.json": {
+      "sha256": "654834ca1d4d147c446320f9c58ba14e393959e1f62be5845a5fe72286fce822",
+      "source": "<study>/runs/B0_s1/TRAINING_FINISHED",
+      "source_sha256": "654834ca1d4d147c446320f9c58ba14e393959e1f62be5845a5fe72286fce822",
+      "change": "renamed from TRAINING_FINISHED (a JSON file without a suffix)"
+    },
+    "runs/B0_s1/export.json": {
+      "sha256": "99e9e02e573249d602a8f73218712de4a26dea14befef01e3fd7e64dfba4ed56",
+      "source": "<study>/runs/B0_s1/onnx/export.json",
+      "source_sha256": "99e9e02e573249d602a8f73218712de4a26dea14befef01e3fd7e64dfba4ed56",
+      "change": "copied unchanged"
+    }
+  }
+}

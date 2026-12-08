@@ -98,6 +98,21 @@ def test_the_restarted_soak_is_optional_and_counted_once_copied(build, tmp_path)
         build.remedy(tmp_path)
 
 
+def test_recall_up_facts_follow_from_the_per_model_records(build, tmp_path):
+    frozen = f"{build.EVAL}/stage2/detector-v5/out/summary.json"
+    (tmp_path / frozen).parent.mkdir(parents=True)
+    shutil.copy(ROOT / frozen, tmp_path / frozen)
+    shutil.copytree(ROOT / build.RECALL_UP, tmp_path / build.RECALL_UP)
+    assert [fact.key for fact in build.recall_up(tmp_path)] == ["recall_up.threshold_only", "recall_up.n100", "recall_up.n50_n200",
+                                                                "recall_up.control", "recall_up.costs"]
+    path = tmp_path / build.RECALL_UP / "out" / "summary.json"
+    summary = json.loads(path.read_text(encoding="utf-8"))
+    summary["arms"]["B100_s2"]["H_0.40"]["tp"] += 1  # the summary no longer matches the model's own record
+    path.write_text(json.dumps(summary), encoding="utf-8")
+    with pytest.raises(build.FactError, match="differs from out/summary.json"):
+        build.recall_up(tmp_path)
+
+
 def test_unknown_keys_and_marks_without_a_number_are_reported(build, report):
     problems, _ = build.check_text("doc.md", "a <!-- fact: no.such.key -->1 b <!-- fact: look.crops --> crops\n", report.facts())
     assert len(problems) == 2 and "unknown fact 'no.such.key'" in problems[0] and "not followed by a number" in problems[1]

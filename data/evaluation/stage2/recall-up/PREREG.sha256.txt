@@ -1,0 +1,4 @@
+PREREG.md sha256 542600c33f7e564acbc1152b69f4fc648a18ce45359e8a66d0d7ec3adf6a9959
+registered_utc 2026-12-08T16:39:43Z
+registered_local 2026-12-09 00:39:43 CST
+bytes 12348

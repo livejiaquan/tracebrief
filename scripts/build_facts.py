@@ -2548,6 +2548,186 @@ def remedy(root: Path) -> list:
             + remedy_soak02(root, prints))
 
 
+RECALL_UP = f"{EVAL}/stage2/recall-up"
+RECALL_TARGET = Decimal("0.80")  # the pilot target named in PREREG.md §1, not a pass rule
+
+
+def mean(values) -> Decimal:
+    values = [dec(v) for v in values]
+    if not values:
+        raise FactError("mean of no values")
+    return sum(values, Decimal(0)) / len(values)
+
+
+def close(a, b) -> bool:
+    return abs(dec(a) - dec(b)) <= Decimal("1e-9")
+
+
+def recall_up_model(root: Path, name: str, images: int, gt: int) -> dict:
+    """One model's record on the held-out side H; recall and precision at 0.40 must follow from its counts."""
+    where = f"{RECALL_UP}/out/{name}/loco_split_results.json"
+    record = load(root, where)
+    for at in (record["H_at_0.40"], record["H_at_chosen"]):
+        if at["images"] != images or at["gt"] != gt or not close(at["recall"], Decimal(at["tp"]) / gt) \
+                or not close(at["precision"], Decimal(at["tp"]) / (at["tp"] + at["fp"])):
+            raise FactError(f"{where}: recall or precision does not follow from the counts on the {images} held-out images")
+    if record["H_at_0.40"]["confidence"] != 0.4 or record["H_at_chosen"]["confidence"] != record["chosen_threshold"]:
+        raise FactError(f"{where}: not scored at 0.40 and at its chosen threshold")
+    return record
+
+
+def recall_up(root: Path) -> list:
+    """Few-shot site adaptation at the held-out real site (LOCO subset 3), pre-registered 2026-12-09 (data/evaluation/stage2/recall-up)."""
+    base = RECALL_UP
+    copies = load(root, f"{base}/COPY_MANIFEST.json")["files"]
+    registration = dict(line.split(" ", 1) for line in read_text(root / f"{base}/PREREG.sha256.txt").splitlines() if " " in line)
+    registered_sha = registration["PREREG.md"].split()[-1]  # "PREREG.md sha256 <hash>"
+    if copies["PREREG.md"]["source_sha256"] != registered_sha or text_sha256(root / f"{base}/PREREG.md") != copies["PREREG.md"]["sha256"]:
+        raise FactError(f"{base}/PREREG.md: not the registered protocol ({registered_sha[:12]}…) with only the workspace path replaced")
+    registered = datetime.strptime(registration["registered_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).astimezone(TAIPEI)
+
+    split, summary = load(root, f"{base}/meta/split.json"), load(root, f"{base}/out/summary.json")
+    rule, held = split["rule"], split["stats"]["H"]
+    images, gt = held["images"], held["forklift_boxes"]
+    if len(split["H"]) != images:
+        raise FactError(f"{base}/meta/split.json: the held-out key list and its count differ")
+    first, gap_end = dec(rule["A_before_min"]), dec(rule["H_from_min"])
+    later = (max(dec(split["time_min"][key]) for key in split["H"]) - gap_end).quantize(Decimal(1), ROUND_HALF_UP)
+
+    # Arm A: the shipped v5 on all of LOCO subset 3, only the threshold lowered. The 0.40 row must reproduce v5.loco (stop rule).
+    sweep = {}
+    for path in sorted((root / base / "out" / "armA").glob("loco_all_conf*.json")):
+        record = load(root, path.relative_to(root).as_posix())
+        sweep[dec(record["confidence"])] = record["summary"]
+    frozen = load(root, f"{EVAL}/stage2/detector-v5/out/summary.json")["results"]["v5"]["loco_test"]["forklift"]
+    shipped = sweep[Decimal("0.4")]["forklift"]
+    if fixed(shipped["recall"], 3) != fixed(frozen["recall"], 3) or fixed(shipped["precision"], 3) != fixed(frozen["precision"], 3):
+        raise FactError(f"{base}/out/armA/loco_all_conf0.40.json: does not reproduce v5.loco (stop rule)")
+    lowest = min(sweep)
+    floor = sweep[lowest]["forklift"]
+    if max(dec(s["forklift"]["recall"]) for s in sweep.values()) != dec(floor["recall"]):
+        raise FactError(f"{base}/out/armA: recall is not highest at the lowest threshold")
+
+    # Arm B: every model against unchanged v5 on the same held-out images.
+    v5 = recall_up_model(root, "v5", images, gt)
+    ref = v5["H_at_0.40"]
+    ref_sweep = {dec(row["confidence"]): row for row in v5["H_sweep"]}
+    kb_ref, mend_ref = summary["v5_kb"], summary["v5_mend"]
+    groups, walls = {}, []
+    for name, entry in summary["arms"].items():
+        record = recall_up_model(root, name, images, gt)
+        at = record["H_at_0.40"]
+        if (record["n"], record["seed"]) != (entry["n"], entry["seed"]) or record["reference"]["H_at_0.40"] != ref \
+                or (at["tp"], at["fp"]) != (entry["H_0.40"]["tp"], entry["H_0.40"]["fp"]) or not close(at["ap50"], entry["H_ap50"]):
+            raise FactError(f"{base}/out/{name}/loco_split_results.json: differs from out/summary.json")
+        kb = load(root, f"{base}/out/{name}/kb_test_results.json")
+        mend = load(root, f"{base}/out/{name}/mendeley_clean29_results.json")["models"]
+        k, m = kb["summary"], mend[name]["metrics"]
+        if not close(kb["reference"]["summary"]["forklift"]["ap50"], kb_ref["forklift_ap50"]) \
+                or not close(mend["v5"]["metrics"]["forklift"]["ap50"], mend_ref["forklift_ap50"]):
+            raise FactError(f"{base}/out/{name}: the v5 reference differs from out/summary.json")
+        margin, rate = Decimal("0.05"), Decimal("0.03")  # PREREG §8, R3
+        r3 = (dec(k["forklift"]["ap50"]) >= dec(kb_ref["forklift_ap50"]) - margin and dec(k["person"]["ap50"]) >= dec(kb_ref["person_ap50"]) - margin
+              and dec(m["forklift"]["ap50"]) >= dec(mend_ref["forklift_ap50"]) - margin and dec(m["person"]["ap50"]) >= dec(mend_ref["person_ap50"]) - margin
+              and dec(at["pallet_truck_rate"]) <= dec(ref["pallet_truck_rate"]) + rate and dec(at["stillage_rate"]) <= dec(ref["stillage_rate"]) + rate)
+        if r3 != entry["R3_pass"]:
+            raise FactError(f"{base}/out/{name}: R3 does not follow from its keremberke, Mendeley and held-out records")
+        finished = load(root, f"{base}/runs/{name}/training_finished.json")
+        walls.append(dec(finished["wall_s"]) / 60)
+        groups.setdefault(record["n"], []).append((record, r3))
+
+    per = {}
+    for n, rows in sorted(groups.items()):
+        stored = summary["per_n"][str(n)]
+        recalls = [dec(r["H_at_0.40"]["recall"]) for r, _ in rows]
+        row = {
+            "seeds": len(rows), "recall": mean(recalls), "low": min(recalls), "high": max(recalls),
+            "precision": mean(r["H_at_0.40"]["precision"] for r, _ in rows), "ap50": mean(r["H_at_0.40"]["ap50"] for r, _ in rows),
+            "chosen": mean(r["H_at_chosen"]["recall"] for r, _ in rows),
+            "lowest": mean(next(s["recall"] for s in r["H_sweep"] if dec(s["confidence"]) == lowest) for r, _ in rows),
+            "persons": [r["H_at_0.40"]["person_detections_at_conf"] for r, _ in rows], "r3": all(ok for _, ok in rows),
+        }
+        row["r1"] = (row["recall"] - dec(ref["recall"]) >= Decimal("0.10") and all(r > dec(ref["recall"]) for r in recalls)
+                     and row["precision"] >= Decimal("0.70"))
+        row["r2"] = row["ap50"] - dec(ref["ap50"]) >= Decimal("0.05")
+        if (not close(row["recall"], stored["mean_recall_0.40"]) or not close(row["precision"], stored["mean_precision_0.40"])
+                or not close(row["ap50"], stored["mean_ap50"]) or [row["r1"], row["r2"], row["r3"]] != [stored["R1"], stored["R2"], stored["R3_all"]]
+                or len(stored["seeds"]) != len(rows)):
+            raise FactError(f"{base}/out/summary.json: the N = {n} means or rules do not follow from the per-model records")
+        per[n] = row
+    if sorted(per) != [0, 50, 100, 200] or any(per[n]["seeds"] != 3 for n in (50, 100, 200)):
+        raise FactError(f"{base}/out/summary.json: not the registered arms (N = 0 with one seed; 50, 100, 200 with three)")
+    head, control = per[100], per[0]
+    if not (head["r1"] and head["r3"]):
+        raise FactError(f"{base}: R1 or R3 failed for N = 100, so PREREG §8 allows no sentence that claims a gain")
+    if control["r1"]:
+        raise FactError(f"{base}: the control without site frames raised recall")
+    tuned = [n for n in per if n]
+    best = {what: max(per[n][what] for n in tuned) for what in ("recall", "chosen", "lowest")}
+    if any(value >= RECALL_TARGET for value in best.values()):
+        raise FactError(f"{base}: an arm's seed mean reaches the pilot target; the cost fact no longer holds")
+    single = max(((dec(s["recall"]), dec(s["precision"]), dec(s["confidence"]), r["name"])
+                  for n in tuned for r, _ in groups[n] for s in r["H_sweep"]), key=lambda x: (x[0], x[1]))
+    persons = [Decimal(p) for p in head["persons"]]
+    all_r3 = sum(ok for rows in groups.values() for _, ok in rows)
+    models = sum(len(rows) for rows in groups.values())
+
+    source = f"`{base}/out/<model>/loco_split_results.json`, `{base}/out/summary.json`, `{base}/meta/split.json`"
+    setting = (f"Shipped detector v5 at confidence 0.40, not changed by this study; LOCO subset 3 (one public warehouse, photos from fixed and "
+               f"handheld cameras, one day) split on one clock: labelled frames drawn from the first {show(first)} minutes, scores on the "
+               f"{images} images ({gt} forklifts) from minute {show(gap_end)} on, the later {show(later)} minutes; fine-tuning 600 iterations "
+               f"on the host CPU, ONNX scored with the app's decoder; protocol `{base}/PREREG.md` registered "
+               f"{registered:%Y-%m-%d %H:%M} +08:00, before any model was run")
+    limits = ("One site and one day; the held-out frames are later footage of the same cameras, so this measures adaptation to a known "
+              "site, not a new site.")
+    return [
+        Fact("recall_up.threshold_only", [dec(floor["recall"]), dec(floor["precision"]), dec(shipped["recall"]), dec(shipped["precision"])],
+             f"{fixed(floor['recall'], 3)} forklift recall at precision {fixed(floor['precision'], 3)}, against {fixed(shipped['recall'], 3)} at "
+             f"{fixed(shipped['precision'], 3)} at the shipped threshold: the ceiling of lowering v5's threshold alone (down to "
+             f"{show(lowest)}), on all {sweep[lowest]['images']} images of the held-out real site (LOCO)",
+             f"`{base}/out/armA/loco_all_conf<t>.json`, `{EVAL}/stage2/detector-v5/out/summary.json`",
+             f"Shipped detector v5, unchanged; thresholds {', '.join(show(t) for t in sorted(sweep, reverse=True))}; the 0.40 row reproduces "
+             f"`v5.loco` (pre-registered stop rule); protocol `{base}/PREREG.md`",
+             f"{floor['gt'] - floor['tp']} of the {floor['gt']} forklifts get no box with IoU of at least 0.5 even at {show(lowest)}. "
+             f"On the {images} held-out images of the fine-tuning arms, v5 reaches {fixed(ref_sweep[lowest]['recall'], 3)} at "
+             f"{show(lowest)} (precision {fixed(ref_sweep[lowest]['precision'], 3)})."),
+        Fact("recall_up.n100", [dec(ref["recall"]), head["recall"], head["low"], head["high"], dec(ref["precision"]), head["precision"],
+                                dec(ref["ap50"]), head["ap50"]],
+             f"{fixed(ref['recall'], 3)} to {fixed(head['recall'], 3)} forklift recall (seeds {fixed(head['low'], 3)}–{fixed(head['high'], 3)}) "
+             f"and {fixed(ref['precision'], 3)} to {fixed(head['precision'], 3)} precision, AP50 {fixed(ref['ap50'], 3)} to "
+             f"{fixed(head['ap50'], 3)}: v5 fine-tuned on 100 human-labelled frames from the site's first {show(first)} minutes, scored on "
+             f"its later {show(later)} minutes at the same threshold, mean of {head['seeds']} seeds, against unchanged v5 on the same images",
+             source, setting,
+             f"Headline arm fixed in the protocol. Pre-registered rules R1 (recall raised), R2 (AP50 raised) and R3 (keremberke, "
+             f"Mendeley CCTV, pallet trucks and stillages within the registered margins) passed for every seed. At the threshold chosen "
+             f"on the labelled side, the mean is {fixed(head['chosen'], 3)} recall. The shipped model is not changed. {limits}"),
+        Fact("recall_up.n50_n200", [per[50]["recall"], per[50]["precision"], per[200]["recall"], per[200]["precision"]],
+             f"{fixed(per[50]['recall'], 3)} forklift recall at {fixed(per[50]['precision'], 3)} precision and "
+             f"{fixed(per[200]['recall'], 3)} at {fixed(per[200]['precision'], 3)}, with 50 and with 200 labelled frames instead of 100, "
+             f"on the same held-out footage at the shipped threshold, mean of 3 seeds each", source, setting,
+             f"Seed ranges {fixed(per[50]['low'], 3)}–{fixed(per[50]['high'], 3)} and {fixed(per[200]['low'], 3)}–{fixed(per[200]['high'], 3)}; "
+             f"AP50 {fixed(per[50]['ap50'], 3)} and {fixed(per[200]['ap50'], 3)}. R1, R2 and R3 passed for both. Draws are nested "
+             f"(50 within 100 within 200 for a seed). {limits}"),
+        Fact("recall_up.control", [control["recall"], control["precision"], dec(ref["recall"]), dec(ref["precision"])],
+             f"{fixed(control['recall'], 3)} forklift recall at {fixed(control['precision'], 3)} precision for the control trained on the same "
+             f"schedule without any site frames, against {fixed(ref['recall'], 3)} at {fixed(ref['precision'], 3)} for unchanged v5: the "
+             f"gain comes from the labelled site frames, not from more training", source, setting,
+             f"One seed. AP50 {fixed(control['ap50'], 3)} against {fixed(ref['ap50'], 3)}. The control passed R3 and, as expected, not R1 or R2."),
+        Fact("recall_up.costs", [Decimal(ref["person_detections_at_conf"]), min(persons), max(persons), RECALL_TARGET,
+                                 best["recall"], best["chosen"], best["lowest"]],
+             f"{ref['person_detections_at_conf']} to {show(min(persons))}–{show(max(persons))} person boxes on the held-out footage, and "
+             f"no arm's seed mean reaches the {fixed(RECALL_TARGET, 2)} recall target (at most {fixed(best['recall'], 3)} at the shipped "
+             f"threshold, {fixed(best['chosen'], 3)} at the threshold chosen on the labelled side, {fixed(best['lowest'], 3)} at the lowest "
+             f"threshold); the person boxes are those of unchanged v5 and the three 100-frame models at the shipped threshold, and LOCO has "
+             f"no person labels, so it cannot tell how many were real persons",
+             f"{source}, `{base}/runs/<model>/training_finished.json`", setting,
+             f"Persons in the labelled site frames are unlabelled, so they count as background in training. The best single model, "
+             f"{single[3]}, reaches {fixed(single[0], 3)} recall only at {show(single[2])}, at precision {fixed(single[1], 3)}. "
+             f"R3 passed for {all_r3} of {models} trained models, the control included. Each fine-tuning run took {fixed(min(walls), 1)}–{fixed(max(walls), 1)} "
+             f"min on the host CPU (5 threads, up to 3 runs at once)."),
+    ]
+
+
 def collect(root: Path = ROOT, tests: int | None = None) -> Report:
     root = Path(root)
     configs = {path.name: load(root, f"config/{path.name}") for path in sorted((root / "config").glob("vision*.json"))}
@@ -2587,6 +2767,7 @@ def collect(root: Path = ROOT, tests: int | None = None) -> Report:
         ("Real factory CCTV through the overnight scan, with ignore zones and ignore objects (Stage II; Zenbook 14X, 3 A)", real_footage(root)),
         ("New sites without forklifts: false detections on public CCTV (Stage II; host CPU, MEVA)", meva_new_site(root)),
         ("Stage I device targets revisited on the UGen300 at 3 A, pre-registered 2026-12-08 (Stage II; Zenbook 14X)", remedy(root)),
+        ("Forklift recall at the held-out real site after labelling some of its frames, pre-registered 2026-12-09 (Stage II; host CPU, LOCO)", recall_up(root)),
         ("Settings, device manifest and tests", settings(root, configs, count_tests(root) if tests is None else tests)),
     ]
     report.checks = freeze_checks(root, configs)

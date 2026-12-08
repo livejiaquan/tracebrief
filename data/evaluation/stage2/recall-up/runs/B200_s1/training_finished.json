@@ -1,0 +1,12 @@
+{
+ "utc": "2026-12-08T17:40:44Z",
+ "iters": 600,
+ "wall_s": 3038.6,
+ "s_per_iter": 5.064,
+ "threads": 5,
+ "final_sha256": "9e4381e03536a17808b0f0c968c8261b484bcef7c65f99e7e78272a7db5c894d",
+ "site_passes": 12,
+ "replay_passes": 1,
+ "mean_loss_first50": 3.2995711374282837,
+ "mean_loss_last50": 2.7740055203437803
+}

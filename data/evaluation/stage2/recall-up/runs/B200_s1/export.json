@@ -1,0 +1,35 @@
+{
+ "ckpt": "runs/B200_s1/final.pth",
+ "ckpt_sha256": "9e4381e03536a17808b0f0c968c8261b484bcef7c65f99e7e78272a7db5c894d",
+ "onnx_sha256": "24a5fff27b985258690c06dd2d2f6a1d25dfe732a43825c7898078f4ccd81457",
+ "io": {
+  "inputs": {
+   "images": [
+    1,
+    3,
+    416,
+    416
+   ]
+  },
+  "outputs": {
+   "raw_predictions": [
+    1,
+    3549,
+    7
+   ]
+  },
+  "opset": [
+   11
+  ]
+ },
+ "parity": [
+  {
+   "key": "loco:loco-sub3-v1-train.json:17544",
+   "max_abs_error_vs_torch": 8.106231689453125e-06
+  },
+  {
+   "key": "loco:loco-sub3-v1-train.json:18448",
+   "max_abs_error_vs_torch": 5.4836273193359375e-06
+  }
+ ]
+}

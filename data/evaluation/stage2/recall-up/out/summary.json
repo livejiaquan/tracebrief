@@ -1,0 +1,1380 @@
+{
+ "v5_H": {
+  "confidence": 0.4,
+  "images": 435,
+  "gt": 86,
+  "tp": 30,
+  "fp": 13,
+  "ap50": 0.38366040956907344,
+  "recall": 0.3488372093023256,
+  "precision": 0.6976744186046512,
+  "pallet_truck_rate": 0.006666666666666667,
+  "stillage_rate": 0.0,
+  "pallet_truck_hits": 1,
+  "stillage_hits": 0,
+  "class_totals": {
+   "pallet_truck": 150,
+   "stillage": 347
+  },
+  "person_detections_at_conf": 58,
+  "fp_confusion": {
+   "background": 12,
+   "pallet_truck": 1
+  },
+  "large_recall": 0.35294117647058826,
+  "small_recall": 0.0,
+  "large_gt": 85,
+  "small_gt": 1
+ },
+ "v5_H_chosen": {
+  "confidence": 0.35,
+  "images": 435,
+  "gt": 86,
+  "tp": 31,
+  "fp": 14,
+  "ap50": 0.38366040956907344,
+  "recall": 0.36046511627906974,
+  "precision": 0.6888888888888889,
+  "pallet_truck_rate": 0.006666666666666667,
+  "stillage_rate": 0.0,
+  "pallet_truck_hits": 1,
+  "stillage_hits": 0,
+  "class_totals": {
+   "pallet_truck": 150,
+   "stillage": 347
+  },
+  "person_detections_at_conf": 64,
+  "fp_confusion": {
+   "background": 13,
+   "pallet_truck": 1
+  },
+  "large_recall": 0.36470588235294116,
+  "small_recall": 0.0,
+  "large_gt": 85,
+  "small_gt": 1
+ },
+ "v5_chosen": 0.35,
+ "arms": {
+  "B50_s1": {
+   "n": 50,
+   "seed": 1,
+   "scored": true,
+   "s_per_iter": 5.063,
+   "train_wall_s": 3037.8,
+   "threads": 5,
+   "H_ap50": 0.5985463624650262,
+   "H_0.40": {
+    "tp": 44,
+    "fp": 10,
+    "recall": 0.5116279069767442,
+    "precision": 0.8148148148148148,
+    "pallet_truck_rate": 0.006666666666666667,
+    "stillage_rate": 0.0,
+    "person_detections_at_conf": 34
+   },
+   "chosen": 0.1,
+   "H_chosen": {
+    "tp": 53,
+    "fp": 34,
+    "recall": 0.6162790697674418,
+    "precision": 0.6091954022988506
+   },
+   "boot": {
+    "ap50": [
+     0.10435953725328322,
+     0.3311545011764476
+    ],
+    "recall": [
+     0.055555555555555525,
+     0.3214285714285714
+    ],
+    "precision": [
+     0.018508454106280166,
+     0.2619276556776555
+    ]
+   },
+   "kb": {
+    "forklift_ap50": 0.8772744446615852,
+    "person_ap50": 0.45753708851534935,
+    "pair_recall": 0.56
+   },
+   "mend": {
+    "forklift_ap50": 0.7468172262302304,
+    "person_ap50": 0.9236355831630324,
+    "forklift_recall": 0.8513513513513513,
+    "forklift_precision": 0.7590361445783133,
+    "person_recall": 0.8839458413926499,
+    "person_precision": 0.9580712788259959
+   },
+   "R3": {
+    "kb_forklift_ap50": true,
+    "kb_person_ap50": true,
+    "mend_forklift_ap50": true,
+    "mend_person_ap50": true,
+    "H_pallet_truck_rate": true,
+    "H_stillage_rate": true
+   },
+   "R3_pass": true,
+   "H_sweep": [
+    {
+     "confidence": 0.05,
+     "tp": 57,
+     "fp": 55,
+     "recall": 0.6627906976744186,
+     "precision": 0.5089285714285714
+    },
+    {
+     "confidence": 0.1,
+     "tp": 53,
+     "fp": 34,
+     "recall": 0.6162790697674418,
+     "precision": 0.6091954022988506
+    },
+    {
+     "confidence": 0.15,
+     "tp": 53,
+     "fp": 25,
+     "recall": 0.6162790697674418,
+     "precision": 0.6794871794871795
+    },
+    {
+     "confidence": 0.2,
+     "tp": 51,
+     "fp": 18,
+     "recall": 0.5930232558139535,
+     "precision": 0.7391304347826086
+    },
+    {
+     "confidence": 0.25,
+     "tp": 49,
+     "fp": 16,
+     "recall": 0.5697674418604651,
+     "precision": 0.7538461538461538
+    },
+    {
+     "confidence": 0.3,
+     "tp": 47,
+     "fp": 12,
+     "recall": 0.5465116279069767,
+     "precision": 0.7966101694915254
+    },
+    {
+     "confidence": 0.35,
+     "tp": 45,
+     "fp": 11,
+     "recall": 0.5232558139534884,
+     "precision": 0.8035714285714286
+    },
+    {
+     "confidence": 0.4,
+     "tp": 44,
+     "fp": 10,
+     "recall": 0.5116279069767442,
+     "precision": 0.8148148148148148
+    }
+   ]
+  },
+  "B100_s1": {
+   "n": 100,
+   "seed": 1,
+   "scored": true,
+   "s_per_iter": 4.827,
+   "train_wall_s": 2896.3,
+   "threads": 5,
+   "H_ap50": 0.6578497570455422,
+   "H_0.40": {
+    "tp": 47,
+    "fp": 13,
+    "recall": 0.5465116279069767,
+    "precision": 0.7833333333333333,
+    "pallet_truck_rate": 0.006666666666666667,
+    "stillage_rate": 0.0,
+    "person_detections_at_conf": 34
+   },
+   "chosen": 0.2,
+   "H_chosen": {
+    "tp": 56,
+    "fp": 27,
+    "recall": 0.6511627906976745,
+    "precision": 0.6746987951807228
+   },
+   "boot": {
+    "ap50": [
+     0.15905605926397498,
+     0.4080035306765285
+    ],
+    "recall": [
+     0.101123595505618,
+     0.30556372549019606
+    ],
+    "precision": [
+     -0.006456989247311737,
+     0.2182411511968899
+    ]
+   },
+   "kb": {
+    "forklift_ap50": 0.8215488153713112,
+    "person_ap50": 0.5069251770956317,
+    "pair_recall": 0.56
+   },
+   "mend": {
+    "forklift_ap50": 0.698682050377104,
+    "person_ap50": 0.9259631025080594,
+    "forklift_recall": 0.8513513513513513,
+    "forklift_precision": 0.7159090909090909,
+    "person_recall": 0.8568665377176016,
+    "person_precision": 0.9736263736263736
+   },
+   "R3": {
+    "kb_forklift_ap50": true,
+    "kb_person_ap50": true,
+    "mend_forklift_ap50": true,
+    "mend_person_ap50": true,
+    "H_pallet_truck_rate": true,
+    "H_stillage_rate": true
+   },
+   "R3_pass": true,
+   "H_sweep": [
+    {
+     "confidence": 0.05,
+     "tp": 66,
+     "fp": 66,
+     "recall": 0.7674418604651163,
+     "precision": 0.5
+    },
+    {
+     "confidence": 0.1,
+     "tp": 62,
+     "fp": 46,
+     "recall": 0.7209302325581395,
+     "precision": 0.5740740740740741
+    },
+    {
+     "confidence": 0.15,
+     "tp": 61,
+     "fp": 35,
+     "recall": 0.7093023255813954,
+     "precision": 0.6354166666666666
+    },
+    {
+     "confidence": 0.2,
+     "tp": 56,
+     "fp": 27,
+     "recall": 0.6511627906976745,
+     "precision": 0.6746987951807228
+    },
+    {
+     "confidence": 0.25,
+     "tp": 54,
+     "fp": 19,
+     "recall": 0.627906976744186,
+     "precision": 0.7397260273972602
+    },
+    {
+     "confidence": 0.3,
+     "tp": 53,
+     "fp": 16,
+     "recall": 0.6162790697674418,
+     "precision": 0.7681159420289855
+    },
+    {
+     "confidence": 0.35,
+     "tp": 49,
+     "fp": 16,
+     "recall": 0.5697674418604651,
+     "precision": 0.7538461538461538
+    },
+    {
+     "confidence": 0.4,
+     "tp": 47,
+     "fp": 13,
+     "recall": 0.5465116279069767,
+     "precision": 0.7833333333333333
+    }
+   ]
+  },
+  "B200_s1": {
+   "n": 200,
+   "seed": 1,
+   "scored": true,
+   "s_per_iter": 5.064,
+   "train_wall_s": 3038.6,
+   "threads": 5,
+   "H_ap50": 0.6330147980100174,
+   "H_0.40": {
+    "tp": 45,
+    "fp": 14,
+    "recall": 0.5232558139534884,
+    "precision": 0.7627118644067796,
+    "pallet_truck_rate": 0.0,
+    "stillage_rate": 0.0,
+    "person_detections_at_conf": 27
+   },
+   "chosen": 0.2,
+   "H_chosen": {
+    "tp": 52,
+    "fp": 22,
+    "recall": 0.6046511627906976,
+    "precision": 0.7027027027027027
+   },
+   "boot": {
+    "ap50": [
+     0.15639040512050403,
+     0.3558074683950599
+    ],
+    "recall": [
+     0.09278350515463918,
+     0.2941176470588235
+    ],
+    "precision": [
+     -0.033333333333333326,
+     0.18664679816783541
+    ]
+   },
+   "kb": {
+    "forklift_ap50": 0.8520986974629715,
+    "person_ap50": 0.45858655659792014,
+    "pair_recall": 0.68
+   },
+   "mend": {
+    "forklift_ap50": 0.750013237953243,
+    "person_ap50": 0.9214860922093535,
+    "forklift_recall": 0.8378378378378378,
+    "forklift_precision": 0.7948717948717948,
+    "person_recall": 0.8897485493230174,
+    "person_precision": 0.9725158562367865
+   },
+   "R3": {
+    "kb_forklift_ap50": true,
+    "kb_person_ap50": true,
+    "mend_forklift_ap50": true,
+    "mend_person_ap50": true,
+    "H_pallet_truck_rate": true,
+    "H_stillage_rate": true
+   },
+   "R3_pass": true,
+   "H_sweep": [
+    {
+     "confidence": 0.05,
+     "tp": 62,
+     "fp": 53,
+     "recall": 0.7209302325581395,
+     "precision": 0.5391304347826087
+    },
+    {
+     "confidence": 0.1,
+     "tp": 60,
+     "fp": 34,
+     "recall": 0.6976744186046512,
+     "precision": 0.6382978723404256
+    },
+    {
+     "confidence": 0.15,
+     "tp": 57,
+     "fp": 29,
+     "recall": 0.6627906976744186,
+     "precision": 0.6627906976744186
+    },
+    {
+     "confidence": 0.2,
+     "tp": 52,
+     "fp": 22,
+     "recall": 0.6046511627906976,
+     "precision": 0.7027027027027027
+    },
+    {
+     "confidence": 0.25,
+     "tp": 50,
+     "fp": 19,
+     "recall": 0.5813953488372093,
+     "precision": 0.7246376811594203
+    },
+    {
+     "confidence": 0.3,
+     "tp": 48,
+     "fp": 17,
+     "recall": 0.5581395348837209,
+     "precision": 0.7384615384615385
+    },
+    {
+     "confidence": 0.35,
+     "tp": 48,
+     "fp": 16,
+     "recall": 0.5581395348837209,
+     "precision": 0.75
+    },
+    {
+     "confidence": 0.4,
+     "tp": 45,
+     "fp": 14,
+     "recall": 0.5232558139534884,
+     "precision": 0.7627118644067796
+    }
+   ]
+  },
+  "B0_s1": {
+   "n": 0,
+   "seed": 1,
+   "scored": true,
+   "s_per_iter": 4.266,
+   "train_wall_s": 2559.7,
+   "threads": 5,
+   "H_ap50": 0.3555948747885591,
+   "H_0.40": {
+    "tp": 26,
+    "fp": 12,
+    "recall": 0.3023255813953488,
+    "precision": 0.6842105263157895,
+    "pallet_truck_rate": 0.0,
+    "stillage_rate": 0.0,
+    "person_detections_at_conf": 72
+   },
+   "chosen": 0.2,
+   "H_chosen": {
+    "tp": 33,
+    "fp": 23,
+    "recall": 0.38372093023255816,
+    "precision": 0.5892857142857143
+   },
+   "boot": {
+    "ap50": [
+     -0.07131555245161943,
+     0.01163302902553326
+    ],
+    "recall": [
+     -0.13559322033898308,
+     0.026675675675675633
+    ],
+    "precision": [
+     -0.08164558927019082,
+     0.08947493734335844
+    ]
+   },
+   "kb": {
+    "forklift_ap50": 0.9076347135564379,
+    "person_ap50": 0.5897009420670417,
+    "pair_recall": 0.72
+   },
+   "mend": {
+    "forklift_ap50": 0.6945139919310093,
+    "person_ap50": 0.9353719575065333,
+    "forklift_recall": 0.8378378378378378,
+    "forklift_precision": 0.7045454545454546,
+    "person_recall": 0.8858800773694391,
+    "person_precision": 0.9682875264270613
+   },
+   "R3": {
+    "kb_forklift_ap50": true,
+    "kb_person_ap50": true,
+    "mend_forklift_ap50": true,
+    "mend_person_ap50": true,
+    "H_pallet_truck_rate": true,
+    "H_stillage_rate": true
+   },
+   "R3_pass": true,
+   "H_sweep": [
+    {
+     "confidence": 0.05,
+     "tp": 38,
+     "fp": 57,
+     "recall": 0.4418604651162791,
+     "precision": 0.4
+    },
+    {
+     "confidence": 0.1,
+     "tp": 33,
+     "fp": 36,
+     "recall": 0.38372093023255816,
+     "precision": 0.4782608695652174
+    },
+    {
+     "confidence": 0.15,
+     "tp": 33,
+     "fp": 28,
+     "recall": 0.38372093023255816,
+     "precision": 0.5409836065573771
+    },
+    {
+     "confidence": 0.2,
+     "tp": 33,
+     "fp": 23,
+     "recall": 0.38372093023255816,
+     "precision": 0.5892857142857143
+    },
+    {
+     "confidence": 0.25,
+     "tp": 32,
+     "fp": 17,
+     "recall": 0.37209302325581395,
+     "precision": 0.6530612244897959
+    },
+    {
+     "confidence": 0.3,
+     "tp": 31,
+     "fp": 15,
+     "recall": 0.36046511627906974,
+     "precision": 0.6739130434782609
+    },
+    {
+     "confidence": 0.35,
+     "tp": 31,
+     "fp": 12,
+     "recall": 0.36046511627906974,
+     "precision": 0.7209302325581395
+    },
+    {
+     "confidence": 0.4,
+     "tp": 26,
+     "fp": 12,
+     "recall": 0.3023255813953488,
+     "precision": 0.6842105263157895
+    }
+   ]
+  },
+  "B50_s2": {
+   "n": 50,
+   "seed": 2,
+   "scored": true,
+   "s_per_iter": 4.263,
+   "train_wall_s": 2557.7,
+   "threads": 5,
+   "H_ap50": 0.5768918438151107,
+   "H_0.40": {
+    "tp": 43,
+    "fp": 5,
+    "recall": 0.5,
+    "precision": 0.8958333333333334,
+    "pallet_truck_rate": 0.006666666666666667,
+    "stillage_rate": 0.0,
+    "person_detections_at_conf": 39
+   },
+   "chosen": 0.15,
+   "H_chosen": {
+    "tp": 50,
+    "fp": 18,
+    "recall": 0.5813953488372093,
+    "precision": 0.7352941176470589
+   },
+   "boot": {
+    "ap50": [
+     0.0603106400510709,
+     0.323437827043795
+    ],
+    "recall": [
+     0.037488425925925904,
+     0.30775862068965476
+    ],
+    "precision": [
+     0.12049266636178937,
+     0.30070813397129187
+    ]
+   },
+   "kb": {
+    "forklift_ap50": 0.8154057777610623,
+    "person_ap50": 0.5081258038459125,
+    "pair_recall": 0.64
+   },
+   "mend": {
+    "forklift_ap50": 0.7112023700492999,
+    "person_ap50": 0.9117700183049157,
+    "forklift_recall": 0.8378378378378378,
+    "forklift_precision": 0.775,
+    "person_recall": 0.8723404255319149,
+    "person_precision": 0.9555084745762712
+   },
+   "R3": {
+    "kb_forklift_ap50": true,
+    "kb_person_ap50": true,
+    "mend_forklift_ap50": true,
+    "mend_person_ap50": true,
+    "H_pallet_truck_rate": true,
+    "H_stillage_rate": true
+   },
+   "R3_pass": true,
+   "H_sweep": [
+    {
+     "confidence": 0.05,
+     "tp": 54,
+     "fp": 38,
+     "recall": 0.627906976744186,
+     "precision": 0.5869565217391305
+    },
+    {
+     "confidence": 0.1,
+     "tp": 50,
+     "fp": 25,
+     "recall": 0.5813953488372093,
+     "precision": 0.6666666666666666
+    },
+    {
+     "confidence": 0.15,
+     "tp": 50,
+     "fp": 18,
+     "recall": 0.5813953488372093,
+     "precision": 0.7352941176470589
+    },
+    {
+     "confidence": 0.2,
+     "tp": 49,
+     "fp": 14,
+     "recall": 0.5697674418604651,
+     "precision": 0.7777777777777778
+    },
+    {
+     "confidence": 0.25,
+     "tp": 48,
+     "fp": 11,
+     "recall": 0.5581395348837209,
+     "precision": 0.8135593220338984
+    },
+    {
+     "confidence": 0.3,
+     "tp": 47,
+     "fp": 6,
+     "recall": 0.5465116279069767,
+     "precision": 0.8867924528301887
+    },
+    {
+     "confidence": 0.35,
+     "tp": 45,
+     "fp": 5,
+     "recall": 0.5232558139534884,
+     "precision": 0.9
+    },
+    {
+     "confidence": 0.4,
+     "tp": 43,
+     "fp": 5,
+     "recall": 0.5,
+     "precision": 0.8958333333333334
+    }
+   ]
+  },
+  "B100_s2": {
+   "n": 100,
+   "seed": 2,
+   "scored": true,
+   "s_per_iter": 4.266,
+   "train_wall_s": 2559.6,
+   "threads": 5,
+   "H_ap50": 0.6456955238815076,
+   "H_0.40": {
+    "tp": 47,
+    "fp": 12,
+    "recall": 0.5465116279069767,
+    "precision": 0.7966101694915254,
+    "pallet_truck_rate": 0.006666666666666667,
+    "stillage_rate": 0.0,
+    "person_detections_at_conf": 35
+   },
+   "chosen": 0.25,
+   "H_chosen": {
+    "tp": 51,
+    "fp": 15,
+    "recall": 0.5930232558139535,
+    "precision": 0.7727272727272727
+   },
+   "boot": {
+    "ap50": [
+     0.13897513598751968,
+     0.3809870359228333
+    ],
+    "recall": [
+     0.09085858585858583,
+     0.3275932730356133
+    ],
+    "precision": [
+     -0.08333333333333337,
+     0.23866961842505302
+    ]
+   },
+   "kb": {
+    "forklift_ap50": 0.8865072238360677,
+    "person_ap50": 0.45457317748292925,
+    "pair_recall": 0.6
+   },
+   "mend": {
+    "forklift_ap50": 0.7261433081666688,
+    "person_ap50": 0.8913467861901359,
+    "forklift_recall": 0.8513513513513513,
+    "forklift_precision": 0.75,
+    "person_recall": 0.8471953578336557,
+    "person_precision": 0.9358974358974359
+   },
+   "R3": {
+    "kb_forklift_ap50": true,
+    "kb_person_ap50": true,
+    "mend_forklift_ap50": true,
+    "mend_person_ap50": true,
+    "H_pallet_truck_rate": true,
+    "H_stillage_rate": true
+   },
+   "R3_pass": true,
+   "H_sweep": [
+    {
+     "confidence": 0.05,
+     "tp": 63,
+     "fp": 48,
+     "recall": 0.7325581395348837,
+     "precision": 0.5675675675675675
+    },
+    {
+     "confidence": 0.1,
+     "tp": 57,
+     "fp": 31,
+     "recall": 0.6627906976744186,
+     "precision": 0.6477272727272727
+    },
+    {
+     "confidence": 0.15,
+     "tp": 55,
+     "fp": 24,
+     "recall": 0.6395348837209303,
+     "precision": 0.6962025316455697
+    },
+    {
+     "confidence": 0.2,
+     "tp": 53,
+     "fp": 21,
+     "recall": 0.6162790697674418,
+     "precision": 0.7162162162162162
+    },
+    {
+     "confidence": 0.25,
+     "tp": 51,
+     "fp": 15,
+     "recall": 0.5930232558139535,
+     "precision": 0.7727272727272727
+    },
+    {
+     "confidence": 0.3,
+     "tp": 50,
+     "fp": 13,
+     "recall": 0.5813953488372093,
+     "precision": 0.7936507936507936
+    },
+    {
+     "confidence": 0.35,
+     "tp": 49,
+     "fp": 13,
+     "recall": 0.5697674418604651,
+     "precision": 0.7903225806451613
+    },
+    {
+     "confidence": 0.4,
+     "tp": 47,
+     "fp": 12,
+     "recall": 0.5465116279069767,
+     "precision": 0.7966101694915254
+    }
+   ]
+  },
+  "B200_s2": {
+   "n": 200,
+   "seed": 2,
+   "scored": true,
+   "s_per_iter": 4.269,
+   "train_wall_s": 2561.4,
+   "threads": 5,
+   "H_ap50": 0.6517356314552821,
+   "H_0.40": {
+    "tp": 49,
+    "fp": 8,
+    "recall": 0.5697674418604651,
+    "precision": 0.8596491228070176,
+    "pallet_truck_rate": 0.006666666666666667,
+    "stillage_rate": 0.0,
+    "person_detections_at_conf": 33
+   },
+   "chosen": 0.3,
+   "H_chosen": {
+    "tp": 53,
+    "fp": 10,
+    "recall": 0.6162790697674418,
+    "precision": 0.8412698412698413
+   },
+   "boot": {
+    "ap50": [
+     0.15927926083004426,
+     0.3699119593448737
+    ],
+    "recall": [
+     0.10000000000000009,
+     0.35297181372549
+    ],
+    "precision": [
+     -0.0024131402098036465,
+     0.3218002717391304
+    ]
+   },
+   "kb": {
+    "forklift_ap50": 0.8743741997981204,
+    "person_ap50": 0.4726031033143102,
+    "pair_recall": 0.52
+   },
+   "mend": {
+    "forklift_ap50": 0.6928009351097915,
+    "person_ap50": 0.9222083253538639,
+    "forklift_recall": 0.8243243243243243,
+    "forklift_precision": 0.7261904761904762,
+    "person_recall": 0.874274661508704,
+    "person_precision": 0.9617021276595744
+   },
+   "R3": {
+    "kb_forklift_ap50": true,
+    "kb_person_ap50": true,
+    "mend_forklift_ap50": true,
+    "mend_person_ap50": true,
+    "H_pallet_truck_rate": true,
+    "H_stillage_rate": true
+   },
+   "R3_pass": true,
+   "H_sweep": [
+    {
+     "confidence": 0.05,
+     "tp": 62,
+     "fp": 45,
+     "recall": 0.7209302325581395,
+     "precision": 0.5794392523364486
+    },
+    {
+     "confidence": 0.1,
+     "tp": 57,
+     "fp": 31,
+     "recall": 0.6627906976744186,
+     "precision": 0.6477272727272727
+    },
+    {
+     "confidence": 0.15,
+     "tp": 56,
+     "fp": 24,
+     "recall": 0.6511627906976745,
+     "precision": 0.7
+    },
+    {
+     "confidence": 0.2,
+     "tp": 53,
+     "fp": 18,
+     "recall": 0.6162790697674418,
+     "precision": 0.7464788732394366
+    },
+    {
+     "confidence": 0.25,
+     "tp": 53,
+     "fp": 14,
+     "recall": 0.6162790697674418,
+     "precision": 0.7910447761194029
+    },
+    {
+     "confidence": 0.3,
+     "tp": 53,
+     "fp": 10,
+     "recall": 0.6162790697674418,
+     "precision": 0.8412698412698413
+    },
+    {
+     "confidence": 0.35,
+     "tp": 49,
+     "fp": 9,
+     "recall": 0.5697674418604651,
+     "precision": 0.8448275862068966
+    },
+    {
+     "confidence": 0.4,
+     "tp": 49,
+     "fp": 8,
+     "recall": 0.5697674418604651,
+     "precision": 0.8596491228070176
+    }
+   ]
+  },
+  "B50_s3": {
+   "n": 50,
+   "seed": 3,
+   "scored": true,
+   "s_per_iter": 4.296,
+   "train_wall_s": 2577.7,
+   "threads": 5,
+   "H_ap50": 0.6475571573946693,
+   "H_0.40": {
+    "tp": 46,
+    "fp": 11,
+    "recall": 0.5348837209302325,
+    "precision": 0.8070175438596491,
+    "pallet_truck_rate": 0.0,
+    "stillage_rate": 0.0,
+    "person_detections_at_conf": 45
+   },
+   "chosen": 0.1,
+   "H_chosen": {
+    "tp": 60,
+    "fp": 29,
+    "recall": 0.6976744186046512,
+    "precision": 0.6741573033707865
+   },
+   "boot": {
+    "ap50": [
+     0.13799642250976815,
+     0.3903739989536278
+    ],
+    "recall": [
+     0.08450704225352118,
+     0.2941176470588235
+    ],
+    "precision": [
+     -0.025532847628897168,
+     0.26705035266457683
+    ]
+   },
+   "kb": {
+    "forklift_ap50": 0.8268352522712987,
+    "person_ap50": 0.49615090525416616,
+    "pair_recall": 0.64
+   },
+   "mend": {
+    "forklift_ap50": 0.7216940108030832,
+    "person_ap50": 0.9216948988198863,
+    "forklift_recall": 0.8648648648648649,
+    "forklift_precision": 0.7032967032967034,
+    "person_recall": 0.8762088974854932,
+    "person_precision": 0.9577167019027484
+   },
+   "R3": {
+    "kb_forklift_ap50": true,
+    "kb_person_ap50": true,
+    "mend_forklift_ap50": true,
+    "mend_person_ap50": true,
+    "H_pallet_truck_rate": true,
+    "H_stillage_rate": true
+   },
+   "R3_pass": true,
+   "H_sweep": [
+    {
+     "confidence": 0.05,
+     "tp": 63,
+     "fp": 47,
+     "recall": 0.7325581395348837,
+     "precision": 0.5727272727272728
+    },
+    {
+     "confidence": 0.1,
+     "tp": 60,
+     "fp": 29,
+     "recall": 0.6976744186046512,
+     "precision": 0.6741573033707865
+    },
+    {
+     "confidence": 0.15,
+     "tp": 57,
+     "fp": 28,
+     "recall": 0.6627906976744186,
+     "precision": 0.6705882352941176
+    },
+    {
+     "confidence": 0.2,
+     "tp": 55,
+     "fp": 23,
+     "recall": 0.6395348837209303,
+     "precision": 0.7051282051282052
+    },
+    {
+     "confidence": 0.25,
+     "tp": 55,
+     "fp": 17,
+     "recall": 0.6395348837209303,
+     "precision": 0.7638888888888888
+    },
+    {
+     "confidence": 0.3,
+     "tp": 52,
+     "fp": 13,
+     "recall": 0.6046511627906976,
+     "precision": 0.8
+    },
+    {
+     "confidence": 0.35,
+     "tp": 48,
+     "fp": 13,
+     "recall": 0.5581395348837209,
+     "precision": 0.7868852459016393
+    },
+    {
+     "confidence": 0.4,
+     "tp": 46,
+     "fp": 11,
+     "recall": 0.5348837209302325,
+     "precision": 0.8070175438596491
+    }
+   ]
+  },
+  "B100_s3": {
+   "n": 100,
+   "seed": 3,
+   "scored": true,
+   "s_per_iter": 4.316,
+   "train_wall_s": 2589.6,
+   "threads": 5,
+   "H_ap50": 0.7115936916546772,
+   "H_0.40": {
+    "tp": 51,
+    "fp": 15,
+    "recall": 0.5930232558139535,
+    "precision": 0.7727272727272727,
+    "pallet_truck_rate": 0.0,
+    "stillage_rate": 0.0,
+    "person_detections_at_conf": 42
+   },
+   "chosen": 0.25,
+   "H_chosen": {
+    "tp": 59,
+    "fp": 25,
+    "recall": 0.686046511627907,
+    "precision": 0.7023809523809523
+   },
+   "boot": {
+    "ap50": [
+     0.18442263575797863,
+     0.4640115592136617
+    ],
+    "recall": [
+     0.11864406779661019,
+     0.39395006402048655
+    ],
+    "precision": [
+     -0.1189559205217126,
+     0.25482638888888876
+    ]
+   },
+   "kb": {
+    "forklift_ap50": 0.8222913532166377,
+    "person_ap50": 0.5193621770390451,
+    "pair_recall": 0.6
+   },
+   "mend": {
+    "forklift_ap50": 0.6825998485947197,
+    "person_ap50": 0.9108991177911231,
+    "forklift_recall": 0.7972972972972973,
+    "forklift_precision": 0.6941176470588235,
+    "person_recall": 0.8704061895551257,
+    "person_precision": 0.9414225941422594
+   },
+   "R3": {
+    "kb_forklift_ap50": true,
+    "kb_person_ap50": true,
+    "mend_forklift_ap50": true,
+    "mend_person_ap50": true,
+    "H_pallet_truck_rate": true,
+    "H_stillage_rate": true
+   },
+   "R3_pass": true,
+   "H_sweep": [
+    {
+     "confidence": 0.05,
+     "tp": 69,
+     "fp": 66,
+     "recall": 0.8023255813953488,
+     "precision": 0.5111111111111111
+    },
+    {
+     "confidence": 0.1,
+     "tp": 67,
+     "fp": 51,
+     "recall": 0.7790697674418605,
+     "precision": 0.5677966101694916
+    },
+    {
+     "confidence": 0.15,
+     "tp": 64,
+     "fp": 37,
+     "recall": 0.7441860465116279,
+     "precision": 0.6336633663366337
+    },
+    {
+     "confidence": 0.2,
+     "tp": 61,
+     "fp": 32,
+     "recall": 0.7093023255813954,
+     "precision": 0.6559139784946236
+    },
+    {
+     "confidence": 0.25,
+     "tp": 59,
+     "fp": 25,
+     "recall": 0.686046511627907,
+     "precision": 0.7023809523809523
+    },
+    {
+     "confidence": 0.3,
+     "tp": 58,
+     "fp": 19,
+     "recall": 0.6744186046511628,
+     "precision": 0.7532467532467533
+    },
+    {
+     "confidence": 0.35,
+     "tp": 55,
+     "fp": 18,
+     "recall": 0.6395348837209303,
+     "precision": 0.7534246575342466
+    },
+    {
+     "confidence": 0.4,
+     "tp": 51,
+     "fp": 15,
+     "recall": 0.5930232558139535,
+     "precision": 0.7727272727272727
+    }
+   ]
+  },
+  "B200_s3": {
+   "n": 200,
+   "seed": 3,
+   "scored": true,
+   "s_per_iter": 2.096,
+   "train_wall_s": 1257.6,
+   "threads": 5,
+   "H_ap50": 0.6847721693679985,
+   "H_0.40": {
+    "tp": 57,
+    "fp": 17,
+    "recall": 0.6627906976744186,
+    "precision": 0.7702702702702703,
+    "pallet_truck_rate": 0.006666666666666667,
+    "stillage_rate": 0.0,
+    "person_detections_at_conf": 37
+   },
+   "chosen": 0.2,
+   "H_chosen": {
+    "tp": 64,
+    "fp": 33,
+    "recall": 0.7441860465116279,
+    "precision": 0.6597938144329897
+   },
+   "boot": {
+    "ap50": [
+     0.15665237037663393,
+     0.42322048259339295
+    ],
+    "recall": [
+     0.1578947368421053,
+     0.4666666666666666
+    ],
+    "precision": [
+     -0.04304729748372138,
+     0.17952458667219304
+    ]
+   },
+   "kb": {
+    "forklift_ap50": 0.8549661493441256,
+    "person_ap50": 0.444773656191824,
+    "pair_recall": 0.56
+   },
+   "mend": {
+    "forklift_ap50": 0.7419086933045824,
+    "person_ap50": 0.9106951040308715,
+    "forklift_recall": 0.8648648648648649,
+    "forklift_precision": 0.7529411764705882,
+    "person_recall": 0.8646034816247582,
+    "person_precision": 0.9551282051282052
+   },
+   "R3": {
+    "kb_forklift_ap50": true,
+    "kb_person_ap50": true,
+    "mend_forklift_ap50": true,
+    "mend_person_ap50": true,
+    "H_pallet_truck_rate": true,
+    "H_stillage_rate": true
+   },
+   "R3_pass": true,
+   "H_sweep": [
+    {
+     "confidence": 0.05,
+     "tp": 68,
+     "fp": 90,
+     "recall": 0.7906976744186046,
+     "precision": 0.43037974683544306
+    },
+    {
+     "confidence": 0.1,
+     "tp": 66,
+     "fp": 56,
+     "recall": 0.7674418604651163,
+     "precision": 0.5409836065573771
+    },
+    {
+     "confidence": 0.15,
+     "tp": 66,
+     "fp": 47,
+     "recall": 0.7674418604651163,
+     "precision": 0.584070796460177
+    },
+    {
+     "confidence": 0.2,
+     "tp": 64,
+     "fp": 33,
+     "recall": 0.7441860465116279,
+     "precision": 0.6597938144329897
+    },
+    {
+     "confidence": 0.25,
+     "tp": 63,
+     "fp": 25,
+     "recall": 0.7325581395348837,
+     "precision": 0.7159090909090909
+    },
+    {
+     "confidence": 0.3,
+     "tp": 61,
+     "fp": 22,
+     "recall": 0.7093023255813954,
+     "precision": 0.7349397590361446
+    },
+    {
+     "confidence": 0.35,
+     "tp": 58,
+     "fp": 19,
+     "recall": 0.6744186046511628,
+     "precision": 0.7532467532467533
+    },
+    {
+     "confidence": 0.4,
+     "tp": 57,
+     "fp": 17,
+     "recall": 0.6627906976744186,
+     "precision": 0.7702702702702703
+    }
+   ]
+  }
+ },
+ "v5_kb": {
+  "forklift_ap50": 0.859549045001937,
+  "person_ap50": 0.4830810498424135,
+  "pair_recall": 0.64
+ },
+ "v5_mend": {
+  "forklift_ap50": 0.6816894407857731,
+  "person_ap50": 0.9191589829018318,
+  "forklift_recall": 0.8243243243243243,
+  "forklift_precision": 0.7261904761904762,
+  "person_recall": 0.8626692456479691,
+  "person_precision": 0.9695652173913043
+ },
+ "per_n": {
+  "0": {
+   "seeds": [
+    1
+   ],
+   "mean_recall_0.40": 0.3023255813953488,
+   "range_recall_0.40": [
+    0.3023255813953488,
+    0.3023255813953488
+   ],
+   "mean_precision_0.40": 0.6842105263157895,
+   "range_precision_0.40": [
+    0.6842105263157895,
+    0.6842105263157895
+   ],
+   "mean_recall_gain": -0.04651162790697677,
+   "mean_ap50": 0.3555948747885591,
+   "mean_ap50_gain": -0.028065534780514323,
+   "mean_recall_chosen": 0.38372093023255816,
+   "mean_precision_chosen": 0.5892857142857143,
+   "chosen": [
+    0.2
+   ],
+   "R1": false,
+   "R2": false,
+   "R3_all": true
+  },
+  "50": {
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "mean_recall_0.40": 0.5155038759689923,
+   "range_recall_0.40": [
+    0.5,
+    0.5348837209302325
+   ],
+   "mean_precision_0.40": 0.8392218973359324,
+   "range_precision_0.40": [
+    0.8070175438596491,
+    0.8958333333333334
+   ],
+   "mean_recall_gain": 0.16666666666666666,
+   "mean_ap50": 0.6076651212249354,
+   "mean_ap50_gain": 0.224004711655862,
+   "mean_recall_chosen": 0.6317829457364341,
+   "mean_precision_chosen": 0.6728822744388987,
+   "chosen": [
+    0.1,
+    0.15,
+    0.1
+   ],
+   "R1": true,
+   "R2": true,
+   "R3_all": true
+  },
+  "100": {
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "mean_recall_0.40": 0.562015503875969,
+   "range_recall_0.40": [
+    0.5465116279069767,
+    0.5930232558139535
+   ],
+   "mean_precision_0.40": 0.7842235918507106,
+   "range_precision_0.40": [
+    0.7727272727272727,
+    0.7966101694915254
+   ],
+   "mean_recall_gain": 0.21317829457364343,
+   "mean_ap50": 0.6717129908605757,
+   "mean_ap50_gain": 0.28805258129150224,
+   "mean_recall_chosen": 0.6434108527131783,
+   "mean_precision_chosen": 0.716602340096316,
+   "chosen": [
+    0.2,
+    0.25,
+    0.25
+   ],
+   "R1": true,
+   "R2": true,
+   "R3_all": true
+  },
+  "200": {
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "mean_recall_0.40": 0.5852713178294574,
+   "range_recall_0.40": [
+    0.5232558139534884,
+    0.6627906976744186
+   ],
+   "mean_precision_0.40": 0.7975437524946892,
+   "range_precision_0.40": [
+    0.7627118644067796,
+    0.8596491228070176
+   ],
+   "mean_recall_gain": 0.23643410852713176,
+   "mean_ap50": 0.6565075329444326,
+   "mean_ap50_gain": 0.2728471233753592,
+   "mean_recall_chosen": 0.6550387596899224,
+   "mean_precision_chosen": 0.7345887861351779,
+   "chosen": [
+    0.2,
+    0.3,
+    0.2
+   ],
+   "R1": true,
+   "R2": true,
+   "R3_all": true
+  }
+ }
+}
