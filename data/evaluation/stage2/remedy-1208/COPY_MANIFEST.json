@@ -1,0 +1,275 @@
+{
+  "note": "SHA-256 hashes cover the released copies listed here; source_sha256 is the collected original. The local device workspace was replaced by <TB_HOME> (records) or the TB_HOME environment variable (scripts). Native HailoRT logs, stdout and stderr captures, per-night file lists and retained runtimes were not copied. README.md is written here.",
+  "files": {
+    "device/PREREG.md": {
+      "sha256": "e67f4a151bfa2eff540a17bc8542c7d8266ecba341ef8016653e1ec03d04b2a3",
+      "source": "<study>/device/PREREG.md",
+      "source_sha256": "e67f4a151bfa2eff540a17bc8542c7d8266ecba341ef8016653e1ec03d04b2a3",
+      "change": "copied unchanged"
+    },
+    "device/WHY.md": {
+      "sha256": "ce2acbcca0ac4254e7774c1ab654f411f2bab96615f0eb372e7e0efce2199af9",
+      "source": "<study>/device/WHY.md",
+      "source_sha256": "aa01c45263f9707535916dcf17a5ca0d4a7dc6d989322b0f5f6b4bb6a9d5eeca",
+      "change": "trimmed to the measured records and the published HailoRT interface: hypotheses about causes, private paths and references to files outside the repository removed"
+    },
+    "device/workflow.py": {
+      "sha256": "f84367e668ce34aa716aae2a068fc4ccdc511595cf24c679fa8de58540884387",
+      "source": "<study>/device/workflow.py",
+      "source_sha256": "4dcb4f8ba901796d1557e7b33e86ed1dc93353e7ee5e42648492136ea1d7713b",
+      "change": "local device workspace replaced by the TB_HOME environment variable; this is the version that fixed the folder-walk error (see README.md), not the one cap02 and soak01 ran"
+    },
+    "device/device_calls.py": {
+      "sha256": "ffde6c4a543a7c7c9cb5721eff679b134c2d2085c7273ca392689913941b275c",
+      "source": "<study>/device/device_calls.py",
+      "source_sha256": "ffde6c4a543a7c7c9cb5721eff679b134c2d2085c7273ca392689913941b275c",
+      "change": "copied unchanged"
+    },
+    "device/run_remedy.ps1": {
+      "sha256": "e023f888a86ebc5e18010078771ee0be5eef01f9920912cbdfe7bb1eb796bf53",
+      "source": "<study>/device/run_remedy.ps1",
+      "source_sha256": "c1b289446e5e9c6ca5840f72926e9aa541a64297ead8c7d0ea3b651668a16377",
+      "change": "local device workspace replaced by the TB_HOME environment variable, with a check that it is set"
+    },
+    "device/netwatch.ps1": {
+      "sha256": "15dcba3ece20dc23793a7b2e51619adc416d91f2474409343c6fe7d0fded564f",
+      "source": "<study>/device/netwatch.ps1",
+      "source_sha256": "447b785fd50a9625e4d9f1e5db6ee683f962a893247d151e3aff4ec5a9078bf9",
+      "change": "local device workspace in the default output folder replaced by $env:TB_HOME"
+    },
+    "device/collected/quick01/scheduler/result.json": {
+      "sha256": "af95ed7b331db9401adb32fcbad5a2190e89b94aa1aac644d9f44c1a95c8d431",
+      "source": "<study>/device/collected/quick01/scheduler/result.json",
+      "source_sha256": "af95ed7b331db9401adb32fcbad5a2190e89b94aa1aac644d9f44c1a95c8d431",
+      "change": "copied unchanged"
+    },
+    "device/collected/quick01/scheduler/arm-1.json": {
+      "sha256": "3640eb790174e4bdfb1453d62a2de30bc79bca025751a64d3f5ddcceafbda6b2",
+      "source": "<study>/device/collected/quick01/scheduler/arm-1.json",
+      "source_sha256": "3640eb790174e4bdfb1453d62a2de30bc79bca025751a64d3f5ddcceafbda6b2",
+      "change": "copied unchanged"
+    },
+    "device/collected/quick01/scheduler/arm-2.json": {
+      "sha256": "b64e6bfb1c711e35da92e0bfdc3fd83d9cc1a30d9af50e4daf3cb8b005b1fe5d",
+      "source": "<study>/device/collected/quick01/scheduler/arm-2.json",
+      "source_sha256": "b64e6bfb1c711e35da92e0bfdc3fd83d9cc1a30d9af50e4daf3cb8b005b1fe5d",
+      "change": "copied unchanged"
+    },
+    "device/collected/quick01/scheduler/arm-3.json": {
+      "sha256": "c1f0d34d884351a3c42363ebe195f3b0c9be063cea5514bab65828c86c866622",
+      "source": "<study>/device/collected/quick01/scheduler/arm-3.json",
+      "source_sha256": "c1f0d34d884351a3c42363ebe195f3b0c9be063cea5514bab65828c86c866622",
+      "change": "copied unchanged"
+    },
+    "device/collected/quick01/scheduler/arm-4.json": {
+      "sha256": "453406aeff3a0afdfe7b28418e18f37c615d8510231055a3a352491667c74c8c",
+      "source": "<study>/device/collected/quick01/scheduler/arm-4.json",
+      "source_sha256": "453406aeff3a0afdfe7b28418e18f37c615d8510231055a3a352491667c74c8c",
+      "change": "copied unchanged"
+    },
+    "device/collected/quick01/scheduler/inputs.json": {
+      "sha256": "fc7dee665cd1e1d5bd85e2a1d9557d56aaaece9089b317e8cd508d8cca5f356e",
+      "source": "<study>/device/collected/quick01/scheduler/inputs.json",
+      "source_sha256": "fc7dee665cd1e1d5bd85e2a1d9557d56aaaece9089b317e8cd508d8cca5f356e",
+      "change": "copied unchanged"
+    },
+    "device/collected/quick01/scheduler/capabilities.json": {
+      "sha256": "68c0e6d4f24207e5044030441dc28bf82958ca78dbd2bc2732eccd49f49d0385",
+      "source": "<study>/device/collected/quick01/scheduler/capabilities.json",
+      "source_sha256": "68c0e6d4f24207e5044030441dc28bf82958ca78dbd2bc2732eccd49f49d0385",
+      "change": "copied unchanged"
+    },
+    "device/collected/quick01/scheduler/controls.json": {
+      "sha256": "c47fde665a99d11c41b85ccca81b0c011ce909dcc97c51e33e3423d213be55fe",
+      "source": "<study>/device/collected/quick01/scheduler/controls.json",
+      "source_sha256": "c47fde665a99d11c41b85ccca81b0c011ce909dcc97c51e33e3423d213be55fe",
+      "change": "copied unchanged"
+    },
+    "device/collected/quick01/scheduler/runtime.json": {
+      "sha256": "70057b3af3aeff0a4f8ba907277c897dd548c406a181e0cdcccc382986366063",
+      "source": "<study>/device/collected/quick01/scheduler/runtime.json",
+      "source_sha256": "8dca7463d302e74d89ac8b63b7ed9495a228a217acd3d19c16ce9f195c7a96d0",
+      "change": "local device workspace (C:\\ folder) replaced by <TB_HOME>"
+    },
+    "device/collected/quick01/short-calls/result.json": {
+      "sha256": "72514e3edd2da7bd535372590e6812ebed7c32de60432f606851ff7c2acd7018",
+      "source": "<study>/device/collected/quick01/short-calls/result.json",
+      "source_sha256": "72514e3edd2da7bd535372590e6812ebed7c32de60432f606851ff7c2acd7018",
+      "change": "copied unchanged"
+    },
+    "device/collected/quick01/short-calls/arm-1.json": {
+      "sha256": "6c2ab4735ae26aa816d1219de055594ba9a39eee6cbacc2b79f94e4a1a47263a",
+      "source": "<study>/device/collected/quick01/short-calls/arm-1.json",
+      "source_sha256": "6c2ab4735ae26aa816d1219de055594ba9a39eee6cbacc2b79f94e4a1a47263a",
+      "change": "copied unchanged"
+    },
+    "device/collected/quick01/short-calls/arm-2.json": {
+      "sha256": "e88ef1f71161650f0165d6f623a49aefffbf0f648f263122f3904d1a15b46572",
+      "source": "<study>/device/collected/quick01/short-calls/arm-2.json",
+      "source_sha256": "e88ef1f71161650f0165d6f623a49aefffbf0f648f263122f3904d1a15b46572",
+      "change": "copied unchanged"
+    },
+    "device/collected/quick01/short-calls/arm-3.json": {
+      "sha256": "2f292622bdbefabeaada6f6e8f885527a1f1ecf984c13c3b97858d5d8dbb5233",
+      "source": "<study>/device/collected/quick01/short-calls/arm-3.json",
+      "source_sha256": "2f292622bdbefabeaada6f6e8f885527a1f1ecf984c13c3b97858d5d8dbb5233",
+      "change": "copied unchanged"
+    },
+    "device/collected/quick01/short-calls/arm-4.json": {
+      "sha256": "5065a4a90e977b189db9b384ee897590dd263cf8dd20a93daa9d79955ff38662",
+      "source": "<study>/device/collected/quick01/short-calls/arm-4.json",
+      "source_sha256": "5065a4a90e977b189db9b384ee897590dd263cf8dd20a93daa9d79955ff38662",
+      "change": "copied unchanged"
+    },
+    "device/collected/quick01/short-calls/arm-5.json": {
+      "sha256": "d0d9870d8dcee221180eb99e7e828900f2193299a07be7cfb2a0aa26ef2771a7",
+      "source": "<study>/device/collected/quick01/short-calls/arm-5.json",
+      "source_sha256": "d0d9870d8dcee221180eb99e7e828900f2193299a07be7cfb2a0aa26ef2771a7",
+      "change": "copied unchanged"
+    },
+    "device/collected/quick01/short-calls/arm-6.json": {
+      "sha256": "6a86e46587cbc6a1535193cc34c054ed591394f5e68f3be3efbb8e51d697b43c",
+      "source": "<study>/device/collected/quick01/short-calls/arm-6.json",
+      "source_sha256": "6a86e46587cbc6a1535193cc34c054ed591394f5e68f3be3efbb8e51d697b43c",
+      "change": "copied unchanged"
+    },
+    "device/collected/quick01/short-calls/inputs.json": {
+      "sha256": "fc7dee665cd1e1d5bd85e2a1d9557d56aaaece9089b317e8cd508d8cca5f356e",
+      "source": "<study>/device/collected/quick01/short-calls/inputs.json",
+      "source_sha256": "fc7dee665cd1e1d5bd85e2a1d9557d56aaaece9089b317e8cd508d8cca5f356e",
+      "change": "copied unchanged"
+    },
+    "device/collected/quick01/short-calls/runtime.json": {
+      "sha256": "76b21436a6f5adc184f89e2f435f1d4e5f63d5099ef22d62b91c5fb53949657e",
+      "source": "<study>/device/collected/quick01/short-calls/runtime.json",
+      "source_sha256": "46bf0f1ef8d11f9b3a78f37c0a4e63c6439459b28e791db6c2a4c6b6f79b9add",
+      "change": "local device workspace (C:\\ folder) replaced by <TB_HOME>"
+    },
+    "device/collected/cap02/result.json": {
+      "sha256": "26c570775991c98b107afd100ceeab8be1e7fde615e0787d1b3657ba04497696",
+      "source": "<study>/device/collected/cap02/result.json",
+      "source_sha256": "7a4bc8fa02ca59116281ddf12cfad9c6e793ec191b4a506ee82432e61f57b351",
+      "change": "local device workspace (C:\\ folder) replaced by <TB_HOME>"
+    },
+    "device/collected/cap02/meva-inputs.json": {
+      "sha256": "c8eee6a0f52d55f7fde88340ba6b07b9e7dcfe768faf68ab61306af0d015ed69",
+      "source": "<study>/device/collected/cap02/meva-inputs.json",
+      "source_sha256": "c8eee6a0f52d55f7fde88340ba6b07b9e7dcfe768faf68ab61306af0d015ed69",
+      "change": "copied unchanged"
+    },
+    "device/collected/cap02/provenance.json": {
+      "sha256": "74ee66daf8c191285a0254fba867c5e439b9752325ca8ae94a1e82e05c1a0007",
+      "source": "<study>/device/collected/cap02/provenance.json",
+      "source_sha256": "2dff08325946a26333e7f44b698566c88f4b298492ed88494fe87bcf32831413",
+      "change": "local device workspace (C:\\ folder) replaced by <TB_HOME>"
+    },
+    "device/collected/cap02/meva-1/night-summary.json": {
+      "sha256": "10d4b45123627d3fa308b753334df993bf52c6275bc12cad49b7d3933f35f53e",
+      "source": "<study>/device/collected/cap02/meva-1/night-summary.json",
+      "source_sha256": "10d4b45123627d3fa308b753334df993bf52c6275bc12cad49b7d3933f35f53e",
+      "change": "copied unchanged"
+    },
+    "device/collected/cap02/meva-2/night-summary.json": {
+      "sha256": "c24698f3515fecb1c926a81cbbe2fbc1d6edf3b20fa88de993db8e10447ad9f6",
+      "source": "<study>/device/collected/cap02/meva-2/night-summary.json",
+      "source_sha256": "c24698f3515fecb1c926a81cbbe2fbc1d6edf3b20fa88de993db8e10447ad9f6",
+      "change": "copied unchanged"
+    },
+    "device/collected/cap02/meva-3/night-summary.json": {
+      "sha256": "b52b7d63bb8e960ef792ab1a79004390e5ef438dc22be1152362964a822353f7",
+      "source": "<study>/device/collected/cap02/meva-3/night-summary.json",
+      "source_sha256": "b52b7d63bb8e960ef792ab1a79004390e5ef438dc22be1152362964a822353f7",
+      "change": "copied unchanged"
+    },
+    "device/collected/smoke01/result.json": {
+      "sha256": "f9bf84353f3dbfef966ba31a950f1149e2e8cd1f10ceb4dd073ad4ee6920941a",
+      "source": "<study>/device/collected/smoke01/result.json",
+      "source_sha256": "f9bf84353f3dbfef966ba31a950f1149e2e8cd1f10ceb4dd073ad4ee6920941a",
+      "change": "copied unchanged"
+    },
+    "device/collected/smoke01/events.ndjson": {
+      "sha256": "419c7e289f29e6256ba5dd57704f09d67f11418b55e5731ca738a0f1d93620c9",
+      "source": "<study>/device/collected/smoke01/events.ndjson",
+      "source_sha256": "7437124193d67133af1d28c5710a86a5e34110105e97aaf14b30b2246f8c1f3f",
+      "change": "local device workspace (C:\\ folder) replaced by <TB_HOME>"
+    },
+    "device/collected/smoke01/provenance.json": {
+      "sha256": "5aad86a367ef08f5cfc1c54222e6ed65228157e5af5fefcb6901967f734aeaa5",
+      "source": "<study>/device/collected/smoke01/provenance.json",
+      "source_sha256": "c286270e527b465ffc46c6decac476b41df3b8b386f114a1ea7ad2030fa0c384",
+      "change": "local device workspace (C:\\ folder) replaced by <TB_HOME>"
+    },
+    "device/collected/smoke01/n001-first/attempt.json": {
+      "sha256": "b98f5c2b20b39598c25ac78f7a137a7f6eb996440f1b292a81a10aef6f3559cb",
+      "source": "<study>/device/collected/smoke01/n001-first/attempt.json",
+      "source_sha256": "8654388d449745ac4a0ec76c16af0787c37321805b8ea819dfe4af81a12dfa16",
+      "change": "local device workspace (C:\\ folder) replaced by <TB_HOME>"
+    },
+    "device/collected/smoke01/n001-first/out/verify.json": {
+      "sha256": "057d6580927a174c2c20d53d196382f5ab3fbfc5f69d2a2db1d22e071201f048",
+      "source": "<study>/device/collected/smoke01/n001-first/out/verify.json",
+      "source_sha256": "057d6580927a174c2c20d53d196382f5ab3fbfc5f69d2a2db1d22e071201f048",
+      "change": "copied unchanged"
+    },
+    "device/collected/smoke01/n001-first/out/night-summary.json": {
+      "sha256": "41cefcb78eac8eeb089f419dad7daeeeeee6a1dcf09160e09190cc04e9b89658",
+      "source": "<study>/device/collected/smoke01/n001-first/out/night-summary.json",
+      "source_sha256": "41cefcb78eac8eeb089f419dad7daeeeeee6a1dcf09160e09190cc04e9b89658",
+      "change": "copied unchanged"
+    },
+    "device/collected/soak01-partial/events.ndjson": {
+      "sha256": "dc4ca848cb43bc23a236ce787217f2116cb16418eb60c7b4acf2e1681114aec6",
+      "source": "<study>/device/collected/soak01-partial/events.ndjson",
+      "source_sha256": "d2a93a3b77122074fe8cf941b2703a57b39e3038c65f005dcdcb9e4225ffa00d",
+      "change": "local device workspace (C:\\ folder) replaced by <TB_HOME>"
+    },
+    "device/collected/soak01-partial/result.json": {
+      "sha256": "139cfa363a8971a7e331393dd2c372c02f1fbf33bfeef00d660d3f2dfbcbe0f7",
+      "source": "<study>/device/collected/soak01-partial/result.json",
+      "source_sha256": "139cfa363a8971a7e331393dd2c372c02f1fbf33bfeef00d660d3f2dfbcbe0f7",
+      "change": "copied unchanged"
+    },
+    "device/collected/soak01-partial/provenance.json": {
+      "sha256": "7b91ac09f55b7ba3e915f16a9a1b2a848bbd788064f079c8a7baab39e420ed49",
+      "source": "<study>/device/collected/soak01-partial/provenance.json",
+      "source_sha256": "a59cda0f8741a8828b537105f869f6c6ceeeab56e1367b7968ce30abd0ce0d17",
+      "change": "local device workspace (C:\\ folder) replaced by <TB_HOME>"
+    },
+    "device/collected/soak01-partial/n031-first/console.log": {
+      "sha256": "87765af2c71a5f577e3188eee3a1dd8500c83281651a4c5b48586f47714d9863",
+      "source": "<study>/device/collected/soak01-partial/n031-first/console.log",
+      "source_sha256": "7065d520602ac4d9e63c4508e030a060d2649cf777e3240f093131057e4fdfd4",
+      "change": "local device workspace (C:\\ folder) replaced by <TB_HOME>"
+    },
+    "device/collected/soak01-partial/n031-first/stages.txt": {
+      "sha256": "e3b8e42eea8b377346275d341a28179e1b09db1a178dc9affb2f28dfa8e7169e",
+      "source": "<study>/device/collected/soak01-partial/n031-first/stages.txt",
+      "source_sha256": "e3b8e42eea8b377346275d341a28179e1b09db1a178dc9affb2f28dfa8e7169e",
+      "change": "copied unchanged"
+    },
+    "device/collected/netwatch-soak01/samples.ndjson": {
+      "sha256": "ebab51db59221f697e16845008807e8ae7db75af32cb0cc12e11bd89edf1408a",
+      "source": "<study>/device/collected/netwatch-soak01/samples.ndjson",
+      "source_sha256": "ebab51db59221f697e16845008807e8ae7db75af32cb0cc12e11bd89edf1408a",
+      "change": "copied unchanged"
+    },
+    "device/collected/quick01/exit-codes.json": {
+      "sha256": "78de235ce1987ee819b8de2cd8223593245957f69d1aaf1dc9ab858b4f576ec0",
+      "source": "<study>/device/collected/quick01/exit-codes.json",
+      "source_sha256": "78de235ce1987ee819b8de2cd8223593245957f69d1aaf1dc9ab858b4f576ec0",
+      "change": "copied unchanged"
+    },
+    "device/collected/quick01/capacity/result.json": {
+      "sha256": "31a53198668d8887d63ab9f26ffd00fd31af28bb1f1cd14716214232d80fe337",
+      "source": "<study>/device/collected/quick01/capacity/result.json",
+      "source_sha256": "31a53198668d8887d63ab9f26ffd00fd31af28bb1f1cd14716214232d80fe337",
+      "change": "copied unchanged"
+    },
+    "device/collected/quick01/capacity/events.ndjson": {
+      "sha256": "2c00a66496178f8293da6e6d69b56395424ef69fbc7a850821ffa9eaa8400424",
+      "source": "<study>/device/collected/quick01/capacity/events.ndjson",
+      "source_sha256": "2c00a66496178f8293da6e6d69b56395424ef69fbc7a850821ffa9eaa8400424",
+      "change": "copied unchanged"
+    }
+  }
+}

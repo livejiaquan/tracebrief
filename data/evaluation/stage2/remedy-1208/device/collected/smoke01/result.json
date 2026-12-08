@@ -1,0 +1,19 @@
+{
+  "mode": "soak-smoke",
+  "first_attempt_span_h": 0.09066101047223331,
+  "logical_nights": 1,
+  "smoke_pass": false,
+  "raw_successes": 1,
+  "raw_failures": 0,
+  "raw_pass": null,
+  "policy_successes": 1,
+  "policy_failures": 0,
+  "policy_pass": null,
+  "eligible": 0,
+  "retried": 0,
+  "recovered": 0,
+  "recorded_inputs_unchanged": false,
+  "reason": "scheduled end",
+  "retry_observed_recovery": false,
+  "retry_added_seconds": []
+}

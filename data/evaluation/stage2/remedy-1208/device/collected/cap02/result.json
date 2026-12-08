@@ -1,0 +1,86 @@
+{
+  "runs": [
+    {
+      "exit": 0,
+      "seconds": 195.7386262002401,
+      "start_tick": 2181448.0669882,
+      "end_tick": 2181643.8056144,
+      "folder": "<TB_HOME>\\remedy-1208\\runs\\cap02\\meva-1",
+      "hang": false,
+      "killed": false,
+      "load_hang": false,
+      "valid": true,
+      "files": 12,
+      "verdicts": {
+        "confirmed": 3,
+        "check-suggested": 0,
+        "unavailable": 0
+      },
+      "camera_hours_per_hour": 18.394427660469518,
+      "projected_hours": 9.133200722577513,
+      "detection_s": 142.235,
+      "visual_s": 7.101,
+      "residual_s": 46.40262620024009,
+      "ideal_s": 188.6376262002401,
+      "ideal_camera_hours_per_hour": 19.086860201357947,
+      "ideal_projected_hours": 8.80186674118604,
+      "max_overlap_saving_s": 7.101
+    },
+    {
+      "exit": 0,
+      "seconds": 208.47105630021542,
+      "start_tick": 2181651.8763193,
+      "end_tick": 2181860.3473756,
+      "folder": "<TB_HOME>\\remedy-1208\\runs\\cap02\\meva-2",
+      "hang": false,
+      "killed": false,
+      "load_hang": false,
+      "valid": true,
+      "files": 12,
+      "verdicts": {
+        "confirmed": 3,
+        "check-suggested": 0,
+        "unavailable": 0
+      },
+      "camera_hours_per_hour": 17.270982667325217,
+      "projected_hours": 9.727298280360003,
+      "detection_s": 154.909,
+      "visual_s": 6.896,
+      "residual_s": 46.66605630021543,
+      "ideal_s": 201.5750563002154,
+      "ideal_camera_hours_per_hour": 17.861833036710667,
+      "ideal_projected_hours": 9.405529637116008,
+      "max_overlap_saving_s": 6.896
+    },
+    {
+      "exit": 0,
+      "seconds": 208.8049499001354,
+      "start_tick": 2181868.430007,
+      "end_tick": 2182077.2349569,
+      "folder": "<TB_HOME>\\remedy-1208\\runs\\cap02\\meva-3",
+      "hang": false,
+      "killed": false,
+      "load_hang": false,
+      "valid": true,
+      "files": 12,
+      "verdicts": {
+        "confirmed": 3,
+        "check-suggested": 0,
+        "unavailable": 0
+      },
+      "camera_hours_per_hour": 17.24336516793305,
+      "projected_hours": 9.742877817864947,
+      "detection_s": 155.104,
+      "visual_s": 7.202,
+      "residual_s": 46.498949900135386,
+      "ideal_s": 201.6029499001354,
+      "ideal_camera_hours_per_hour": 17.85936168981415,
+      "ideal_projected_hours": 9.406831157678862,
+      "max_overlap_saving_s": 7.202
+    }
+  ],
+  "pooled_camera_hours_per_hour": 17.620297182305215,
+  "projected_hours": 9.53445894026749,
+  "inputs_unchanged": true,
+  "outcome": "pass"
+}

@@ -1,0 +1,40 @@
+{
+  "repo": "<TB_HOME>\\repo",
+  "hailort": "5.3.2",
+  "models": {
+    "detector": {
+      "path": "<TB_HOME>\\hef\\yolox_s_warehouse_v5_o2s_max.hef",
+      "file": "yolox_s_warehouse_v5_o2s_max.hef",
+      "sha256": "14296717d80dd5da06660a9726eba7975e0e02bcfdc6cbfcac531b20f6706013",
+      "source": "scripts/hailo/compile_yolox_hef.py --optimization-level 2 with compiler_optimization_level=max (build o2s_max, 3 contexts: Dataflow Compiler 5.3.0, calibration from training pools only, QFT 1,024 frames x 4 epochs) from weights/yolox-s-warehouse-v5.onnx (Fast search, detector v5; the app applies its confidence 0.40)",
+      "hash_s": 0.014,
+      "onnx_sha256": "35981c6de5815c824c328b397d368b0d84633fa34599ba271ef4b945d56b2f07"
+    },
+    "vlm": {
+      "path": "<TB_HOME>\\hef\\Qwen2-VL-2B-Instruct.hef",
+      "file": "Qwen2-VL-2B-Instruct.hef",
+      "sha256": "7b2a8ee15269172a6b5e63690ac88d3e59ff9eeaacb3d99d6e1049bc59fbc407",
+      "source": "https://dev-public.hailo.ai/v5.3.0/blob/Qwen2-VL-2B-Instruct.hef",
+      "hash_s": 2.515,
+      "onnx_sha256": null
+    }
+  },
+  "files": {
+    "<TB_HOME>\\hef\\hailo-manifest.json": "a06dd1f275ec448930a23f50c09653a3694374c91871eb89b56e6ed608e630c1",
+    "<TB_HOME>\\repo\\src\\tracebrief\\hailo_backend.py": "aa4ebb1712aab4b671f8b2819322d2eda0e937e5c88f2e55a13e129cfcdacc2d",
+    "<TB_HOME>\\repo\\src\\tracebrief\\scan.py": "e52a801f68bbc854827380a6184b4bd41d700c56186da6c89c2777ab414fbd9a",
+    "<TB_HOME>\\repo\\src\\tracebrief\\device_pipeline.py": "1ff56a6321fcaaf55cbd67145f03bf7d41ccc8b63f95062a970c75f7d98b8ee0",
+    "<TB_HOME>\\repo\\data\\evaluation\\stage2\\device\\run_phases.py": "c6749630bd2a9d75ef77f68e767af1027a8afb221f5239771f685d647fef836b",
+    "<TB_HOME>\\_scripts\\run_phases_lab.py": "429e7e5dc1b852b4572d6e7016b525b6a226f50b611425d5c1e0346ae45cd5eb",
+    "<TB_HOME>\\remedy-1208\\workflow.py": "96fb6747dd04d70311c6ebcee12da5db6483c61d884f741c947bdad4011d1d21",
+    "<TB_HOME>\\lab\\workflow-soak\\night_ws.ps1": "64642b1714453dc443aef588612bd8d534b7e6d5206fce24a3301facdb56ca3e",
+    "<TB_HOME>\\repo\\scripts\\make_demo_site.py": "3e1b616197c0a91abbbe150df2b3b9088bad4d57a6e2421f2b9da5d37ca8595b",
+    "<TB_HOME>\\_scripts\\verify_events_lab.py": "da060a6b777a5e8590b583f342d59685b65cd1d8c4f65206c7f619ae480746ea",
+    "<TB_HOME>\\_scripts\\extract_night.py": "87fe6c0a8ebf7a8126e163c452907178e79a04c90ed57d1f8db7a45331005582",
+    "<TB_HOME>\\lab\\workflow-soak\\soak_extra.py": "f10e832c73a701fa88d047db898fbd8f23f2be7e3810c1002ff54baee57f718a",
+    "<TB_HOME>\\repo\\data\\samples\\manifest.json": "58d431b529399aebad4857c85fbdbc98589c99df277e2b011440dd63f9afcf91",
+    "<TB_HOME>\\repo\\data\\samples\\warehouse-1.mp4": "802f70b61ac677b13168acf80e07469b7b94684ef724ef7b60b3da3111957344",
+    "<TB_HOME>\\repo\\data\\samples\\warehouse-2.mp4": "5526031c48b897fda889d1e8a533a7dbbeaeeec1b5fe4fc5c7faa5806cd60c98",
+    "<TB_HOME>\\repo\\data\\samples\\warehouse-3.mp4": "14d7b0dd8ab53529151ca49cf2c9d2e741900f077384148a017eacaa8a504f2a"
+  }
+}

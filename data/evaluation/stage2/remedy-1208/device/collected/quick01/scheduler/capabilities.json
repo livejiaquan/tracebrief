@@ -1,0 +1,9 @@
+{
+  "detector_methods": {
+    "set_scheduler_priority": true,
+    "set_scheduler_threshold": true,
+    "set_scheduler_timeout": true
+  },
+  "vlm_generate_signature": "(prompt, frames, videos=None, temperature=None, top_p=None, top_k=None, frequency_penalty=None, max_generated_tokens=None, do_sample=None, seed=None)",
+  "vlm_scheduler_attributes": []
+}

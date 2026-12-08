@@ -1,0 +1,28 @@
+{
+  "exit": 0,
+  "seconds": 326.3796377000399,
+  "start_tick": 2181063.9599027,
+  "end_tick": 2181390.3395404,
+  "folder": "<TB_HOME>\\remedy-1208\\runs\\smoke01\\n001-first",
+  "hang": false,
+  "killed": false,
+  "load_hang": false,
+  "device_before": "usb/001:011",
+  "totals": {
+    "records": 8,
+    "verified_ok": 8,
+    "candidates": 9,
+    "events": 8,
+    "ranked": 9,
+    "layer_problems": 0
+  },
+  "analysis_seconds": 301.225,
+  "det_fp": "b6a10a4db3fa936ce5ae848c86cee1c8c245ede24cba901515e89992854f836d",
+  "draft_fp": "67d33c807089aa213de66ce88599f3ba73ad73d10f7720316b149f1f1edb5017",
+  "files_done": 8,
+  "candidates": 9,
+  "jobs": 8,
+  "ok": true,
+  "retry_eligible": false,
+  "device_after": "usb/001:011"
+}

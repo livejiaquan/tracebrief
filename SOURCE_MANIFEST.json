@@ -1047,8 +1047,8 @@
     },
     {
       "path": "data/evaluation/stage2/README.md",
-      "bytes": 6119,
-      "sha256": "d60d3393fe4d84b0d37fd070dead9a142557719e73cb0ff561ab2ce2a2ea16ab"
+      "bytes": 6530,
+      "sha256": "ce5609c73d7ef03f1db6d7b7cb92b74c79b2018c8a18edb1e3e6295aae6c2eec"
     },
     {
       "path": "data/evaluation/stage2/capacity/COPY_MANIFEST.json",
@@ -4039,6 +4039,241 @@
       "path": "data/evaluation/stage2/real-footage/v5-val-zones/summary.json",
       "bytes": 2759,
       "sha256": "e92376d4d0715c59d11b0b26f7994302f10c494900fc1d5cf0ac769779517194"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/COPY_MANIFEST.json",
+      "bytes": 16514,
+      "sha256": "4e28e5555828a9acd71059501f83f38becdb535119770dc4b33cb0474a8e8fda"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/README.md",
+      "bytes": 8236,
+      "sha256": "1202e1cffd275045fd95efff95c321ec4437c612f2dba922ee21641103a2372c"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/PREREG.md",
+      "bytes": 9331,
+      "sha256": "e67f4a151bfa2eff540a17bc8542c7d8266ecba341ef8016653e1ec03d04b2a3"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/WHY.md",
+      "bytes": 7962,
+      "sha256": "ce2acbcca0ac4254e7774c1ab654f411f2bab96615f0eb372e7e0efce2199af9"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/cap02/meva-1/night-summary.json",
+      "bytes": 8343,
+      "sha256": "10d4b45123627d3fa308b753334df993bf52c6275bc12cad49b7d3933f35f53e"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/cap02/meva-2/night-summary.json",
+      "bytes": 8344,
+      "sha256": "c24698f3515fecb1c926a81cbbe2fbc1d6edf3b20fa88de993db8e10447ad9f6"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/cap02/meva-3/night-summary.json",
+      "bytes": 8336,
+      "sha256": "b52b7d63bb8e960ef792ab1a79004390e5ef438dc22be1152362964a822353f7"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/cap02/meva-inputs.json",
+      "bytes": 1253,
+      "sha256": "c8eee6a0f52d55f7fde88340ba6b07b9e7dcfe768faf68ab61306af0d015ed69"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/cap02/provenance.json",
+      "bytes": 2090,
+      "sha256": "74ee66daf8c191285a0254fba867c5e439b9752325ca8ae94a1e82e05c1a0007"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/cap02/result.json",
+      "bytes": 2606,
+      "sha256": "26c570775991c98b107afd100ceeab8be1e7fde615e0787d1b3657ba04497696"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/netwatch-soak01/samples.ndjson",
+      "bytes": 135363,
+      "sha256": "ebab51db59221f697e16845008807e8ae7db75af32cb0cc12e11bd89edf1408a"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/quick01/capacity/events.ndjson",
+      "bytes": 106,
+      "sha256": "2c00a66496178f8293da6e6d69b56395424ef69fbc7a850821ffa9eaa8400424"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/quick01/capacity/result.json",
+      "bytes": 69,
+      "sha256": "31a53198668d8887d63ab9f26ffd00fd31af28bb1f1cd14716214232d80fe337"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/quick01/exit-codes.json",
+      "bytes": 75,
+      "sha256": "78de235ce1987ee819b8de2cd8223593245957f69d1aaf1dc9ab858b4f576ec0"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/quick01/scheduler/arm-1.json",
+      "bytes": 4174,
+      "sha256": "3640eb790174e4bdfb1453d62a2de30bc79bca025751a64d3f5ddcceafbda6b2"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/quick01/scheduler/arm-2.json",
+      "bytes": 4182,
+      "sha256": "b64e6bfb1c711e35da92e0bfdc3fd83d9cc1a30d9af50e4daf3cb8b005b1fe5d"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/quick01/scheduler/arm-3.json",
+      "bytes": 4178,
+      "sha256": "c1f0d34d884351a3c42363ebe195f3b0c9be063cea5514bab65828c86c866622"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/quick01/scheduler/arm-4.json",
+      "bytes": 4184,
+      "sha256": "453406aeff3a0afdfe7b28418e18f37c615d8510231055a3a352491667c74c8c"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/quick01/scheduler/capabilities.json",
+      "bytes": 363,
+      "sha256": "68c0e6d4f24207e5044030441dc28bf82958ca78dbd2bc2732eccd49f49d0385"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/quick01/scheduler/controls.json",
+      "bytes": 13732,
+      "sha256": "c47fde665a99d11c41b85ccca81b0c011ce909dcc97c51e33e3423d213be55fe"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/quick01/scheduler/inputs.json",
+      "bytes": 810,
+      "sha256": "fc7dee665cd1e1d5bd85e2a1d9557d56aaaece9089b317e8cd508d8cca5f356e"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/quick01/scheduler/result.json",
+      "bytes": 359,
+      "sha256": "af95ed7b331db9401adb32fcbad5a2190e89b94aa1aac644d9f44c1a95c8d431"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/quick01/scheduler/runtime.json",
+      "bytes": 1171,
+      "sha256": "70057b3af3aeff0a4f8ba907277c897dd548c406a181e0cdcccc382986366063"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/quick01/short-calls/arm-1.json",
+      "bytes": 12141,
+      "sha256": "6c2ab4735ae26aa816d1219de055594ba9a39eee6cbacc2b79f94e4a1a47263a"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/quick01/short-calls/arm-2.json",
+      "bytes": 13298,
+      "sha256": "e88ef1f71161650f0165d6f623a49aefffbf0f648f263122f3904d1a15b46572"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/quick01/short-calls/arm-3.json",
+      "bytes": 9564,
+      "sha256": "2f292622bdbefabeaada6f6e8f885527a1f1ecf984c13c3b97858d5d8dbb5233"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/quick01/short-calls/arm-4.json",
+      "bytes": 9568,
+      "sha256": "5065a4a90e977b189db9b384ee897590dd263cf8dd20a93daa9d79955ff38662"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/quick01/short-calls/arm-5.json",
+      "bytes": 13290,
+      "sha256": "d0d9870d8dcee221180eb99e7e828900f2193299a07be7cfb2a0aa26ef2771a7"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/quick01/short-calls/arm-6.json",
+      "bytes": 12142,
+      "sha256": "6a86e46587cbc6a1535193cc34c054ed591394f5e68f3be3efbb8e51d697b43c"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/quick01/short-calls/inputs.json",
+      "bytes": 810,
+      "sha256": "fc7dee665cd1e1d5bd85e2a1d9557d56aaaece9089b317e8cd508d8cca5f356e"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/quick01/short-calls/result.json",
+      "bytes": 1337,
+      "sha256": "72514e3edd2da7bd535372590e6812ebed7c32de60432f606851ff7c2acd7018"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/quick01/short-calls/runtime.json",
+      "bytes": 1172,
+      "sha256": "76b21436a6f5adc184f89e2f435f1d4e5f63d5099ef22d62b91c5fb53949657e"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/smoke01/events.ndjson",
+      "bytes": 2016,
+      "sha256": "419c7e289f29e6256ba5dd57704f09d67f11418b55e5731ca738a0f1d93620c9"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/smoke01/n001-first/attempt.json",
+      "bytes": 753,
+      "sha256": "b98f5c2b20b39598c25ac78f7a137a7f6eb996440f1b292a81a10aef6f3559cb"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/smoke01/n001-first/out/night-summary.json",
+      "bytes": 10540,
+      "sha256": "41cefcb78eac8eeb089f419dad7daeeeeee6a1dcf09160e09190cc04e9b89658"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/smoke01/n001-first/out/verify.json",
+      "bytes": 6072,
+      "sha256": "057d6580927a174c2c20d53d196382f5ab3fbfc5f69d2a2db1d22e071201f048"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/smoke01/provenance.json",
+      "bytes": 3064,
+      "sha256": "5aad86a367ef08f5cfc1c54222e6ed65228157e5af5fefcb6901967f734aeaa5"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/smoke01/result.json",
+      "bytes": 457,
+      "sha256": "f9bf84353f3dbfef966ba31a950f1149e2e8cd1f10ceb4dd073ad4ee6920941a"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/soak01-partial/events.ndjson",
+      "bytes": 60887,
+      "sha256": "dc4ca848cb43bc23a236ce787217f2116cb16418eb60c7b4acf2e1681114aec6"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/soak01-partial/n031-first/console.log",
+      "bytes": 2328,
+      "sha256": "87765af2c71a5f577e3188eee3a1dd8500c83281651a4c5b48586f47714d9863"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/soak01-partial/n031-first/stages.txt",
+      "bytes": 334,
+      "sha256": "e3b8e42eea8b377346275d341a28179e1b09db1a178dc9affb2f28dfa8e7169e"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/soak01-partial/provenance.json",
+      "bytes": 3064,
+      "sha256": "7b91ac09f55b7ba3e915f16a9a1b2a848bbd788064f079c8a7baab39e420ed49"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/collected/soak01-partial/result.json",
+      "bytes": 106,
+      "sha256": "139cfa363a8971a7e331393dd2c372c02f1fbf33bfeef00d660d3f2dfbcbe0f7"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/device_calls.py",
+      "bytes": 10815,
+      "sha256": "ffde6c4a543a7c7c9cb5721eff679b134c2d2085c7273ca392689913941b275c"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/netwatch.ps1",
+      "bytes": 1977,
+      "sha256": "15dcba3ece20dc23793a7b2e51619adc416d91f2474409343c6fe7d0fded564f"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/run_remedy.ps1",
+      "bytes": 4405,
+      "sha256": "e023f888a86ebc5e18010078771ee0be5eef01f9920912cbdfe7bb1eb796bf53"
+    },
+    {
+      "path": "data/evaluation/stage2/remedy-1208/device/workflow.py",
+      "bytes": 18993,
+      "sha256": "f84367e668ce34aa716aae2a068fc4ccdc511595cf24c679fa8de58540884387"
     },
     {
       "path": "data/evaluation/stage2/soak-3a/COPY_MANIFEST.json",

@@ -1,0 +1,53 @@
+{
+  "outcome": "pass",
+  "short_only_pass": true,
+  "pair_fields_match": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "6": true
+  },
+  "follow_up_descriptions_valid": true,
+  "gap_limit_s": 5,
+  "concurrent_detector_fps": 0,
+  "arms": {
+    "1": {
+      "kind": "long",
+      "seconds": 77.4391572996974,
+      "effective_fps": 26.44656878269003,
+      "max_completion_gap_s": 10.408206999767572
+    },
+    "2": {
+      "kind": "split",
+      "seconds": 51.87191880028695,
+      "effective_fps": 39.48186316155073,
+      "max_completion_gap_s": 3.594165100250393
+    },
+    "3": {
+      "kind": "short",
+      "seconds": 26.248652399983257,
+      "effective_fps": 78.02305309972051,
+      "max_completion_gap_s": 2.1242760000750422
+    },
+    "4": {
+      "kind": "short",
+      "seconds": 26.21117590041831,
+      "effective_fps": 78.13460974741372,
+      "max_completion_gap_s": 2.1189891998656094
+    },
+    "5": {
+      "kind": "split",
+      "seconds": 52.028967699967325,
+      "effective_fps": 39.36268756685876,
+      "max_completion_gap_s": 3.584875099826604
+    },
+    "6": {
+      "kind": "long",
+      "seconds": 77.40111529966816,
+      "effective_fps": 26.459567049788756,
+      "max_completion_gap_s": 10.428601999767125
+    }
+  }
+}

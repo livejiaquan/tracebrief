@@ -1,0 +1,60 @@
+repo <TB_HOME>\repo manifest <TB_HOME>\hef\hailo-manifest.json free_gb 50.63
+hailortcli scan: Hailo Devices:
+[-] Device: usb/001:011
+STAGE make_demo_site 2026-12-08T16:50:41
+{
+  "site": "<TB_HOME>\\remedy-1208\\runs\\soak01\\n031-first\\demo-site\\site.json",
+  "files": [
+    "nvr-export/CAM01_20261104_123000.mp4",
+    "nvr-export/CAM01_20261104_194000.mp4",
+    "nvr-export/CAM01_20261105_021500.mp4",
+    "nvr-export/CAM02_20261104_221000.mp4",
+    "nvr-export/CAM02_20261105_043000.mp4",
+    "nvr-export/CAM03/20261104/231500.mp4",
+    "nvr-export/CAM03/20261105/051000.mp4",
+    "nvr-export/CAM04/export-0001.mp4",
+    "nvr-export/CAM04/export-0002.mp4"
+  ]
+}
+make_demo_site exit 0 in 6.5919688 s
+STAGE run_phases 2026-12-08T16:50:48
+{
+  "wall_s": 289.274,
+  "files_done": 8,
+  "candidates": 9,
+  "phases_never_interleaved": true,
+  "phase_totals": {
+    "detection": {
+      "steps": 8,
+      "seconds": 6.753,
+      "first_start_s": 2.489,
+      "last_end_s": 9.56
+    },
+    "visual_check": {
+      "steps": 8,
+      "seconds": 19.016,
+      "first_start_s": 9.604,
+      "last_end_s": 28.902
+    },
+    "draft": {
+      "steps": 8,
+      "seconds": 260.021,
+      "first_start_s": 28.943,
+      "last_end_s": 289.247
+    }
+  }
+}
+run_phases exit 0 in 304.0853798 s
+STAGE verify (run_phases exit 0) 2026-12-08T16:55:52
+{"records": 8, "verified_ok": 8, "candidates": 9, "events": 8, "ranked": 9, "layer_problems": 0}
+verify exit 0
+STAGE extract 2026-12-08T16:55:52
+{"jobs": 8, "candidates": 9, "detection_fingerprint": "b6a10a4db3fa936c", "draft_fingerprint": "67d33c807089aa21"}
+extract exit 0
+STAGE soak_extra 2026-12-08T16:55:52
+{"jobs": 8, "completed": 8, "candidates": 9, "sampled_frames": 100, "inference_s": 0.532, "detector_fps": 187.97, "vc_s": 17.325, "vc_tps_mean": 7.143, "vc_ttft_mean": 1.358, "desc_s": 38.108, "draft_s": 219.3, "draft_tokens": 1467, "draft_tps_mean": 7.16, "draft_ttft_mean": 1.594, "methods": {"fixed-template-after-local-rejection": 2, "ugen300-qwen2-vl-draft": 7}, "verdicts": {"confirmed": 9}, "hardware": ["HAILO10H · device usb/001:011 · firmware 5.3.2 (release,app) · HailoRT 5.3.2"]}
+soak_extra exit 0
+STAGE cleanup 2026-12-08T16:55:52
+deleted runtime and demo-site
+free_gb_after 50.63
+STAGE end 0 2026-12-08T16:55:53

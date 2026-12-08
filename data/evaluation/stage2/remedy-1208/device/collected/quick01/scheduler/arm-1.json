@@ -1,0 +1,211 @@
+{
+  "priority": 16,
+  "wall_s": 16.549063900019974,
+  "process_cpu_s": 0.875,
+  "batches": [
+    [
+      2180643.3121007,
+      2180643.3502288,
+      16
+    ],
+    [
+      2180643.3502736,
+      2180643.3873036,
+      16
+    ],
+    [
+      2180643.3873298,
+      2180645.4175466,
+      16
+    ],
+    [
+      2180645.4175704,
+      2180645.4554193,
+      16
+    ],
+    [
+      2180645.4554464,
+      2180647.4750117,
+      16
+    ],
+    [
+      2180647.4750378,
+      2180647.5130713,
+      16
+    ],
+    [
+      2180647.513099,
+      2180649.5381031,
+      16
+    ],
+    [
+      2180649.5381243,
+      2180649.5778928,
+      16
+    ],
+    [
+      2180649.5779183,
+      2180651.609756,
+      16
+    ],
+    [
+      2180651.6097781,
+      2180651.6509555,
+      16
+    ],
+    [
+      2180651.6509798,
+      2180653.671296,
+      16
+    ],
+    [
+      2180653.6713171,
+      2180653.7070294,
+      16
+    ],
+    [
+      2180653.7070529,
+      2180655.7378518,
+      16
+    ],
+    [
+      2180655.7378735,
+      2180655.7779622,
+      16
+    ],
+    [
+      2180655.7779911,
+      2180657.799882,
+      16
+    ],
+    [
+      2180657.7999045,
+      2180657.8415387,
+      16
+    ],
+    [
+      2180657.8415725,
+      2180659.8638496,
+      16
+    ]
+  ],
+  "wall_fps": 7.734576455399723,
+  "vlm_call_seconds": 16.510178399737924,
+  "vlm_call_fps": 7.268243691534237,
+  "fully_contained_frames": 56,
+  "verdicts": [
+    {
+      "start": 2180643.3504476,
+      "end": 2180645.4143522,
+      "raw_text": "Yes. Yes",
+      "seconds": 1.977,
+      "ttft_s": 1.38,
+      "tokens": 4,
+      "tokens_per_s": 6.814,
+      "stopped_at_object_end": true,
+      "answer": {
+        "forklift": "yes",
+        "person": "yes"
+      }
+    },
+    {
+      "start": 2180645.4143579,
+      "end": 2180647.4717761,
+      "raw_text": "Yes. Yes",
+      "seconds": 1.978,
+      "ttft_s": 1.381,
+      "tokens": 4,
+      "tokens_per_s": 6.822,
+      "stopped_at_object_end": true,
+      "answer": {
+        "forklift": "yes",
+        "person": "yes"
+      }
+    },
+    {
+      "start": 2180647.4717816,
+      "end": 2180649.5359037,
+      "raw_text": "Yes. Yes",
+      "seconds": 1.988,
+      "ttft_s": 1.391,
+      "tokens": 4,
+      "tokens_per_s": 6.83,
+      "stopped_at_object_end": true,
+      "answer": {
+        "forklift": "yes",
+        "person": "yes"
+      }
+    },
+    {
+      "start": 2180649.5359079,
+      "end": 2180651.6056808,
+      "raw_text": "Yes. Yes",
+      "seconds": 1.983,
+      "ttft_s": 1.386,
+      "tokens": 4,
+      "tokens_per_s": 6.8,
+      "stopped_at_object_end": true,
+      "answer": {
+        "forklift": "yes",
+        "person": "yes"
+      }
+    },
+    {
+      "start": 2180651.6056863,
+      "end": 2180653.6670313,
+      "raw_text": "Yes. Yes",
+      "seconds": 1.987,
+      "ttft_s": 1.389,
+      "tokens": 4,
+      "tokens_per_s": 6.804,
+      "stopped_at_object_end": true,
+      "answer": {
+        "forklift": "yes",
+        "person": "yes"
+      }
+    },
+    {
+      "start": 2180653.6670384,
+      "end": 2180655.734526,
+      "raw_text": "Yes. No",
+      "seconds": 1.99,
+      "ttft_s": 1.389,
+      "tokens": 4,
+      "tokens_per_s": 6.818,
+      "stopped_at_object_end": true,
+      "answer": {
+        "forklift": "yes",
+        "person": "no"
+      }
+    },
+    {
+      "start": 2180655.7345429,
+      "end": 2180657.7964025,
+      "raw_text": "Yes. Yes",
+      "seconds": 1.984,
+      "ttft_s": 1.388,
+      "tokens": 4,
+      "tokens_per_s": 6.833,
+      "stopped_at_object_end": true,
+      "answer": {
+        "forklift": "yes",
+        "person": "yes"
+      }
+    },
+    {
+      "start": 2180657.7964076,
+      "end": 2180659.860676,
+      "raw_text": "Yes. Yes",
+      "seconds": 1.987,
+      "ttft_s": 1.388,
+      "tokens": 4,
+      "tokens_per_s": 6.798,
+      "stopped_at_object_end": true,
+      "answer": {
+        "forklift": "yes",
+        "person": "yes"
+      }
+    }
+  ],
+  "batch_latency_p50_s": 0.04140579979866743
+}
