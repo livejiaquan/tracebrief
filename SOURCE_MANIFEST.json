@@ -22,8 +22,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 22187,
-      "sha256": "539a929839cfbc5f396257011fe8d198266f9d3f4edf879f5c396b1e6fcb7138"
+      "bytes": 22254,
+      "sha256": "7ecc2ff3be01babaed65b680faa5286e1d511c9ed045540f3ee6acf1200f9627"
     },
     {
       "path": "config/hailo-manifest.json",
@@ -4809,6 +4809,11 @@
       "path": "docs/INSTALLATION_CHECKS.md",
       "bytes": 3398,
       "sha256": "665afe34406d5b22e67ecc72489b1b2f26cfffeb439efd70ffdeae28a4ccbd55"
+    },
+    {
+      "path": "docs/JUDGES.md",
+      "bytes": 7707,
+      "sha256": "721b1f5eaf0a48f6e5e8eb647e16b814850565f32f9046dcfd8540942243de60"
     },
     {
       "path": "docs/SOURCES.md",

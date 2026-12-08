@@ -2,7 +2,7 @@
 
 TraceBrief scans a warehouse's CCTV recordings overnight on one ASUS UGen300 (Hailo-10H) plugged into a Windows PC, finds possible forklift–person close calls, and gives the supervisor a morning list to review, with a draft brief linked to the frames that support it.
 
-**Start here:** [Architecture](#what-runs-where) · [Models](#models) · [UGen300 measurements](docs/HARDWARE_PLAN.md) · [Facts and their source records](docs/FACTS.md) · [Stage II evidence](data/evaluation/stage2/README.md) · [Limits](#limits)
+**Start here:** [For judges: a 5-minute check without hardware](docs/JUDGES.md) · [Architecture](#what-runs-where) · [Models](#models) · [UGen300 measurements](docs/HARDWARE_PLAN.md) · [Facts and their source records](docs/FACTS.md) · [Stage II evidence](data/evaluation/stage2/README.md) · [Limits](#limits)
 
 ## Key results
 
