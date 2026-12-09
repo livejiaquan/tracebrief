@@ -1864,3 +1864,22 @@ a.button[aria-disabled='true'] {
     display: none;
   }
 }
+/* Morning review progress (Overnight heading). */
+.review-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.review-progress progress {
+  width: 180px;
+  height: 6px;
+  accent-color: var(--teal);
+}
+.review-progress[data-complete='true'] {
+  color: var(--teal);
+}

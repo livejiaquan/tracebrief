@@ -1533,6 +1533,23 @@ async function loadNight() {
     $('night-notice').className = 'notice error';
   }
 }
+// How far the morning review of this night has got: an event is done once every candidate in it is
+// reviewed or dismissed (the same rule as the per-row "n of m reviewed").
+function renderReviewProgress(events) {
+  const total = events.length;
+  $('review-progress').hidden = !total;
+  if (!total) return;
+  const done = events.filter((event) => event.reviewed >= event.candidate_count).length;
+  const candidates = events.reduce((sum, event) => sum + event.candidate_count, 0);
+  const handled = events.reduce((sum, event) => sum + Math.min(event.reviewed, event.candidate_count), 0);
+  $('review-progress-text').textContent =
+    done === total
+      ? `Morning review complete: all ${plural(total, 'event')} reviewed or dismissed`
+      : `Morning review: ${done} of ${plural(total, 'event')} done · ${handled} of ${plural(candidates, 'candidate')} reviewed or dismissed`;
+  $('review-progress').dataset.complete = String(done === total);
+  $('review-progress-bar').max = total;
+  $('review-progress-bar').value = done;
+}
 function renderNight(data) {
   if (!data.enabled) {
     $('night').replaceChildren(new Option('No site scan configured', ''));
@@ -1596,6 +1613,7 @@ function renderNight(data) {
         : 'Waiting for the first recordings in the watch folder.';
   $('night-notice').className = 'notice';
   const events = data.events || [];
+  renderReviewProgress(events);
   $('night-count').textContent = events.length;
   $('night-count').title = `${plural(events.length, 'event')}, ${plural(data.candidates.length, 'candidate')}`;
   renderNightList(events);

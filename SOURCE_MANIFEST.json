@@ -6142,18 +6142,18 @@
     },
     {
       "path": "web/app.js",
-      "bytes": 85800,
-      "sha256": "b0ac384f6af8ba1b7fa168052b4523f4dc2e4f85760a441200b143f8b6cdfd82"
+      "bytes": 86860,
+      "sha256": "47481c13c87052d213b27b721c1df54faf65e753e5945058c76441ae4e9ec0f3"
     },
     {
       "path": "web/index.html",
-      "bytes": 24009,
-      "sha256": "e4538dac3a0098ee0f4d05c549a0b30d73fb080416e7ee96dd0ba1798093f437"
+      "bytes": 24231,
+      "sha256": "3270f693c2e7bf848be295ac169b296f7096cc1f5d650f29b9dd10ad6664d4be"
     },
     {
       "path": "web/styles.css",
-      "bytes": 32640,
-      "sha256": "37e7f7a463104bd6c9ebf4ab07210aea05985d53ba5748127b682d1b7fe9b568"
+      "bytes": 33038,
+      "sha256": "7eb3837a98275d51cf4117e87bb83272ba24142fce715b8bfafee8207683f6ed"
     },
     {
       "path": "web/tools/calibrate.html",
