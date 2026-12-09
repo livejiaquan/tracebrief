@@ -1,0 +1,35 @@
+{
+  "arms": {
+    "look-v2-fast": {
+      "crops": 216,
+      "ttft_samples": 216,
+      "ttft_median_s": 1.367,
+      "ttft_mean_s": 1.3681296296296312,
+      "seconds_per_crop_median": 1.952,
+      "seconds_per_crop_mean": 1.9531388888888888,
+      "call_wall_median_s": 1.971,
+      "real_total": 104,
+      "false_total": 112,
+      "real_kept": 103,
+      "false_rejected": 18,
+      "unparseable_real": 0,
+      "unparseable_false": 0
+    },
+    "look-v3": {
+      "crops": 216,
+      "ttft_samples": 216,
+      "ttft_median_s": 1.707,
+      "ttft_mean_s": 1.709398148148148,
+      "seconds_per_crop_median": 9.8875,
+      "seconds_per_crop_mean": 10.409226851851857,
+      "call_wall_median_s": 9.905,
+      "real_total": 104,
+      "false_total": 112,
+      "real_kept": 68,
+      "false_rejected": 64,
+      "unparseable_real": 1,
+      "unparseable_false": 1
+    }
+  },
+  "target_met": false
+}

@@ -68,6 +68,7 @@ def test_the_restarted_soak_is_optional_and_counted_once_copied(build, tmp_path)
         (tmp_path / relative).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / relative, tmp_path / relative)
     shutil.copytree(ROOT / build.REMEDY, tmp_path / build.REMEDY)
+    shutil.rmtree(tmp_path / build.REMEDY / "post1208", ignore_errors=True)  # the E5/E8 facts need other inputs
     real = {fact.key: fact for fact in build.remedy(tmp_path)}
     # The copied 12-hour rerun: one first-attempt failure recovered by its retry misses the raw gate and passes the policy gate.
     assert real["remedy.soak02"].values[:4] == [132, 133, 133, 133]

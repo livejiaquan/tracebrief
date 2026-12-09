@@ -17,6 +17,7 @@ Standard library only; the test count comes from `python -m pytest --collect-onl
     python scripts/build_facts.py --check   # exit 1 if FACTS.md is stale or a marked number differs
 """
 
+import collections
 import argparse
 import ast
 import csv
@@ -2556,13 +2557,242 @@ def remedy_soak02(root: Path, prints: set) -> list:
     return facts
 
 
+POST = f"{REMEDY}/post1208"
+POST_SETTING = (f"{ZENBOOK_3A}; HailoRT 5.3.2, firmware 5.3.2; no other workload; one experiment at a time through "
+                f"`{POST}/run2.py`; protocol in `{POST}/PREREG2.md`, written before the runs")
+
+
+def post_run(root: Path, name: str) -> dict:
+    """A finished post-soak experiment: its result.json, which must record the pre-registered target as missed or met."""
+    result = load(root, f"{POST}/{name}/result.json")
+    if result["mode"] != name or result["status"] not in ("target_missed", "target_met") \
+            or result["target_met"] != (result["status"] == "target_met"):
+        raise FactError(f"{POST}/{name}/result.json: not a finished {name} run with a recorded target outcome")
+    return result
+
+
+def remedy_strict_prompt(root: Path) -> list:
+    """E5: the shipped look-v2-fast prompt against the strict Stage I look-v3 prompt on the 216 frozen 3 A benchmark crops."""
+    base = f"{POST}/E5"
+    result, settings = post_run(root, "E5"), load(root, f"{base}/settings.json")
+    rows = jsonl(root, f"{base}/answers.jsonl")
+    bench = f"{EVAL}/stage2/device/look-fast-bench-3a"
+    items = {i["item_id"]: i for i in load(root, f"{bench}/items_test.json")["items"]}
+    natural = {k: i for k, i in items.items() if i["group"] in ("natural_true", "natural_false")}
+    pinned = load(root, "config/hailo-manifest.json")["models"]["vlm"]["sha256"]
+    prompts = settings["prompts"]
+    if (settings["model"]["sha256"] != pinned or settings["identity"]["hailort_version"] != "5.3.2" or settings["seed"] != 19
+            or prompts["look-v3"]["sha256"] != "c66630a1fd5c2b30c4d186351ef3c3cc7234e10cc3860f0d10efb807078dc935"
+            or prompts["look-v2-fast"]["max_tokens"] != 6 or prompts["look-v3"]["max_tokens"] != 160):
+        raise FactError(f"{base}/settings.json: not the pinned Qwen2-VL-2B HEF with the pre-registered prompts and seed")
+    arms = {}
+    for arm in ("look-v2-fast", "look-v3"):
+        mine = {r["id"]: r for r in rows if r["prompt"] == arm}
+        if (len(mine) != sum(r["prompt"] == arm for r in rows) or set(mine) != set(natural)
+                or any(r["crop_sha256"] != natural[k]["crop_sha256"] or r["label"] != natural[k]["label"] for k, r in mine.items())):
+            raise FactError(f"{base}/answers.jsonl: {arm} did not answer each of the 216 frozen benchmark crops once, with its label")
+        real = [r for r in mine.values() if r["label"] == 1]
+        false = [r for r in mine.values() if r["label"] == 0]
+        key = lambda r: verdict_key(r) if r.get("answer") else None
+        arms[arm] = {
+            "real": len(real), "false": len(false),
+            "kept": sum(key(r) == ["yes", "yes"] for r in real),
+            "rejected": sum(key(r) is not None and "no" in key(r) for r in false),
+            "bad_real": sum(key(r) is None for r in real), "bad_false": sum(key(r) is None for r in false),
+            "seconds": median(r["seconds"] for r in mine.values()), "ttft": median(r["ttft_s"] for r in mine.values()),
+        }
+        stored = result["measurement"]["arms"][arm]
+        a = arms[arm]
+        if ((stored["real_total"], stored["false_total"], stored["real_kept"], stored["false_rejected"], stored["unparseable_real"],
+             stored["unparseable_false"]) != (a["real"], a["false"], a["kept"], a["rejected"], a["bad_real"], a["bad_false"])
+                or dec(stored["seconds_per_crop_median"]) != a["seconds"] or dec(stored["ttft_median_s"]) != a["ttft"]):
+            raise FactError(f"{base}/result.json: the {arm} counts or medians do not follow from answers.jsonl")
+    fast, strict = arms["look-v2-fast"], arms["look-v3"]
+    more, fewer = strict["rejected"] - fast["rejected"], fast["kept"] - strict["kept"]
+    met = more >= 12 and fewer <= 5 and fast["bad_real"] + fast["bad_false"] == 0  # PREREG2.md E5
+    if met != result["target_met"] or (fast["real"], fast["false"]) != (104, 112):
+        raise FactError(f"{base}/result.json: the target outcome does not follow from the answers")
+    slower = strict["seconds"] / fast["seconds"]
+    return [
+        Fact("remedy.strict_prompt",
+             [Decimal(len(natural)), Decimal(fast["real"]), Decimal(fast["false"]), Decimal(fast["kept"]), Decimal(fast["real"]),
+              Decimal(fast["rejected"]), Decimal(fast["false"]), fast["seconds"], Decimal(strict["kept"]), Decimal(strict["real"]),
+              Decimal(strict["rejected"]), Decimal(strict["false"]), strict["seconds"], Decimal(strict["bad_real"]),
+              Decimal(strict["bad_false"]), Decimal(more), Decimal(fewer), slower],
+             f"Pre-registered target {'met' if met else 'missed'}: on the same {len(natural)} frozen crops ({fast['real']} real "
+             f"person-forklift pairs, {fast['false']} false candidates), the shipped fast prompt (look-v2-fast) kept {fast['kept']} of "
+             f"{fast['real']} real pairs and rejected {fast['rejected']} of {fast['false']} false candidates, {fixed(fast['seconds'], 2)} s "
+             f"per crop at the median; the strict Stage I prompt (look-v3) kept {strict['kept']} of {strict['real']} and rejected "
+             f"{strict['rejected']} of {strict['false']}, {fixed(strict['seconds'], 2)} s per crop, with {strict['bad_real']} real and "
+             f"{strict['bad_false']} false answer unparseable. The strict prompt rejects {more} more false candidates but keeps {fewer} "
+             f"fewer real pairs and is {fixed(slower, 1)} times slower, so the fast prompt stays",
+             f"`{base}/answers.jsonl`, `{base}/result.json`, `{base}/settings.json`, `{bench}/items_test.json`",
+             f"{POST_SETTING}; Qwen2-VL-2B HEF `{pinned[:12]}…` loaded once, greedy, seed {settings['seed']}; look-v2-fast "
+             f"`{prompts['look-v2-fast']['sha256'][:12]}` ({prompts['look-v2-fast']['max_tokens']} tokens, two-word parser) and look-v3 "
+             f"`{prompts['look-v3']['sha256'][:12]}` ({prompts['look-v3']['max_tokens']} tokens, JSON parser), alternating which runs "
+             f"first; the {len(natural)} natural candidates of `device3a.fast_bench`; `{POST}/look_trials.py`",
+             f"A real pair is kept when both fields are yes; a false candidate is rejected when a parseable answer has a no. Pre-registered "
+             f"target (PREREG2.md E5): at least 12 more false candidates rejected with at most 5 fewer real pairs kept, and every fast "
+             f"answer parseable: {'met' if met else 'missed'}. The fast arm repeats `device3a.fast_bench` (103 kept, 18 rejected, "
+             f"1.99 s per crop). Median first-token time {fixed(fast['ttft'], 3)} s (fast) and {fixed(strict['ttft'], 3)} s (strict); "
+             "generation time only, the model load timed separately."),
+    ]
+
+
+def remedy_crop_ttft(root: Path) -> list:
+    """E10: first-token time and verdicts of look-v2-fast on the 148 Stage I crops at long-side caps of 448, 336 and 224 px."""
+    base = f"{POST}/E10"
+    result, settings = post_run(root, "E10"), load(root, f"{base}/settings.json")
+    rows = jsonl(root, f"{base}/answers.jsonl")
+    reference = {r["id"]: r for r in jsonl(root, f"{EVAL}/stage2/device/zenbook-3a/look_fast_answers.jsonl")}
+    pinned = load(root, "config/hailo-manifest.json")["models"]["vlm"]["sha256"]
+    if settings["model"]["sha256"] != pinned or settings["identity"]["hailort_version"] != "5.3.2":
+        raise FactError(f"{base}/settings.json: not the pinned Qwen2-VL-2B HEF on HailoRT 5.3.2")
+    caps, cells = [448, 336, 224], []
+    stored = {arm["crop_long_side_cap"]: arm for arm in result["measurement"]["arms"] if arm["prompt"] == "look-v2-fast"}
+    for cap in caps:
+        mine = {r["id"]: r for r in rows if r["prompt"] == "look-v2-fast" and r["crop_long_side_cap"] == cap}
+        if set(mine) != set(reference) or any(r["crop_sha256"] != reference[k]["crop_sha256"] for k, r in mine.items()):
+            raise FactError(f"{base}/answers.jsonl: the {cap} px cell is not the 148 hash-checked Stage I crops")
+        same = sum(r.get("answer") is not None and verdict_key(r) == verdict_key(reference[k]) for k, r in mine.items())
+        cell = {"cap": cap, "crops": len(mine), "same": same, "ttft": median(r["ttft_s"] for r in mine.values()),
+                "seconds": median(r["seconds"] for r in mine.values())}
+        arm = stored[cap]
+        if (arm["crops"], arm["verdicts_identical"], arm["ttft_samples"]) != (cell["crops"], same, len(mine)) \
+                or dec(arm["ttft_median_s"]) != cell["ttft"] or dec(arm["seconds_per_crop_median"]) != cell["seconds"] \
+                or arm["reference_gate_pass"] != (same == len(mine)):
+            raise FactError(f"{base}/result.json: the {cap} px cell does not follow from answers.jsonl")
+        cells.append(cell)
+    short = {cap: sum(r.get("answer") is not None for r in rows if r["prompt"] == "short" and r["crop_long_side_cap"] == cap)
+             for cap in caps}
+    dev = {cap: sum(r["prompt"] == "short" and r["crop_long_side_cap"] == cap for r in rows) for cap in caps}
+    qualified = all(short[cap] == dev[cap] == 30 for cap in caps)
+    if {str(c): n for c, n in short.items()} != result["measurement"]["short_dev_parseable_of_30"] \
+            or qualified != result["measurement"]["short_test_eligible"] or set(dev.values()) != {30}:
+        raise FactError(f"{base}/result.json: the shorter prompt's qualification does not follow from answers.jsonl")
+    control = cells[0]
+    faster = [c for c in cells[1:] if c["same"] == c["crops"] and c["ttft"] <= control["ttft"] * Decimal("0.9")]
+    met = bool(faster) and control["same"] == control["crops"]
+    if met != result["target_met"]:
+        raise FactError(f"{base}/result.json: the target outcome does not follow from the cells")
+    per_crop = {c["seconds"] for c in cells}
+    seconds_values = [cells[0]["seconds"]] if len(per_crop) == 1 else [c["seconds"] for c in cells]
+    seconds_text = (f"{fixed(cells[0]['seconds'], 3)} s per crop at the median in all three" if len(per_crop) == 1 else
+                    ", ".join(fixed(c["seconds"], 3) for c in cells[:-1]) + f" and {fixed(cells[-1]['seconds'], 3)} s per crop at the median")
+    total = control["crops"]
+    return [
+        Fact("remedy.crop_ttft",
+             [Decimal(total), *[Decimal(c) for c in caps], *[c["ttft"] for c in cells], *seconds_values,
+              *[Decimal(c["same"]) for c in cells], Decimal(total), *[Decimal(short[c]) for c in caps], Decimal(30)],
+             f"Pre-registered target {'met' if met else 'missed'}: on {total} Stage I crops with the shipped prompt (look-v2-fast) "
+             f"capped at a long side of {caps[0]}, {caps[1]} and {caps[2]} px, the median first-token time was "
+             f"{fixed(cells[0]['ttft'], 3)}, {fixed(cells[1]['ttft'], 3)} and {fixed(cells[2]['ttft'], 3)} s and {seconds_text}; "
+             f"{cells[0]['same']}, {cells[1]['same']} and {cells[2]['same']} of {total} verdicts equal to the reference, so smaller crops "
+             f"changed verdicts without saving time. The shorter prompt parsed in both fields on {short[448]}, {short[336]} and "
+             f"{short[224]} of 30 development crops, failed qualification and was not tested",
+             f"`{base}/answers.jsonl`, `{base}/result.json`, `{base}/settings.json`, "
+             f"`{EVAL}/stage2/device/zenbook-3a/look_fast_answers.jsonl`",
+             f"{POST_SETTING}; Qwen2-VL-2B HEF `{pinned[:12]}…` loaded once, fixed 336×336 input, greedy; look-v2-fast "
+             f"(6 tokens); crops shrunk to the cap keeping their aspect ratio, never enlarged, then padded and resized as in production; "
+             f"`{POST}/look_trials.py`",
+             "First-token time is measured on the host from the start of generation to the first token. Gate (PREREG2.md E10): "
+             "148 of 148 verdicts equal to the stored device answers of `device3a` for each cell; target: an alternative that passes "
+             "the gate with a median first-token time at least 10% below the 448 px control: "
+             f"{'met' if met else 'missed'}. The tensor size and number of vision tokens are the same at every cap. Hailo publishes "
+             f"{fixed(result['measurement']['published_hailo_ttft_s'], 2)} s for Qwen2-VL-2B on Hailo-10H under its own benchmark conditions."),
+    ]
+
+
+def remedy_replay(root: Path) -> list:
+    """E8: a clean demo night, then five trials that kill the analysis worker once and replay the whole night."""
+    base = f"{POST}/E8"
+    result = post_run(root, "E8")
+    pinned = load(root, "config/hailo-manifest.json")["models"]
+    clean, trials = result["clean"], result["trials"]
+    if (result["identity"]["hailort_version"] != "5.3.2" or result["models"]["vlm"]["sha256"] != pinned["vlm"]["sha256"]
+            or not result["models"]["detector"]["sha256"].startswith("14296717d80d")):
+        raise FactError(f"{base}/result.json: not HailoRT 5.3.2 with the pre-registered detector v5 and Qwen2-VL-2B HEFs")
+    marks = ("detection_fingerprint", "draft_fingerprint", "candidate_fingerprint", "event_fingerprint", "verified_record_fingerprint")
+
+    def complete(night: dict) -> bool:
+        totals = night["totals"]
+        return bool(night["exit"] == 0 and night["complete_artifacts"] and night["jobs"] == night["files_done"] == 8
+                    and totals["candidates"] == 9 and totals["events"] == totals["records"] == totals["verified_ok"] == 8
+                    and totals["layer_problems"] == 0 and night["phases_never_interleaved"])
+
+    prints = soak_fingerprints(root)
+    if not complete(clean) or (clean["detection_fingerprint"], clean["draft_fingerprint"]) not in prints:
+        raise FactError(f"{base}/result.json: the clean control is not a complete night with the soaks' fingerprints")
+    reference = collections.Counter(tuple(k) for k in clean["candidate_keys"])
+    kills, replays, gaps, ends, natural = [], [], [], [], []
+    for trial in trials:
+        cut, attempt, replay = trial["injection"], trial["interrupted"], trial["replay"]
+        counted = collections.Counter(tuple(k) for k in replay["candidate_keys"])
+        lost = sum((reference - counted).values())
+        extra = sum(n for k, n in (counted - reference).items() if k not in reference)
+        duplicated = sum(n for k, n in (counted - reference).items() if k in reference)
+        if (lost, extra, duplicated) != (trial["lost_candidates"], trial["extra_candidates"], trial["duplicated_candidates"]):
+            raise FactError(f"{base}/result.json: trial {trial['number']}'s candidate counts do not follow from its candidate keys")
+        valid = complete(replay) and all(replay[m] == clean[m] for m in marks) and lost == extra == duplicated == 0
+        start = dec(attempt["end_tick"]) - dec(attempt["seconds"])
+        end_to_end = dec(replay["end_tick"]) - start
+        if abs(end_to_end - dec(trial["time_to_completed_night_s"])) > Decimal("0.01"):
+            raise FactError(f"{base}/result.json: trial {trial['number']}'s time to a completed night does not follow from its ticks")
+        if cut["killed"] and attempt["exit"] == 137:
+            gap = dec(replay["end_tick"]) - dec(cut["injection_tick"])
+            if abs(gap - dec(trial["kill_to_completed_night_s"])) > Decimal("0.001"):
+                raise FactError(f"{base}/result.json: trial {trial['number']}'s kill-to-completion time does not follow from its ticks")
+            kills.append((trial["number"], dec(cut["actual_worker_elapsed_s"])))
+            gaps.append(gap)
+        else:
+            natural.append(trial)
+        if valid:
+            replays.append(trial["number"])
+        ends.append(end_to_end)
+    met = len(kills) == len(trials) == 5 and len(replays) == 5 and max(ends) <= 900  # PREREG2.md E8
+    if (met != result["target_met"] or result["successful_kills"] != len(kills) or result["completed_replays"] != len(replays)
+            or len(natural) != len(trials) - len(kills)):
+        raise FactError(f"{base}/result.json: the target outcome or the counts do not follow from the trials")
+    values = [Decimal(len(kills)), Decimal(len(trials)), *[at for _, at in kills], Decimal(137)]
+    text = (f"Pre-registered target {'met' if met else 'missed'}: {len(kills)} of {len(trials)} planned kills of the analysis worker "
+            f"confirmed, at " + ", ".join(fixed(at, 1) for _, at in kills[:-1]) + f" and {fixed(kills[-1][1], 1)} s after its launch "
+            "(exit 137)")
+    for trial in natural:
+        attempt = trial["interrupted"]
+        values += [Decimal(trial["number"]), dec(attempt["seconds"]), Decimal(attempt["exit"]), dec(trial["planned_worker_elapsed_s"])]
+        moved = (" with the UGen300 enumerating again at a new USB address"
+                 if trial["after_interruption"] != attempt["device_before"] else "")
+        text += (f"; in trial {trial['number']} the attempt ended by itself after {fixed(attempt['seconds'], 1)} s (exit "
+                 f"{attempt['exit']}){moved}, before the planned {fixed(trial['planned_worker_elapsed_s'], 0)} s kill")
+    values += [Decimal(len(replays)), Decimal(len(trials)), Decimal(0), Decimal(0), Decimal(0), dec(clean["seconds"]),
+               Decimal(clean["totals"]["verified_ok"]), Decimal(clean["totals"]["records"]), Decimal(clean["totals"]["candidates"]),
+               min(gaps), max(gaps)]
+    text += (f". {len(replays)} of {len(trials)} full-night replays completed with 0 lost, 0 extra and 0 duplicated candidates "
+             f"against the clean control night ({fixed(clean['seconds'], 0)} s, {clean['totals']['verified_ok']} of "
+             f"{clean['totals']['records']} event records verified, {clean['totals']['candidates']} candidates), "
+             f"{fixed(min(gaps), 0)}–{fixed(max(gaps), 0)} s from kill to completed night")
+    addresses = "; ".join(f"trial {t['number']}: {t['interrupted']['device_before']} to {t['after_interruption']}" for t in natural)
+    return [
+        Fact("remedy.replay", values, text, f"`{base}/result.json`, `{base}/controller.log`",
+             f"{POST_SETTING}; detector v5 HEF and Qwen2-VL-2B HEF; the installed demo-site night harness of the workflow soaks for "
+             f"the clean night and every replay, each in a fresh process and runtime; kill delays drawn with seed {result['seed']} "
+             f"from five bands of the clean worker's wall time; `{POST}/fault_night.py`",
+             "A valid replay matches the clean night's detection, draft, candidate, event and verified-record fingerprints; candidates "
+             "are compared by file, candidate, start, end and peak with multiplicity. Pre-registered target (PREREG2.md E8): five "
+             "confirmed kills and five valid replays, each trial at most 900 s from the start of the interrupted attempt to the "
+             f"replay's exit: {'met' if met else 'missed'} (longest trial {fixed(max(ends), 0)} s). USB address change ({addresses}); "
+             "that attempt's replay also completed and matched the clean night."),
+    ]
+
+
 def remedy(root: Path) -> list:
     """Stage I device targets revisited on the UGen300 at 3 A, pre-registered 2026-12-08 (data/evaluation/stage2/remedy-1208)."""
     prints = soak_fingerprints(root)
     soak01, window = remedy_soak01(root, prints)
+    post = (remedy_strict_prompt(root) + remedy_replay(root)) if (root / POST).is_dir() else []
     return (remedy_scheduler(root) + remedy_short_calls(root) + remedy_capacity(root) + remedy_smoke(root, prints) + [soak01]
             + [netwatch(root, f"{REMEDY_RUNS}/netwatch-soak01/samples.ndjson", "remedy.offline_soak01", "soak01", window)]
-            + remedy_soak02(root, prints))
+            + remedy_soak02(root, prints) + post)
 
 
 RECALL_UP = f"{EVAL}/stage2/recall-up"

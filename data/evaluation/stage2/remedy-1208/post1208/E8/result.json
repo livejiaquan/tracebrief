@@ -1,0 +1,907 @@
+{
+  "mode": "E8",
+  "started_utc": "2026-12-08T22:23:29.681001+00:00",
+  "status": "target_missed",
+  "setup": "AC, direct Thunderbolt 4 USB-C port, no other workload",
+  "soak": {
+    "file": "<TB_HOME>\\remedy-1208\\runs\\soak02\\result.json",
+    "sha256": "9dae8785e6353e3f7de0c8434c10edaca87d6ea86bc8bbbd3e192965b83c220c",
+    "result": {
+      "mode": "soak",
+      "first_attempt_span_h": 12.09287633777777,
+      "logical_nights": 133,
+      "smoke_pass": null,
+      "raw_successes": 132,
+      "raw_failures": 1,
+      "raw_pass": false,
+      "policy_successes": 133,
+      "policy_failures": 0,
+      "policy_pass": true,
+      "eligible": 1,
+      "retried": 1,
+      "recovered": 1,
+      "recorded_inputs_unchanged": true,
+      "reason": "scheduled end",
+      "retry_observed_recovery": true,
+      "retry_added_seconds": [
+        352.15885480027646
+      ]
+    }
+  },
+  "kit_files": {
+    "fault_night.py": "f3989641c41e23b334b2a9823c916946190f42e1a82a1c4b957df946b57c80bf",
+    "look_trials.py": "2207ecfa134b2a88ed651e80589161bba15c2f6e58aa68d3373c45593e68fd05",
+    "pipoff.ps1": "414cebc5ac5d8cd07dddadbf1a9e1416d82ca864bfab82adabf4b2f02cffa563",
+    "prep_speech.py": "e9e8c731a39b2ef4e32aa6a4ff76a35b8f88661656f0a7f489125ae968dad84d",
+    "PREREG2.md": "4d19d69075e528c45c50bc3f771cd4a4e8ff6957225a21f3dab7950fd8cc70e1",
+    "run2.ps1": "b6bda036e541b8d5c1bc3eb46147254f2e60bf141041b49d976c2aa12949be82",
+    "run2.py": "b1c8bf77a051c72e548f7da6f69bd2589a2209276f018f4cd9f50f76edf26282",
+    "RUNBOOK2.md": "f79ea96c7af63f16392f4423af73e44d4262d4d565403e7aa8a3c6f039f72567",
+    "voice_trials.py": "d17aac5823d2840d51d93466b2a14ef635c759f35145d547041bb3a8317ae802"
+  },
+  "scan_before": "usb/001:012",
+  "harness_files": {
+    "<TB_HOME>\\lab\\workflow-soak\\night_ws.ps1": "64642b1714453dc443aef588612bd8d534b7e6d5206fce24a3301facdb56ca3e",
+    "<TB_HOME>\\hef\\hailo-manifest.json": "a06dd1f275ec448930a23f50c09653a3694374c91871eb89b56e6ed608e630c1",
+    "<TB_HOME>\\lab\\workflow-soak\\soak_extra.py": "f10e832c73a701fa88d047db898fbd8f23f2be7e3810c1002ff54baee57f718a",
+    "<TB_HOME>\\repo\\scripts\\make_demo_site.py": "3e1b616197c0a91abbbe150df2b3b9088bad4d57a6e2421f2b9da5d37ca8595b",
+    "<TB_HOME>\\repo\\data\\evaluation\\stage2\\device\\run_phases.py": "c6749630bd2a9d75ef77f68e767af1027a8afb221f5239771f685d647fef836b",
+    "<TB_HOME>\\_scripts\\run_phases_lab.py": "429e7e5dc1b852b4572d6e7016b525b6a226f50b611425d5c1e0346ae45cd5eb",
+    "<TB_HOME>\\_scripts\\verify_events_lab.py": "da060a6b777a5e8590b583f342d59685b65cd1d8c4f65206c7f619ae480746ea",
+    "<TB_HOME>\\_scripts\\extract_night.py": "87fe6c0a8ebf7a8126e163c452907178e79a04c90ed57d1f8db7a45331005582",
+    "<TB_HOME>\\repo\\src\\tracebrief\\hailo_backend.py": "aa4ebb1712aab4b671f8b2819322d2eda0e937e5c88f2e55a13e129cfcdacc2d",
+    "<TB_HOME>\\repo\\src\\tracebrief\\device_pipeline.py": "1ff56a6321fcaaf55cbd67145f03bf7d41ccc8b63f95062a970c75f7d98b8ee0",
+    "<TB_HOME>\\repo\\src\\tracebrief\\scan.py": "e52a801f68bbc854827380a6184b4bd41d700c56186da6c89c2777ab414fbd9a",
+    "<TB_HOME>\\repo\\data\\samples\\manifest.json": "58d431b529399aebad4857c85fbdbc98589c99df277e2b011440dd63f9afcf91",
+    "<TB_HOME>\\repo\\data\\samples\\warehouse-1.mp4": "802f70b61ac677b13168acf80e07469b7b94684ef724ef7b60b3da3111957344",
+    "<TB_HOME>\\repo\\data\\samples\\warehouse-2.mp4": "5526031c48b897fda889d1e8a533a7dbbeaeeec1b5fe4fc5c7faa5806cd60c98",
+    "<TB_HOME>\\repo\\data\\samples\\warehouse-3.mp4": "14d7b0dd8ab53529151ca49cf2c9d2e741900f077384148a017eacaa8a504f2a"
+  },
+  "identity": {
+    "hailort_version": "5.3.2",
+    "devices": [
+      {
+        "id": "usb/001:012",
+        "architecture": "HAILO10H",
+        "firmware": "5.3.2 (release,app)",
+        "serial_number": null,
+        "part_number": null,
+        "product_name": null
+      }
+    ]
+  },
+  "models": {
+    "detector": {
+      "path": "<TB_HOME>\\hef\\yolox_s_warehouse_v5_o2s_max.hef",
+      "file": "yolox_s_warehouse_v5_o2s_max.hef",
+      "sha256": "14296717d80dd5da06660a9726eba7975e0e02bcfdc6cbfcac531b20f6706013",
+      "source": "scripts/hailo/compile_yolox_hef.py --optimization-level 2 with compiler_optimization_level=max (build o2s_max, 3 contexts: Dataflow Compiler 5.3.0, calibration from training pools only, QFT 1,024 frames x 4 epochs) from weights/yolox-s-warehouse-v5.onnx (Fast search, detector v5; the app applies its confidence 0.40)",
+      "hash_s": 0.015,
+      "onnx_sha256": "35981c6de5815c824c328b397d368b0d84633fa34599ba271ef4b945d56b2f07"
+    },
+    "vlm": {
+      "path": "<TB_HOME>\\hef\\Qwen2-VL-2B-Instruct.hef",
+      "file": "Qwen2-VL-2B-Instruct.hef",
+      "sha256": "7b2a8ee15269172a6b5e63690ac88d3e59ff9eeaacb3d99d6e1049bc59fbc407",
+      "source": "https://dev-public.hailo.ai/v5.3.0/blob/Qwen2-VL-2B-Instruct.hef",
+      "hash_s": 3.971,
+      "onnx_sha256": null
+    }
+  },
+  "clean": {
+    "pid": 5228,
+    "exit": 0,
+    "seconds": 313.36,
+    "end_tick": 2241058.2576546,
+    "complete_artifacts": true,
+    "jobs": 8,
+    "files": 9,
+    "files_done": 8,
+    "totals": {
+      "records": 8,
+      "verified_ok": 8,
+      "candidates": 9,
+      "events": 8,
+      "ranked": 9,
+      "layer_problems": 0
+    },
+    "analysis_wall_s": 290.958,
+    "analysis_exit": 0,
+    "phases_never_interleaved": true,
+    "detection_fingerprint": "b6a10a4db3fa936ce5ae848c86cee1c8c245ede24cba901515e89992854f836d",
+    "draft_fingerprint": "67d33c807089aa213de66ce88599f3ba73ad73d10f7720316b149f1f1edb5017",
+    "candidate_keys": [
+      [
+        "CAM01_20261104_194000.mp4",
+        "event-001",
+        0.0,
+        9.0,
+        3.0
+      ],
+      [
+        "CAM01_20261104_194000.mp4",
+        "event-002",
+        13.0,
+        19.0,
+        18.0
+      ],
+      [
+        "CAM01_20261105_021500.mp4",
+        "event-001",
+        2.0,
+        9.0,
+        5.0
+      ],
+      [
+        "CAM02_20261104_221000.mp4",
+        "event-001",
+        3.0,
+        9.0,
+        8.0
+      ],
+      [
+        "CAM02_20261105_043000.mp4",
+        "event-001",
+        0.0,
+        9.0,
+        3.0
+      ],
+      [
+        "CAM03/20261104/231500.mp4",
+        "event-001",
+        2.0,
+        19.0,
+        5.0
+      ],
+      [
+        "CAM03/20261105/051000.mp4",
+        "event-001",
+        3.0,
+        9.0,
+        8.0
+      ],
+      [
+        "CAM04/export-0001.mp4",
+        "event-001",
+        0.0,
+        9.0,
+        3.0
+      ],
+      [
+        "CAM04/export-0002.mp4",
+        "event-001",
+        2.0,
+        9.0,
+        5.0
+      ]
+    ],
+    "candidate_fingerprint": "a85392ec838b13573d823760a768ad398bff52fc10c9fdd60ba905dfaf96d608",
+    "event_fingerprint": "0500988813391c5ff0d51cd8814170f7a470c1c7d20aafb81c5e1d86efe82e72",
+    "verified_record_fingerprint": "365052dbe21cee0c345e2b63cd091d1ff570082ffa72c60d17c80deff0b3ef1b",
+    "verified_record_sources": [
+      "CAM01_20261104_194000.mp4",
+      "CAM01_20261105_021500.mp4",
+      "CAM02_20261104_221000.mp4",
+      "CAM02_20261105_043000.mp4",
+      "CAM03/20261104/231500.mp4",
+      "CAM03/20261105/051000.mp4",
+      "CAM04/export-0001.mp4",
+      "CAM04/export-0002.mp4"
+    ],
+    "summary_candidate_count": 9,
+    "device_before": "usb/001:012",
+    "device_after": "usb/001:012"
+  },
+  "seed": 20261208,
+  "clean_worker_s": 305.3326821,
+  "planned_delay_s": [
+    44.57641608392231,
+    94.8298685672103,
+    136.85409422011256,
+    186.48939964214267,
+    222.42774651379426
+  ],
+  "trials": [
+    {
+      "number": 1,
+      "planned_worker_elapsed_s": 44.57641608392231,
+      "interrupted": {
+        "pid": 9300,
+        "exit": 137,
+        "seconds": 53.119,
+        "end_tick": 2241119.47211,
+        "complete_artifacts": false,
+        "device_before": "usb/001:012"
+      },
+      "injection": {
+        "analysis_pid": 19920,
+        "injector_pid": 4896,
+        "started_utc": "2026-12-08T22:29:04.804459+00:00",
+        "planned_worker_elapsed_s": 44.57641608392231,
+        "killed": true,
+        "job_files_at_injection": 8,
+        "attempt_utc": "2026-12-08T22:29:49.379893+00:00",
+        "injection_tick": 2241118.7713349,
+        "actual_worker_elapsed_s": 44.573,
+        "worker_exit": 1209139205,
+        "job_files_after_exit": 8
+      },
+      "after_interruption": "usb/001:012",
+      "replay": {
+        "pid": 14200,
+        "exit": 0,
+        "seconds": 315.422,
+        "end_tick": 2241442.9634205,
+        "complete_artifacts": true,
+        "jobs": 8,
+        "files": 9,
+        "files_done": 8,
+        "totals": {
+          "records": 8,
+          "verified_ok": 8,
+          "candidates": 9,
+          "events": 8,
+          "ranked": 9,
+          "layer_problems": 0
+        },
+        "analysis_wall_s": 291.904,
+        "analysis_exit": 0,
+        "phases_never_interleaved": true,
+        "detection_fingerprint": "b6a10a4db3fa936ce5ae848c86cee1c8c245ede24cba901515e89992854f836d",
+        "draft_fingerprint": "67d33c807089aa213de66ce88599f3ba73ad73d10f7720316b149f1f1edb5017",
+        "candidate_keys": [
+          [
+            "CAM01_20261104_194000.mp4",
+            "event-001",
+            0.0,
+            9.0,
+            3.0
+          ],
+          [
+            "CAM01_20261104_194000.mp4",
+            "event-002",
+            13.0,
+            19.0,
+            18.0
+          ],
+          [
+            "CAM01_20261105_021500.mp4",
+            "event-001",
+            2.0,
+            9.0,
+            5.0
+          ],
+          [
+            "CAM02_20261104_221000.mp4",
+            "event-001",
+            3.0,
+            9.0,
+            8.0
+          ],
+          [
+            "CAM02_20261105_043000.mp4",
+            "event-001",
+            0.0,
+            9.0,
+            3.0
+          ],
+          [
+            "CAM03/20261104/231500.mp4",
+            "event-001",
+            2.0,
+            19.0,
+            5.0
+          ],
+          [
+            "CAM03/20261105/051000.mp4",
+            "event-001",
+            3.0,
+            9.0,
+            8.0
+          ],
+          [
+            "CAM04/export-0001.mp4",
+            "event-001",
+            0.0,
+            9.0,
+            3.0
+          ],
+          [
+            "CAM04/export-0002.mp4",
+            "event-001",
+            2.0,
+            9.0,
+            5.0
+          ]
+        ],
+        "candidate_fingerprint": "a85392ec838b13573d823760a768ad398bff52fc10c9fdd60ba905dfaf96d608",
+        "event_fingerprint": "0500988813391c5ff0d51cd8814170f7a470c1c7d20aafb81c5e1d86efe82e72",
+        "verified_record_fingerprint": "365052dbe21cee0c345e2b63cd091d1ff570082ffa72c60d17c80deff0b3ef1b",
+        "verified_record_sources": [
+          "CAM01_20261104_194000.mp4",
+          "CAM01_20261105_021500.mp4",
+          "CAM02_20261104_221000.mp4",
+          "CAM02_20261105_043000.mp4",
+          "CAM03/20261104/231500.mp4",
+          "CAM03/20261105/051000.mp4",
+          "CAM04/export-0001.mp4",
+          "CAM04/export-0002.mp4"
+        ],
+        "summary_candidate_count": 9,
+        "device_before": "usb/001:012"
+      },
+      "end_to_end_observed_s": 376.617,
+      "time_to_completed_night_s": 376.617,
+      "kill_to_completed_night_s": 324.192,
+      "candidate_matches_clean": true,
+      "event_matches_clean": true,
+      "verified_record_matches_clean": true,
+      "lost_candidates": 0,
+      "extra_candidates": 0,
+      "duplicated_candidates": 0,
+      "pass": true,
+      "after_replay": "usb/001:012"
+    },
+    {
+      "number": 2,
+      "planned_worker_elapsed_s": 94.8298685672103,
+      "interrupted": {
+        "pid": 17220,
+        "exit": 137,
+        "seconds": 102.75,
+        "end_tick": 2241553.8044344,
+        "complete_artifacts": false,
+        "device_before": "usb/001:012"
+      },
+      "injection": {
+        "analysis_pid": 20040,
+        "injector_pid": 20364,
+        "started_utc": "2026-12-08T22:35:28.866065+00:00",
+        "planned_worker_elapsed_s": 94.8298685672103,
+        "killed": true,
+        "job_files_at_injection": 8,
+        "attempt_utc": "2026-12-08T22:37:03.698507+00:00",
+        "injection_tick": 2241553.0903549,
+        "actual_worker_elapsed_s": 94.82,
+        "worker_exit": 1209139205,
+        "job_files_after_exit": 8
+      },
+      "after_interruption": "usb/001:012",
+      "replay": {
+        "pid": 14092,
+        "exit": 0,
+        "seconds": 313.969,
+        "end_tick": 2241875.8344156,
+        "complete_artifacts": true,
+        "jobs": 8,
+        "files": 9,
+        "files_done": 8,
+        "totals": {
+          "records": 8,
+          "verified_ok": 8,
+          "candidates": 9,
+          "events": 8,
+          "ranked": 9,
+          "layer_problems": 0
+        },
+        "analysis_wall_s": 291.023,
+        "analysis_exit": 0,
+        "phases_never_interleaved": true,
+        "detection_fingerprint": "b6a10a4db3fa936ce5ae848c86cee1c8c245ede24cba901515e89992854f836d",
+        "draft_fingerprint": "67d33c807089aa213de66ce88599f3ba73ad73d10f7720316b149f1f1edb5017",
+        "candidate_keys": [
+          [
+            "CAM01_20261104_194000.mp4",
+            "event-001",
+            0.0,
+            9.0,
+            3.0
+          ],
+          [
+            "CAM01_20261104_194000.mp4",
+            "event-002",
+            13.0,
+            19.0,
+            18.0
+          ],
+          [
+            "CAM01_20261105_021500.mp4",
+            "event-001",
+            2.0,
+            9.0,
+            5.0
+          ],
+          [
+            "CAM02_20261104_221000.mp4",
+            "event-001",
+            3.0,
+            9.0,
+            8.0
+          ],
+          [
+            "CAM02_20261105_043000.mp4",
+            "event-001",
+            0.0,
+            9.0,
+            3.0
+          ],
+          [
+            "CAM03/20261104/231500.mp4",
+            "event-001",
+            2.0,
+            19.0,
+            5.0
+          ],
+          [
+            "CAM03/20261105/051000.mp4",
+            "event-001",
+            3.0,
+            9.0,
+            8.0
+          ],
+          [
+            "CAM04/export-0001.mp4",
+            "event-001",
+            0.0,
+            9.0,
+            3.0
+          ],
+          [
+            "CAM04/export-0002.mp4",
+            "event-001",
+            2.0,
+            9.0,
+            5.0
+          ]
+        ],
+        "candidate_fingerprint": "a85392ec838b13573d823760a768ad398bff52fc10c9fdd60ba905dfaf96d608",
+        "event_fingerprint": "0500988813391c5ff0d51cd8814170f7a470c1c7d20aafb81c5e1d86efe82e72",
+        "verified_record_fingerprint": "365052dbe21cee0c345e2b63cd091d1ff570082ffa72c60d17c80deff0b3ef1b",
+        "verified_record_sources": [
+          "CAM01_20261104_194000.mp4",
+          "CAM01_20261105_021500.mp4",
+          "CAM02_20261104_221000.mp4",
+          "CAM02_20261105_043000.mp4",
+          "CAM03/20261104/231500.mp4",
+          "CAM03/20261105/051000.mp4",
+          "CAM04/export-0001.mp4",
+          "CAM04/export-0002.mp4"
+        ],
+        "summary_candidate_count": 9,
+        "device_before": "usb/001:012"
+      },
+      "end_to_end_observed_s": 424.783,
+      "time_to_completed_night_s": 424.783,
+      "kill_to_completed_night_s": 322.744,
+      "candidate_matches_clean": true,
+      "event_matches_clean": true,
+      "verified_record_matches_clean": true,
+      "lost_candidates": 0,
+      "extra_candidates": 0,
+      "duplicated_candidates": 0,
+      "pass": true,
+      "after_replay": "usb/001:012"
+    },
+    {
+      "number": 3,
+      "planned_worker_elapsed_s": 136.85409422011256,
+      "interrupted": {
+        "pid": 12836,
+        "exit": 137,
+        "seconds": 145.367,
+        "end_tick": 2242029.2826071,
+        "complete_artifacts": false,
+        "device_before": "usb/001:012"
+      },
+      "injection": {
+        "analysis_pid": 3316,
+        "injector_pid": 5656,
+        "started_utc": "2026-12-08T22:42:42.303279+00:00",
+        "planned_worker_elapsed_s": 136.85409422011256,
+        "killed": true,
+        "job_files_at_injection": 8,
+        "attempt_utc": "2026-12-08T22:44:59.159612+00:00",
+        "injection_tick": 2242028.5504814,
+        "actual_worker_elapsed_s": 136.852,
+        "worker_exit": 1209139205,
+        "job_files_after_exit": 8
+      },
+      "after_interruption": "usb/001:012",
+      "replay": {
+        "pid": 10636,
+        "exit": 0,
+        "seconds": 332.397,
+        "end_tick": 2242369.7361433,
+        "complete_artifacts": true,
+        "jobs": 8,
+        "files": 9,
+        "files_done": 8,
+        "totals": {
+          "records": 8,
+          "verified_ok": 8,
+          "candidates": 9,
+          "events": 8,
+          "ranked": 9,
+          "layer_problems": 0
+        },
+        "analysis_wall_s": 309.168,
+        "analysis_exit": 0,
+        "phases_never_interleaved": true,
+        "detection_fingerprint": "b6a10a4db3fa936ce5ae848c86cee1c8c245ede24cba901515e89992854f836d",
+        "draft_fingerprint": "67d33c807089aa213de66ce88599f3ba73ad73d10f7720316b149f1f1edb5017",
+        "candidate_keys": [
+          [
+            "CAM01_20261104_194000.mp4",
+            "event-001",
+            0.0,
+            9.0,
+            3.0
+          ],
+          [
+            "CAM01_20261104_194000.mp4",
+            "event-002",
+            13.0,
+            19.0,
+            18.0
+          ],
+          [
+            "CAM01_20261105_021500.mp4",
+            "event-001",
+            2.0,
+            9.0,
+            5.0
+          ],
+          [
+            "CAM02_20261104_221000.mp4",
+            "event-001",
+            3.0,
+            9.0,
+            8.0
+          ],
+          [
+            "CAM02_20261105_043000.mp4",
+            "event-001",
+            0.0,
+            9.0,
+            3.0
+          ],
+          [
+            "CAM03/20261104/231500.mp4",
+            "event-001",
+            2.0,
+            19.0,
+            5.0
+          ],
+          [
+            "CAM03/20261105/051000.mp4",
+            "event-001",
+            3.0,
+            9.0,
+            8.0
+          ],
+          [
+            "CAM04/export-0001.mp4",
+            "event-001",
+            0.0,
+            9.0,
+            3.0
+          ],
+          [
+            "CAM04/export-0002.mp4",
+            "event-001",
+            2.0,
+            9.0,
+            5.0
+          ]
+        ],
+        "candidate_fingerprint": "a85392ec838b13573d823760a768ad398bff52fc10c9fdd60ba905dfaf96d608",
+        "event_fingerprint": "0500988813391c5ff0d51cd8814170f7a470c1c7d20aafb81c5e1d86efe82e72",
+        "verified_record_fingerprint": "365052dbe21cee0c345e2b63cd091d1ff570082ffa72c60d17c80deff0b3ef1b",
+        "verified_record_sources": [
+          "CAM01_20261104_194000.mp4",
+          "CAM01_20261105_021500.mp4",
+          "CAM02_20261104_221000.mp4",
+          "CAM02_20261105_043000.mp4",
+          "CAM03/20261104/231500.mp4",
+          "CAM03/20261105/051000.mp4",
+          "CAM04/export-0001.mp4",
+          "CAM04/export-0002.mp4"
+        ],
+        "summary_candidate_count": 9,
+        "device_before": "usb/001:012"
+      },
+      "end_to_end_observed_s": 485.825,
+      "time_to_completed_night_s": 485.825,
+      "kill_to_completed_night_s": 341.186,
+      "candidate_matches_clean": true,
+      "event_matches_clean": true,
+      "verified_record_matches_clean": true,
+      "lost_candidates": 0,
+      "extra_candidates": 0,
+      "duplicated_candidates": 0,
+      "pass": true,
+      "after_replay": "usb/001:012"
+    },
+    {
+      "number": 4,
+      "planned_worker_elapsed_s": 186.48939964214267,
+      "interrupted": {
+        "pid": 19864,
+        "exit": 72,
+        "seconds": 13.66,
+        "end_tick": 2242391.4866,
+        "complete_artifacts": false,
+        "device_before": "usb/001:012"
+      },
+      "injection": {
+        "analysis_pid": 23244,
+        "injector_pid": 5476,
+        "started_utc": "2026-12-08T22:50:55.750721+00:00",
+        "planned_worker_elapsed_s": 186.48939964214267,
+        "killed": false,
+        "worker_exit": 0,
+        "job_files_after_exit": 0
+      },
+      "after_interruption": "usb/001:013",
+      "replay": {
+        "pid": 17224,
+        "exit": 0,
+        "seconds": 329.032,
+        "end_tick": 2242728.5805227,
+        "complete_artifacts": true,
+        "jobs": 8,
+        "files": 9,
+        "files_done": 8,
+        "totals": {
+          "records": 8,
+          "verified_ok": 8,
+          "candidates": 9,
+          "events": 8,
+          "ranked": 9,
+          "layer_problems": 0
+        },
+        "analysis_wall_s": 303.129,
+        "analysis_exit": 0,
+        "phases_never_interleaved": true,
+        "detection_fingerprint": "b6a10a4db3fa936ce5ae848c86cee1c8c245ede24cba901515e89992854f836d",
+        "draft_fingerprint": "67d33c807089aa213de66ce88599f3ba73ad73d10f7720316b149f1f1edb5017",
+        "candidate_keys": [
+          [
+            "CAM01_20261104_194000.mp4",
+            "event-001",
+            0.0,
+            9.0,
+            3.0
+          ],
+          [
+            "CAM01_20261104_194000.mp4",
+            "event-002",
+            13.0,
+            19.0,
+            18.0
+          ],
+          [
+            "CAM01_20261105_021500.mp4",
+            "event-001",
+            2.0,
+            9.0,
+            5.0
+          ],
+          [
+            "CAM02_20261104_221000.mp4",
+            "event-001",
+            3.0,
+            9.0,
+            8.0
+          ],
+          [
+            "CAM02_20261105_043000.mp4",
+            "event-001",
+            0.0,
+            9.0,
+            3.0
+          ],
+          [
+            "CAM03/20261104/231500.mp4",
+            "event-001",
+            2.0,
+            19.0,
+            5.0
+          ],
+          [
+            "CAM03/20261105/051000.mp4",
+            "event-001",
+            3.0,
+            9.0,
+            8.0
+          ],
+          [
+            "CAM04/export-0001.mp4",
+            "event-001",
+            0.0,
+            9.0,
+            3.0
+          ],
+          [
+            "CAM04/export-0002.mp4",
+            "event-001",
+            2.0,
+            9.0,
+            5.0
+          ]
+        ],
+        "candidate_fingerprint": "a85392ec838b13573d823760a768ad398bff52fc10c9fdd60ba905dfaf96d608",
+        "event_fingerprint": "0500988813391c5ff0d51cd8814170f7a470c1c7d20aafb81c5e1d86efe82e72",
+        "verified_record_fingerprint": "365052dbe21cee0c345e2b63cd091d1ff570082ffa72c60d17c80deff0b3ef1b",
+        "verified_record_sources": [
+          "CAM01_20261104_194000.mp4",
+          "CAM01_20261105_021500.mp4",
+          "CAM02_20261104_221000.mp4",
+          "CAM02_20261105_043000.mp4",
+          "CAM03/20261104/231500.mp4",
+          "CAM03/20261105/051000.mp4",
+          "CAM04/export-0001.mp4",
+          "CAM04/export-0002.mp4"
+        ],
+        "summary_candidate_count": 9,
+        "device_before": "usb/001:013"
+      },
+      "end_to_end_observed_s": 350.758,
+      "time_to_completed_night_s": 350.758,
+      "candidate_matches_clean": true,
+      "event_matches_clean": true,
+      "verified_record_matches_clean": true,
+      "lost_candidates": 0,
+      "extra_candidates": 0,
+      "duplicated_candidates": 0,
+      "pass": false,
+      "after_replay": "usb/001:013"
+    },
+    {
+      "number": 5,
+      "planned_worker_elapsed_s": 222.42774651379426,
+      "interrupted": {
+        "pid": 17172,
+        "exit": 137,
+        "seconds": 230.46,
+        "end_tick": 2242967.1486409,
+        "complete_artifacts": false,
+        "device_before": "usb/001:013"
+      },
+      "injection": {
+        "analysis_pid": 16300,
+        "injector_pid": 13008,
+        "started_utc": "2026-12-08T22:56:54.523281+00:00",
+        "planned_worker_elapsed_s": 222.42774651379426,
+        "killed": true,
+        "job_files_at_injection": 8,
+        "attempt_utc": "2026-12-08T23:00:36.967144+00:00",
+        "injection_tick": 2242966.3578297,
+        "actual_worker_elapsed_s": 222.442,
+        "worker_exit": 1209139205,
+        "job_files_after_exit": 8
+      },
+      "after_interruption": "usb/001:013",
+      "replay": {
+        "pid": 17432,
+        "exit": 0,
+        "seconds": 324.502,
+        "end_tick": 2243299.7105655,
+        "complete_artifacts": true,
+        "jobs": 8,
+        "files": 9,
+        "files_done": 8,
+        "totals": {
+          "records": 8,
+          "verified_ok": 8,
+          "candidates": 9,
+          "events": 8,
+          "ranked": 9,
+          "layer_problems": 0
+        },
+        "analysis_wall_s": 301.55,
+        "analysis_exit": 0,
+        "phases_never_interleaved": true,
+        "detection_fingerprint": "b6a10a4db3fa936ce5ae848c86cee1c8c245ede24cba901515e89992854f836d",
+        "draft_fingerprint": "67d33c807089aa213de66ce88599f3ba73ad73d10f7720316b149f1f1edb5017",
+        "candidate_keys": [
+          [
+            "CAM01_20261104_194000.mp4",
+            "event-001",
+            0.0,
+            9.0,
+            3.0
+          ],
+          [
+            "CAM01_20261104_194000.mp4",
+            "event-002",
+            13.0,
+            19.0,
+            18.0
+          ],
+          [
+            "CAM01_20261105_021500.mp4",
+            "event-001",
+            2.0,
+            9.0,
+            5.0
+          ],
+          [
+            "CAM02_20261104_221000.mp4",
+            "event-001",
+            3.0,
+            9.0,
+            8.0
+          ],
+          [
+            "CAM02_20261105_043000.mp4",
+            "event-001",
+            0.0,
+            9.0,
+            3.0
+          ],
+          [
+            "CAM03/20261104/231500.mp4",
+            "event-001",
+            2.0,
+            19.0,
+            5.0
+          ],
+          [
+            "CAM03/20261105/051000.mp4",
+            "event-001",
+            3.0,
+            9.0,
+            8.0
+          ],
+          [
+            "CAM04/export-0001.mp4",
+            "event-001",
+            0.0,
+            9.0,
+            3.0
+          ],
+          [
+            "CAM04/export-0002.mp4",
+            "event-001",
+            2.0,
+            9.0,
+            5.0
+          ]
+        ],
+        "candidate_fingerprint": "a85392ec838b13573d823760a768ad398bff52fc10c9fdd60ba905dfaf96d608",
+        "event_fingerprint": "0500988813391c5ff0d51cd8814170f7a470c1c7d20aafb81c5e1d86efe82e72",
+        "verified_record_fingerprint": "365052dbe21cee0c345e2b63cd091d1ff570082ffa72c60d17c80deff0b3ef1b",
+        "verified_record_sources": [
+          "CAM01_20261104_194000.mp4",
+          "CAM01_20261105_021500.mp4",
+          "CAM02_20261104_221000.mp4",
+          "CAM02_20261105_043000.mp4",
+          "CAM03/20261104/231500.mp4",
+          "CAM03/20261105/051000.mp4",
+          "CAM04/export-0001.mp4",
+          "CAM04/export-0002.mp4"
+        ],
+        "summary_candidate_count": 9,
+        "device_before": "usb/001:013"
+      },
+      "end_to_end_observed_s": 563.027,
+      "time_to_completed_night_s": 563.027,
+      "kill_to_completed_night_s": 333.353,
+      "candidate_matches_clean": true,
+      "event_matches_clean": true,
+      "verified_record_matches_clean": true,
+      "lost_candidates": 0,
+      "extra_candidates": 0,
+      "duplicated_candidates": 0,
+      "pass": true
+    }
+  ],
+  "successful_kills": 4,
+  "completed_replays": 5,
+  "passing_trials": 4,
+  "harness_unchanged": true,
+  "target_met": false,
+  "scan_after": "usb/001:013",
+  "finished_utc": "2026-12-08T23:06:18.517759+00:00"
+}

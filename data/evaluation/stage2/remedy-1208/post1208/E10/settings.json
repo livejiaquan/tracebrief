@@ -1,0 +1,55 @@
+{
+  "identity": {
+    "hailort_version": "5.3.2",
+    "devices": [
+      {
+        "id": "usb/001:012",
+        "architecture": "HAILO10H",
+        "firmware": "5.3.2 (release,app)",
+        "serial_number": null,
+        "part_number": null,
+        "product_name": null
+      }
+    ]
+  },
+  "model": {
+    "path": "<TB_HOME>\\hef\\Qwen2-VL-2B-Instruct.hef",
+    "file": "Qwen2-VL-2B-Instruct.hef",
+    "sha256": "7b2a8ee15269172a6b5e63690ac88d3e59ff9eeaacb3d99d6e1049bc59fbc407",
+    "source": "https://dev-public.hailo.ai/v5.3.0/blob/Qwen2-VL-2B-Instruct.hef",
+    "hash_s": 5.818,
+    "onnx_sha256": null
+  },
+  "system_prompt": "You are a helpful assistant that can see images.",
+  "seed": 19,
+  "prompts": {
+    "look-v2-fast": {
+      "text": "This image is cropped from a warehouse CCTV frame. Answer two questions, each with one word.\nIs a forklift or similar powered industrial truck visible?\nIs a person visible?\nAnswer each question with yes or no, in this order, separated by a space. Write nothing else, no explanation.",
+      "sha256": "e572f20325bd3eefe5a191d9380630b0bff6e6c6283ea777a0a31b86f3dc7e1c",
+      "max_tokens": 6
+    },
+    "short": {
+      "text": "Is a forklift or similar powered industrial truck visible? Is a person visible? Reply with two yes/no words in that order.",
+      "sha256": "3195f85bd53e04c81eec857db104508ed0047a1f497a61bd8a21a78d5d80f682",
+      "max_tokens": 6
+    }
+  },
+  "record_hashes": {
+    "benchmark.json": "43fc51f03784103a5712a0e6eb038e63255829c35819fa482206ca3fb7735a56",
+    "freeze.json": "b2f0b67c35af50b068ad930ebbe5ca1e5fc9f7543cf9794b5ec0d1f7ae0478c5",
+    "reference.jsonl": "bad2a11ef75e3982a091689a4799068f54b1fe0a61310454d630e3f5f066d182",
+    "development.json": "385586df5e71e814f1aeafa685a8e1b40541622eeadcc34c15149472072bba37"
+  },
+  "repo_files": {
+    "look.py": "daf27b8ead720defbd873bfab4a947f7df5a87e98ba9e7bb245c121021af14bc",
+    "look_fast.py": "ea22ca0a93f977104faf5c54d5971b5028ddfe2885842b69435c2e1f77e400ff",
+    "look_prompt.py": "5e6d7d15f52398423fb82138e169ade837c5e7d2a771802c0f2184d677b375ba",
+    "hailo_backend.py": "aa4ebb1712aab4b671f8b2819322d2eda0e937e5c88f2e55a13e129cfcdacc2d"
+  },
+  "load_s": 10.994,
+  "input_frame_shape": [
+    336,
+    336,
+    3
+  ]
+}

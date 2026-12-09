@@ -1,0 +1,87 @@
+{
+  "mode": "E5",
+  "started_utc": "2026-12-08T21:20:09.647720+00:00",
+  "status": "target_missed",
+  "setup": "AC, direct Thunderbolt 4 USB-C port, no other workload",
+  "soak": {
+    "file": "<TB_HOME>\\remedy-1208\\runs\\soak02\\result.json",
+    "sha256": "9dae8785e6353e3f7de0c8434c10edaca87d6ea86bc8bbbd3e192965b83c220c",
+    "result": {
+      "mode": "soak",
+      "first_attempt_span_h": 12.09287633777777,
+      "logical_nights": 133,
+      "smoke_pass": null,
+      "raw_successes": 132,
+      "raw_failures": 1,
+      "raw_pass": false,
+      "policy_successes": 133,
+      "policy_failures": 0,
+      "policy_pass": true,
+      "eligible": 1,
+      "retried": 1,
+      "recovered": 1,
+      "recorded_inputs_unchanged": true,
+      "reason": "scheduled end",
+      "retry_observed_recovery": true,
+      "retry_added_seconds": [
+        352.15885480027646
+      ]
+    }
+  },
+  "kit_files": {
+    "fault_night.py": "f3989641c41e23b334b2a9823c916946190f42e1a82a1c4b957df946b57c80bf",
+    "look_trials.py": "2207ecfa134b2a88ed651e80589161bba15c2f6e58aa68d3373c45593e68fd05",
+    "pipoff.ps1": "414cebc5ac5d8cd07dddadbf1a9e1416d82ca864bfab82adabf4b2f02cffa563",
+    "prep_speech.py": "e9e8c731a39b2ef4e32aa6a4ff76a35b8f88661656f0a7f489125ae968dad84d",
+    "PREREG2.md": "4d19d69075e528c45c50bc3f771cd4a4e8ff6957225a21f3dab7950fd8cc70e1",
+    "run2.ps1": "b6bda036e541b8d5c1bc3eb46147254f2e60bf141041b49d976c2aa12949be82",
+    "run2.py": "b1c8bf77a051c72e548f7da6f69bd2589a2209276f018f4cd9f50f76edf26282",
+    "RUNBOOK2.md": "f79ea96c7af63f16392f4423af73e44d4262d4d565403e7aa8a3c6f039f72567",
+    "voice_trials.py": "d17aac5823d2840d51d93466b2a14ef635c759f35145d547041bb3a8317ae802"
+  },
+  "scan_before": "usb/001:012",
+  "worker": {
+    "pid": 22240,
+    "exit": 0,
+    "seconds": 2697.33,
+    "end_tick": 2239636.4519357
+  },
+  "measurement": {
+    "arms": {
+      "look-v2-fast": {
+        "crops": 216,
+        "ttft_samples": 216,
+        "ttft_median_s": 1.367,
+        "ttft_mean_s": 1.3681296296296312,
+        "seconds_per_crop_median": 1.952,
+        "seconds_per_crop_mean": 1.9531388888888888,
+        "call_wall_median_s": 1.971,
+        "real_total": 104,
+        "false_total": 112,
+        "real_kept": 103,
+        "false_rejected": 18,
+        "unparseable_real": 0,
+        "unparseable_false": 0
+      },
+      "look-v3": {
+        "crops": 216,
+        "ttft_samples": 216,
+        "ttft_median_s": 1.707,
+        "ttft_mean_s": 1.709398148148148,
+        "seconds_per_crop_median": 9.8875,
+        "seconds_per_crop_mean": 10.409226851851857,
+        "call_wall_median_s": 9.905,
+        "real_total": 104,
+        "false_total": 112,
+        "real_kept": 68,
+        "false_rejected": 64,
+        "unparseable_real": 1,
+        "unparseable_false": 1
+      }
+    },
+    "target_met": false
+  },
+  "target_met": false,
+  "scan_after": "usb/001:012",
+  "finished_utc": "2026-12-08T22:05:15.114666+00:00"
+}
