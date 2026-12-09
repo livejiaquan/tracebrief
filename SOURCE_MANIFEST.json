@@ -2297,8 +2297,8 @@
     },
     {
       "path": "data/evaluation/stage2/device/README.md",
-      "bytes": 9570,
-      "sha256": "63629d79a4de0bf5638c29e34c249068e5f187cec4a65a5ab17c55420ba3056c"
+      "bytes": 9917,
+      "sha256": "cd9581d3aaf804ef82084ab1663d69abb2b8eb8aff62f95302cd21649d62db3c"
     },
     {
       "path": "data/evaluation/stage2/device/bench/bench-o0.json",
