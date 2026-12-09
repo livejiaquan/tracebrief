@@ -22,8 +22,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 22254,
-      "sha256": "d1d0d7900043e3fe7e4377e6da4e4a5a6b118a8e293d28bbe3b149bc62a79811"
+      "bytes": 22385,
+      "sha256": "8a4d3689f72ce95baad4e17c802ec35528d008dcf3d6e41b3d04a8d9178fae1d"
     },
     {
       "path": "config/hailo-manifest.json",
@@ -5468,7 +5468,7 @@
     {
       "path": "docs/FACTS.md",
       "bytes": 165981,
-      "sha256": "1ab4fd039d09032f9e316f1fab1ae8c2b19aee108d4a855503fe5dbdade9b508"
+      "sha256": "110d5c00d11856078d377db5789f6a2af4a58a486fe1ee8b89858e4c7e00db6a"
     },
     {
       "path": "docs/FAQ.md",
@@ -5482,8 +5482,8 @@
     },
     {
       "path": "docs/HARDWARE_PLAN.md",
-      "bytes": 43556,
-      "sha256": "24fee6d109304d2a4e3ffd7b3a6a6e3e8e7409f76c265595c2d7a655d25f0bef"
+      "bytes": 43665,
+      "sha256": "a8f11808a742022b5dcd95c58526047ddc608891ae6f22322428726c665cacd9"
     },
     {
       "path": "docs/INSTALLATION_CHECKS.md",
@@ -5492,8 +5492,8 @@
     },
     {
       "path": "docs/JUDGES.md",
-      "bytes": 9054,
-      "sha256": "4eb675e78f5879166d67da0682cf19365fe6500bd74063c1aec335c06877a8fd"
+      "bytes": 9147,
+      "sha256": "d53f2c9eb4fdadb837ae8754c57fdbd66d09fe2ffaa57d68a61fbac3cba94f33"
     },
     {
       "path": "docs/SOURCES.md",
@@ -5717,8 +5717,8 @@
     },
     {
       "path": "scripts/run_tracebrief.py",
-      "bytes": 9948,
-      "sha256": "e39e4881f5996062ee0bbe7ddf349fbe567c385645d54286f83383eca4546310"
+      "bytes": 11531,
+      "sha256": "00aefff1321a8a103adc8546130edf0e3727c7976353f0eb761b6f5aa2f9d86d"
     },
     {
       "path": "scripts/scan_report.py",
@@ -6052,8 +6052,8 @@
     },
     {
       "path": "tests/test_launcher.py",
-      "bytes": 8746,
-      "sha256": "c3c6494221c356ae36cbb2516ae5da64a6f920e7b2854fd84fa9d428965bdcb3"
+      "bytes": 12634,
+      "sha256": "7b4125123f18a2ba97cab42d897307c7e635bdb796fac019818cf5af38eafedb"
     },
     {
       "path": "tests/test_look_fast.py",

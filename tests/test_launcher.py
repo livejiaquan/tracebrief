@@ -164,3 +164,74 @@ def test_cpu_launch_waits_for_the_server_without_preflight(launcher, monkeypatch
     monkeypatch.setattr(OpenerDirector, "open", unexpected)
     monkeypatch.setattr(launcher.subprocess, "Popen", lambda *args, **kwargs: SimpleNamespace(wait=lambda: 7))
     assert launcher.main(["--set", "TRACEBRIEF_BACKEND=cpu"]) == 7
+
+
+def failing_then_ready(launcher, monkeypatch, failures):
+    """A device start that reports a failed model load `failures` times, then ready; returns the recorded steps."""
+    steps = []
+    elapsed = 0
+
+    def sleep(seconds):
+        nonlocal elapsed
+        elapsed += seconds
+        if seconds == launcher.RETRY_PAUSE_S:
+            steps.append("pause")
+
+    def health(opener, url, **kwargs):
+        failed = steps.count("launch") <= failures
+        state = {"backend": "hailo", "state": "failed", "error": "VLM could not load"} if failed else {"backend": "hailo", "state": "ready"}
+        return io.BytesIO(json.dumps(state).encode())
+
+    def start(*args, **kwargs):
+        steps.append("launch")
+        return SimpleNamespace(poll=lambda: None, wait=lambda **kwargs: 0, terminate=lambda: steps.append("terminate"))
+
+    monkeypatch.setattr(launcher.subprocess, "run", lambda *args, **kwargs: SimpleNamespace(returncode=0))
+    monkeypatch.setattr(launcher.subprocess, "Popen", start)
+    monkeypatch.setattr(OpenerDirector, "open", health)
+    monkeypatch.setattr(launcher, "time", SimpleNamespace(monotonic=lambda: elapsed, sleep=sleep), raising=False)
+    return steps
+
+
+def test_hailo_launch_starts_a_fresh_server_once_after_a_failed_start(launcher, monkeypatch, capsys):
+    steps = failing_then_ready(launcher, monkeypatch, failures=1)
+    assert launcher.main(["--port", "8786", "--set", "TRACEBRIEF_BACKEND=hailo"]) == 0
+    output = capsys.readouterr()
+    assert steps == ["launch", "terminate", "pause", "launch"]  # the failed server is stopped before the next starts
+    assert "VLM could not load" in output.err and "start 1 of 2 failed" in output.err
+    assert "UGen300 backend ready" in output.out
+
+
+def test_hailo_launch_gives_up_after_the_last_start(launcher, monkeypatch, capsys):
+    steps = failing_then_ready(launcher, monkeypatch, failures=2)
+    assert launcher.main(["--port", "8786", "--set", "TRACEBRIEF_BACKEND=hailo"]) == 1
+    assert steps == ["launch", "terminate", "pause", "launch", "terminate"]
+    assert "Open" not in capsys.readouterr().out
+
+
+def test_start_attempts_come_from_the_flag_or_the_config_file(launcher, monkeypatch, tmp_path, capsys):
+    steps = failing_then_ready(launcher, monkeypatch, failures=1)
+    assert launcher.main(["--port", "8786", "--set", "TRACEBRIEF_BACKEND=hailo", "--start-attempts", "1"]) == 1
+    assert steps == ["launch", "terminate"]  # 1 = never start again
+    config = tmp_path / "tracebrief.json"
+    config.write_text(json.dumps({"port": 8786, "start_attempts": 3, "env": {"TRACEBRIEF_BACKEND": "hailo"}}), encoding="utf-8")
+    steps = failing_then_ready(launcher, monkeypatch, failures=2)
+    assert launcher.main(["--config", str(config)]) == 0
+    assert steps.count("launch") == 3 and steps.count("pause") == 2
+
+
+def test_a_server_that_exits_during_start_is_started_again(launcher, monkeypatch, capsys):
+    launches = []
+
+    def start(*args, **kwargs):
+        launches.append(1)
+        exited = len(launches) == 1  # the first server dies before it answers
+        return SimpleNamespace(poll=lambda: 4 if exited else None, wait=lambda **kwargs: 0,
+                               terminate=lambda: pytest.fail("terminated a server that had already exited") if exited else None)
+
+    monkeypatch.setattr(launcher.subprocess, "run", lambda *args, **kwargs: SimpleNamespace(returncode=0))
+    monkeypatch.setattr(launcher.subprocess, "Popen", start)
+    monkeypatch.setattr(OpenerDirector, "open", lambda *args, **kwargs: io.BytesIO(json.dumps({"backend": "hailo", "state": "ready"}).encode()))
+    monkeypatch.setattr(launcher, "time", SimpleNamespace(monotonic=lambda: 0, sleep=lambda seconds: None), raising=False)
+    assert launcher.main(["--port", "8786", "--set", "TRACEBRIEF_BACKEND=hailo"]) == 0
+    assert len(launches) == 2 and "exited with code 4" in capsys.readouterr().err

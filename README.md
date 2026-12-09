@@ -105,7 +105,7 @@ $env:TRACEBRIEF_HAILO_MANIFEST = (Resolve-Path hailo-manifest.local.json).Path
 powershell -ExecutionPolicy Bypass -File scripts\run-tracebrief.ps1 --python $py
 ```
 
-The launcher first runs `scripts\check_setup.py` (HailoRT release, host packages, every HEF against its pin) and stops if a check fails. It prints `UGen300 backend ready` once the models are loaded, and the page header shows **UGEN300 DEVICE**. Open [the workspace](http://127.0.0.1:8765), select **Warehouse interaction 01**, then choose **Review recording**. For the overnight example, stop the single-clip server, generate a sample site and restart with that site's config.
+The launcher first runs `scripts\check_setup.py` (HailoRT release, host packages, every HEF against its pin) and stops if a check fails. It prints `UGen300 backend ready` once the models are loaded, and the page header shows **UGEN300 DEVICE**. If the models fail to load, the launcher stops that server and starts a fresh one once, 8 s later (`--start-attempts`, default 2). Open [the workspace](http://127.0.0.1:8765), select **Warehouse interaction 01**, then choose **Review recording**. For the overnight example, stop the single-clip server, generate a sample site and restart with that site's config.
 
 ```powershell
 & $py scripts\make_demo_site.py --drafts overnight
@@ -130,7 +130,7 @@ Open **Overnight**. The demo site uses the bundled clips. For your own recording
 | Host CPU package energy per recording | CPU-only used <!-- fact: power.ratio -->5.8× as much host package energy | One sample recording repeated on the same laptop. Intel RAPL excludes UGen300 draw, so total system energy was unmeasured. |
 | Full workflow soak | <!-- fact: workflow2.combined -->193 synthetic nights, 191 passed and 2 failed | One synthetic demo site, a fresh analysis process each night, two app builds. Each passing night had <!-- fact: workflow2.draft_methods -->7 accepted device drafts and 2 template fallbacks. Both failures were HailoRT errors while creating the visual-check model at startup, before any job. The next night passed in each case with no replug request logged. |
 | English voice notes | <!-- fact: voice.en_wer -->6.4% (4.8–8.2%) clean WER, 7.4% (5.6–9.9%) with added noise | Whisper-Small on UGen300, synthetic English speech, language selected explicitly. |
-| Automated tests | <!-- fact: tests.collected -->919 collected cases in this release | The development snapshot reported 873. Some public tests require hardware, local models or a browser and skip when unavailable. |
+| Automated tests | <!-- fact: tests.collected -->923 collected cases in this release | The development snapshot reported 873. Some public tests require hardware, local models or a browser and skip when unavailable. |
 
 [Generated facts and underlying records](docs/FACTS.md)
 

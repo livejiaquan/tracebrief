@@ -2,7 +2,7 @@
 """Start TraceBrief on Windows 11 or Ubuntu: find the three environments, set the model paths, run the server.
 
 Usage: python scripts/run_tracebrief.py [--config tracebrief.json] [--install DIR] [--set NAME=VALUE ...]
-                                        [--host 127.0.0.1] [--port 8765] [--dry-run]
+                                        [--host 127.0.0.1] [--port 8765] [--start-attempts 2] [--dry-run]
 
 DIR (default: this checkout) holds .venv-app, .venv-vision and .venv-llm, each with bin/python on
 POSIX or Scripts\\python.exe on Windows, and the models where the download scripts put them
@@ -12,6 +12,10 @@ install folder and set any environment variable; --set overrides both:
     {"install": ".", "port": 8786,
      "env": {"TRACEBRIEF_VLM_MODEL": "../vlm/Qwen2-VL-2B-Instruct-Q4_K_M.gguf",
              "TRACEBRIEF_FFMPEG": "ffmpeg"}}
+
+With TRACEBRIEF_BACKEND=hailo the launcher waits until the UGen300 has loaded its models. If that start fails
+(the server exits or reports a failed model load), it stops the server, waits 8 s and starts a fresh server
+process, up to --start-attempts starts in all (default 2, "start_attempts" in the config file; 1 = never retry).
 
 Relative paths in the file are read from the file's folder. The server and every model process
 get PYTHONUTF8=1 and offline Hugging Face settings. Standard library only; any Python 3.10+ runs it.
@@ -34,6 +38,8 @@ PATHS = {"TRACEBRIEF_VISION_PYTHON", "TRACEBRIEF_LLM_PYTHON", "TRACEBRIEF_VLM_PY
          "TRACEBRIEF_HAILO_MANIFEST", "TRACEBRIEF_RUNTIME", "TRACEBRIEF_SITE"}
 EXECUTABLES = {"TRACEBRIEF_FFMPEG", "TRACEBRIEF_FFPROBE"}  # a bare name is looked up on PATH, a path is a path
 ENVIRONMENTS = {"TRACEBRIEF_VISION_PYTHON": "vision", "TRACEBRIEF_LLM_PYTHON": "llm"}
+START_ATTEMPTS = 2  # one retry: the 12-hour soak's one failed model load passed on its second start
+RETRY_PAUSE_S = 8  # after the failed server has exited, as in that soak
 MODELS = {"TRACEBRIEF_MODEL_DIR": "models/grounding-dino-tiny",
           "TRACEBRIEF_LLM_MODEL": "models/qwen/qwen2.5-1.5b-instruct-q4_k_m.gguf",
           "TRACEBRIEF_VLM_MODEL": "models/qwen2-vl/Qwen2-VL-2B-Instruct-Q4_K_M.gguf",
@@ -48,6 +54,8 @@ def parse_args(argv=None):
     parser.add_argument("--set", action="append", default=[], metavar="NAME=VALUE", help="set an environment variable")
     parser.add_argument("--host")
     parser.add_argument("--port", type=int)
+    parser.add_argument("--start-attempts", type=int, metavar="N",
+                        help="UGen300 backend: server starts to try before giving up (default 2)")
     parser.add_argument("--dry-run", action="store_true", help="print the command and environment, start nothing")
     return parser.parse_args(argv)
 
@@ -144,6 +152,25 @@ def wait_for_device(process, url):
     return False
 
 
+def config_attempts(args):
+    """start_attempts from the config file, or None."""
+    if not args.config:
+        return None
+    value = json.loads(Path(args.config).read_text(encoding="utf-8-sig")).get("start_attempts")
+    return int(value) if value else None
+
+
+def stop(process):
+    """End a server whose start failed and wait until it has exited (it may already have)."""
+    if process.poll() is None:
+        process.terminate()
+        try:
+            process.wait(timeout=30)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            process.wait()
+
+
 def main(argv=None):
     args = parse_args(argv)
     command, env, notes = plan(args)
@@ -163,23 +190,25 @@ def main(argv=None):
         if check.returncode:
             print("run_tracebrief: UGen300 preflight failed. See the check_setup.py report above.", file=sys.stderr)
             return check.returncode
+    attempts = max(1, args.start_attempts or config_attempts(args) or START_ATTEMPTS) if hailo else 1
     process = subprocess.Popen(command, cwd=ROOT, env=env)
     try:
         if hailo:
             host, port = command[-3], command[-1]
             url = f"http://{host if host not in ('0.0.0.0', '') else '127.0.0.1'}:{port}"
-            try:
-                ready = wait_for_device(process, url)
-            except RuntimeError as exc:
-                print(f"run_tracebrief: {exc}", file=sys.stderr)
-                if process.poll() is None:
-                    process.terminate()
-                    try:
-                        process.wait(timeout=30)
-                    except subprocess.TimeoutExpired:
-                        process.kill()
-                        process.wait()
-                return 1
+            for attempt in range(1, attempts + 1):
+                try:
+                    ready = wait_for_device(process, url)
+                    break
+                except RuntimeError as exc:
+                    print(f"run_tracebrief: {exc}", file=sys.stderr)
+                    stop(process)
+                    if attempt == attempts:
+                        return 1
+                    print(f"run_tracebrief: start {attempt} of {attempts} failed; starting the server again in "
+                          f"{RETRY_PAUSE_S} s.", file=sys.stderr, flush=True)
+                    time.sleep(RETRY_PAUSE_S)
+                    process = subprocess.Popen(command, cwd=ROOT, env=env)
             if ready:
                 print(f"Open {url} · UGen300 backend ready", flush=True)
             else:
