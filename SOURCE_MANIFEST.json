@@ -3698,12 +3698,12 @@
     {
       "path": "data/evaluation/stage2/intel-igpu/COPY_MANIFEST.json",
       "bytes": 7783,
-      "sha256": "cdfc22e78773cd053ba264abfd2e6b2270904e89ccbe31601c9542f39cadd548"
+      "sha256": "2901b1568e21bc11b5fd3c3aefca4429ec152840916dcbb149663a6eb21c9f11"
     },
     {
       "path": "data/evaluation/stage2/intel-igpu/README.md",
-      "bytes": 2839,
-      "sha256": "dc1fcb87cc591be21f6b91d14567be09000d8bbd3d120e047867319e845ed1fe"
+      "bytes": 2863,
+      "sha256": "a84acd399977cd61efa44e9bcaf94ac5f4e9a94d38f8b49c522c5395ddd873ea"
     },
     {
       "path": "data/evaluation/stage2/intel-igpu/detector/contention.jsonl",
@@ -5467,8 +5467,8 @@
     },
     {
       "path": "docs/FACTS.md",
-      "bytes": 165981,
-      "sha256": "110d5c00d11856078d377db5789f6a2af4a58a486fe1ee8b89858e4c7e00db6a"
+      "bytes": 166005,
+      "sha256": "d4b53881226076b556a1830b354415df15e86fabf2844ce7177e7ec67576a04f"
     },
     {
       "path": "docs/FAQ.md",
@@ -5482,8 +5482,8 @@
     },
     {
       "path": "docs/HARDWARE_PLAN.md",
-      "bytes": 43665,
-      "sha256": "a8f11808a742022b5dcd95c58526047ddc608891ae6f22322428726c665cacd9"
+      "bytes": 43682,
+      "sha256": "ddcc9f74c61024106d9e11221e3f218fed4a05456db6850e66642b125154deed"
     },
     {
       "path": "docs/INSTALLATION_CHECKS.md",
@@ -5597,8 +5597,8 @@
     },
     {
       "path": "scripts/build_facts.py",
-      "bytes": 269502,
-      "sha256": "712ec818089f64baef4919af6a60567a3bcc61fa3a1b99294ea3f598b76dc35e"
+      "bytes": 269526,
+      "sha256": "b8a7515905bbd56777959cf6a294c23ad25a2d0f48492cb220c1c0faa3f7d638"
     },
     {
       "path": "scripts/build_source_release.py",

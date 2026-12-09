@@ -2,7 +2,7 @@
   "note": "SHA-256 hashes cover the released copies listed here. Local paths were normalised and unrelated process names were anonymised where present. Original hashes are retained where a published copy was edited.",
   "files": {
     "README.md": {
-      "sha256": "dc1fcb87cc591be21f6b91d14567be09000d8bbd3d120e047867319e845ed1fe",
+      "sha256": "a84acd399977cd61efa44e9bcaf94ac5f4e9a94d38f8b49c522c5395ddd873ea",
       "change": "written here",
       "source_sha256": "5dcd2561d4533d5efb1ed62e1e3572b7022f57aa82cf0a7f7a30609567ccf12b",
       "public_copy_edited": true

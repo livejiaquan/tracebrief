@@ -8,7 +8,7 @@ Detector v4-S, the ONNX model the app runs, on 256 pre-letterboxed frames of `wa
 
 ## Visual check (`vlm/`)
 
-Qwen2-VL-2B-Instruct exported with optimum-cli (`--weight-format int8` and `int4`), run with OpenVINO GenAI on the iGPU (INT8, INT4) and on the CPU (INT4), with TraceBrief's look-v2-fast prompt (same SHA-256 as the device run), greedy, the frame padded and resized to 336 as on the device, a fresh chat per crop, on the 216 natural detector v4 candidates of the look benchmark's test split (104 real pairs, 112 false). `answers.jsonl` has one line per crop and mode (text, seconds, time to first token, host CPU-seconds, verdict); `meta.json` the device, versions, prompts and load time. `bench_vlm.py`, `analyze_vlm.py` and the `.cmd` files are the scripts; `pip-freeze.txt` the environment.
+Qwen2-VL-2B-Instruct exported with optimum-cli (`--weight-format int8` and `int4`), run with OpenVINO GenAI on the iGPU (INT8, INT4) and on the CPU (INT4), with TraceBrief's look-v2-fast prompt (same SHA-256 as the device run), greedy, the frame padded and resized to 336 as on the device, a fresh chat per crop, on the 216 natural detector v4 candidates of the look benchmark's test split (104 true pairs, 112 false; mostly rendered scenes). `answers.jsonl` has one line per crop and mode (text, seconds, time to first token, host CPU-seconds, verdict); `meta.json` the device, versions, prompts and load time. `bench_vlm.py`, `analyze_vlm.py` and the `.cmd` files are the scripts; `pip-freeze.txt` the environment.
 
 ## What it shows
 

@@ -1055,7 +1055,7 @@ def device_o2s_max(root: Path) -> list:
              f"{show(dec(night['phase_totals']['draft']['seconds']), 1)} s with o2s_max; the drafts are most of the night."),
         Fact("device3a.fast_bench", [Decimal(rejected), Decimal(len(false)), pct(rejected, len(false)), Decimal(kept), Decimal(len(real)),
                                      pct(kept, len(real)), seconds],
-             f"{rejected} of {len(false)} false candidates rejected ({pct(rejected, len(false)).quantize(Decimal('0.1'), ROUND_HALF_UP)}%) and {kept} of {len(real)} real "
+             f"{rejected} of {len(false)} false candidates rejected ({pct(rejected, len(false)).quantize(Decimal('0.1'), ROUND_HALF_UP)}%) and {kept} of {len(real)} true "
              f"pairs kept ({pct(kept, len(real)).quantize(Decimal('0.1'), ROUND_HALF_UP)}%) by device look-v2-fast; {show(seconds, 2)} s per crop (median)",
              f"`{bench}/answers.jsonl`, `{bench}/items_test.json`",
              f"{label}; HailoRT 5.3.2; Qwen2-VL-2B HEF, look-v2-fast `{meta['prompts']['verdict']['sha256'][:12]}` "
@@ -1252,7 +1252,7 @@ def intel_igpu(root: Path) -> list:
              f"{show(cpu_s['igpu-int8'], 1)} host CPU-seconds per crop (median) on the iGPU, {show(cpu_s['cpu-int4'], 1)} on the CPU",
              f"`{base}/vlm/*/answers.jsonl`", vlm_setting, "Process user + system time across each call (psutil)."),
         Fact("intel.vlm_agreement", [Decimal(same), Decimal(len(natural)), Decimal(kept), Decimal(len(real)), Decimal(rejected), Decimal(len(false))],
-             f"{same} of {len(natural)} crops given the same verdict by iGPU INT8 as by the UGen300; {kept} of {len(real)} real "
+             f"{same} of {len(natural)} crops given the same verdict by iGPU INT8 as by the UGen300; {kept} of {len(real)} true "
              f"pairs kept and {rejected} of {len(false)} false candidates rejected",
              f"`{base}/vlm/igpu-int8/answers.jsonl` against `{bench}/answers.jsonl`", vlm_setting,
              "Different quantizations of one model; neither is a reference. The prompt was tuned on the device's answers."),
@@ -2619,20 +2619,20 @@ def remedy_strict_prompt(root: Path) -> list:
               Decimal(fast["rejected"]), Decimal(fast["false"]), fast["seconds"], Decimal(strict["kept"]), Decimal(strict["real"]),
               Decimal(strict["rejected"]), Decimal(strict["false"]), strict["seconds"], Decimal(strict["bad_real"]),
               Decimal(strict["bad_false"]), Decimal(more), Decimal(fewer), slower],
-             f"Pre-registered target {'met' if met else 'missed'}: on the same {len(natural)} frozen crops ({fast['real']} real "
+             f"Pre-registered target {'met' if met else 'missed'}: on the same {len(natural)} frozen crops, mostly rendered scenes ({fast['real']} true "
              f"person-forklift pairs, {fast['false']} false candidates), the shipped fast prompt (look-v2-fast) kept {fast['kept']} of "
-             f"{fast['real']} real pairs and rejected {fast['rejected']} of {fast['false']} false candidates, {fixed(fast['seconds'], 2)} s "
+             f"{fast['real']} true pairs and rejected {fast['rejected']} of {fast['false']} false candidates, {fixed(fast['seconds'], 2)} s "
              f"per crop at the median; the strict Stage I prompt (look-v3) kept {strict['kept']} of {strict['real']} and rejected "
              f"{strict['rejected']} of {strict['false']}, {fixed(strict['seconds'], 2)} s per crop, with {strict['bad_real']} real and "
              f"{strict['bad_false']} false answer unparseable. The strict prompt rejects {more} more false candidates but keeps {fewer} "
-             f"fewer real pairs and is {fixed(slower, 1)} times slower, so the fast prompt stays",
+             f"fewer true pairs and is {fixed(slower, 1)} times slower, so the fast prompt stays",
              f"`{base}/answers.jsonl`, `{base}/result.json`, `{base}/settings.json`, `{bench}/items_test.json`",
              f"{POST_SETTING}; Qwen2-VL-2B HEF `{pinned[:12]}…` loaded once, greedy, seed {settings['seed']}; look-v2-fast "
              f"`{prompts['look-v2-fast']['sha256'][:12]}` ({prompts['look-v2-fast']['max_tokens']} tokens, two-word parser) and look-v3 "
              f"`{prompts['look-v3']['sha256'][:12]}` ({prompts['look-v3']['max_tokens']} tokens, JSON parser), alternating which runs "
              f"first; the {len(natural)} natural candidates of `device3a.fast_bench`; `{POST}/look_trials.py`",
              f"A real pair is kept when both fields are yes; a false candidate is rejected when a parseable answer has a no. Pre-registered "
-             f"target (PREREG2.md E5): at least 12 more false candidates rejected with at most 5 fewer real pairs kept, and every fast "
+             f"target (PREREG2.md E5): at least 12 more false candidates rejected with at most 5 fewer true pairs kept, and every fast "
              f"answer parseable: {'met' if met else 'missed'}. The fast arm repeats `device3a.fast_bench` (103 kept, 18 rejected, "
              f"1.99 s per crop). Median first-token time {fixed(fast['ttft'], 3)} s (fast) and {fixed(strict['ttft'], 3)} s (strict); "
              "generation time only, the model load timed separately."),
