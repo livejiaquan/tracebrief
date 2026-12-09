@@ -5482,8 +5482,8 @@
     },
     {
       "path": "docs/HARDWARE_PLAN.md",
-      "bytes": 43421,
-      "sha256": "570983e5131453e107363bade542786e8fa923e47632c558db8d506966542956"
+      "bytes": 43556,
+      "sha256": "24fee6d109304d2a4e3ffd7b3a6a6e3e8e7409f76c265595c2d7a655d25f0bef"
     },
     {
       "path": "docs/INSTALLATION_CHECKS.md",
@@ -5492,8 +5492,8 @@
     },
     {
       "path": "docs/JUDGES.md",
-      "bytes": 8922,
-      "sha256": "839685bf6256806f9cbf7fbe2d011ffeb39fb250dc4cbaf073b4d29fbd37b121"
+      "bytes": 9054,
+      "sha256": "4eb675e78f5879166d67da0682cf19365fe6500bd74063c1aec335c06877a8fd"
     },
     {
       "path": "docs/SOURCES.md",
