@@ -1860,17 +1860,70 @@ function staticItem(item) {
   box.append(still, text, actions);
   return box;
 }
+// The UGen300 strip on the Overnight view: which of the three device phases runs now, from /api/scan/status.
+const DEVICE_PHASES = { detection: 'detection', visual_check: 'visual checks', draft: 'drafts' };
+function renderDeviceStrip(status) {
+  const strip = $('device-strip');
+  if (!status || status.backend !== 'hailo') {
+    strip.hidden = true;
+    return;
+  }
+  strip.hidden = false;
+  const device = status.device || {};
+  const schedule = status.schedule?.mode === 'phased' ? status.schedule : {};
+  const running = status.state === 'scanning' && Boolean(status.current);
+  strip.dataset.state = device.state === 'ready' ? 'ready' : device.state === 'failed' ? 'fault' : 'loading';
+  strip.dataset.running = String(running);
+  $('device-headline').textContent =
+    device.state === 'failed'
+      ? 'Not ready'
+      : device.state !== 'ready'
+        ? 'Loading models'
+        : status.state === 'paused'
+          ? 'Paused'
+          : running && schedule.phase
+            ? `Running ${DEVICE_PHASES[schedule.phase] || schedule.phase}`
+            : 'Ready · idle';
+  $('device-headline').title = device.hardware || device.error || '';
+  const waiting = schedule.waiting_files || {};
+  for (const step of strip.querySelectorAll('.device-steps li')) {
+    const name = step.dataset.phase;
+    const left = waiting[name] || 0;
+    const done = schedule.session?.[name];
+    const active = schedule.phase === name && (running || left > 0);
+    step.dataset.status = active ? 'active' : done?.files && !left ? 'done' : 'idle';
+    step.querySelector('em').textContent =
+      active && running
+        ? `Running now · ${plural(left, 'file')} in this step`
+        : left
+          ? `${plural(left, 'file')} waiting`
+          : done?.files
+            ? `${plural(done.files, 'file')} · ${durationLabel(done.seconds)} this session`
+            : 'Nothing yet this session';
+  }
+  const current = status.state !== 'paused' ? status.current : null;
+  $('device-now').textContent = current
+    ? `${current.camera_name} ${clockOf(current.start)} · ${current.message || 'starting'}`
+    : status.paused
+      ? `Paused: ${status.paused.reason}`
+      : 'Waiting for new recordings';
+  const progress = Number(current?.progress);
+  $('device-progress').hidden = !current || !Number.isFinite(progress);
+  $('device-progress').value = Number.isFinite(progress) ? progress : 0;
+}
 async function loadScanStatus() {
   let status;
   try {
     status = await api('/api/scan/status');
   } catch {
     $('scan-state').textContent = 'Unreachable';
+    renderDeviceStrip(null);
     return;
   }
   if (!status.enabled) {
     $('scan-state').textContent = 'Not configured';
     $('scan-status').replaceChildren();
+    renderDeviceStrip(null);
     return;
   }
   const labels = { scanning: 'Scanning', idle: 'Idle', paused: 'Paused', stopped: 'Stopped' };
@@ -1954,6 +2007,7 @@ async function loadScanStatus() {
   $('scan-status').replaceChildren(
     ...rows.flatMap(([term, value]) => [element('dt', '', term), element('dd', '', value)]),
   );
+  renderDeviceStrip(status);
   // A finished file adds candidates to the list; refresh it then, not on every status poll.
   if (state.scanDone !== null && state.scanDone !== q.done) loadNight();
   state.scanDone = q.done;

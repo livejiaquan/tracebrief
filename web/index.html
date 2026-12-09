@@ -322,6 +322,36 @@
             <div id="stat-reasons" class="verdict-counts"></div>
           </div>
         </section>
+        <section id="device-strip" class="device-strip" aria-label="What the UGen300 is doing" hidden>
+          <div class="device-id">
+            <span class="device-dot" aria-hidden="true"></span>
+            <div>
+              <span class="tiny-label">ON THE ASUS UGEN300</span>
+              <strong id="device-headline">—</strong>
+            </div>
+          </div>
+          <ol class="device-steps">
+            <li data-phase="detection">
+              <span class="device-step-name"><b>1</b> Detect</span>
+              <small>YOLOX-s · person and forklift boxes</small>
+              <em></em>
+            </li>
+            <li data-phase="visual_check">
+              <span class="device-step-name"><b>2</b> Look</span>
+              <small>Qwen2-VL-2B · checks each pair crop</small>
+              <em></em>
+            </li>
+            <li data-phase="draft">
+              <span class="device-step-name"><b>3</b> Draft</span>
+              <small>Qwen2-VL-2B · writes the brief</small>
+              <em></em>
+            </li>
+          </ol>
+          <div class="device-now">
+            <span id="device-now">—</span>
+            <progress id="device-progress" max="100" value="0" hidden></progress>
+          </div>
+        </section>
         <div id="night-notice" class="notice" role="status" aria-live="polite">
           Loading the overnight scan…
         </div>
