@@ -167,7 +167,8 @@ def test_a_chain_rebuilt_from_scratch_is_caught_by_the_head_on_the_signed_form(r
     forged = json.loads(json.dumps(record))
     forged["events"][0]["summary"] = "The person stays well clear of the forks [obs-1]."
     record_chain.start(forged, "2026-11-05T00:00:01+00:00")
-    forged["record_head"] = {"entries": 1, "sha256": record_chain.head(forged)}
+    assert not record_chain.verify({**forged, "record_head": {"entries": 1, "sha256": record_chain.head(forged)}})["ok"]  # stale links
+    forged = server.present(forged)  # a careful forger also rewrites the evidence links and the declared head
     assert record_chain.verify(forged)["ok"]  # consistent in itself: a chain does not show who wrote it
     report = record_chain.verify(forged, expected_head=printed)
     assert not report["ok"] and "is not the expected head" in report["broken"]["reason"]
@@ -515,3 +516,58 @@ def test_a_record_made_before_side_files_still_verifies(runtime):
     for block in ({"version": "side-files-v9", "files": {}}, {"version": "side-files-v1", "files": {"../job.json": "0" * 64}}):
         changed = {**record, "side_files": block}
         assert not record_chain.verify(changed)["ok"]
+
+
+FIXTURE = ROOT / "tests" / "fixtures" / "record-scan-chain-v1.json"
+
+
+def flip_candidate_links(record):
+    links = record["events"][0]["evidence_coverage"]
+    links["state"] = "needs-review" if links["state"] == "linked" else "linked"
+
+
+def flip_record_links(record):
+    record["evidence_coverage"]["needs_review"] += 1
+
+
+def flip_form_state(record):
+    record["events"][0]["translation_state"] = "current" if record["events"][0]["translation_state"] != "current" else "missing"
+
+
+@pytest.mark.parametrize("edit, reason", [
+    (flip_candidate_links, "evidence links of candidate event-001 do not follow"),
+    (flip_record_links, "evidence-link totals do not follow"),
+    (flip_form_state, "Chinese-draft state of candidate event-001 does not follow"),
+    (lambda r: r.update(reviewer_signature="Approved by the safety manager"), "a field that TraceBrief does not write: 'reviewer_signature'"),
+    (lambda r: r.update(drafts_pending="no"), "drafts_pending"),
+    (lambda r: r.update(record_head="e0f7"), "declared head"),
+])
+def test_an_export_whose_derived_or_unknown_fields_were_edited_does_not_verify(runtime, tmp_path, edit, reason):
+    """What an export adds outside the hashed content (the evidence links, the form's draft state) is recomputed, and
+    a top-level field TraceBrief never writes is refused."""
+    record = reviewed(runtime)
+    assert record_chain.verify(record)["ok"]
+    assert record["events"][0]["evidence_coverage"]["state"] == "linked" and record["evidence_coverage"]["briefs"] == 2
+    edit(record)
+    report = record_chain.verify(record)
+    assert not report["ok"] and reason in report["broken"]["reason"], report["broken"]
+    path = tmp_path / "edited.json"
+    path.write_text(json.dumps(record), encoding="utf-8")
+    check = verify_cli(path)
+    assert check.returncode == 1 and "NOT verified" in check.stdout and reason in check.stdout
+
+
+@pytest.mark.parametrize("edit", [flip_candidate_links, flip_record_links, flip_form_state,
+                                  lambda r: r.update(reviewer_signature="Approved by the safety manager")])
+def test_the_shipped_fixture_fails_once_a_derived_or_unknown_field_is_edited(edit):
+    record = json.loads(FIXTURE.read_text(encoding="utf-8"))
+    assert record_chain.verify(record, frames=None)["ok"]
+    edit(record)
+    assert not record_chain.verify(record, frames=None)["ok"]
+
+
+def test_a_stored_record_without_the_exports_derived_fields_still_verifies(runtime):
+    reviewed(runtime)
+    stored = server.read_job(JOB)["result"]
+    assert "evidence_coverage" not in stored and "record_head" not in stored and "evidence_coverage" not in stored["events"][0]
+    assert record_chain.verify(stored)["ok"] and record_chain.stored_problems(stored) == []

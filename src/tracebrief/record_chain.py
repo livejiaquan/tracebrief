@@ -23,7 +23,11 @@ hashed, such as NaN, counts as changed), an entry removed, inserted or reordered
 content no longer matches its last entry, an event layer that lists a candidate twice, misses one or
 names one the record does not have, an evidence image whose bytes changed (when the images are
 at hand), a review status that does not follow from the candidates' hashed statuses, or a header or
-source hash that differs from the anchor. A chain shows that a record changed after an entry was written; it does not show who wrote
+source hash that differs from the anchor. Three things in an export are not hashed: each candidate's evidence
+links and Chinese-draft state, and the record's evidence-link totals, all derived when it is written. verify()
+recomputes them from the hashed content and reports a difference, and it refuses a top-level field TraceBrief does
+not write. The drafts_pending flag and the declared head's place in the file are only checked for their form; the
+head itself is compared with the chain. A chain shows that a record changed after an entry was written; it does not show who wrote
 an entry, and anyone can rebuild a consistent chain from scratch. Keep the head hash, which the HTML,
 PDF and form exports print, somewhere the record's editor cannot change, and compare with it.
 
@@ -50,8 +54,10 @@ HEADER_KEYS = ("id", "title", "video_url", "duration", "source_label", "source_u
 # record only): their SHA-256 sit in the hashed header, so an edit to one fails verification. Older records have none.
 SIDE_FILES_VERSION = "side-files-v1"
 SIDE_FILES = ("vision-output.json", "vision/observations.ndjson.gz")
-# Derived when a record is shown or exported, so not part of a candidate's content.
+# Derived when a record is shown or exported, so not part of a candidate's content; verify() recomputes them.
 DERIVED_EVENT_KEYS = ("evidence_coverage", "translation_state")
+# Every top-level field TraceBrief writes into a record or its export; verify() refuses any other.
+RECORD_KEYS = frozenset(HEADER_KEYS) | {"events", "review_status", "drafts_pending", "record_chain", "record_head", "evidence_coverage"}
 DETECTOR_KEYS = ("id", "revision", "sha256", "hef", "onnx_sha256", "backend")
 ROOT = Path(__file__).resolve().parents[2]
 SHA256 = re.compile(r"[0-9a-f]{64}")
@@ -191,6 +197,17 @@ def portable(result: dict) -> dict:
 def event_sha256(event: dict) -> str:
     content = {k: v for k, v in portable_event(event).items() if k not in DERIVED_EVENT_KEYS}
     return digest(content)
+
+
+def derived(event: dict) -> dict | None:
+    """What an export adds to a candidate, recomputed from its hashed content: its evidence links and the state of its
+    Chinese form draft. None when the content no longer has a shape they can be computed from."""
+    from . import evidence, near_miss  # standard library only, like this module
+    content = {k: v for k, v in event.items() if k not in DERIVED_EVENT_KEYS}
+    try:
+        return {"evidence_coverage": evidence.coverage(content), "translation_state": near_miss.translation_state(content)}
+    except (AttributeError, IndexError, KeyError, TypeError, ValueError, RecursionError):
+        return None
 
 
 def header_sha256(result: dict) -> str:
@@ -414,6 +431,7 @@ def verify(record: dict, video_sha256: str | None = None, expected_head: str | N
     voices = voices / "voice" if voices is not None and voices.is_dir() else None
     checked = checked_audio = checked_side = 0
     present = set()
+    recomputed = []  # each candidate's evidence links, for the record's totals
     block = record.get("side_files")
     if block is not None:
         listed = block.get("files") if isinstance(block, dict) and block.get("version") == SIDE_FILES_VERSION else None
@@ -449,6 +467,13 @@ def verify(record: dict, video_sha256: str | None = None, expected_head: str | N
             problem("candidate", index, f"Candidate {event_id} differs from its last recorded state, entry {index}: it was "
                                         "edited outside the review workspace.")
             continue
+        # The export's additions are not hashed, so they are recomputed from the content that is.
+        again = derived(event) if any(key in event for key in DERIVED_EVENT_KEYS) else None
+        recomputed.append((again or {}).get("evidence_coverage"))
+        for key, name, verb in (("evidence_coverage", "evidence links", "do"), ("translation_state", "Chinese-draft state", "does")):
+            if key in event and (again is None or event[key] != again[key]):
+                problem("candidate", index, f"The {name} of candidate {event_id} {verb} not follow from its recorded content: "
+                                            "the export was edited after it was written, or written by another version of TraceBrief.")
         if images is not None and isinstance(event.get(IMAGES), dict):
             for name, recorded in sorted(event[IMAGES].items()):
                 checked += 1
@@ -473,8 +498,25 @@ def verify(record: dict, video_sha256: str | None = None, expected_head: str | N
     if "review_status" in record and record.get("review_status") != review_status(events):
         problem("candidate", None, f"The record's review status {record.get('review_status')!r} does not follow from its "
                                    f"candidates' recorded statuses ({review_status(events)!r}): it was edited outside the review workspace.")
+    if "evidence_coverage" in record:
+        from . import evidence  # standard library only, like this module
+        briefs = [links if links is not None else (derived(event) or {}).get("evidence_coverage")
+                  for event, links in zip(events, recomputed)] if len(recomputed) == len(events) else [None]
+        if None in briefs or record["evidence_coverage"] != evidence.summary([{"evidence_coverage": links} for links in briefs]):
+            problem("candidate", None, "The record's evidence-link totals do not follow from its candidates' recorded content: "
+                                       "the export was edited after it was written, or written by another version of TraceBrief.")
+    if "drafts_pending" in record and not isinstance(record["drafts_pending"], bool):
+        problem("candidate", None, f"The record's drafts_pending flag is {record['drafts_pending']!r}, not true or false: "
+                                   "it was edited outside the review workspace.")
+    unknown = sorted(str(key) for key in record if key not in RECORD_KEYS)
+    if unknown:
+        problem("candidate", None, f"The record has {'a field' if len(unknown) == 1 else 'fields'} that TraceBrief does not write: "
+                                   f"{', '.join(repr(key) for key in unknown)}. It was added outside the review workspace.")
     last = found[-1].get("sha256") if isinstance(found[-1], dict) else None
     declared = record.get("record_head")
+    if "record_head" in record and not isinstance(declared, dict):
+        problem("chain", len(found) - 1, f"The record's declared head is {declared!r}, not an entry count and a SHA-256: "
+                                         "it was edited outside the review workspace.")
     if isinstance(declared, dict) and (declared.get("sha256"), declared.get("entries")) != (last, len(found)):
         problem("chain", len(found) - 1, f"The record declares a head of {declared.get('entries')!r} entries "
                                          f"({short(declared.get('sha256'))}...), but its chain has {len(found)} ending in "

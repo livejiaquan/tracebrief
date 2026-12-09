@@ -29,6 +29,8 @@ python scripts/verify_record.py tampered.json
 
 Expected: `NOT verified. First broken link at entry 0: Candidate event-001 differs from its last recorded state, entry 0: it was edited outside the review workspace.` Delete `tampered.json` afterwards.
 
+What the check covers: every candidate's content, the record's header, the chain entries and the review status are hashed or follow from hashed values. The evidence-link summaries and the Chinese-draft state that an export adds are not hashed; the verifier recomputes them from the hashed content and fails on a difference, and it fails on a top-level field TraceBrief does not write. Two things it cannot see without more: the `drafts_pending` flag (true or false) is not covered, and a whole record put back to an earlier state, or rebuilt with a new chain, verifies on its own and fails only against a head hash kept elsewhere (`--head`).
+
 **3. Recompute the headline numbers from the raw records.** `scripts/build_facts.py` recomputes every number in [FACTS.md](FACTS.md) from the files in `data/evaluation/` and `config/`, cross-checks the records against each other, and checks every number marked `<!-- fact: … -->` in the README and in `docs/`, this page included. It needs pytest only to count the tests.
 
 ```bash

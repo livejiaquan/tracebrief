@@ -23,7 +23,7 @@
     {
       "path": "README.md",
       "bytes": 22254,
-      "sha256": "3ffc48c53d9ffa86383dc5a37608279cf9ec52d798567fdc943e34f653c5d416"
+      "sha256": "d1d0d7900043e3fe7e4377e6da4e4a5a6b118a8e293d28bbe3b149bc62a79811"
     },
     {
       "path": "config/hailo-manifest.json",
@@ -5468,7 +5468,7 @@
     {
       "path": "docs/FACTS.md",
       "bytes": 164109,
-      "sha256": "313d6ed499240271bbc16a5c44a27c8bd18640cb73d576538ecda14bc83aae6e"
+      "sha256": "24151d8a9714a7fd96f61511961b6d255e0240e2fe87b68b8c3e34d266c885c3"
     },
     {
       "path": "docs/FAQ.md",
@@ -5492,8 +5492,8 @@
     },
     {
       "path": "docs/JUDGES.md",
-      "bytes": 8279,
-      "sha256": "50439b59c5db0e28e945a3707cffe920d64e00cbc5cd0297f00e2642bb8542df"
+      "bytes": 8922,
+      "sha256": "839685bf6256806f9cbf7fbe2d011ffeb39fb250dc4cbaf073b4d29fbd37b121"
     },
     {
       "path": "docs/SOURCES.md",
@@ -5872,8 +5872,8 @@
     },
     {
       "path": "src/tracebrief/record_chain.py",
-      "bytes": 27505,
-      "sha256": "96a117c0c4afe3793b8d65250e16638f2c0ef99a05dc3c6dd79e62b1e572656a"
+      "bytes": 31316,
+      "sha256": "0fd88808dc4c6d3ba08c5c8752eca468b67d6a27157954f279ef47866ca63494"
     },
     {
       "path": "src/tracebrief/sampling.py",
@@ -6077,8 +6077,8 @@
     },
     {
       "path": "tests/test_record_chain.py",
-      "bytes": 28408,
-      "sha256": "4d3b22146c16cb8bdcc931ccd16b75be8893a921f95b48d1419b427f2432268c"
+      "bytes": 31318,
+      "sha256": "7041d7b7c6acb522dd546727707ac50c88d1f1620e9501136a606b0716edccfb"
     },
     {
       "path": "tests/test_review_integrity.py",
