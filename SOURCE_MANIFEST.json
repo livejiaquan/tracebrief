@@ -2242,8 +2242,8 @@
     },
     {
       "path": "data/evaluation/stage2/detector-v5/COPY_MANIFEST.json",
-      "bytes": 2727,
-      "sha256": "34fc84cdc6d5839e1664056812796c0209c6ef3e8b46fde43fedccb6d40cd357"
+      "bytes": 2852,
+      "sha256": "3587d248c00f59e52036d18ec2e01c9cc65327e625221a4d62196ab4ff081ff2"
     },
     {
       "path": "data/evaluation/stage2/detector-v5/PREREG.json",
@@ -2257,8 +2257,8 @@
     },
     {
       "path": "data/evaluation/stage2/detector-v5/mendeley-test/label_report.json",
-      "bytes": 5282,
-      "sha256": "f89987cf0202f5fd6051b036348fa7b0b8e9c7fb5c25cf9df5683f86e0f38112"
+      "bytes": 5158,
+      "sha256": "270d669a56efba6dd4a6cbeed8ae398c16c9361b9873558f2d07e4ada8ac1fe5"
     },
     {
       "path": "data/evaluation/stage2/detector-v5/mendeley-test/labels_clean29.json",
@@ -3267,8 +3267,8 @@
     },
     {
       "path": "data/evaluation/stage2/device/v5-o2s-max/COPY_MANIFEST.json",
-      "bytes": 3305,
-      "sha256": "c64b11862d95a3fa84886085f3e2868a2e74d26135c9c57221309e8861ae4a7f"
+      "bytes": 3391,
+      "sha256": "2226b1f8a245e0ad1594b1e955df7934c6ba55d97171e2431510575f8dca3b9c"
     },
     {
       "path": "data/evaluation/stage2/device/v5-o2s-max/README.md",
@@ -3322,8 +3322,8 @@
     },
     {
       "path": "data/evaluation/stage2/device/v5-o2s-max/mendeley_clean29_device_vs_onnx.json",
-      "bytes": 1651,
-      "sha256": "ef92fe8f40876081ac1b3f0b3a3cb5d1049eba1dba0ddbf2f29f1e28e85e1d70"
+      "bytes": 1646,
+      "sha256": "33fda124397785444bef76f6d36aab747d370d423e5a96ecaf8394cd1622efa7"
     },
     {
       "path": "data/evaluation/stage2/device/v5-o2s-max/mendeley_test_device_dets.jsonl",

@@ -237,8 +237,5 @@
   "not_confident": 344,
   "close_pair_flips": 4,
   "adjudicator_calls": 208,
-  "adjudicator_attempt_seconds": 2119.8,
-  "adjudicator_logged_tokens": 1635642,
-  "adjudicator_cost_usd": 0.0,
-  "adjudicator_cost_note": "flat-rate subscription"
+  "adjudicator_attempt_seconds": 2119.8
 }

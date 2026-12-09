@@ -42,8 +42,8 @@
       "change": "input paths made relative"
     },
     "mendeley_clean29_device_vs_onnx.json": {
-      "sha256": "ef92fe8f40876081ac1b3f0b3a3cb5d1049eba1dba0ddbf2f29f1e28e85e1d70",
-      "change": "scorer output as written"
+      "sha256": "33fda124397785444bef76f6d36aab747d370d423e5a96ecaf8394cd1622efa7",
+      "change": "scorer output; labeller name replaced by 'project owner', as in detector-v5/mendeley-test/results_clean29.json"
     },
     "mendeley_test_device_dets.jsonl": {
       "sha256": "f993121de28e7fc1554d33ed0eed581bb1a9a8c9949bd520e7d42a4c127ec4d0",

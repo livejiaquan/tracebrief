@@ -32,8 +32,10 @@
       "source": "<study>/detector-v5/label-test/returned/mendeley_test_labels_dev3_clean29.json"
     },
     "mendeley-test/label_report.json": {
-      "sha256": "f89987cf0202f5fd6051b036348fa7b0b8e9c7fb5c25cf9df5683f86e0f38112",
-      "source": "<study>/detector-v5/adjudication/dev3/merge_report_1203.json"
+      "sha256": "270d669a56efba6dd4a6cbeed8ae398c16c9361b9873558f2d07e4ada8ac1fe5",
+      "source": "<study>/detector-v5/adjudication/dev3/merge_report_1203.json",
+      "source_sha256": "b2e1211a482960974360d8d6fffa6eebcd08875bb662a4f46ec8e623f832869c",
+      "public_copy_edited": true
     },
     "meta/mendeley_roles.json": {
       "sha256": "17ca63fb830c9e9720214ac5000bc2b59301184f149b1fdeae80a288d7f26714",

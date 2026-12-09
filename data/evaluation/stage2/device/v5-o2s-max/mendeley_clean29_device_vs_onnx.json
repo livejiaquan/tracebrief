@@ -1,6 +1,6 @@
 {
  "labels": "label-test/returned/mendeley_test_labels_dev3_clean29.json",
- "labeller": "Deviation 3 (\u6797\u5609\u6cc9)",
+ "labeller": "Deviation 3 (project owner)",
  "models": {
   "v5-onnx": {
    "confidence": 0.4,
