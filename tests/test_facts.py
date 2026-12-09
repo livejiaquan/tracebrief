@@ -62,13 +62,35 @@ def test_a_marked_number_must_round_to_the_fact(build, report, quote, ok):
     assert checked == 1 and (not problems) == ok, problems
 
 
+def crop_size_fact_compares_verdict_rows_only(build, tmp_path):
+    """The reference file has a verdict row and a describe row per crop under one id; the describe rows must not be compared."""
+    fact, = build.remedy_crop_ttft(ROOT)
+    assert fact.key == "remedy.crop_ttft" and fact.text.startswith("Pre-registered target missed")
+    assert "148, 147 and 146 of 148 verdicts equal to the reference" in fact.text
+    keys = [f.key for f in build.remedy(ROOT)]
+    assert keys.index("remedy.strict_prompt") < keys.index("remedy.crop_ttft") < keys.index("remedy.replay")
+    # A changed reference verdict no longer follows from the stored result.
+    reference = f"{build.EVAL}/stage2/device/zenbook-3a/look_fast_answers.jsonl"
+    for relative in ("config/hailo-manifest.json", reference):
+        (tmp_path / relative).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(ROOT / relative, tmp_path / relative)
+    shutil.copytree(ROOT / build.POST / "E10", tmp_path / build.POST / "E10")
+    assert build.remedy_crop_ttft(tmp_path)[0].text == fact.text
+    rows = [json.loads(line) for line in (tmp_path / reference).read_text(encoding="utf-8").splitlines() if line.strip()]
+    next(r for r in rows if r.get("mode") == "look-v2-fast")["answer"] = None
+    (tmp_path / reference).write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    with pytest.raises(build.FactError, match="448 px cell does not follow"):
+        build.remedy_crop_ttft(tmp_path)
+
+
 def test_the_restarted_soak_is_optional_and_counted_once_copied(build, tmp_path):
+    crop_size_fact_compares_verdict_rows_only(build, tmp_path / "post1208-crops")  # the post-12-08 facts, from the full tree
     for relative in ("config/hailo-manifest.json", f"{build.EVAL}/stage2/meva-new-site/clips.json",
                      f"{build.EVAL}/stage2/workflow-soak-1202/nights.ndjson"):
         (tmp_path / relative).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / relative, tmp_path / relative)
     shutil.copytree(ROOT / build.REMEDY, tmp_path / build.REMEDY)
-    shutil.rmtree(tmp_path / build.REMEDY / "post1208", ignore_errors=True)  # the E5/E8 facts need other inputs
+    shutil.rmtree(tmp_path / build.REMEDY / "post1208", ignore_errors=True)  # the E5/E8/E10 facts need other inputs
     real = {fact.key: fact for fact in build.remedy(tmp_path)}
     # The copied 12-hour rerun: one first-attempt failure recovered by its retry misses the raw gate and passes the policy gate.
     assert real["remedy.soak02"].values[:4] == [132, 133, 133, 133]

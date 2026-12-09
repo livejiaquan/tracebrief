@@ -2644,7 +2644,9 @@ def remedy_crop_ttft(root: Path) -> list:
     base = f"{POST}/E10"
     result, settings = post_run(root, "E10"), load(root, f"{base}/settings.json")
     rows = jsonl(root, f"{base}/answers.jsonl")
-    reference = {r["id"]: r for r in jsonl(root, f"{EVAL}/stage2/device/zenbook-3a/look_fast_answers.jsonl")}
+    # The reference file holds a verdict row and a describe row per crop, under the same id; only the verdicts are compared.
+    reference = {r["id"]: r for r in jsonl(root, f"{EVAL}/stage2/device/zenbook-3a/look_fast_answers.jsonl")
+                 if r.get("mode") == "look-v2-fast"}
     pinned = load(root, "config/hailo-manifest.json")["models"]["vlm"]["sha256"]
     if settings["model"]["sha256"] != pinned or settings["identity"]["hailort_version"] != "5.3.2":
         raise FactError(f"{base}/settings.json: not the pinned Qwen2-VL-2B HEF on HailoRT 5.3.2")
@@ -2789,7 +2791,7 @@ def remedy(root: Path) -> list:
     """Stage I device targets revisited on the UGen300 at 3 A, pre-registered 2026-12-08 (data/evaluation/stage2/remedy-1208)."""
     prints = soak_fingerprints(root)
     soak01, window = remedy_soak01(root, prints)
-    post = (remedy_strict_prompt(root) + remedy_replay(root)) if (root / POST).is_dir() else []
+    post = (remedy_strict_prompt(root) + remedy_crop_ttft(root) + remedy_replay(root)) if (root / POST).is_dir() else []
     return (remedy_scheduler(root) + remedy_short_calls(root) + remedy_capacity(root) + remedy_smoke(root, prints) + [soak01]
             + [netwatch(root, f"{REMEDY_RUNS}/netwatch-soak01/samples.ndjson", "remedy.offline_soak01", "soak01", window)]
             + remedy_soak02(root, prints) + post)

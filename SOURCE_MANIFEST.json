@@ -5467,8 +5467,8 @@
     },
     {
       "path": "docs/FACTS.md",
-      "bytes": 164109,
-      "sha256": "24151d8a9714a7fd96f61511961b6d255e0240e2fe87b68b8c3e34d266c885c3"
+      "bytes": 165981,
+      "sha256": "1ab4fd039d09032f9e316f1fab1ae8c2b19aee108d4a855503fe5dbdade9b508"
     },
     {
       "path": "docs/FAQ.md",
@@ -5597,8 +5597,8 @@
     },
     {
       "path": "scripts/build_facts.py",
-      "bytes": 269300,
-      "sha256": "c5531bd4f21641084d193b1d7f5043a5bd2f9565ce4ad5513d9e1f516ebabfc7"
+      "bytes": 269502,
+      "sha256": "712ec818089f64baef4919af6a60567a3bcc61fa3a1b99294ea3f598b76dc35e"
     },
     {
       "path": "scripts/build_source_release.py",
@@ -6012,8 +6012,8 @@
     },
     {
       "path": "tests/test_facts.py",
-      "bytes": 7147,
-      "sha256": "1f87a2a45e3d4e5c83bf2afb5cc3de93c8d4abe7a3718695e29684b555672718"
+      "bytes": 8763,
+      "sha256": "e17bd97193e27526deec7c3b5d7f6566ef943228895361b0f614b633ab18bba9"
     },
     {
       "path": "tests/test_frame_exact.py",
