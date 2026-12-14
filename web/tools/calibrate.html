@@ -10,6 +10,9 @@
   .tool-head { margin-bottom: 16px; }
   .tool-head h1 { margin: 4px 0 6px; }
   .tool-lead { color: var(--ink-2); font-size: var(--text-base); line-height: 1.6; max-width: 960px; margin: 0 0 8px; }
+  .tool-details { margin-top: 4px; max-width: 960px; }
+  .tool-details summary { cursor: pointer; font-size: var(--text-sm); font-weight: 600; color: var(--brand); }
+  .tool-details .tool-lead { margin-top: 8px; font-size: var(--text-sm); }
   .tool-grid { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(350px, 1fr); gap: 18px; align-items: start; }
   .tool-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--shadow-md); }
   .canvas-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
@@ -77,7 +80,10 @@
   <div class="tool-head">
     <p class="eyebrow" data-t="eyebrow">SITE CONFIGURATION / GROUND-PLANE HOMOGRAPHY</p>
     <h1 data-t="title">Floor calibration for one camera</h1>
-    <p class="tool-lead" data-t="lead">Open a still frame from the camera. Click 4 or more points on the floor in order (e.g. the corners of a taped rectangle) and enter where they are on the floor in metres. The page fits the image&rarr;floor homography and gives the <code>ground</code> block for this camera in the site file. Nothing leaves this page.</p>
+    <details class="tool-details">
+      <summary data-t="leadSummary">How floor calibration works (runs in the browser, nothing is sent)</summary>
+      <p class="tool-lead" data-t="lead">Open a still frame from the camera. Click 4 or more points on the floor in order (e.g. the corners of a taped rectangle) and enter where they are on the floor in metres. The page fits the image&rarr;floor homography and gives the <code>ground</code> block for this camera in the site file. Nothing leaves this page.</p>
+    </details>
   </div>
   <div class="tool-grid">
     <div class="tool-panel left">
@@ -263,8 +269,9 @@
 <script data-role="tool-ui">
 (() => {
   const ZH = {
-    sub: '攝影機地板校準工具', navReview: '單片審核', navOvernight: '昨夜總覽', navCalibrate: '地板透視校準', navIgnore: '忽略區域設定',
+    sub: '攝影機地板校準工具', navReview: '單片審查', navOvernight: '昨夜總覽', navCalibrate: '地板透視校準', navIgnore: '忽略區域設定',
     local: '本機瀏覽器運算', eyebrow: '廠區設定 ／ 地板平面單應矩陣校準', title: '單一攝影機地板透視校準',
+    leadSummary: '地板透視校準說明（於瀏覽器本機計算，資料不外傳）',
     lead: '開啟該支攝影機的靜態截圖，依序點選地面 4 個以上已知座標點（例如膠帶貼出的矩形四角）並輸入實際公尺數。系統會在瀏覽器本機計算影像對地面的透視轉換，產出可貼入站點設定檔的 ground 區塊，資料全程不離開此頁面。',
     camLabel: '攝影機 ID（需與站點設定檔一致）', modeLabel: '地面座標輸入模式',
     wLabel: '寬度 W（公尺，第 1 → 第 2 角點）', lLabel: '長度 L（公尺，第 2 → 第 3 角點）',

@@ -217,7 +217,7 @@
                   <button type="button" class="speed-btn active" data-rate="1">1×</button>
                   <button type="button" class="speed-btn" data-rate="2">2×</button>
                 </div>
-                <button type="button" id="v-boxes" class="transport-btn active" aria-pressed="true" title="Toggle predicted person/forklift boxes (B)" data-i18n="transport.boxes">Boxes</button>
+                <button type="button" id="v-boxes" class="transport-btn active" aria-pressed="true" title="Toggle detector boxes (shown on sampled frames only) (B)" data-i18n="transport.boxes">Boxes</button>
                 <button type="button" id="v-replay" class="transport-btn" title="Replay candidate window (R)" data-i18n="transport.replay">Replay</button>
               </div>
             </div>
@@ -253,7 +253,7 @@
               <div class="look-head">
                 <div class="look-title-group">
                   <h3 data-i18n="look.heading">Visual check</h3>
-                  <span class="look-sub" data-i18n="look.sub">On-device VLM crop verification</span>
+                  <span class="look-sub" data-i18n="look.sub">On-device visual check of the pair crop · advisory</span>
                 </div>
                 <span id="look-verdict" class="pill"></span>
               </div>
@@ -271,13 +271,16 @@
               </div>
             </section>
 
-            <div class="boundary">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-              <p data-i18n="footage.boundary">
+            <details class="boundary boundary-details">
+              <summary class="boundary-summary">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                <span data-i18n="footage.boundaryShort">For supervisor review only · image distance ≠ physical distance</span>
+              </summary>
+              <p class="boundary-full" data-i18n="footage.boundary">
                 Candidate events support a human review. Image proximity alone does not establish a
                 collision, physical distance, or a safety violation.
               </p>
-            </div>
+            </details>
           </article>
 
           <!-- Column 3: Structured Brief & Sticky Decision Dock -->
@@ -296,12 +299,13 @@
             <form id="brief-form" hidden>
               <div class="brief-header-sticky">
                 <div class="brief-top">
-                  <input
+                  <textarea
                     id="brief-title"
                     class="title-input"
+                    rows="1"
                     aria-label="Review title"
                     maxlength="200"
-                  />
+                  ></textarea>
                   <p id="event-range" class="muted mono-inline"></p>
                 </div>
                 <div class="brief-tabs" role="tablist" aria-label="Brief sections">
@@ -742,7 +746,7 @@
         <dt><kbd>,</kbd> / <kbd>.</kbd></dt>
         <dd data-i18n="shortcuts.step">Step video backward / forward by 0.2 s</dd>
         <dt><kbd>B</kbd></dt>
-        <dd data-i18n="shortcuts.boxes">Toggle predicted person / forklift boxes on video</dd>
+        <dd data-i18n="shortcuts.boxes">Toggle detector boxes (shown on sampled frames only)</dd>
         <dt><kbd>R</kbd></dt>
         <dd data-i18n="shortcuts.replay">Replay current candidate window</dd>
         <dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dt>

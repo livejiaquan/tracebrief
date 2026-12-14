@@ -10,6 +10,9 @@
   .tool-head { margin-bottom: 16px; }
   .tool-head h1 { margin: 4px 0 8px; }
   .tool-lead { color: var(--ink-2); font-size: var(--text-base); line-height: 1.6; max-width: 1020px; margin: 0 0 8px; }
+  .tool-details { margin-top: 6px; max-width: 1020px; }
+  .tool-details summary { cursor: pointer; font-size: var(--text-sm); font-weight: 600; color: var(--brand); }
+  .tool-details .tool-lead { margin-top: 8px; font-size: var(--text-sm); }
   .tool-grid { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(360px, 1fr); gap: 18px; align-items: start; }
   .tool-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--shadow-md); }
   .canvas-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-bottom: 12px; }
@@ -81,8 +84,11 @@
     <p class="eyebrow" data-t="eyebrow">SITE CONFIGURATION / FALSE-POSITIVE SUPPRESSION</p>
     <h1 data-t="title">Ignore zones and objects for one camera</h1>
     <p class="tool-lead" data-t="lead1">Mark fixed machinery (a press, a coil feeder, die plates on the floor) that is mistaken for a forklift. Both are a <strong>site decision by the supervisor</strong>, apply from the next recording scanned and are recorded, with how many detections they dropped, in every review record.</p>
-    <p class="tool-lead" data-t="lead2"><strong>Object</strong> (the narrower choice): the detector's box for that thing is remembered, and only a detection of the chosen class whose box matches it (IoU at least the object's minimum, 0.7 unless changed) is dropped. A moving forklift can also be dropped if its box matches. Pick one of the camera's stable "forklift" boxes (dashed) or drag a box by hand; a box drawn by hand has to match the detector's box closely to have any effect.</p>
-    <p class="tool-lead" data-t="lead3"><strong>Area</strong>: a detection of the chosen class whose footprint (the bottom-centre of its box) is inside the zone, with at least half of its box inside, is dropped, whatever it is. Use it for a machine the detector boxes in many shapes. A zone for persons also hides real close calls there; use it only where nobody walks.</p>
+    <details class="tool-details">
+      <summary data-t="rulesSummary">How Object and Area ignore rules work</summary>
+      <p class="tool-lead" data-t="lead2"><strong>Object</strong> (the narrower choice): the detector's box for that thing is remembered, and only a detection of the chosen class whose box matches it (IoU at least the object's minimum, 0.7 unless changed) is dropped. A moving forklift can also be dropped if its box matches. Pick one of the camera's stable "forklift" boxes (dashed) or drag a box by hand; a box drawn by hand has to match the detector's box closely to have any effect.</p>
+      <p class="tool-lead" data-t="lead3"><strong>Area</strong>: a detection of the chosen class whose footprint (the bottom-centre of its box) is inside the zone, with at least half of its box inside, is dropped, whatever it is. Use it for a machine the detector boxes in many shapes. A zone for persons also hides real close calls there; use it only where nobody walks.</p>
+    </details>
   </div>
   <div class="tool-grid">
     <div class="tool-panel left">
@@ -420,11 +426,12 @@
 <script data-role="tool-ui">
 (() => {
   const ZH = {
-    sub: '忽略區域與固定誤判物件', navReview: '單片審核', navOvernight: '昨夜總覽', navCalibrate: '地板透視校準', navIgnore: '忽略區域設定',
-    local: '本機設定 · 主管授權生效', eyebrow: '廠區設定 ／ 固定機具誤判排除', title: '單一攝影機忽略區域與固定物件設定',
-    lead1: '標記容易被誤判為堆高機的固定機具（例如沖床、送料機、地面模具）。所有規則皆屬主管現場決策，將自下一次掃描的錄影起生效，且每次過濾掉的偵測次數都會完整記錄在審核報告中。',
-    lead2: '物件模式（建議，範圍較精準）：記住偵測器框出的固定位置，僅過濾與該框高度重疊（IoU 預設 ≥ 0.7）的同類別偵測。可直接點擊虛線的「穩定誤判框」或手動拖曳框選。',
-    lead3: '區域模式：只要該類別偵測框的底部中心落於多邊形內且超過一半面積在區域內即過濾，適合形狀多變的固定機台。請勿在人員行走通道設定人員忽略區，以免遺漏真實近失事件。',
+    sub: '忽略區域與固定物件', navReview: '單片審查', navOvernight: '昨夜總覽', navCalibrate: '地板透視校準', navIgnore: '忽略區域設定',
+    local: '本機設定 · 主管授權生效', eyebrow: '廠區設定 ／ 忽略規則設定', title: '單一攝影機忽略區域與固定物件設定',
+    lead1: '標記容易被框成堆高機的固定機具（例如沖床、送料機、地面模具）。所有規則皆屬主管現場決策，將自下一次掃描的錄影起生效，且每次過濾掉的偵測次數都會完整記錄在審查報告中。',
+    rulesSummary: '物件與區域忽略規則怎麼運作',
+    lead2: '物件模式（建議，範圍較精準）：記住偵測器框出的固定位置，僅過濾與該框高度重疊（IoU 預設 ≥ 0.7）的同類別偵測。可直接點擊虛線的「重複堆高機框」或手動拖曳框選。',
+    lead3: '區域模式：只要該類別偵測框的底部中心落於多邊形內且超過一半面積在區域內即過濾，適合形狀多變的固定機台。請勿在人員行走通道設定人員忽略區，以免遺漏真實虛驚事件。',
     camera: '選擇攝影機', still: '載入掃描靜態截圖', openImg: '…或開啟本機圖片',
     camId: '攝影機 ID（站點設定檔）', markMode: '標記模式', appliesTo: '套用偵測類別',
     objects: '已設定的忽略物件', zones: '已設定的忽略區域', saveSite: '儲存至站點設定檔', reload: '重新載入',
