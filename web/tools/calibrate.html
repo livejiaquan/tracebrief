@@ -281,6 +281,34 @@
   const OPT_ZH = {
     mode: { rect: '矩形 W × L（自第一角點順時針依序點選四角）', free: '逐點手動輸入 X、Y 座標' }
   };
+  const DYN_ZH = new Map([
+    ['Mode: placing calibration points. Right-click removes the last point.', '模式：點選地面校準點。按右鍵可移除最後一個點。'],
+    ['Mode: click two floor points to measure.', '模式：點選地面上兩點以量測距離。'],
+  ]);
+  let currentLang = 'en';
+  let dynObs = null;
+  function syncDynamic() {
+    const el = document.getElementById('hint');
+    if (!el) return;
+    if (dynObs) dynObs.disconnect();
+    try {
+      const txt = el.textContent.trim();
+      if (currentLang === 'zh-TW') {
+        const zh = DYN_ZH.get(txt);
+        if (zh && zh !== el.textContent) {
+          el.dataset.enOriginal = txt;
+          el.dataset.zhTranslated = zh;
+          el.textContent = zh;
+        }
+      } else if (el.dataset.enOriginal && txt === el.dataset.zhTranslated) {
+        el.textContent = el.dataset.enOriginal;
+        delete el.dataset.enOriginal;
+        delete el.dataset.zhTranslated;
+      }
+    } finally {
+      if (dynObs) dynObs.observe(el, { childList: true, characterData: true, subtree: true });
+    }
+  }
   const orig = new Map();
   const origOpts = new Map();
   document.querySelectorAll('[data-t]').forEach(el => orig.set(el, el.textContent));
@@ -290,18 +318,20 @@
   }
   function setTheme(t) { document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light'; try { localStorage.setItem('tracebrief.theme', document.documentElement.dataset.theme); } catch {} }
   function setLang(l) {
-    const lang = l === 'zh-TW' ? 'zh-TW' : 'en';
-    document.documentElement.lang = lang === 'zh-TW' ? 'zh-Hant-TW' : 'en';
-    try { localStorage.setItem('tracebrief.uiLang', lang); } catch {}
-    document.querySelectorAll('.ui-lang-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.uiLang === lang)));
-    document.querySelectorAll('[data-t]').forEach(el => { el.textContent = lang === 'zh-TW' && ZH[el.dataset.t] ? ZH[el.dataset.t] : orig.get(el); });
+    currentLang = l === 'zh-TW' ? 'zh-TW' : 'en';
+    document.documentElement.lang = currentLang === 'zh-TW' ? 'zh-Hant-TW' : 'en';
+    try { localStorage.setItem('tracebrief.uiLang', currentLang); } catch {}
+    document.querySelectorAll('.ui-lang-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.uiLang === currentLang)));
+    document.querySelectorAll('[data-t]').forEach(el => { el.textContent = currentLang === 'zh-TW' && ZH[el.dataset.t] ? ZH[el.dataset.t] : orig.get(el); });
     for (const [id, map] of Object.entries(OPT_ZH)) {
       const s = document.getElementById(id);
       if (!s) continue;
-      for (const o of s.options) o.textContent = lang === 'zh-TW' && map[o.value] ? map[o.value] : origOpts.get(id)[o.value];
+      for (const o of s.options) o.textContent = currentLang === 'zh-TW' && map[o.value] ? map[o.value] : origOpts.get(id)[o.value];
     }
+    syncDynamic();
   }
-  try { setTheme(localStorage.getItem('tracebrief.theme') || 'light'); setLang(localStorage.getItem('tracebrief.uiLang') || 'en'); } catch {}
+  dynObs = new MutationObserver(syncDynamic);
+  try { setTheme(localStorage.getItem('tracebrief.theme') || 'light'); setLang(localStorage.getItem('tracebrief.uiLang') || 'en'); } catch { syncDynamic(); }
   document.getElementById('theme-toggle')?.addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
   document.querySelectorAll('.ui-lang-btn').forEach(b => b.addEventListener('click', () => setLang(b.dataset.uiLang)));
 })();

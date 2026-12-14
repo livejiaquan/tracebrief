@@ -433,12 +433,21 @@
     ['Loading scanned nights…', '正在載入夜間掃描清單…'],
     ['Loading the overnight scan…', '正在載入昨夜掃描資料…'],
     ['Loading available recordings…', '正在載入可用錄影…'],
+    ['Loading search approaches…', '正在載入偵測模式…'],
     ['Choose a sample recording', '選擇範例錄影'],
     ['Sample recordings unavailable', '無法載入範例錄影'],
     ['Cameras appear here once they are scanned.', '掃描完成後，各攝影機時段分布將顯示於此。'],
     ['No candidates match. Change the filters or the night.', '目前篩選條件無相符候選事件，請調整篩選或切換夜間。'],
+    ['Linked frames appear here after analysis.', '分析完成後，對應的關鍵影格會顯示於此。'],
     ['No candidate evidence frames.', '無候選證據影格。'],
     ['No linked frames for this candidate.', '此候選沒有對應影格。'],
+    ['Synthetic warehouse · development example', '合成倉儲 · 開發範例'],
+    ['Sample recording', '範例錄影'],
+    ['Uploaded recording', '上傳錄影'],
+    [
+      'Synthetic warehouse footage. Development example; review candidate interactions, not a verified safety incident.',
+      '合成倉儲範例影片（開發測試用）；請審查候選互動事件，並非真實職安事故。',
+    ],
     [
       'No candidate interactions found. This does not establish that the recording is free of risk. Review the source footage as needed.',
       '未偵測到候選互動事件。這不代表錄影完全沒有風險，請依需要檢視原始影像。',
@@ -775,6 +784,22 @@
         .replace(/drafts/g, '草稿');
       return `目前無待處理檔案 · 等待中：${rest}`;
     }
+    if (
+      (m =
+        /^(\d+ h \d+ min|\d+ min \d+ s|\d+ s) of footage, (\d+ h \d+ min|\d+ min \d+ s|\d+ s) of processing summed per file, all scanned files$/.exec(
+          trimmed,
+        ))
+    ) {
+      return `已掃描全部檔案：總錄影 ${translateDurationZh(m[1])}，逐檔累計處理時間 ${translateDurationZh(m[2])}`;
+    }
+    if (
+      (m =
+        /^(\d+ h \d+ min|\d+ min \d+ s|\d+ s) of footage in (\d+ h \d+ min|\d+ min \d+ s|\d+ s) elapsed \(([^)]+)× real time\) this session$/.exec(
+          trimmed,
+        ))
+    ) {
+      return `本次工作階段：處理 ${translateDurationZh(m[1])} 錄影，實際耗時 ${translateDurationZh(m[2])}（${m[3]}× 即時倍率）`;
+    }
     // Static recurring box item description (preserves camera name)
     if (
       (m =
@@ -890,6 +915,7 @@
         '#recording-type',
         '#recording-title',
         '#recorded-profile',
+        '#source-badge',
         '#event-range',
         '#generation-label',
         '#profile-help',
@@ -941,6 +967,7 @@
         '#night-list .night-time small',
         '#night-list .night-thumb span',
         '#night-list .night-candidates summary',
+        '#night-list .night-candidates a > span',
         '#night-list .night-candidates .reason',
         '#night-list .night-candidates a small',
         '#scan-status dt',
@@ -1286,7 +1313,7 @@
       drawBox(pair.person_bbox, '#38bdf8', pLabel);
     }
 
-    // Corner badge naming the sampled frame time
+    // Corner badge naming the sampled frame time (avoid overlapping #source-badge)
     const frameTime = fmtPrecise(bestFrame.time_s);
     const badgeText =
       currentLang === 'zh-TW'
@@ -1297,7 +1324,15 @@
     const bW = ctx.measureText(badgeText).width + bPadX * 2;
     const bH = 22;
     const bX = Math.max(10, cw - bW - 10);
-    const bY = 10;
+    let bY = 10;
+    const sourceBadge = byId('source-badge');
+    if (sourceBadge && !sourceBadge.hidden) {
+      const sbRight = sourceBadge.offsetLeft + sourceBadge.offsetWidth;
+      const sbBottom = sourceBadge.offsetTop + sourceBadge.offsetHeight;
+      if (bX < sbRight + 8 && bY < sbBottom + 4) {
+        bY = sbBottom + 6;
+      }
+    }
     ctx.fillStyle = 'rgba(11, 17, 23, 0.84)';
     ctx.fillRect(bX, bY, bW, bH);
     ctx.strokeStyle = 'rgba(148, 163, 184, 0.36)';
@@ -1424,9 +1459,10 @@
   function armPendingAction(type) {
     const appState = typeof state !== 'undefined' ? state : null;
     if (!appState?.event) return;
-    const action = { type, eventId: appState.event.id, armed: false };
+    const action = { type, eventId: appState.event.id, armed: Boolean(appState.saving) };
     pendingAction = action;
-    queueMicrotask(() => {
+    if (action.armed) return;
+    setTimeout(() => {
       if (pendingAction !== action) return;
       if (appState.saving) {
         action.armed = true;
@@ -1434,7 +1470,7 @@
         // Validation or lock stopped save() synchronously — never show a toast.
         pendingAction = null;
       }
-    });
+    }, 0);
   }
 
   let lastTitleVal = null;
@@ -1507,11 +1543,14 @@
           }
         } else {
           if (pop) setHidden(pop, true);
-          armPendingAction('dismissed');
         }
       },
       true,
     );
+
+    byId('dismiss')?.addEventListener('click', () => {
+      armPendingAction('dismissed');
+    });
 
     byId('close-dismiss-popover')?.addEventListener('click', () => {
       if (byId('dismiss-popover')) setHidden(byId('dismiss-popover'), true);
@@ -1523,13 +1562,9 @@
       if (!pop.contains(e.target) && e.target !== byId('dismiss')) setHidden(pop, true);
     });
 
-    byId('approve')?.addEventListener(
-      'click',
-      () => {
-        armPendingAction('reviewed');
-      },
-      true,
-    );
+    byId('approve')?.addEventListener('click', () => {
+      armPendingAction('reviewed');
+    });
 
     byId('action-toast-next')?.addEventListener('click', () => {
       byId('next-unreviewed')?.click();
