@@ -3,83 +3,185 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#153e3c" />
+    <meta name="theme-color" content="#0f766e" />
     <title>TraceBrief · Incident review</title>
     <link rel="stylesheet" href="/static/styles.css" />
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="/" aria-label="TraceBrief home"
-        ><span class="brandmark">▤</span>TraceBrief<span class="brand-sub"
-          >REVIEW WORKSPACE</span
-        ></a
-      >
-      <nav class="views" aria-label="Views">
-        <a id="view-review" class="view-link" href="/">Review</a
-        ><a id="view-overnight" class="view-link" href="/?view=overnight">Overnight</a>
-      </nav>
-      <span class="local"><i></i> Local workspace</span><span id="backend-badge" class="stage" title="Asking the local server which backend it runs on">BACKEND…</span>
+      <div class="topbar-left">
+        <a class="brand" href="/" aria-label="TraceBrief home">
+          <span class="brandmark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 8V5a1 1 0 0 1 1-1h3" />
+              <path d="M16 4h3a1 1 0 0 1 1 1v3" />
+              <path d="M20 16v3a1 1 0 0 1-1 1h-3" />
+              <path d="M8 20H5a1 1 0 0 1-1-1v-3" />
+              <rect x="8.5" y="8.5" width="7" height="7" rx="1.2" />
+            </svg>
+          </span>
+          <span class="brand-name">TraceBrief</span>
+          <span class="brand-sub" data-i18n="brand.sub">EDGE SAFETY REVIEW</span>
+        </a>
+        <nav class="views" aria-label="Views">
+          <a id="view-review" class="view-link" href="/" data-i18n="nav.review">Review</a>
+          <a id="view-overnight" class="view-link" href="/?view=overnight" data-i18n="nav.overnight">Overnight</a>
+        </nav>
+      </div>
+      <div class="topbar-right">
+        <span class="local" title="All video decoding, inference, and records stay on this PC with zero external network calls.">
+          <i aria-hidden="true"></i>
+          <span data-i18n="header.local">Local · Offline</span>
+        </span>
+        <span id="backend-badge" class="stage" title="Asking the local server which backend it runs on">BACKEND…</span>
+        <div class="topbar-controls">
+          <div class="ui-lang-switch" role="group" aria-label="Interface language">
+            <button type="button" class="ui-lang-btn" data-ui-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="ui-lang-btn" data-ui-lang="zh-TW" aria-pressed="false" lang="zh-Hant">繁中</button>
+          </div>
+          <button type="button" id="theme-toggle" class="icon-pill" title="Switch light / dark control room theme" aria-label="Toggle theme">
+            <svg class="theme-icon-light" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="theme-icon-dark" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <button type="button" id="shortcuts-btn" class="icon-pill" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">?</button>
+        </div>
+      </div>
     </header>
+
     <main>
       <div id="review-view">
-        <section class="page-heading">
-          <div>
-            <p class="eyebrow">WAREHOUSE OPERATIONS / FOOTAGE REVIEW</p>
-            <h1>Review forklift interactions.</h1>
-            <p class="intro">Open a recording, check the frames, and save a reviewed report.</p>
-          </div>
-          <button id="export" class="button secondary" disabled>
-            <span aria-hidden="true">↗</span> Export review
-          </button>
-        </section>
-        <section class="sourcebar" aria-label="Select footage">
-          <div class="source-icon" aria-hidden="true">▻</div>
-          <div class="source-control">
-            <label for="sample">FOOTAGE SOURCE</label
-            ><select id="sample">
-              <option value="">Loading available recordings…</option>
-            </select>
-          </div>
-          <div class="source-control profile-control">
-            <label for="search-profile">Search approach</label
-            ><select id="search-profile" aria-describedby="profile-help" disabled>
-              <option value="">Loading search approaches…</option>
-            </select>
-          </div>
-          <button id="analyze" class="button primary" disabled>
-            Review recording <span aria-hidden="true">→</span></button
-          ><span class="divider"></span
-          ><label class="button secondary upload" for="file"
-            >+ Upload video<input
-              id="file"
-              type="file"
-              accept="video/mp4,video/webm,video/quicktime,.avi,.mkv"
-              aria-label="Upload video"
-          /></label>
-        </section>
-        <p id="profile-help" class="profile-help" aria-live="polite">
-          Choose a search approach for the next review.
-        </p>
-        <div id="notice" class="notice" role="status" aria-live="polite">
-          Connecting to the local review service…
-        </div>
-        <a id="completed-analysis" class="button secondary" target="_blank" rel="noopener" hidden>
-          Open completed analysis
-        </a>
-        <div id="progress-wrap" hidden>
-          <progress
-            id="progress"
-            max="100"
-            value="0"
-            aria-label="Recording analysis progress"
-          ></progress>
-        </div>
-        <section class="workspace" aria-label="Incident review workspace">
-          <article class="panel footage-panel">
-            <div class="panel-heading">
-              <h2><span class="step">01</span> Source footage</h2>
-              <span id="duration" class="muted">—</span>
+        <h1 class="sr-only" data-i18n="review.title">Review forklift interactions.</h1>
+
+        <!-- Single-Row Precision Operational Toolbar -->
+        <section class="command-strip" aria-label="Footage and review controls">
+          <section class="sourcebar" aria-label="Select footage">
+            <a id="back-overnight" class="button secondary back-link" href="/?view=overnight" hidden>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+              <span data-i18n="review.backOvernight">Overnight</span>
+            </a>
+
+            <div class="source-control">
+              <label for="sample" data-i18n="review.sourceLabel">FOOTAGE SOURCE</label>
+              <select id="sample">
+                <option value="">Loading available recordings…</option>
+              </select>
             </div>
+
+            <div class="source-control profile-control">
+              <div class="label-with-info">
+                <label for="search-profile" data-i18n="review.profileLabel">SEARCH APPROACH</label>
+                <button type="button" id="profile-info-toggle" class="inline-info-btn" aria-expanded="false" aria-controls="profile-help-drawer" title="About the selected search approach">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                </button>
+              </div>
+              <select id="search-profile" aria-describedby="profile-help" disabled>
+                <option value="">Loading search approaches…</option>
+              </select>
+            </div>
+
+            <div class="source-actions">
+              <button id="analyze" class="button primary" disabled>
+                Review recording <span aria-hidden="true">→</span>
+              </button>
+              <label class="button secondary upload" for="file">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span data-i18n="review.upload">Upload video</span>
+                <input
+                  id="file"
+                  type="file"
+                  accept="video/mp4,video/webm,video/quicktime,.avi,.mkv"
+                  aria-label="Upload video"
+                />
+              </label>
+              <span class="divider" aria-hidden="true"></span>
+              <button id="export" class="button secondary" disabled>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                <span data-i18n="review.export">Export</span>
+              </button>
+            </div>
+          </section>
+
+          <div id="profile-help-drawer" class="profile-help-drawer" hidden>
+            <p id="profile-help" class="profile-help" aria-live="polite">
+              Choose a search approach for the next review.
+            </p>
+          </div>
+
+          <div class="status-ribbon">
+            <div id="notice" class="notice" role="status" aria-live="polite">
+              Connecting to the local review service…
+            </div>
+            <a id="completed-analysis" class="button secondary compact" target="_blank" rel="noopener" hidden data-i18n="review.openCompleted">
+              Open completed analysis
+            </a>
+          </div>
+
+          <div id="progress-wrap" class="progress-wrap" hidden>
+            <progress
+              id="progress"
+              max="100"
+              value="0"
+              aria-label="Recording analysis progress"
+            ></progress>
+          </div>
+        </section>
+
+        <!-- 3-Zone Forensic Workstation -->
+        <section class="workspace" aria-label="Incident review workspace">
+          <!-- Column 1: Candidate Triage Queue -->
+          <article class="panel candidates-panel">
+            <div class="panel-heading">
+              <h2 data-i18n="panel.candidates">Candidates</h2>
+              <div class="panel-heading-meta">
+                <span id="triage-ratio" class="mono-muted" hidden></span>
+                <span id="event-count" class="count">0</span>
+              </div>
+            </div>
+            <div id="triage-bar-wrap" class="triage-bar-wrap" hidden>
+              <div id="triage-bar-fill" class="triage-bar-fill"></div>
+            </div>
+            <div class="candidate-caption">
+              <label
+                class="order-control"
+                title="Detector confidence: the detector's own score for the candidate's closest person–forklift pair, P(person) × P(forklift). It only sets the order; every candidate stays in the list."
+              >
+                <span data-i18n="candidates.order">Order</span>
+                <select id="event-sort" aria-label="Order of the candidates">
+                  <option value="confidence">Detector confidence</option>
+                  <option value="time">Recording time</option>
+                </select>
+              </label>
+              <span id="event-order-note" class="order-note">Highest detector confidence first. Nothing is dropped.</span>
+            </div>
+            <div id="events" class="event-list">
+              <div class="empty-state">
+                <svg class="empty-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg>
+                <h3 data-i18n="candidates.emptyTitle">Ready for review</h3>
+                <p data-i18n="candidates.emptyBody">Run analysis on a recording to populate candidate moments.</p>
+              </div>
+            </div>
+            <div class="queue-footer">
+              <div class="queue-footer-left">
+                <span id="queue-dot" class="dot" data-state="idle" aria-hidden="true"></span>
+                <span id="queue-status">Waiting for analysis</span>
+              </div>
+              <button type="button" id="next-unreviewed" class="text-action" hidden data-i18n="candidates.nextUnreviewed">Next unreviewed →</button>
+            </div>
+          </article>
+
+          <!-- Column 2: Visual Evidence Main Stage -->
+          <article class="panel footage-panel">
+            <div class="panel-heading footage-heading">
+              <div class="footage-heading-left">
+                <h2 id="recording-title">No recording selected</h2>
+                <p id="recorded-profile" class="recorded-profile" hidden></p>
+              </div>
+              <div class="panel-heading-meta">
+                <span id="recording-type" class="meta-tag">Awaiting footage</span>
+                <span id="duration" class="mono-stat">—</span>
+              </div>
+            </div>
+
             <div class="video-wrap">
               <video
                 id="video"
@@ -88,210 +190,272 @@
                 playsinline
                 aria-label="Source footage player"
               ></video>
+              <canvas id="video-overlay" class="video-overlay" aria-hidden="true"></canvas>
               <div id="video-empty" class="video-empty">
-                <span class="empty-play">▷</span><strong>Your evidence starts here</strong>
-                <p>Choose a recording or upload a video<br />to begin a local review.</p>
+                <span class="empty-play" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                </span>
+                <strong data-i18n="video.emptyTitle">Select footage to inspect</strong>
+                <p data-i18n="video.emptyBody">Choose a sample recording or upload CCTV video to start local review.</p>
               </div>
               <span id="source-badge" class="video-badge" hidden></span>
             </div>
-            <div class="footage-info">
-              <div>
-                <span class="tiny-label">RECORDING</span>
-                <h3 id="recording-title">No recording selected</h3>
+
+            <!-- Forensic Video Transport Deck -->
+            <div class="transport-bar" aria-label="Forensic playback controls">
+              <div class="transport-left">
+                <button type="button" id="v-play" class="transport-btn" title="Play / Pause (Space)" aria-label="Play or pause">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                </button>
+                <button type="button" id="v-step-back" class="transport-btn mono" title="Step back 0.2s (,)" aria-label="Step back 0.2 seconds">−0.2s</button>
+                <button type="button" id="v-step-fwd" class="transport-btn mono" title="Step forward 0.2s (.)" aria-label="Step forward 0.2 seconds">+0.2s</button>
+                <span id="v-timecode" class="transport-time mono">00:00.0</span>
               </div>
-              <span id="recording-type" class="pill">Awaiting footage</span>
+              <div class="transport-right">
+                <div class="speed-group" role="group" aria-label="Playback speed">
+                  <button type="button" class="speed-btn" data-rate="0.5">0.5×</button>
+                  <button type="button" class="speed-btn active" data-rate="1">1×</button>
+                  <button type="button" class="speed-btn" data-rate="2">2×</button>
+                </div>
+                <button type="button" id="v-boxes" class="transport-btn active" aria-pressed="true" title="Toggle predicted person/forklift boxes (B)" data-i18n="transport.boxes">Boxes</button>
+                <button type="button" id="v-replay" class="transport-btn" title="Replay candidate window (R)" data-i18n="transport.replay">Replay</button>
+              </div>
             </div>
-            <p id="recorded-profile" class="recorded-profile" hidden></p>
-            <div
-              id="scrubber"
-              class="event-track"
-              aria-label="Candidate positions in recording"
-            ></div>
-            <div class="track-labels">
-              <span>00:00</span><span>Candidate moments are marked above</span
-              ><span id="track-end">—</span>
+
+            <div class="timeline-block">
+              <div class="scrubber-shell">
+                <div
+                  id="scrubber"
+                  class="event-track"
+                  aria-label="Candidate positions in recording"
+                ></div>
+                <div id="scrubber-playhead" class="scrubber-playhead" aria-hidden="true"></div>
+              </div>
+              <div class="track-labels">
+                <span class="mono">00:00</span>
+                <span class="track-hint-copy" data-i18n="footage.trackHint">Candidate timeline</span>
+                <span id="track-end" class="mono">—</span>
+              </div>
             </div>
+
             <div class="evidence-section">
               <div class="section-line">
-                <h3>Evidence frames</h3>
+                <h3 data-i18n="footage.evidenceFrames">Evidence frames</h3>
                 <span id="evidence-count" class="muted">Select a candidate</span>
               </div>
               <div id="frames" class="frames">
-                <div class="frame-placeholder">Linked frames appear here after analysis.</div>
+                <div class="frame-placeholder" data-i18n="footage.framesEmpty">Linked frames appear here after analysis.</div>
               </div>
             </div>
+
+            <!-- Visual Check Card (VLM verification) -->
+            <section id="look-box" class="look-box" hidden>
+              <div class="look-head">
+                <div class="look-title-group">
+                  <h3 data-i18n="look.heading">Visual check</h3>
+                  <span class="look-sub" data-i18n="look.sub">On-device VLM crop verification</span>
+                </div>
+                <span id="look-verdict" class="pill"></span>
+              </div>
+              <div class="look-body">
+                <div class="look-crop-wrap">
+                  <img id="look-crop" alt="Crop checked by the local vision-language model" />
+                  <button type="button" id="look-zoom" class="crop-zoom-btn" title="Inspect crop in full view" aria-label="Inspect crop in full view">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>
+                  </button>
+                </div>
+                <div class="look-copy">
+                  <p id="look-description"></p>
+                  <p id="look-meta" class="muted"></p>
+                </div>
+              </div>
+            </section>
+
             <div class="boundary">
-              <span aria-hidden="true">ⓘ</span>
-              <p>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              <p data-i18n="footage.boundary">
                 Candidate events support a human review. Image proximity alone does not establish a
                 collision, physical distance, or a safety violation.
               </p>
             </div>
           </article>
-          <article class="panel candidates-panel">
-            <div class="panel-heading">
-              <h2><span class="step">02</span> Candidates</h2>
-              <span id="event-count" class="count">0</span>
-            </div>
-            <div class="candidate-caption">
-              <span id="event-order-note">Highest detector confidence first. Nothing is dropped.</span>
-              <label class="order-control" title="Detector confidence: the detector's own score for the candidate's closest person–forklift pair, P(person) × P(forklift). It only sets the order; every candidate stays in the list."
-                >Order
-                <select id="event-sort" aria-label="Order of the candidates">
-                  <option value="confidence">Detector confidence</option>
-                  <option value="time">Recording time</option>
-                </select></label
-              >
-            </div>
-            <div id="events" class="event-list">
-              <div class="empty-state">
-                <span aria-hidden="true">≋</span>
-                <h3>A focused review queue</h3>
-                <p>Candidate interactions will appear here with links to their source footage.</p>
-              </div>
-            </div>
-            <div class="queue-footer">
-              <span class="dot"></span><span id="queue-status">Waiting for analysis</span>
-            </div>
-          </article>
+
+          <!-- Column 3: Structured Brief & Sticky Decision Dock -->
           <article class="panel brief-panel">
             <div class="panel-heading">
-              <h2><span class="step">03</span> Incident brief</h2>
+              <h2 data-i18n="panel.brief">Incident brief</h2>
               <span id="brief-status" class="pill">No selection</span>
             </div>
             <div id="brief-empty" class="empty-state">
-              <span aria-hidden="true">▤</span>
-              <h3>Evidence into words</h3>
-              <p>
-                Select a candidate to inspect its observations, edit the draft, and record your
-                review.
+              <svg class="empty-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+              <h3 data-i18n="brief.emptyTitle">No candidate selected</h3>
+              <p data-i18n="brief.emptyBody">
+                Select a candidate to inspect evidence links, edit the brief, and sign off your review.
               </p>
             </div>
             <form id="brief-form" hidden>
-              <div id="brief-content">
+              <div class="brief-header-sticky">
                 <div class="brief-top">
-                  <span class="tiny-label">REVIEW TITLE</span
-                  ><input
+                  <input
                     id="brief-title"
                     class="title-input"
                     aria-label="Review title"
                     maxlength="200"
                   />
-                  <p id="event-range" class="muted"></p>
+                  <p id="event-range" class="muted mono-inline"></p>
                 </div>
-                <label class="field-label" for="summary">Event overview</label
-                ><textarea
-                  id="summary"
-                  rows="3"
-                  placeholder="Describe the visible event."
-                ></textarea>
-                <section id="coverage-box" class="coverage-box" aria-labelledby="coverage-heading">
-                  <div class="coverage-head">
-                    <h3 id="coverage-heading">Evidence links</h3>
-                    <span id="coverage-badge" class="pill" role="status" aria-live="polite"></span>
-                  </div>
-                  <ol id="coverage-list" class="coverage-list"></ol>
-                  <p class="coverage-help">
-                    Each sentence needs evidence: the detector record, the visual check, or an
-                    observation ID in brackets, such as [obs-2].
-                  </p>
-                </section>
-                <section id="look-box" class="look-box" hidden>
-                  <div class="look-head">
-                    <h3>Visual check</h3>
-                    <span id="look-verdict" class="pill"></span>
-                  </div>
-                  <div class="look-body">
-                    <img id="look-crop" alt="Crop checked by the local vision-language model" />
-                    <div>
-                      <p id="look-description"></p>
-                      <p id="look-meta" class="muted"></p>
-                    </div>
-                  </div>
-                </section>
-                <div class="section-line observation-heading">
-                  <h3>Evidence-linked observations</h3>
-                  <span class="tiny-label">CLICK TIME TO INSPECT</span>
+                <div class="brief-tabs" role="tablist" aria-label="Brief sections">
+                  <button type="button" class="brief-tab active" role="tab" aria-selected="true" data-brief-tab="overview" data-i18n="tab.overview">Brief &amp; Links</button>
+                  <button type="button" class="brief-tab" role="tab" aria-selected="false" data-brief-tab="observations">
+                    <span data-i18n="tab.observations">Observations</span>
+                    <span id="tab-obs-count" class="tab-badge">0</span>
+                  </button>
+                  <button type="button" class="brief-tab" role="tab" aria-selected="false" data-brief-tab="notes">
+                    <span data-i18n="tab.notes">Notes &amp; Voice</span>
+                    <span id="tab-notes-dot" class="tab-dot" hidden></span>
+                  </button>
                 </div>
-                <div id="observations"></div>
-                <section class="uncertainty-box">
-                  <h3><span aria-hidden="true">◌</span> Keep open for review</h3>
-                  <ul id="uncertainties"></ul>
-                </section>
-                <section id="questions-box" class="questions-box" hidden>
-                  <h3>Questions for the reviewer</h3>
-                  <ul id="review-questions"></ul>
-                </section>
-                <p id="generation-label" class="generation-label"></p>
-                <label class="field-label" for="dismiss-reason"
-                  >Dismiss reason <span class="muted">(required to dismiss)</span></label
-                ><select id="dismiss-reason" class="dismiss-reason">
-                  <option value="">Choose a reason before dismissing</option>
-                  <option value="shelf-rack">Shelf or rack, not a forklift</option>
-                  <option value="other-vehicle">Pallet truck or other vehicle</option>
-                  <option value="parked-no-person">Parked forklift, no person nearby</option>
-                  <option value="operator-on-board">The person is the operator on board</option>
-                  <option value="duplicate">Duplicate of another candidate</option>
-                  <option value="camera-artefact">Camera artefact</option>
-                  <option value="other">Other (see the reviewer notes)</option>
-                </select>
-                <label class="field-label" for="review-notes"
-                  >Reviewer notes
-                  <span class="muted">(required when the reason is Other)</span></label
-                ><textarea
-                  id="review-notes"
-                  rows="2"
-                  placeholder="Add confirmed context or a reason for dismissing this candidate."
-                ></textarea>
-                <section id="voice-box" class="voice-box">
-                  <div class="look-head">
-                    <h3>Supervisor note</h3>
-                    <span id="voice-state" class="pill" hidden></span>
-                  </div>
-                  <div class="voice-controls">
-                    <select id="voice-lang" aria-label="Language of the spoken note">
-                      <option value="auto">Language: detect</option>
-                      <option value="zh">中文</option>
-                      <option value="en">English</option></select
-                    ><button type="button" id="voice-record" class="button secondary">
-                      <span aria-hidden="true">●</span> Record
-                    </button
-                    ><button type="button" id="voice-upload" class="button secondary">Upload audio</button
-                    ><input id="voice-file" type="file" accept="audio/*,.webm,.ogg,.wav,.mp3,.m4a,.aac,.flac" hidden />
-                  </div>
-                  <p id="voice-availability" class="muted" hidden></p>
-                  <p id="voice-status" class="muted" role="status"></p>
+              </div>
+
+              <div id="brief-content">
+                <!-- Tab 1: Overview & Evidence Links -->
+                <div class="brief-pane active" data-brief-pane="overview">
+                  <label class="field-label" for="summary" data-i18n="brief.overview">Event overview</label>
                   <textarea
-                    id="supervisor-note"
+                    id="summary"
                     rows="3"
-                    aria-label="Supervisor note"
-                    placeholder="Speak a short note (up to one minute) or type it. The transcript is a draft: correct it before saving."
+                    placeholder="Describe the visible event."
                   ></textarea>
-                  <p id="voice-meta" class="muted"></p>
-                </section>
+
+                  <section id="coverage-box" class="coverage-box" aria-labelledby="coverage-heading">
+                    <div class="coverage-head">
+                      <h3 id="coverage-heading" data-i18n="brief.evidenceLinks">Evidence links</h3>
+                      <span id="coverage-badge" class="pill" role="status" aria-live="polite"></span>
+                    </div>
+                    <ol id="coverage-list" class="coverage-list"></ol>
+                    <details class="subtle-details">
+                      <summary data-i18n="brief.coverageRuleSummary">How sentence evidence links work</summary>
+                      <p class="coverage-help" data-i18n="brief.coverageHelp">
+                        Each sentence needs evidence: the detector record, the visual check, or an
+                        observation ID in brackets, such as [obs-2].
+                      </p>
+                    </details>
+                  </section>
+
+                  <section class="uncertainty-box">
+                    <h3>
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                      <span data-i18n="brief.keepOpen">Keep open for review</span>
+                    </h3>
+                    <ul id="uncertainties"></ul>
+                  </section>
+
+                  <p id="generation-label" class="generation-label"></p>
+                </div>
+
+                <!-- Tab 2: Evidence-linked Observations & Review Questions -->
+                <div class="brief-pane" data-brief-pane="observations">
+                  <div class="section-line observation-heading">
+                    <h3 data-i18n="brief.observations">Evidence-linked observations</h3>
+                    <span class="muted" data-i18n="brief.clickTime">Click timestamp to seek</span>
+                  </div>
+                  <div id="observations"></div>
+
+                  <section id="questions-box" class="questions-box" hidden>
+                    <h3 data-i18n="brief.questions">Questions for the reviewer</h3>
+                    <ul id="review-questions"></ul>
+                  </section>
+                </div>
+
+                <!-- Tab 3: Supervisor Voice Note, Reviewer Notes & Dismissal -->
+                <div class="brief-pane" data-brief-pane="notes">
+                  <section id="voice-box" class="voice-box">
+                    <div class="look-head">
+                      <h3 data-i18n="voice.heading">Supervisor note</h3>
+                      <span id="voice-state" class="pill" hidden></span>
+                    </div>
+                    <div class="voice-controls">
+                      <select id="voice-lang" aria-label="Language of the spoken note">
+                        <option value="auto">Language: detect</option>
+                        <option value="zh">中文</option>
+                        <option value="en">English</option>
+                      </select>
+                      <button type="button" id="voice-record" class="button secondary">
+                        <span aria-hidden="true">●</span> Record
+                      </button>
+                      <button type="button" id="voice-upload" class="button secondary" data-i18n="voice.upload">Upload audio</button>
+                      <input id="voice-file" type="file" accept="audio/*,.webm,.ogg,.wav,.mp3,.m4a,.aac,.flac" hidden />
+                    </div>
+                    <p id="voice-availability" class="muted" hidden></p>
+                    <p id="voice-status" class="muted" role="status"></p>
+                    <textarea
+                      id="supervisor-note"
+                      rows="3"
+                      aria-label="Supervisor note"
+                      placeholder="Speak a short note (up to one minute) or type it. The transcript is a draft: correct it before saving."
+                    ></textarea>
+                    <p id="voice-meta" class="muted"></p>
+                  </section>
+
+                  <section id="dismiss-section" class="dismiss-card">
+                    <label class="field-label" for="dismiss-reason">
+                      <span data-i18n="brief.dismissReason">Dismiss reason</span>
+                      <span class="muted" data-i18n="brief.dismissRequired">(required to dismiss)</span>
+                    </label>
+                    <div id="dismiss-chips" class="dismiss-chips" role="group" aria-label="Quick dismiss reasons"></div>
+                    <select id="dismiss-reason" class="dismiss-reason">
+                      <option value="">Choose a reason before dismissing</option>
+                      <option value="shelf-rack">Shelf or rack, not a forklift</option>
+                      <option value="other-vehicle">Pallet truck or other vehicle</option>
+                      <option value="parked-no-person">Parked forklift, no person nearby</option>
+                      <option value="operator-on-board">The person is the operator on board</option>
+                      <option value="duplicate">Duplicate of another candidate</option>
+                      <option value="camera-artefact">Camera artefact</option>
+                      <option value="other">Other (see the reviewer notes)</option>
+                    </select>
+                    <label class="field-label" for="review-notes">
+                      <span data-i18n="brief.reviewerNotes">Reviewer notes</span>
+                      <span class="muted" data-i18n="brief.notesRequired">(required when the reason is Other)</span>
+                    </label>
+                    <textarea
+                      id="review-notes"
+                      rows="2"
+                      placeholder="Add confirmed context or a reason for dismissing this candidate."
+                    ></textarea>
+                  </section>
+                </div>
               </div>
-              <div class="review-actions">
-                <button type="button" id="save" class="button secondary">Save changes</button
-                ><button type="button" id="reopen" class="button secondary" hidden>
-                  Reopen as draft</button
-                ><button type="button" id="dismiss" class="button dismiss-button">
-                  Dismiss candidate</button
-                ><button type="button" id="approve" class="button primary">
-                  Mark reviewed <span aria-hidden="true">✓</span>
-                </button>
+
+              <div class="decision-dock">
+                <div id="dismiss-popover" class="dismiss-popover" hidden role="region" aria-label="Quick dismiss reason">
+                  <div class="dismiss-popover-head">
+                    <span data-i18n="dismiss.pickOne">Choose a reason to dismiss</span>
+                    <button type="button" id="close-dismiss-popover" class="popover-close" aria-label="Close">×</button>
+                  </div>
+                  <div id="dismiss-popover-list" class="dismiss-popover-list"></div>
+                </div>
+                <div class="review-actions">
+                  <button type="button" id="save" class="button secondary">Save changes</button>
+                  <button type="button" id="reopen" class="button secondary" hidden>Reopen as draft</button>
+                  <button type="button" id="dismiss" class="button dismiss-button">Dismiss candidate</button>
+                  <button type="button" id="approve" class="button primary">
+                    Mark reviewed <span aria-hidden="true">✓</span>
+                  </button>
+                </div>
+                <p id="save-status" class="save-status" role="status">
+                  Draft · check the evidence before marking this record reviewed.
+                </p>
               </div>
-              <p id="save-status" class="save-status" role="status">
-                Draft · check the evidence before marking this record reviewed.
-              </p>
             </form>
           </article>
         </section>
       </div>
+
+      <!-- View 2: Overnight Site Dashboard -->
       <div id="overnight-view" hidden>
-        <section class="page-heading">
-          <div>
-            <p class="eyebrow">SITE SCAN / NVR EXPORT</p>
-            <h1>Close calls from last night.</h1>
+        <section class="page-heading overnight-heading">
+          <div class="page-heading-copy">
+            <h1 data-i18n="overnight.title">Close calls from last night.</h1>
             <p id="night-intro" class="intro">
               Every camera's footage, checked overnight. Open a candidate to review its evidence.
             </p>
@@ -301,53 +465,36 @@
             </div>
           </div>
           <div class="night-picker">
-            <label for="night">NIGHT</label
-            ><select id="night">
+            <label for="night" data-i18n="overnight.nightLabel">NIGHT</label>
+            <select id="night">
               <option value="">Loading scanned nights…</option>
             </select>
           </div>
         </section>
-        <section class="night-summary" aria-label="Night summary">
-          <div class="stat">
-            <span class="tiny-label">CAMERAS SCANNED</span><strong id="stat-cameras">—</strong>
-          </div>
-          <div class="stat">
-            <span class="tiny-label">FOOTAGE</span><strong id="stat-footage">—</strong>
-          </div>
-          <div class="stat">
-            <span class="tiny-label">PROCESSING TIME</span><strong id="stat-processing">—</strong>
-          </div>
-          <div class="stat stat-verdicts">
-            <span class="tiny-label">CANDIDATES BY VISUAL CHECK</span>
-            <div id="stat-verdicts" class="verdict-counts"></div>
-          </div>
-          <div class="stat stat-reasons">
-            <span class="tiny-label">WHY DISMISSED</span>
-            <div id="stat-reasons" class="verdict-counts"></div>
-          </div>
-        </section>
+
+        <!-- ASUS UGen300 Live 3-Phase Hardware Pipeline Strip -->
         <section id="device-strip" class="device-strip" aria-label="What the UGen300 is doing" hidden>
           <div class="device-id">
             <span class="device-dot" aria-hidden="true"></span>
             <div>
-              <span class="tiny-label">ON THE ASUS UGEN300</span>
+              <span class="tiny-label ugen-label" data-i18n="device.onUgen">ASUS UGEN300 · HAILO-10H</span>
               <strong id="device-headline">—</strong>
             </div>
           </div>
           <ol class="device-steps">
             <li data-phase="detection">
-              <span class="device-step-name"><b>1</b> Detect</span>
-              <small>YOLOX-s · person and forklift boxes</small>
+              <span class="device-step-name"><b>1</b> <span data-i18n="device.step1">Detect</span></span>
+              <small data-i18n="device.step1Sub">YOLOX-s · person and forklift boxes</small>
               <em></em>
             </li>
             <li data-phase="visual_check">
-              <span class="device-step-name"><b>2</b> Look</span>
-              <small>Qwen2-VL-2B · checks each pair crop</small>
+              <span class="device-step-name"><b>2</b> <span data-i18n="device.step2">Look</span></span>
+              <small data-i18n="device.step2Sub">Qwen2-VL-2B · checks each pair crop</small>
               <em></em>
             </li>
             <li data-phase="draft">
-              <span class="device-step-name"><b>3</b> Draft</span>
-              <small>Qwen2-VL-2B · writes the brief</small>
+              <span class="device-step-name"><b>3</b> <span data-i18n="device.step3">Draft</span></span>
+              <small data-i18n="device.step3Sub">Qwen2-VL-2B · writes the brief</small>
               <em></em>
             </li>
           </ol>
@@ -356,25 +503,50 @@
             <progress id="device-progress" max="100" value="0" hidden></progress>
           </div>
         </section>
-        <div id="night-notice" class="notice" role="status" aria-live="polite">
+
+        <section class="night-summary" aria-label="Night summary">
+          <div class="stat">
+            <span class="tiny-label" data-i18n="stat.cameras">CAMERAS SCANNED</span>
+            <strong id="stat-cameras">—</strong>
+          </div>
+          <div class="stat">
+            <span class="tiny-label" data-i18n="stat.footage">FOOTAGE</span>
+            <strong id="stat-footage">—</strong>
+          </div>
+          <div class="stat">
+            <span class="tiny-label" data-i18n="stat.processing">PROCESSING TIME</span>
+            <strong id="stat-processing">—</strong>
+          </div>
+          <div class="stat stat-verdicts">
+            <span class="tiny-label" data-i18n="stat.verdicts">CANDIDATES BY VISUAL CHECK</span>
+            <div id="stat-verdicts" class="verdict-counts"></div>
+          </div>
+          <div class="stat stat-reasons">
+            <span class="tiny-label" data-i18n="stat.reasons">WHY DISMISSED</span>
+            <div id="stat-reasons" class="verdict-counts"></div>
+          </div>
+        </section>
+
+        <div id="night-notice" class="notice overnight-notice" role="status" aria-live="polite">
           Loading the overnight scan…
         </div>
+
         <section class="overnight-layout">
           <article class="panel night-panel">
             <div class="panel-heading">
-              <h2><span class="step">01</span> Events from every camera</h2>
+              <h2 data-i18n="overnight.events">Events from every camera</h2>
               <span id="night-count" class="count">0</span>
             </div>
             <div class="night-filters">
               <div class="source-control">
-                <label for="filter-camera">CAMERA</label
-                ><select id="filter-camera">
+                <label for="filter-camera" data-i18n="filter.camera">CAMERA</label>
+                <select id="filter-camera">
                   <option value="">All cameras</option>
                 </select>
               </div>
               <div class="source-control">
-                <label for="filter-verdict">VISUAL CHECK</label
-                ><select id="filter-verdict">
+                <label for="filter-verdict" data-i18n="filter.verdict">VISUAL CHECK</label>
+                <select id="filter-verdict">
                   <option value="">Every verdict</option>
                   <option value="confirmed">Both seen</option>
                   <option value="check-suggested">Check candidate</option>
@@ -382,8 +554,11 @@
                 </select>
               </div>
               <div class="source-control">
-                <label for="filter-sort">ORDER</label
-                ><select id="filter-sort" title="Severity: from the estimated distance, closing speed and time to contact on a floor-calibrated camera (without one, a moving forklift first), then detector confidence. Detector confidence: the detector's own score for the candidate's closest person–forklift pair, P(person) × P(forklift). It only sets the order; every candidate stays in the list.">
+                <label for="filter-sort" data-i18n="filter.order">ORDER</label>
+                <select
+                  id="filter-sort"
+                  title="Severity: from the estimated distance, closing speed and time to contact on a floor-calibrated camera (without one, a moving forklift first), then detector confidence. Detector confidence: the detector's own score for the candidate's closest person–forklift pair, P(person) × P(forklift). It only sets the order; every candidate stays in the list."
+                >
                   <option value="severity">Severity</option>
                   <option value="confidence">Detector confidence</option>
                   <option value="time">Earliest first</option>
@@ -394,81 +569,124 @@
             </div>
             <div id="night-list" class="night-list">
               <div class="empty-state">
-                <span aria-hidden="true">☾</span>
-                <h3>One list for the whole site</h3>
-                <p>Candidates from every camera's footage appear here once the scan has run.</p>
+                <svg class="empty-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <h3 data-i18n="overnight.emptyTitle">One list for the whole site</h3>
+                <p data-i18n="overnight.emptyBody">Candidates from every camera's footage appear here once the scan has run.</p>
               </div>
             </div>
-            <div class="queue-footer">
-              <span class="dot"></span
-              ><span id="night-footer">Times are the site's local wall-clock time.</span
-              ><a class="calibrate-link" href="/static/tools/calibrate.html" target="_blank" rel="noopener"
-                title="Click 4 or more floor points on a still from a camera to get its floor calibration for the site file. Runs in the browser; nothing is sent."
-                >Floor calibration</a
-              ><a class="calibrate-link" href="/static/tools/ignore.html" target="_blank" rel="noopener"
-                title="Draw the places on a camera's image where fixed machinery is mistaken for a forklift. A site decision for the supervisor: detections there are dropped before pairing, from the next recording scanned."
-                >Ignore zones</a
-              >
+            <div class="queue-footer overnight-footer">
+              <div class="queue-footer-left">
+                <span class="dot" data-state="ok" aria-hidden="true"></span>
+                <span id="night-footer">Times are the site's local wall-clock time.</span>
+              </div>
+              <div class="tool-links">
+                <a
+                  class="calibrate-link"
+                  href="/static/tools/calibrate.html"
+                  target="_blank"
+                  rel="noopener"
+                  title="Click 4 or more floor points on a still from a camera to get its floor calibration for the site file. Runs in the browser; nothing is sent."
+                  data-i18n="tools.calibrate"
+                  >Floor calibration</a
+                >
+                <a
+                  class="calibrate-link"
+                  href="/static/tools/ignore.html"
+                  target="_blank"
+                  rel="noopener"
+                  title="Draw the places on a camera's image where fixed machinery is mistaken for a forklift. A site decision for the supervisor: detections there are dropped before pairing, from the next recording scanned."
+                  data-i18n="tools.ignore"
+                  >Ignore zones</a
+                >
+              </div>
             </div>
           </article>
+
           <div class="night-side">
             <article class="panel grid-panel">
               <div class="panel-heading">
-                <h2><span class="step">02</span> Camera × hour</h2>
-                <span class="muted">Leading indicator</span>
+                <h2 data-i18n="overnight.grid">Camera × hour</h2>
+                <span class="meta-tag" data-i18n="overnight.leading">Leading indicator</span>
               </div>
               <div id="hour-grid" class="hour-grid"></div>
-              <p class="grid-caption">
-                Candidates per camera and hour of the night. A busy cell shows where to look first;
-                it is not a measure of risk.
-              </p>
+              <details class="panel-details">
+                <summary data-i18n="overnight.gridSummary">Click a camera row to filter</summary>
+                <p class="grid-caption" data-i18n="overnight.gridCaption">
+                  Candidates per camera and hour of the night. A busy cell shows where to look first;
+                  it is not a measure of risk.
+                </p>
+              </details>
             </article>
+
             <article class="panel scan-panel">
               <div class="panel-heading">
-                <h2><span class="step">03</span> Scan status</h2>
+                <h2 data-i18n="overnight.scanStatus">Scan status</h2>
                 <span id="scan-state" class="pill">—</span>
               </div>
               <dl id="scan-status" class="scan-status"></dl>
             </article>
+
             <article class="panel static-panel">
               <div class="panel-heading">
-                <h2><span class="step">04</span> Recurring forklift boxes</h2>
+                <h2 data-i18n="overnight.staticBoxes">Recurring forklift boxes</h2>
                 <span id="static-count" class="count">0</span>
               </div>
               <div id="static-list" class="static-list"></div>
-              <p class="grid-caption">
-                Similar forklift boxes appeared in the same spot in many samples. Check whether each one is
-                fixed machinery or a real forklift. "Ignore this object" drops only forklift detections with a
-                closely matching box, even if the forklift is moving. "Ignore this area" drops any forklift
-                detection standing there. Nothing is ignored unless you choose it.
-              </p>
+              <details class="panel-details">
+                <summary data-i18n="overnight.staticSummary">How ignore rules work</summary>
+                <p class="grid-caption" data-i18n="overnight.staticCaption">
+                  Similar forklift boxes appeared in the same spot in many samples. Check whether each one is
+                  fixed machinery or a real forklift. "Ignore this object" drops only forklift detections with a
+                  closely matching box, even if the forklift is moving. "Ignore this area" drops any forklift
+                  detection standing there. Nothing is ignored unless you choose it.
+                </p>
+              </details>
             </article>
           </div>
         </section>
       </div>
+
       <footer>
-        <span><strong>TraceBrief</strong> / Local video review and report export.</span
-        ><span id="method-label">Local video review and report export.</span>
+        <span><strong>TraceBrief</strong> · <span data-i18n="footer.desc">Offline edge review · verifiable hash chain</span></span>
+        <span id="method-label" class="mono-muted">Local video review and report export.</span>
       </footer>
     </main>
-    <dialog id="export-dialog">
+
+    <!-- Action Feedback Toast -->
+    <div id="action-toast" class="action-toast" role="status" aria-live="polite" hidden>
+      <span id="action-toast-text"></span>
+      <button type="button" id="action-toast-next" class="text-action" hidden data-i18n="candidates.nextUnreviewed">Next unreviewed →</button>
+    </div>
+
+    <!-- Export & Verification Dialog -->
+    <dialog id="export-dialog" class="modal-dialog">
       <div class="dialog-heading">
-        <h2>Export your review</h2>
+        <div>
+          <p class="eyebrow" data-i18n="export.eyebrow">AUDITABLE EXPORT</p>
+          <h2 data-i18n="export.title">Export your review</h2>
+        </div>
         <button id="close-export" class="icon-button" aria-label="Close export dialog">×</button>
       </div>
-      <p>Include the observations, source timestamps, review status, and open questions.</p>
-      <div class="export-options">
-        <a id="export-html" class="button primary" download>Download report · HTML</a
-        ><a id="export-pdf" class="button secondary" aria-disabled="true" download>Report · PDF</a
-        ><a id="export-json" class="button secondary" download>Record · JSON</a>
-      </div>
-      <p id="pdf-status" class="muted" role="status"></p>
-      <section class="form-export" aria-labelledby="form-heading">
+      <p class="dialog-lead" data-i18n="export.lead">
+        Include the observations, source timestamps, review status, and open questions.
+      </p>
+
+      <section class="export-card">
+        <h3 data-i18n="export.reviewFiles">Review report &amp; verifiable record</h3>
+        <div class="export-options">
+          <a id="export-html" class="button primary" download data-i18n="export.html">Download report · HTML</a>
+          <a id="export-pdf" class="button secondary" aria-disabled="true" download data-i18n="export.pdf">Report · PDF</a>
+          <a id="export-json" class="button secondary" download data-i18n="export.json">Record · JSON</a>
+        </div>
+        <p id="pdf-status" class="muted" role="status"></p>
+      </section>
+
+      <section class="form-export export-card" aria-labelledby="form-heading">
         <div class="form-head">
-          <h3 id="form-heading">Near-miss report form</h3>
+          <h3 id="form-heading" data-i18n="export.formHeading">Near-miss report form</h3>
           <div class="lang-toggle" role="group" aria-label="Form language">
-            <button type="button" data-lang="zh" aria-pressed="true" lang="zh-Hant">繁體中文</button
-            ><button type="button" data-lang="en" aria-pressed="false">English</button>
+            <button type="button" data-lang="zh" aria-pressed="true" lang="zh-Hant">繁體中文</button>
+            <button type="button" data-lang="en" aria-pressed="false">English</button>
           </div>
         </div>
         <p id="form-status" class="form-status">
@@ -477,14 +695,66 @@
         </p>
         <div class="export-options">
           <button type="button" id="prepare-form" class="button secondary">
-            Draft the Chinese text</button
-          ><a id="export-form" class="button secondary" download>Form · HTML</a
-          ><a id="export-form-pdf" class="button secondary" aria-disabled="true" download>Form · PDF</a>
+            Draft the Chinese text
+          </button>
+          <a id="export-form" class="button secondary" download data-i18n="export.formHtml">Form · HTML</a>
+          <a id="export-form-pdf" class="button secondary" aria-disabled="true" download data-i18n="export.formPdf">Form · PDF</a>
         </div>
       </section>
-      <p id="chain-status" class="chain-status" role="status">Checking the record's hash chain…</p>
-      <p class="muted">Drafts remain labeled as drafts in the exported record.</p>
+
+      <div class="chain-card">
+        <p id="chain-status" class="chain-status" role="status">Checking the record's hash chain…</p>
+        <p class="muted" data-i18n="export.draftNote">Drafts remain labeled as drafts in the exported record.</p>
+      </div>
     </dialog>
+
+    <!-- Full-Resolution Evidence Frame Lightbox -->
+    <dialog id="lightbox-dialog" class="lightbox-dialog" aria-label="Evidence frame inspection">
+      <div class="lightbox-bar">
+        <div class="lightbox-meta">
+          <span id="lightbox-time" class="mono-stat">—</span>
+          <span id="lightbox-title" class="lightbox-title">Evidence frame</span>
+        </div>
+        <div class="lightbox-actions">
+          <button type="button" id="lightbox-seek" class="button secondary compact" data-i18n="lightbox.jump">Jump video here</button>
+          <button type="button" id="close-lightbox" class="icon-button" aria-label="Close frame inspector">×</button>
+        </div>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightbox-img" alt="Enlarged evidence frame" />
+      </div>
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </dialog>
+
+    <!-- Keyboard Shortcuts Dialog -->
+    <dialog id="shortcuts-dialog" class="modal-dialog shortcuts-dialog" aria-label="Keyboard shortcuts">
+      <div class="dialog-heading">
+        <h2 data-i18n="shortcuts.title">Keyboard shortcuts</h2>
+        <button type="button" id="close-shortcuts" class="icon-button" aria-label="Close shortcuts">×</button>
+      </div>
+      <dl class="shortcuts-list">
+        <dt><kbd>J</kbd> / <kbd>K</kbd></dt>
+        <dd data-i18n="shortcuts.jk">Next / previous candidate in the review queue</dd>
+        <dt><kbd>N</kbd></dt>
+        <dd data-i18n="shortcuts.next">Jump to next unreviewed candidate</dd>
+        <dt><kbd>Space</kbd></dt>
+        <dd data-i18n="shortcuts.space">Play or pause the source footage</dd>
+        <dt><kbd>,</kbd> / <kbd>.</kbd></dt>
+        <dd data-i18n="shortcuts.step">Step video backward / forward by 0.2 s</dd>
+        <dt><kbd>B</kbd></dt>
+        <dd data-i18n="shortcuts.boxes">Toggle predicted person / forklift boxes on video</dd>
+        <dt><kbd>R</kbd></dt>
+        <dd data-i18n="shortcuts.replay">Replay current candidate window</dd>
+        <dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dt>
+        <dd data-i18n="shortcuts.tabs">Switch Brief / Observations / Notes &amp; Voice tabs</dd>
+        <dt><kbd>?</kbd></dt>
+        <dd data-i18n="shortcuts.help">Open or close this shortcuts reference</dd>
+        <dt><kbd>Esc</kbd></dt>
+        <dd data-i18n="shortcuts.esc">Close active dialog or frame inspector</dd>
+      </dl>
+    </dialog>
+
     <script src="/static/app.js" defer></script>
+    <script src="/static/ui.js" defer></script>
   </body>
 </html>
